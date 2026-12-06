@@ -14,3 +14,7 @@ import AxiomAD.Polynomial
 import AxiomAD.Certificate
 import AxiomAD.Elimination
 import AxiomAD.EliminationPlan
+import AxiomAD.GraphEdit
+import AxiomAD.Families
+import AxiomAD.Atlas
+import AxiomAD.Search
