@@ -500,6 +500,187 @@
         "Minus__"
       ],
       "scope": "Stationary squared-distance argument is translation invariant; Toeplitz recognition and full kernel proof remain."
+    },
+    {
+      "id": "graph-real-forward",
+      "file": "cases/GraphRealForward.lean",
+      "theorems": [
+        "AxiomADResearch.graph_workspace_real_forward"
+      ],
+      "operations": [
+        "Plus__",
+        "Times__",
+        "Minus__"
+      ],
+      "scope": "Actual polynomial graph array JVP in exact real arithmetic, with explicit graph validity and workspace size hypotheses. Not floating-point or Rust execution."
+    },
+    {
+      "id": "graph-real-reverse",
+      "file": "cases/GraphRealReverse.lean",
+      "theorems": [
+        "AxiomADResearch.graph_workspace_real_reverse"
+      ],
+      "operations": [
+        "Plus__",
+        "Times__",
+        "Minus__"
+      ],
+      "scope": "Actual polynomial graph array VJP: each returned adjoint is the coordinate derivative of the weighted register outputs. Valid graph, sized workspace and bounded seed row required. Exact reals."
+    },
+    {
+      "id": "graph-real-rewrite",
+      "file": "cases/GraphRealRewrite.lean",
+      "theorems": [
+        "AxiomADResearch.optimized_jet_classical"
+      ],
+      "operations": [
+        "Plus__",
+        "Times__",
+        "Minus__"
+      ],
+      "scope": "Actual existing polynomial expression optimizer followed by its jet preserves the classical directional derivative. No floating-point claim."
+    },
+    {
+      "id": "smooth-real-ir",
+      "file": "cases/SmoothRealIR.lean",
+      "theorems": [
+        "AxiomADResearch.SmoothExpr.jet_primal_real",
+        "AxiomADResearch.SmoothExpr.jet_classical"
+      ],
+      "operations": [
+        "exp",
+        "log",
+        "Divide__",
+        "Plus__",
+        "Minus__",
+        "Times__"
+      ],
+      "scope": "Research-only smooth expression IR with executable-style exact real jet and recursive domain hypotheses; not the production DAG or a floating-point program."
+    },
+    {
+      "id": "fma-exact-jvp",
+      "file": "cases/FmaExactJvp.lean",
+      "theorems": [
+        "AxiomADResearch.fma_composed_jvp",
+        "AxiomADResearch.fma_shared_factor"
+      ],
+      "operations": [
+        "fma",
+        "Times__",
+        "Plus__"
+      ],
+      "scope": "Exact-real fused multiply-add derivative and common-factor identity. Does not authorize changing IEEE rounding behavior."
+    },
+    {
+      "id": "elementwise-product-adjoint",
+      "file": "cases/ElementwiseProductAdjoint.lean",
+      "theorems": [
+        "AxiomADResearch.elementwise_product_adjoint"
+      ],
+      "operations": [
+        "EltTimes__"
+      ],
+      "scope": "Pointwise product tangent and transpose contraction identity, no materialized diagonal matrices."
+    },
+    {
+      "id": "layout-gather-adjoint",
+      "file": "cases/LayoutGatherAdjoint.lean",
+      "theorems": [
+        "AxiomADResearch.gather_scatter_adjoint"
+      ],
+      "operations": [
+        "segment",
+        "sub_col",
+        "tail",
+        "col",
+        "to_vector",
+        "to_matrix"
+      ],
+      "scope": "Abstract fixed finite index map; includes duplicate indices. Association with layout primitives is conditional on proving their concrete index maps and shape checks."
+    },
+    {
+      "id": "layout-broadcast-adjoint",
+      "file": "cases/LayoutBroadcastAdjoint.lean",
+      "theorems": [
+        "AxiomADResearch.scalar_broadcast_adjoint",
+        "AxiomADResearch.vector_broadcast_adjoint"
+      ],
+      "operations": [
+        "rep_vector",
+        "rep_row_vector",
+        "rep_array",
+        "rep_matrix"
+      ],
+      "scope": "Finite scalar/vector replication transpose: sum duplicated cotangents. Concrete Stan broadcasting shapes and empty-array conventions not yet verified."
+    },
+    {
+      "id": "normal-glm-gram",
+      "file": "cases/NormalGlmGram.lean",
+      "theorems": [
+        "AxiomADResearch.normal_glm_gram_statistics"
+      ],
+      "operations": [
+        "normal_id_glm_lpdf",
+        "normal_lpdf"
+      ],
+      "scope": "Exact residual quadratic for fixed X/y, shared scale and arbitrary finite indices. Include an intercept column if needed. Does not prove complete density, Gram-based numerical accuracy, or runtime speedup."
+    },
+    {
+      "id": "lognormal-transform",
+      "file": "cases/LognormalTransform.lean",
+      "theorems": [
+        "AxiomADResearch.lognormal_data_transform"
+      ],
+      "operations": [
+        "lognormal_lpdf"
+      ],
+      "scope": "Identity for the real lognormal kernel on its statistical domain y>0, sigma>0; algebraic equality holds even with totalized Real.log/division. Cache log(y) and data Jacobian only when y is fixed."
+    },
+    {
+      "id": "inverse-gamma-statistics",
+      "file": "cases/InverseGammaStatistics.lean",
+      "theorems": [
+        "AxiomADResearch.inverse_gamma_kernel_statistics"
+      ],
+      "operations": [
+        "inv_gamma_lpdf"
+      ],
+      "scope": "Sufficient statistics of inverse-gamma log kernel for positive fixed data; c is supplied shared normalizer. Does not verify Gamma evaluation or Stan support checks."
+    },
+    {
+      "id": "logit-composition",
+      "file": "cases/LogitComposition.lean",
+      "theorems": [
+        "AxiomADResearch.logit_sigmoid_inverse"
+      ],
+      "operations": [
+        "logit",
+        "inv_logit"
+      ],
+      "scope": "Real odds using the separately computed positive complementary sigmoid, not machine subtraction 1-p. Domain and overflow handling in runtime separate."
+    },
+    {
+      "id": "rank-one-matvec",
+      "file": "cases/RankOneMatvec.lean",
+      "theorems": [
+        "AxiomADResearch.rank_one_matvec"
+      ],
+      "operations": [
+        "Times__",
+        "dot_product"
+      ],
+      "scope": "Rank-one structured matrix action, shared dot product instead of materialized outer product."
+    },
+    {
+      "id": "cauchy-kernel",
+      "file": "cases/CauchyKernel.lean",
+      "theorems": [
+        "AxiomADResearch.cauchy_scale_kernel"
+      ],
+      "operations": [
+        "cauchy_lpdf"
+      ],
+      "scope": "Positive-scale exact-real Cauchy kernel identity; the omitted constant is unchanged. Not an accuracy or overflow guarantee."
     }
   ]
 }

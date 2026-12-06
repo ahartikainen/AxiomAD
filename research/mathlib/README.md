@@ -133,3 +133,40 @@ hypothesis). The intended aggregation formulas are unchanged, but some
 previously parsed Lean statements had incorrect scope. The 30 passing case
 sources, theorem registry, import list, audit policy, and workflow are
 unchanged. All nine corrections are candidates until the next real CI run.
+
+### Round 2 confirmed; round 3 candidate proofs
+
+The supplied artifact from run 47704285730, attempt 1 (2026-12-06), at
+AxiomAD revision `4e81302f696f2ff2c8937e33f5b1709639ebbb6c` confirms 39/39
+passing cases and 45/45 accepted listed theorem statements, with no unexpected
+axioms. The local pre-patch sources match all 39 SHA-256 hashes in the report.
+The 44-job library build passed and the cases took 50.879 s in aggregate.
+In particular, `polynomial_jet_real` now establishes classical `HasDerivAt`
+correctness for the actual `Expr.jet` on all supported polynomial expressions.
+
+Round 3 adds 14 isolated cases and 17 listed candidate theorems (53 cases and
+62 listed theorems cumulatively). It uses the same Mathlib modules and leaves
+all 39 previously accepted case sources unchanged. The new targets are:
+
+- Classical directional and coordinate derivatives of the actual array-backed
+  `Graph.jvpWorkspace` and `Graph.vjpWorkspace`, conditional on valid graph,
+  correctly sized workspaces and bounded seeds; classical derivative preservation
+  under the existing `Expr.optimize`.
+- A research-only recursive smooth IR with exp, log and reciprocal, including
+  primal consistency and a general directional derivative theorem with recursive
+  domain hypotheses. Its real semantics are noncomputable Lean definitions;
+  it is not a floating-point implementation or a replacement for the shared DAG.
+- Exact-real FMA derivative and factorization; elementwise multiplication
+  adjoints; finite gather/scatter-add (duplicates included), broadcast adjoints,
+  rank-one action, and a logit/sigmoid inverse identity.
+- Normal linear-regression residual quadratic in terms of yTy, XTy and XTX;
+  lognormal data transformation, inverse-gamma sufficient statistics and a
+  positive-scale Cauchy kernel identity. These are not full Stan density or
+  finite-precision contracts. Raw Gram statistics may lose numerical accuracy.
+
+The expanded manifest associates research cases with 63/101 operation names
+(2121/2387 experimental reverse-mode static call sites), including previously
+accepted cases. This is target association, not verified implementation
+coverage. None of the 17 new theorem statements is marked as verified before
+an actual Mathlib run. All previous cases will be rerun. No production library
+files, workflow files, import/cache key, or audit-policy changes are included.
