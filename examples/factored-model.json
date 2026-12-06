@@ -1,0 +1,1 @@
+{"graph":{"inputCount":5,"instructions":[{"op":{"add":{"a":1,"b":2}},"target":5},{"op":{"mul":{"a":0,"b":5}},"target":6},{"op":{"mul":{"a":3,"b":5}},"target":7},{"op":{"mul":{"a":4,"b":5}},"target":8}],"outputs":[6,7,8]},"schemaVersion":1}

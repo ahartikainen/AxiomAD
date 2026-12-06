@@ -1,0 +1,18 @@
+name = "axiomad"
+version = "0.1.0"
+defaultTargets = ["AxiomAD", "axiomad-tests", "axiomad-demo", "axiomad-bench"]
+
+[[lean_lib]]
+name = "AxiomAD"
+
+[[lean_exe]]
+name = "axiomad-tests"
+root = "Tests.Main"
+
+[[lean_exe]]
+name = "axiomad-demo"
+root = "Demo"
+
+[[lean_exe]]
+name = "axiomad-bench"
+root = "Bench"
