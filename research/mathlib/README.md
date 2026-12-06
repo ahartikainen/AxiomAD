@@ -66,3 +66,50 @@ sufficient statistics and real-calculus soundness experiments. Keep the
 measured proof status separate from runtime implementation and numerical tests.
 For long graph enumeration or numerical benchmark jobs, use separate bounded
 workflows and machine-readable artifacts rather than the proof timeout.
+
+## Research round 2: real scalar contracts and structured operations
+
+The first remote run (GitHub Actions run 47701311332, attempt 1) reported 8/8
+cases and 9/9 listed theorems passing, with no unexpected axioms, at AxiomAD
+revision `4a24b76a7011fcd5c5844c919b2571d741e58486` and Mathlib revision
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. This is recorded from the run's
+actual results.json and source/log snapshots, not a local Mathlib build.
+
+The second batch adds 31 independent cases and 36 candidate theorems (39 cases
+and 45 theorem statements including the original batch). These are proposed
+proof scripts, pending the next Mathlib run. The important additions are:
+
+- Classical directional derivative contracts for division, reciprocal, square
+  root, integer/fixed real powers, and composition with exp/log.
+- An attempted induction connecting the existing `AxiomAD.Expr.jet` on real
+  inputs to Mathlib `HasDerivAt` along a straight-line input perturbation.
+  This is more than an import check; it is not a full graph-runtime or general
+  Frechet derivative proof.
+- Shared-exponential sigmoid, log-sigmoid, shifted log-sum-exp, and normalized
+  exponential identities; structured diagonal-minus-rank-one operator action.
+- Finite-sum aggregation of exponential-family kernels, grouped logits/log-rates,
+  and normal residual moments, including a centered alternative.
+- Matrix product/transpose/diagonal/adjoint identities, low-rank-plus-residual
+  matvec, Gram symmetry, affine recurrence composition, and stationary distance
+  translation invariance.
+
+All rules are exact-real or algebraic contracts with stated domains. Probability
+kernel identities do not establish full Stan density semantics (including
+normalizers, support, broadcasting, or proportional-density conventions).
+No rewrite is enabled in the production optimizer by this patch. Numerical
+stability, finite precision, recognition, lowering and performance remain
+separate research tasks.
+
+### Operation-level report
+
+`corpus_operations.csv` contains the 101 operation names and static call counts
+from the earlier PosteriorDB MIR study (120 models, stanc3 2.40.0, PosteriorDB
+revision `299b77cfbf813ba581620622b2826592512b5d98`). Its experimental reverse-mode
+call counts sum to 2,387. It is an inventory snapshot, not a new corpus scan.
+`operation-coverage.csv` is generated for every run that completes case execution.
+It lists registered, attempted, passing and failing case IDs for each operation.
+A filtered run does not classify unselected cases as failures. Counts of
+operations with a passing case and with a failing case may overlap. A passing
+case associated with an operation is not a verified implementation of that
+operation, a proof of all its optimizations, or a measure of runtime coverage.
+The `scope` field of each case in the JSON report explains its limitations.

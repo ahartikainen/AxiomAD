@@ -2,6 +2,7 @@
 """Run independent Lean research cases and audit their declared theorems."""
 
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -110,6 +111,45 @@ def revision(path):
     return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=path, text=True).strip()
 
 
+def write_operation_report(directory, output, all_cases, results):
+    """Record proof-case associations, never operation implementation coverage."""
+    inventory = directory / "corpus_operations.csv"
+    with inventory.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    registered = {row["operation"]: [] for row in rows}
+    for case in all_cases:
+        for op in set(case["operations"]):
+            if op in registered:
+                registered[op].append(case["id"])
+    observed = {case["id"]: case for case in results}
+    counts = {"associated_operations": 0, "attempted_operations": 0,
+              "operations_with_passed_case": 0, "operations_with_failed_case": 0}
+    for row in rows:
+        ids = sorted(registered[row["operation"]])
+        attempted = [i for i in ids if i in observed]
+        passed = [i for i in attempted if observed[i]["status"] == "passed"]
+        failed = [i for i in attempted if observed[i]["status"] != "passed"]
+        counts["associated_operations"] += bool(ids)
+        counts["attempted_operations"] += bool(attempted)
+        counts["operations_with_passed_case"] += bool(passed)
+        counts["operations_with_failed_case"] += bool(failed)
+        status = ("no_registered_case" if not ids else
+                  "not_selected" if not attempted else
+                  "some_passed_some_failed" if passed and failed else
+                  "passed_cases" if passed else "failed_cases")
+        row.update(registered_cases=len(ids), attempted_cases=len(attempted),
+                   passed_cases=len(passed), failed_cases=len(failed), case_status=status,
+                   registered_ids=";".join(ids), passed_ids=";".join(passed),
+                   failed_ids=";".join(failed))
+    with (output / "operation-coverage.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    # Copy the exact inventory used for this run, even for filtered runs.
+    (output / "corpus_operations.csv").write_bytes(inventory.read_bytes())
+    return {"corpus_operation_names": len(rows), **counts}
+
+
 def write_report(output, metadata, results):
     passed = sum(case["status"] == "passed" for case in results)
     audited = sum(len(case["axioms"]) for case in results if case["status"] == "passed")
@@ -126,6 +166,17 @@ def write_report(output, metadata, results):
     for case in results:
         lines.append(f"| {case['id']} | {case['status']} | {case['seconds']:.3f} | "
                      f"{len(case['theorems'])} | `{case['log']}` |")
+    coverage = metadata.get("operation_coverage")
+    if coverage is not None:
+        lines += ["", "## Corpus operation associations", "",
+                  f"- Corpus operation names: {coverage['corpus_operation_names']}",
+                  f"- With registered research cases: {coverage['associated_operations']}",
+                  f"- With attempted cases in this run: {coverage['attempted_operations']}",
+                  f"- With at least one passed case: {coverage['operations_with_passed_case']}",
+                  f"- With at least one failed case: {coverage['operations_with_failed_case']}",
+                  "", "These are case-to-operation associations, not verified implementations.",
+                  "Passed and failed sets may overlap; unselected cases are not failures.",
+                  "See operation-coverage.csv and individual case scopes in results.json."]
     lines += ["", "A pass means Lean checked the listed statements without warnings and",
               "their reported axioms are within the allowed Lean foundation.",
               "This is not evidence of floating-point accuracy, planner integration,",
@@ -147,7 +198,8 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     if args.timeout <= 0:
         parser.error("--timeout must be positive")
-    cases = [case for case in load_cases(directory) if args.case_filter in case["id"]]
+    all_cases = load_cases(directory)
+    cases = [case for case in all_cases if args.case_filter in case["id"]]
     if not cases:
         parser.error("No research cases match the filter")
     if not core_lib.is_dir():
@@ -166,6 +218,7 @@ def main():
         (snapshots / Path(case["file"]).name).write_bytes((directory / case["file"]).read_bytes())
     results = [run_case(case, directory, mathlib, core_lib, output, args.timeout)
                for case in cases]
+    metadata["operation_coverage"] = write_operation_report(directory, output, all_cases, results)
     return write_report(output, metadata, results)
 
 

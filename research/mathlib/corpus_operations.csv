@@ -1,0 +1,102 @@
+operation,category,priority,reverse_O0,reverse_O1,reverse_Oexperimental,all_3_levels_4_blocks
+Plus__,arithmetic,P0,218,106,299,2159
+Minus__,arithmetic,P0,76,85,232,1015
+Times__,arithmetic/linear algebra,P0,215,120,180,1185
+fma,arithmetic,P0,0,133,150,581
+Geq__,control,P0,0,0,102,383
+log,scalar,P0,24,24,99,381
+Divide__,arithmetic/linear algebra,P0,20,23,70,338
+Transpose__,layout/linear algebra,P0,9,9,56,259
+EltTimes__,tensor,P0,13,16,52,274
+log_sum_exp,reduction,P0,20,23,52,196
+Pow__,scalar/tensor,P0,7,14,37,161
+sqrt,scalar,P0,20,26,36,173
+mean,reduction,P0,3,3,34,150
+rep_vector,layout,P0,13,15,25,118
+square,arithmetic,P0,4,16,22,109
+exp,scalar,P0,6,11,21,90
+dot_product,linear algebra,P0,4,6,20,64
+Greater__,control,P0,7,7,16,100
+sub_col,layout,P0,4,4,16,48
+tail,layout,P0,4,4,16,48
+inv_logit,scalar,P0,5,6,14,53
+PMinus__,arithmetic,P0,29,14,12,139
+sum,reduction,P0,10,11,12,101
+append_row,layout,P0,6,9,11,61
+log_inv_logit,scalar,P0,0,3,10,29
+cumulative_sum,reduction,P0,2,5,9,41
+to_vector,layout,P0,7,7,7,42
+append_col,layout,P0,4,4,6,34
+log1m_inv_logit,scalar,P0,0,2,6,19
+transpose,layout/linear algebra,P0,2,6,6,34
+Equals__,control,P0,3,6,5,106
+dot_self,linear algebra,P0,1,3,5,22
+rows,shape,P0,0,6,5,83
+EltDivide__,tensor,P0,2,2,4,22
+NEquals__,control,P0,1,1,4,12
+dims,shape,P0,0,4,4,22
+logit,scalar,P0,4,4,4,24
+pi,constant,P0,0,4,4,22
+segment,layout,P0,1,3,4,16
+softmax,reduction,P0,1,3,4,20
+PNot__,control,P0,3,3,3,18
+rep_matrix,layout/linear algebra,P0,9,9,3,45
+Less__,control,P0,1,1,2,8
+PPlus__,arithmetic,P0,2,2,2,12
+cols,shape,P0,0,2,2,32
+diag_matrix,structured matrix,P0,2,2,2,12
+diag_pre_multiply,structured matrix,P0,2,2,2,12
+negative_infinity,constant,P0,1,1,2,8
+pow,scalar/tensor,P0,1,1,2,8
+rep_array,layout,P0,2,2,2,15
+tanh,scalar,P0,2,2,2,12
+col,layout,P0,1,1,1,6
+multiply_lower_tri_self_transpose,structured matrix,P0,1,1,1,6
+quad_form_diag,structured matrix,P0,1,1,1,6
+to_matrix,layout,P0,1,1,1,6
+Leq__,control,P0,0,0,0,6
+log10,scalar,P0,0,0,0,3
+rep_row_vector,layout,P0,0,0,0,3
+size,shape,P0,0,0,0,3
+normal_lpdf,probability,P1,274,270,329,1746
+bernoulli_lpmf,probability,P1,26,28,58,230
+cauchy_lpdf,probability,P1,26,26,26,156
+exponential_lpdf,probability,P1,10,10,26,92
+binomial_logit_lpmf,probability,P1,7,10,19,75
+bernoulli_logit_lpmf,probability,P1,11,11,18,80
+lmultiply,scalar,P1,0,0,18,36
+lognormal_lpdf,probability,P1,17,17,18,104
+dirichlet_lpdf,probability,P1,7,7,16,60
+student_t_lpdf,probability,P1,16,16,16,96
+binomial_lpmf,probability,P1,11,11,14,72
+beta_lpdf,probability,P1,13,13,13,78
+bernoulli_logit_glm_lpmf,probability/linear algebra,P1,10,10,10,60
+uniform_lpdf,probability,P1,9,9,9,54
+inv_gamma_lpdf,probability,P1,8,8,8,48
+sd,reduction,P1,2,2,8,45
+gamma_lpdf,probability,P1,7,7,7,42
+categorical_logit_lpmf,probability,P1,2,2,6,22
+log_mix,probability/reduction,P1,3,3,6,24
+normal_id_glm_lpdf,probability/linear algebra,P1,1,5,6,24
+poisson_log_lpmf,probability,P1,5,5,5,30
+neg_binomial_2_lpmf,probability,P1,2,2,4,16
+weibull_lpdf,probability,P1,4,4,4,24
+max,reduction,P1,0,0,3,24
+poisson_lpmf,probability,P1,2,2,3,14
+categorical_lpmf,probability,P1,0,2,2,12
+prod,reduction,P1,0,2,2,11
+double_exponential_lpdf,probability,P1,1,1,1,6
+logistic_lpdf,probability,P1,1,1,1,6
+poisson_log_glm_lpmf,probability/linear algebra,P1,0,0,1,2
+std_normal_lpdf,probability,P1,1,1,1,6
+min,reduction,P1,0,0,0,12
+gp_exp_quad_cov,structured matrix,P2,6,6,6,46
+student_t_lccdf,special probability,P2,5,5,5,30
+cholesky_decompose,factorization,P2,4,4,4,27
+lkj_corr_cholesky_lpdf,probability/linear algebra,P2,3,3,3,18
+multi_normal_cholesky_lpdf,probability/linear algebra,P2,2,2,3,14
+eigenvalues_sym,factorization,P2,2,2,2,12
+eigenvectors_sym,factorization,P2,2,2,2,12
+multi_normal_lpdf,probability/linear algebra,P2,1,1,1,6
+integrate_ode_rk45,solver,P3,2,3,3,19
+integrate_ode_bdf,solver,P3,1,1,1,6

@@ -11,7 +11,8 @@
         "exp",
         "Plus__",
         "Times__"
-      ]
+      ],
+      "scope": "Exact-real scalar identity or classical derivative; not floating-point verification or planner integration."
     },
     {
       "id": "log-product",
@@ -23,7 +24,8 @@
         "log",
         "Times__",
         "Plus__"
-      ]
+      ],
+      "scope": "Exact-real scalar identity or classical derivative; not floating-point verification or planner integration."
     },
     {
       "id": "log-exp-cancel",
@@ -35,7 +37,8 @@
       "operations": [
         "log",
         "exp"
-      ]
+      ],
+      "scope": "Exact-real scalar identity or classical derivative; not floating-point verification or planner integration."
     },
     {
       "id": "exp-derivative",
@@ -45,7 +48,8 @@
       ],
       "operations": [
         "exp"
-      ]
+      ],
+      "scope": "Exact-real scalar identity or classical derivative; not floating-point verification or planner integration."
     },
     {
       "id": "log-derivative",
@@ -55,7 +59,8 @@
       ],
       "operations": [
         "log"
-      ]
+      ],
+      "scope": "Exact-real scalar identity or classical derivative; not floating-point verification or planner integration."
     },
     {
       "id": "softplus-rewrite",
@@ -67,7 +72,8 @@
         "log",
         "exp",
         "log1p_exp"
-      ]
+      ],
+      "scope": "Exact-real scalar identity or classical derivative; not floating-point verification or planner integration."
     },
     {
       "id": "softplus-derivative",
@@ -79,7 +85,8 @@
         "log",
         "exp",
         "log1p_exp"
-      ]
+      ],
+      "scope": "Exact-real scalar identity or classical derivative; not floating-point verification or planner integration."
     },
     {
       "id": "core-import",
@@ -87,7 +94,412 @@
       "theorems": [
         "AxiomADResearch.core_import_compatible"
       ],
-      "operations": []
+      "operations": [],
+      "scope": "Rational core import compatibility; not a real calculus bridge."
+    },
+    {
+      "id": "exp-shared-ratio",
+      "file": "cases/ExpSharedRatio.lean",
+      "theorems": [
+        "AxiomADResearch.exp_ratio_rewrite"
+      ],
+      "operations": [
+        "exp",
+        "Divide__",
+        "Minus__"
+      ],
+      "scope": "Exact-real identity; numerical policy must check underflow, overflow and rounding."
+    },
+    {
+      "id": "log-quotient",
+      "file": "cases/LogQuotient.lean",
+      "theorems": [
+        "AxiomADResearch.log_quotient_rewrite"
+      ],
+      "operations": [
+        "log",
+        "Divide__",
+        "Minus__"
+      ],
+      "scope": "Positive ordinary logarithm domain; exact-real identity."
+    },
+    {
+      "id": "log-integer-power",
+      "file": "cases/LogIntegerPower.lean",
+      "theorems": [
+        "AxiomADResearch.log_integer_power_rewrite"
+      ],
+      "operations": [
+        "log",
+        "Pow__",
+        "pow"
+      ],
+      "scope": "Positive-base integer power; not general real power or Stan integer arithmetic."
+    },
+    {
+      "id": "sqrt-square",
+      "file": "cases/SqrtSquare.lean",
+      "theorems": [
+        "AxiomADResearch.sqrt_positive_square",
+        "AxiomADResearch.square_of_sqrt"
+      ],
+      "operations": [
+        "sqrt",
+        "square"
+      ],
+      "scope": "Nonnegative inputs only; no derivative claim at the boundary."
+    },
+    {
+      "id": "sqrt-jvp",
+      "file": "cases/SqrtJvp.lean",
+      "theorems": [
+        "AxiomADResearch.sqrt_composed_jvp"
+      ],
+      "operations": [
+        "sqrt"
+      ],
+      "scope": "Classical directional derivative on positive arguments."
+    },
+    {
+      "id": "division-jvp",
+      "file": "cases/DivisionJvp.lean",
+      "theorems": [
+        "AxiomADResearch.quotient_composed_jvp"
+      ],
+      "operations": [
+        "Divide__",
+        "EltDivide__"
+      ],
+      "scope": "Quotient derivative; scalar nonzero denominator, not matrix division."
+    },
+    {
+      "id": "reciprocal-jvp",
+      "file": "cases/ReciprocalJvp.lean",
+      "theorems": [
+        "AxiomADResearch.reciprocal_composed_jvp"
+      ],
+      "operations": [
+        "Divide__"
+      ],
+      "scope": "Reciprocal derivative; excludes singular denominator."
+    },
+    {
+      "id": "integer-power-jvp",
+      "file": "cases/IntegerPowerJvp.lean",
+      "theorems": [
+        "AxiomADResearch.integer_power_composed_jvp"
+      ],
+      "operations": [
+        "Pow__",
+        "pow",
+        "square"
+      ],
+      "scope": "Natural exponent, including zero and zero-valued base; exact-real derivative."
+    },
+    {
+      "id": "real-power-jvp",
+      "file": "cases/RealPowerJvp.lean",
+      "theorems": [
+        "AxiomADResearch.fixed_real_power_jvp"
+      ],
+      "operations": [
+        "Pow__",
+        "pow",
+        "weibull_lpdf"
+      ],
+      "scope": "Positive base and fixed real exponent; not a full Weibull derivative."
+    },
+    {
+      "id": "exp-log-composed-jvp",
+      "file": "cases/ExpLogComposedJvp.lean",
+      "theorems": [
+        "AxiomADResearch.exp_composed_jvp",
+        "AxiomADResearch.log_composed_jvp"
+      ],
+      "operations": [
+        "exp",
+        "log"
+      ],
+      "scope": "Composable scalar derivative contracts, positive logarithm domain."
+    },
+    {
+      "id": "core-real-polynomial-jet",
+      "file": "cases/CoreRealPolynomialJet.lean",
+      "theorems": [
+        "AxiomADResearch.polynomial_jet_real"
+      ],
+      "operations": [
+        "Plus__",
+        "Times__",
+        "Minus__",
+        "PMinus__"
+      ],
+      "scope": "Attempt to connect the actual core expression jet, not yet graph runtime or general Frechet derivative; typeclass compatibility is part of the test."
+    },
+    {
+      "id": "sigmoid-shared-exp",
+      "file": "cases/SigmoidSharedExp.lean",
+      "theorems": [
+        "AxiomADResearch.sigmoid_shared_exp"
+      ],
+      "operations": [
+        "inv_logit",
+        "exp",
+        "Divide__"
+      ],
+      "scope": "Two exact-real sigmoid formulas; use input sign and floating-point bounds before choosing a branch."
+    },
+    {
+      "id": "log-sigmoid",
+      "file": "cases/LogSigmoid.lean",
+      "theorems": [
+        "AxiomADResearch.log_sigmoid_softplus"
+      ],
+      "operations": [
+        "log_inv_logit",
+        "inv_logit",
+        "log"
+      ],
+      "scope": "Exact-real log of inverse-logit; avoids computing sigmoid before log."
+    },
+    {
+      "id": "log-one-minus-sigmoid",
+      "file": "cases/LogOneMinusSigmoid.lean",
+      "theorems": [
+        "AxiomADResearch.log_one_minus_sigmoid"
+      ],
+      "operations": [
+        "log1m_inv_logit",
+        "inv_logit",
+        "log"
+      ],
+      "scope": "Exact-real complement avoids subtracting a rounded probability near one; no floating-point bound yet."
+    },
+    {
+      "id": "sigmoid-jvp",
+      "file": "cases/SigmoidJvp.lean",
+      "theorems": [
+        "AxiomADResearch.sigmoid_derivative_shared"
+      ],
+      "operations": [
+        "inv_logit",
+        "bernoulli_logit_lpmf"
+      ],
+      "scope": "Classical scalar sigmoid derivative, not a complete Bernoulli implementation."
+    },
+    {
+      "id": "logsumexp-shift",
+      "file": "cases/LogsumexpShift.lean",
+      "theorems": [
+        "AxiomADResearch.logsumexp_shift"
+      ],
+      "operations": [
+        "log_sum_exp",
+        "log_mix",
+        "categorical_logit_lpmf"
+      ],
+      "scope": "Finite nonempty log-sum-exp; choosing max as shift is a numerical strategy, not an error proof."
+    },
+    {
+      "id": "softmax-normalization",
+      "file": "cases/SoftmaxNormalization.lean",
+      "theorems": [
+        "AxiomADResearch.softmax_normalized"
+      ],
+      "operations": [
+        "softmax",
+        "sum"
+      ],
+      "scope": "Finite nonempty normalized exponentials; no rounded normalization guarantee."
+    },
+    {
+      "id": "softmax-operator",
+      "file": "cases/SoftmaxOperator.lean",
+      "theorems": [
+        "AxiomADResearch.softmax_structured_action"
+      ],
+      "operations": [
+        "softmax",
+        "dot_product"
+      ],
+      "scope": "Algebraic matrix-free action for diag(p)-p*p^T; identifying it as the actual softmax Jacobian needs a separate derivative theorem."
+    },
+    {
+      "id": "exponential-family-aggregate",
+      "file": "cases/ExponentialFamilyAggregate.lean",
+      "theorems": [
+        "AxiomADResearch.shared_normalizer_sum"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "exponential_lpdf",
+        "gamma_lpdf",
+        "beta_lpdf",
+        "poisson_log_lpmf",
+        "poisson_lpmf",
+        "bernoulli_lpmf",
+        "binomial_lpmf"
+      ],
+      "scope": "Aggregation of an already established exponential-family representation; not a proof of each named density or its support."
+    },
+    {
+      "id": "bernoulli-logit-aggregate",
+      "file": "cases/BernoulliLogitAggregate.lean",
+      "theorems": [
+        "AxiomADResearch.bernoulli_logit_group"
+      ],
+      "operations": [
+        "bernoulli_logit_lpmf",
+        "binomial_logit_lpmf",
+        "bernoulli_logit_glm_lpmf"
+      ],
+      "scope": "Shared logit only; binomial/GLM grouping needs separate trials, constant and design-row checks."
+    },
+    {
+      "id": "poisson-log-aggregate",
+      "file": "cases/PoissonLogAggregate.lean",
+      "theorems": [
+        "AxiomADResearch.poisson_log_group"
+      ],
+      "operations": [
+        "poisson_log_lpmf",
+        "poisson_log_glm_lpmf"
+      ],
+      "scope": "Shared log-rate, data-only log-factorials excluded explicitly; count/support checks remain."
+    },
+    {
+      "id": "normal-moments",
+      "file": "cases/NormalMoments.lean",
+      "theorems": [
+        "AxiomADResearch.normal_residual_moments"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "std_normal_lpdf",
+        "square",
+        "sd",
+        "dot_self"
+      ],
+      "scope": "Raw moments exact over reals; prefer centered/QR representation for numerical evaluation."
+    },
+    {
+      "id": "normal-centered",
+      "file": "cases/NormalCentered.lean",
+      "theorems": [
+        "AxiomADResearch.normal_centered_moments"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "mean",
+        "sd"
+      ],
+      "scope": "Requires a center satisfying the zero-deviation identity; real proof only, rounded mean needs error control."
+    },
+    {
+      "id": "matrix-chain",
+      "file": "cases/MatrixChain.lean",
+      "theorems": [
+        "AxiomADResearch.matrix_chain_matvec"
+      ],
+      "operations": [
+        "Times__"
+      ],
+      "scope": "Exact real matrix-vector identity for all finite inner dimensions; cost-based selection required."
+    },
+    {
+      "id": "matrix-diagonal",
+      "file": "cases/MatrixDiagonal.lean",
+      "theorems": [
+        "AxiomADResearch.diagonal_left_scale",
+        "AxiomADResearch.diagonal_right_scale"
+      ],
+      "operations": [
+        "diag_matrix",
+        "diag_pre_multiply",
+        "quad_form_diag",
+        "Times__"
+      ],
+      "scope": "Replace explicit diagonal products by row/column scaling; exact arithmetic."
+    },
+    {
+      "id": "matrix-transpose",
+      "file": "cases/MatrixTranspose.lean",
+      "theorems": [
+        "AxiomADResearch.transpose_product_rewrite",
+        "AxiomADResearch.transpose_twice_rewrite"
+      ],
+      "operations": [
+        "Transpose__",
+        "transpose",
+        "Times__"
+      ],
+      "scope": "Exact transpose identities; physical layout and allocation separate."
+    },
+    {
+      "id": "matrix-adjoint",
+      "file": "cases/MatrixAdjoint.lean",
+      "theorems": [
+        "AxiomADResearch.matvec_adjoint_real"
+      ],
+      "operations": [
+        "Times__",
+        "dot_product",
+        "Transpose__"
+      ],
+      "scope": "Real bilinear adjoint identity; fixed A, not differentiation with respect to A itself."
+    },
+    {
+      "id": "matrix-lowrank-residual",
+      "file": "cases/MatrixLowrankResidual.lean",
+      "theorems": [
+        "AxiomADResearch.matrix_lowrank_residual_action"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__",
+        "dot_product"
+      ],
+      "scope": "Exact low-rank-plus-residual action, when factors are established; does not discover a factorization."
+    },
+    {
+      "id": "matrix-gram-symmetry",
+      "file": "cases/MatrixGramSymmetry.lean",
+      "theorems": [
+        "AxiomADResearch.gram_symmetric"
+      ],
+      "operations": [
+        "multiply_lower_tri_self_transpose",
+        "gp_exp_quad_cov",
+        "Transpose__"
+      ],
+      "scope": "Symmetry of Gram products; not positive definiteness or general GP kernel positivity."
+    },
+    {
+      "id": "affine-scan",
+      "file": "cases/AffineScan.lean",
+      "theorems": [
+        "AxiomADResearch.affine_scan_pair",
+        "AxiomADResearch.affine_scan_assoc"
+      ],
+      "operations": [
+        "Plus__",
+        "Times__",
+        "cumulative_sum"
+      ],
+      "scope": "Associativity for affine scalar scan summaries; no parallel scan implementation or numerical equivalence yet."
+    },
+    {
+      "id": "squared-distance-translation",
+      "file": "cases/SquaredDistanceTranslation.lean",
+      "theorems": [
+        "AxiomADResearch.squared_distance_common_shift"
+      ],
+      "operations": [
+        "gp_exp_quad_cov",
+        "square",
+        "Minus__"
+      ],
+      "scope": "Stationary squared-distance argument is translation invariant; Toeplitz recognition and full kernel proof remain."
     }
   ]
 }

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Offline unit tests for the CI research harness (not Mathlib proof tests)."""
 
+import csv
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from run_mathlib_research import ROOT, check_axioms, load_cases, run_case, write_report
+from run_mathlib_research import (ROOT, check_axioms, load_cases, run_case,
+                                  write_operation_report, write_report)
 
 
 class ResearchHarnessTests(unittest.TestCase):
@@ -26,6 +28,25 @@ class ResearchHarnessTests(unittest.TestCase):
         _, missing, bad = check_axioms("'Foo' depends on axioms: [sorryAx, propext]", ["Foo"])
         self.assertFalse(missing)
         self.assertEqual(bad, {"Foo": ["sorryAx"]})
+
+    def test_operation_coverage_is_case_based(self):
+        directory = ROOT / "research/mathlib"
+        all_cases = load_cases(directory)
+        # Only two cases attempted, both associated with exp; one failed.
+        results = [{**all_cases[0], "status": "passed"},
+                   {**all_cases[2], "status": "proof_failed"}]
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            coverage = write_operation_report(directory, output, all_cases, results)
+            with (output / "operation-coverage.csv").open(newline="", encoding="utf-8") as f:
+                rows = {r["operation"]: r for r in csv.DictReader(f)}
+            self.assertEqual(len(rows), 101)
+            self.assertEqual(rows["exp"]["case_status"], "some_passed_some_failed")
+            self.assertEqual(rows["exp"]["attempted_cases"], "2")
+            self.assertEqual(rows["sqrt"]["case_status"], "not_selected")
+            self.assertEqual(rows["integrate_ode_rk45"]["case_status"], "no_registered_case")
+            self.assertGreater(coverage["associated_operations"], coverage["attempted_operations"])
+            self.assertEqual(coverage["operations_with_passed_case"], 3)
 
     def test_independent_results_and_reports(self):
         directory = ROOT / "research/mathlib"
