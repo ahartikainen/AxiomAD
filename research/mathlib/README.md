@@ -227,3 +227,33 @@ round 3 CI have unchanged source hashes. Together these establish 69 cases
 and 85 listed theorems, with no unexpected axioms. The complete 69-case
 suite still needs a single combined CI run; the local run focused on changed
 cases.
+
+### Round 5: complete operation-name association and deeper contracts
+
+The user confirmed that the combined round 4 CI run passed. Round 5 leaves all
+69 baseline case sources and the production core unchanged. The new cases
+cover all 23 previously unassociated names (78/101 to 101/101, not 22): discrete
+guards, constants, layout/shape, additional scalar derivatives, categorical,
+logistic and LKJ kernels, a conditional actual tail-integral derivative, and
+conditional eigenpair and fixed-stage ODE sensitivity equations. The deeper
+batch addresses structured determinant and Woodbury solve identities, QR
+residual statistics, sparse and Kronecker actions, active powers, log-Gamma and
+log-Beta derivatives, the second derivative of finite log-sum-exp, shifted
+exponential range, and compositional real rounding-error contracts.
+
+`operation-obligations.csv` retains the original research candidates and their
+conditions alongside case IDs. `verification-frontier.md` separates the original
+structural rewrite obligations from contracts that have only been partially
+established. In particular, association with all 101 names (all 2,387 static
+experimental reverse-mode sites in the inventory) is not verification of every
+Stan overload, optimizer rewrite, numerical kernel or executable backend.
+The newly required Mathlib modules change the official cache selection and the
+cache key, not the pinned Lean/Mathlib revisions or the strict audit policy.
+
+Local verification of all 26 new cases (70 listed theorems) succeeded on Lean
+4.36.0 and the pinned Mathlib revision, after correcting proof elaboration,
+notation and tactic errors. No unexpected axioms or missing audits remain.
+The 69 unchanged baseline sources match their recorded earlier successful
+CI/local source hashes. This gives 95 accepted cases and 155 listed theorems
+cumulatively; a single combined round 5 CI execution is still required. The
+five harness tests and the 44-job core build also passed locally.

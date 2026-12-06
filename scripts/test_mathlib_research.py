@@ -44,7 +44,9 @@ class ResearchHarnessTests(unittest.TestCase):
             self.assertEqual(rows["exp"]["case_status"], "some_passed_some_failed")
             self.assertEqual(rows["exp"]["attempted_cases"], "2")
             self.assertEqual(rows["sqrt"]["case_status"], "not_selected")
-            self.assertEqual(rows["integrate_ode_rk45"]["case_status"], "no_registered_case")
+            self.assertEqual(rows["integrate_ode_rk45"]["case_status"], "not_selected")
+            self.assertEqual(coverage["associated_operations"], 101)
+            self.assertTrue(all(int(row["registered_cases"]) > 0 for row in rows.values()))
             self.assertGreater(coverage["associated_operations"], coverage["attempted_operations"])
             self.assertEqual(coverage["operations_with_passed_case"], 3)
 

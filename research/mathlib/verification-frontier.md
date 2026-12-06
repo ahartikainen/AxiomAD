@@ -1,0 +1,107 @@
+# Mathematical verification frontier
+
+The operation inventory is a snapshot of the 120-model PosteriorDB MIR study.
+`operation-obligations.csv` preserves the original 101-operation optimization
+registry (candidate rules, guards, risks and differentiation strategies), and
+adds links to registered proof cases. It is not a list of enabled optimizer
+rules. Use the `scope` of each case in `cases.json` and the audited run report
+rather than inferring complete semantics from an operation association.
+
+## Original core rewrite patterns
+
+A checked identity is an exact-real contract with the hypotheses of its Lean
+statement. A conditional certificate checks a supplied result; it is not an
+algorithm for constructing that result. A runtime optimization additionally
+needs typed recognition, effect and cache-lifetime safety, a numerical policy,
+and executable correspondence. This table includes missing obligations rather
+than marking a family complete merely because one case passed.
+
+| Original pattern | Contract / case | Remaining specific obligations |
+|---|---|---|
+| A(Bx) | `matrix-chain` | Cost-based choice, shapes/layout |
+| (AB)^T | `matrix-transpose` | Physical views and aliasing |
+| (A^T)^T | `matrix-transpose` | Physical views and aliasing |
+| Ax+Ay | `matrix-reduction-contracts` | Operand purity and sharing |
+| aA+bA | Scalar ring distributivity; matrix-specific audited rule not yet registered | Lift to typed matrix IR and rounding policy |
+| diag(d)x | `matrix-diagonal` covers diagonal scaling | Explicit matvec lowering and shape proof |
+| diag(d)A diag(e) | `matrix-diagonal` | Compose left/right scaling rules in typed IR |
+| trace(AB) | `matrix-reduction-contracts` | Reduction order and cost |
+| diag(AB) | `matrix-reduction-contracts` | Output indexing and cost |
+| x^T A x | `matrix-reduction-contracts` (fixed symmetric A) | Active A, general typed lowering |
+| (A+B)x | Used in `woodbury-solve-certificate` and `matrix-lowrank-residual` | Dedicated planner rule and costs |
+| (UV^T)x | `matrix-chain`, `matrix-lowrank-residual`, `rank-one-matvec` | Exact factor recognition |
+| (D+UV^T)^-1 b | `woodbury-solve-certificate` | Existence, invertibility/uniqueness, numerical solve implementation |
+| det(A+UV^T) | `structured-log-determinants` | Positive determinant guards, stable logdet |
+| solve(A,B), repeated RHS | `linear-solve-differential`, `linear-solve-adjoint` | Shared numerical factor implementation, lifetime and reuse proof |
+| chol(LL^T)=L | `gram-factor-differential` gives reconstruction derivative, not Cholesky uniqueness | Existence, uniqueness and positive diagonal/triangular factor guard |
+| logdet(LL^T) | `structured-log-determinants` | Positive diagonal and stable factor |
+| (A tensor B) vec(X) | `kronecker-action` | Verify concrete column-major indexing |
+| logdet(A tensor B) | `structured-log-determinants` | Positive determinant guards and stable factor computations |
+| Shared symmetric eigenvalues/eigenvectors | `symmetric-eigen-sensitivity` | Shared eigenpair ordering, signs/basis, repeated eigenvalues, downstream invariance |
+| Softmax Jacobian | `softmax-real-jvp`, `softmax-operator`, `logsumexp-second-order` | Stable finite-precision normalized exponential implementation |
+| Affine recurrence scan | `affine-scan` proves scalar composition | Matrix/operator affine scan and parallel runtime |
+
+## Structured operator families
+
+- Exact index or algebra contracts exist for diagonal scaling, gather/scatter,
+  broadcast, Gram symmetry, orthonormal norm preservation, structural zero
+  support, block diagonal, rank-one/low-rank-plus-residual, Kronecker products,
+  and the generic matrix chain/transpose/adjoint. The new determinant
+  contracts use positive determinants or positive triangular diagonals.
+- Identity, scaled identity, permutation, triangular, symmetric, positive
+  semidefinite/definite and repeated-basis properties need explicit typed
+  representation and propagation. Related identities in the research cases
+  do not prove general property inference.
+- Banded/tridiagonal kernels, block triangular/arrowhead solves, Toeplitz and
+  circulant FFT actions, Kronecker sums and butterfly factorization still need
+  dedicated algorithm contracts. Regular grid lag equality does not by itself
+  establish a Toeplitz factorization or replace a Cholesky latent transform.
+- Approximate low rank or iterative solvers require explicit error/conditioning
+  contracts, not merely the exact rank or sparsity identities.
+
+## Three concrete corpus targets
+
+* `blr`: `normal-glm-gram` and `qr-residual-statistics` prove exact residual
+  reductions with fixed design; QR additionally assumes orthonormal columns
+  and an orthogonal residual. Verify actual model recognition, rank handling,
+  active scale/intercept and full/proportional log-density semantics before
+  comparing with the fused Stan baseline.
+* `hierarchical_gp`: `gp-regular-grid-lags` proves equal-lag squared distances;
+  use the positive kernel domain and fixed grid to cache distances, not to
+  replace the model's Cholesky transform without another proof.
+* `kronecker_gp`: `kronecker-action`, `structured-log-determinants` and
+  `symmetric-eigen-sensitivity` provide building blocks. Shared spectral
+  regions need an ordering and basis-invariance contract and a stable runtime.
+
+## Numerical layer
+
+`rounding-expression-budget` proves real error propagation for the actual
+polynomial `Expr` evaluation and the symbolic directional expression under a
+supplied absolute-error contract for `rho`. The recursive multiplication bound
+uses the rounded left operand and the exact right operand. It is an a posteriori
+bound, not an implementable interval bound unless exact magnitudes are replaced
+by certified enclosures. The same case compares error budgets for one abstract
+FMA rounding and separate multiplication/addition roundings. It does not show
+FMA is always more accurate, verify an IEEE format or handle exceptional values.
+`shifted-exponential-range` bounds the exact max-shifted sum between 1 and n;
+underflow, rounding, overflow during subtraction and transcendental error remain
+open. Do not enable floating-point reassociation on these proofs alone.
+
+## Operation semantics and execution
+
+The real-calculus bridge covers the existing polynomial graph JVP/VJP and a
+research-only shared smooth instruction program. It is not a full differentiable
+Stan interpreter. In particular, Gamma derivatives use the actual Mathlib real
+Gamma and its derivative (not an implementation of lgamma/digamma). The tail
+integral derivative assumes continuous integrable density and positive survival;
+it does not implement a numerical Student-t log survival or differentiate all
+its parameters. RK and BDF contracts cover stage/residual equations conditional
+on derivatives, not adaptive ODE integrators. Eigenpair sensitivity assumes a
+given differentiable eigenpair; repeated eigenvalues are not handled by a
+nonzero-gap formula. Density kernel identities still need concrete support,
+normalizers, overloads, active argument handling and proportional terms.
+
+Next implementation gate: lower a small set of high-value rules to typed
+compositional operators with explicit guards, compare original/optimized primal,
+JVP, VJP and HVP, verify floating-point contracts independently, and only then
+introduce these rules into the production planner and benchmark on the corpus.

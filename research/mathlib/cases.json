@@ -883,6 +883,376 @@
         "double_exponential_lpdf"
       ],
       "scope": "Shared scale Laplace kernel; c includes the normalization. No derivative at an absolute-value kink, domain check or numerical accuracy claim."
+    },
+    {
+      "id": "append-layout-adjoints",
+      "file": "cases/AppendLayoutAdjoints.lean",
+      "theorems": [
+        "AxiomADResearch.append_split_left",
+        "AxiomADResearch.append_split_right",
+        "AxiomADResearch.append_row_adjoint",
+        "AxiomADResearch.append_col_adjoint"
+      ],
+      "operations": [
+        "append_row",
+        "append_col"
+      ],
+      "scope": "Typed concatenation on disjoint finite index sets and exact-real split adjoints; not runtime layout."
+    },
+    {
+      "id": "typed-shape-metadata",
+      "file": "cases/TypedShapeMetadata.lean",
+      "theorems": [
+        "AxiomADResearch.shape_values_independent",
+        "AxiomADResearch.shape_append_rows",
+        "AxiomADResearch.shape_append_cols",
+        "AxiomADResearch.shape_flat_size",
+        "AxiomADResearch.shape_reshape_size"
+      ],
+      "operations": [
+        "rows",
+        "cols",
+        "dims",
+        "size"
+      ],
+      "scope": "Static finite-index shape semantics, not dynamic Stan shape evaluation."
+    },
+    {
+      "id": "discrete-guards",
+      "file": "cases/DiscreteGuards.lean",
+      "theorems": [
+        "AxiomADResearch.eq_guard_separated_jvp",
+        "AxiomADResearch.ne_guard_separated_jvp",
+        "AxiomADResearch.eq_guard_identical_jvp",
+        "AxiomADResearch.boolean_not_branch"
+      ],
+      "operations": [
+        "Equals__",
+        "NEquals__",
+        "PNot__"
+      ],
+      "scope": "Equality/inequality guards with strict separation or locally identical values; boolean complement. No derivative at arbitrary equality boundaries."
+    },
+    {
+      "id": "constant-unary-identity",
+      "file": "cases/ConstantUnaryIdentity.lean",
+      "theorems": [
+        "AxiomADResearch.pi_constant_jvp",
+        "AxiomADResearch.unary_plus_identity_jvp"
+      ],
+      "operations": [
+        "pi",
+        "PPlus__"
+      ],
+      "scope": "Exact-real constant and typed identity JVP; no precision guarantee for machine pi."
+    },
+    {
+      "id": "negative-infinity-mask",
+      "file": "cases/NegativeInfinityMask.lean",
+      "theorems": [
+        "AxiomADResearch.negative_infinity_add_finite",
+        "AxiomADResearch.log_weight_finite",
+        "AxiomADResearch.log_weight_masked",
+        "AxiomADResearch.masked_log_weight_jvp"
+      ],
+      "operations": [
+        "negative_infinity"
+      ],
+      "scope": "Masked log-domain extended-real sentinel. No IEEE NaN, infinity cancellation or ordinary real derivative at bottom."
+    },
+    {
+      "id": "tanh-real-jvp",
+      "file": "cases/TanhRealJvp.lean",
+      "theorems": [
+        "AxiomADResearch.tanh_output_jvp",
+        "AxiomADResearch.tanh_negative_symmetry"
+      ],
+      "operations": [
+        "tanh"
+      ],
+      "scope": "Exact real tanh output-sharing derivative and sign symmetry; not finite precision."
+    },
+    {
+      "id": "log10-real-jvp",
+      "file": "cases/Log10RealJvp.lean",
+      "theorems": [
+        "AxiomADResearch.log10_shared_scale",
+        "AxiomADResearch.log10_classical_jvp"
+      ],
+      "operations": [
+        "log10"
+      ],
+      "scope": "Positive-domain base-ten logarithm lowered to shared reciprocal log(10); exact-real derivative only."
+    },
+    {
+      "id": "lmultiply-real-contract",
+      "file": "cases/LmultiplyRealContract.lean",
+      "theorems": [
+        "AxiomADResearch.lmultiply_classical_jvp",
+        "AxiomADResearch.lmultiply_grouped"
+      ],
+      "operations": [
+        "lmultiply"
+      ],
+      "scope": "Interior y>0 derivative of x log(y) and common-log aggregation. Excludes Stan zero/boundary conventions."
+    },
+    {
+      "id": "categorical-histogram",
+      "file": "cases/CategoricalHistogram.lean",
+      "theorems": [
+        "AxiomADResearch.categorical_histogram_kernel",
+        "AxiomADResearch.categorical_histogram_jvp"
+      ],
+      "operations": [
+        "categorical_lpmf"
+      ],
+      "scope": "Shared categorical probability histogram and interior classical JVP; fixed labels, positive probabilities, simplex support supplied by caller."
+    },
+    {
+      "id": "logistic-stable-kernel",
+      "file": "cases/LogisticStableKernel.lean",
+      "theorems": [
+        "AxiomADResearch.logistic_kernel_stable",
+        "AxiomADResearch.logistic_standard_jvp"
+      ],
+      "operations": [
+        "logistic_lpdf"
+      ],
+      "scope": "Exact standardized logistic log-density kernel, symmetric stable softplus form and derivative; no machine range/error guarantee."
+    },
+    {
+      "id": "lkj-cholesky-diagonal",
+      "file": "cases/LkjCholeskyDiagonal.lean",
+      "theorems": [
+        "AxiomADResearch.lkj_diagonal_statistics",
+        "AxiomADResearch.lkj_joint_diagonal_jvp"
+      ],
+      "operations": [
+        "lkj_corr_cholesky_lpdf"
+      ],
+      "scope": "Cholesky LKJ log kernel diagonal coefficient statistics and interior tangent; normalization and support validation not implemented."
+    },
+    {
+      "id": "student-tail-calculus",
+      "file": "cases/StudentTailCalculus.lean",
+      "theorems": [
+        "AxiomADResearch.log_survival_integral_jvp",
+        "AxiomADResearch.student_t_fixed_tail_jvp"
+      ],
+      "operations": [
+        "student_t_lccdf"
+      ],
+      "scope": "Classical log-survival score from actual tail integral of a continuous integrable density; fixed Student-t-shaped kernel under integrability, continuity and positive survival assumptions; no parameter derivatives or numerical tail algorithm."
+    },
+    {
+      "id": "symmetric-eigen-sensitivity",
+      "file": "cases/SymmetricEigenSensitivity.lean",
+      "theorems": [
+        "AxiomADResearch.eigenpair_tangent_equation",
+        "AxiomADResearch.symmetric_eigenvalue_score",
+        "AxiomADResearch.symmetric_eigenvector_gap"
+      ],
+      "operations": [
+        "eigenvalues_sym",
+        "eigenvectors_sym"
+      ],
+      "scope": "Conditional classical derivative of a given differentiable symmetric eigenpair, normalized eigenvalue score and nonzero-gap projected vector sensitivity; not eigenpair existence, sorting, sign, degeneracy or numerical eigensolver verification."
+    },
+    {
+      "id": "rk-stage-sensitivity",
+      "file": "cases/RkStageSensitivity.lean",
+      "theorems": [
+        "AxiomADResearch.rk_stage_jvp",
+        "AxiomADResearch.rk_embedded_error_jvp",
+        "AxiomADResearch.fixed_step_sensitivity_compose"
+      ],
+      "operations": [
+        "integrate_ode_rk45"
+      ],
+      "scope": "Fixed-step explicit RK stage/output sensitivity and shared embedded-pair error tangent. Conditional stage derivatives; no adaptive RK45 algorithm, continuous ODE or error-control proof."
+    },
+    {
+      "id": "bdf-implicit-sensitivity",
+      "file": "cases/BdfImplicitSensitivity.lean",
+      "theorems": [
+        "AxiomADResearch.bdf_residual_tangent",
+        "AxiomADResearch.bdf_implicit_matrix_tangent"
+      ],
+      "operations": [
+        "integrate_ode_bdf"
+      ],
+      "scope": "Classical differentiated fixed-coefficient BDF residual, conditional linear system for state tangent and parameter RHS. No adaptive step or nonlinear solver convergence/ODE error proof."
+    },
+    {
+      "id": "matrix-reduction-contracts",
+      "file": "cases/MatrixReductionContracts.lean",
+      "theorems": [
+        "AxiomADResearch.trace_product_contraction",
+        "AxiomADResearch.diagonal_product_contraction",
+        "AxiomADResearch.shared_matvec_add",
+        "AxiomADResearch.symmetric_quadratic_jvp"
+      ],
+      "operations": [
+        "Times__",
+        "dot_product",
+        "dot_self",
+        "sum",
+        "quad_form_diag"
+      ],
+      "scope": "Exact trace/diagonal product contractions, shared matvec, and classical symmetric quadratic-form JVP; no floating-point or cost-model claims."
+    },
+    {
+      "id": "structured-log-determinants",
+      "file": "cases/StructuredLogDeterminants.lean",
+      "theorems": [
+        "AxiomADResearch.cholesky_logdet_diagonal",
+        "AxiomADResearch.block_diagonal_logdet",
+        "AxiomADResearch.kronecker_logdet",
+        "AxiomADResearch.lowrank_logdet_reduction"
+      ],
+      "operations": [
+        "cholesky_decompose",
+        "multi_normal_lpdf",
+        "multi_normal_cholesky_lpdf",
+        "eigenvalues_sym",
+        "Times__"
+      ],
+      "scope": "Exact-real positive-domain logdet contracts for triangular Gram, block diagonal, Kronecker and low-rank updates. No numerical factorization algorithm verification."
+    },
+    {
+      "id": "woodbury-solve-certificate",
+      "file": "cases/WoodburySolveCertificate.lean",
+      "theorems": [
+        "AxiomADResearch.woodbury_solve_certificate"
+      ],
+      "operations": [
+        "Divide__",
+        "Times__",
+        "multi_normal_lpdf"
+      ],
+      "scope": "General rectangular low-rank Woodbury solve certificate using supplied base solves and smaller correction system; no invertibility/conditioning or solver correctness claim."
+    },
+    {
+      "id": "kronecker-action",
+      "file": "cases/KroneckerAction.lean",
+      "theorems": [
+        "AxiomADResearch.kronecker_separable_action"
+      ],
+      "operations": [
+        "Times__",
+        "to_matrix",
+        "to_vector",
+        "multi_normal_lpdf"
+      ],
+      "scope": "Matrix-free Kronecker action with typed product indices; reindexing convention explicit, no actual Stan flattening/layout or BLAS implementation."
+    },
+    {
+      "id": "variable-power-classical",
+      "file": "cases/VariablePowerClassical.lean",
+      "theorems": [
+        "AxiomADResearch.variable_real_power_jvp"
+      ],
+      "operations": [
+        "Pow__",
+        "pow"
+      ],
+      "scope": "Positive-domain active base and exponent derivative, justified on a neighborhood; not zero/negative base or IEEE pow."
+    },
+    {
+      "id": "logsumexp-second-order",
+      "file": "cases/LogsumexpSecondOrder.lean",
+      "theorems": [
+        "AxiomADResearch.logsumexp_line_derivative",
+        "AxiomADResearch.logsumexp_line_second_derivative"
+      ],
+      "operations": [
+        "log_sum_exp",
+        "softmax"
+      ],
+      "scope": "Actual second classical derivative of finite log-sum-exp along an affine line; covariance/Hessian contraction without constructing a dense Hessian."
+    },
+    {
+      "id": "log-gamma-normalizer",
+      "file": "cases/LogGammaNormalizer.lean",
+      "theorems": [
+        "AxiomADResearch.log_gamma_classical_jvp",
+        "AxiomADResearch.log_gamma_recurrence",
+        "AxiomADResearch.log_beta_normalizer_jvp"
+      ],
+      "operations": [
+        "gamma_lpdf",
+        "beta_lpdf",
+        "dirichlet_lpdf",
+        "inv_gamma_lpdf",
+        "student_t_lpdf",
+        "neg_binomial_2_lpmf",
+        "lkj_corr_cholesky_lpdf"
+      ],
+      "scope": "Positive-domain log-Gamma derivative and recurrence, log-Beta normalizer JVP. Uses Mathlib real Gamma, not a numerically verified lgamma/digamma implementation or full Stan density."
+    },
+    {
+      "id": "shifted-exponential-range",
+      "file": "cases/ShiftedExponentialRange.lean",
+      "theorems": [
+        "AxiomADResearch.shifted_exp_term_range",
+        "AxiomADResearch.shifted_exp_sum_range"
+      ],
+      "operations": [
+        "log_sum_exp",
+        "softmax",
+        "exp"
+      ],
+      "scope": "Exact range of max-shifted exponential reduction (one term is 1, all others <=1), useful for overflow-safe kernel design. No IEEE underflow/roundoff proof."
+    },
+    {
+      "id": "sparse-index-contracts",
+      "file": "cases/SparseIndexContracts.lean",
+      "theorems": [
+        "AxiomADResearch.sparse_row_matvec",
+        "AxiomADResearch.block_diagonal_action"
+      ],
+      "operations": [
+        "Times__",
+        "dot_product",
+        "sum"
+      ],
+      "scope": "Exact zero-support sparse reductions and fixed block-diagonal matrix action. No sparse storage recognition or approximate pruning."
+    },
+    {
+      "id": "qr-residual-statistics",
+      "file": "cases/QrResidualStatistics.lean",
+      "theorems": [
+        "AxiomADResearch.orthonormal_matvec_norm",
+        "AxiomADResearch.qr_residual_norm_statistics"
+      ],
+      "operations": [
+        "normal_id_glm_lpdf",
+        "normal_lpdf",
+        "dot_self",
+        "Times__"
+      ],
+      "scope": "Exact fixed-design QR residual norm decomposition with supplied orthonormal factor and orthogonal residual; no QR algorithm or floating point stability proof."
+    },
+    {
+      "id": "rounding-expression-budget",
+      "file": "cases/RoundingExpressionBudget.lean",
+      "theorems": [
+        "AxiomADResearch.round_add_error_bound",
+        "AxiomADResearch.round_mul_error_bound",
+        "AxiomADResearch.round_neg_error_bound",
+        "AxiomADResearch.rounded_expr_error_bound",
+        "AxiomADResearch.rounded_directional_error_bound",
+        "AxiomADResearch.fused_round_error_bound",
+        "AxiomADResearch.unfused_round_error_bound"
+      ],
+      "operations": [
+        "Plus__",
+        "Minus__",
+        "Times__",
+        "fma",
+        "PMinus__"
+      ],
+      "scope": "Parametric real rounding model with a supplied per-operation absolute error contract. Compositional bound for the actual polynomial Expr semantics and symbolic directional derivative; not verified IEEE rounding, hardware, AD tape or Rust execution."
     }
   ]
 }
