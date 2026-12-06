@@ -9,3 +9,8 @@ import AxiomAD.Taylor
 import AxiomAD.Structure
 import AxiomAD.Portable
 import AxiomAD.Plan
+import AxiomAD.Dual
+import AxiomAD.Polynomial
+import AxiomAD.Certificate
+import AxiomAD.Elimination
+import AxiomAD.EliminationPlan
