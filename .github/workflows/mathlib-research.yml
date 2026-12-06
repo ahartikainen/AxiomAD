@@ -23,17 +23,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      MATHLIB_ROOT: ${{ runner.temp }}/axiomad-mathlib
-      RESEARCH_OUTPUT: ${{ runner.temp }}/axiomad-mathlib-results
       CASE_FILTER: ${{ inputs.case_filter || '' }}
       MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
     steps:
+      - name: Initialize report directory
+        shell: bash
+        run: |
+          printf 'MATHLIB_ROOT=%s\nRESEARCH_OUTPUT=%s\n' \
+            "$RUNNER_TEMP/axiomad-mathlib" \
+            "$RUNNER_TEMP/axiomad-mathlib-results" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/axiomad-mathlib-results"
       - name: Checkout AxiomAD
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Initialize report directory
-        run: mkdir -p "$RESEARCH_OUTPUT"
       - name: Install pinned Lean
         uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
         with:
