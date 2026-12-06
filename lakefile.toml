@@ -1,6 +1,6 @@
 name = "axiomad"
-version = "0.1.0"
-defaultTargets = ["AxiomAD", "axiomad-tests", "axiomad-demo", "axiomad-bench"]
+version = "0.2.0"
+defaultTargets = ["AxiomAD", "axiomad-tests", "axiomad-demo", "axiomad-bench", "axiomad-atlas", "axiomad-structure-bench"]
 
 [[lean_lib]]
 name = "AxiomAD"
@@ -16,3 +16,15 @@ root = "Demo"
 [[lean_exe]]
 name = "axiomad-bench"
 root = "Bench"
+
+[[lean_lib]]
+name = "Tests"
+globs = ["Tests.GraphAtlas"]
+
+[[lean_exe]]
+name = "axiomad-atlas"
+root = "AtlasMain"
+
+[[lean_exe]]
+name = "axiomad-structure-bench"
+root = "StructureBench"

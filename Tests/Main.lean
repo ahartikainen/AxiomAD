@@ -1,3 +1,4 @@
+import Tests.GraphAtlas
 import AxiomAD
 
 open AxiomAD
@@ -135,7 +136,8 @@ def testGenerated : IO Unit := do
     let fast ← get (compileOptimized 4 es)
     let best ← get (compileBest 4 es)
     require (graphCost best.graph ≤ graphCost plain.graph) "planner cost regression"
-    for p in [plain.prepare, fast.prepare, best.prepare] do
+    let structurePlan ← get (GraphSearch.optimize plain.graph)
+    for p in [plain.prepare, fast.prepare, best.prepare, structurePlan.prepare] do
       expect s!"generated value {k}" (← get (p.value inputs)) wantValue
       expect s!"generated JVP {k}" (← get (p.valueAndJvp inputs direction)) (wantValue,wantJvp)
       expect s!"generated VJP {k}" (← get (p.valueAndVjp inputs weights)) (wantValue,wantVjp)
@@ -157,4 +159,6 @@ def main : IO Unit := do
   testHigherOrder
   IO.println "PASS Taylor, symbolic Hessian-vector product, rationals, moments"
   testGenerated
-  IO.println "PASS 200 generated two-output models, all three execution plans, exact oracle comparisons"
+  IO.println "PASS 200 generated two-output models, all four execution plans, exact oracle comparisons"
+
+  AxiomAD.Tests.run

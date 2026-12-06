@@ -6,8 +6,8 @@ before claiming performance or verification.
 
 | Milestone | Target and acceptance criteria |
 | --- | --- |
-| 0.1 Exact core (current) | Shared DAG, formal polynomial JVP/VJP, verified rewriting and array refinement, portable execution. |
-| 0.2 Graph-native compiler | Proof-carrying CSE and nonexpanding certificate checker; expression-DAG interning; bounded rewrite search; shared multi-output extraction; prove cost selection and graph/source correspondence. |
+| 0.1 Exact core (complete) | Shared DAG, formal polynomial JVP/VJP, verified rewriting and array refinement, portable execution. |
+| 0.2 GraphAtlas (current) | Graph-native polynomial certificates, bounded atlas and cut search, shared/residual/interval/factor families, verified arbitrary elimination and array refinement. Remaining: local compositional certificates beyond polynomial budgets, canonical graph-isomorphism keys and generalized theorem synthesis. |
 | 0.3 Mathematical operator algebra | Tensor/shape IR; diagonal, block, low-rank, sparse and Kronecker operators; prove operator composition and transpose. Graph coloring and mixed-mode elimination; exact small-graph optimizer as oracle. |
 | 0.4 Recognition and reformulation | Verified model registry and automatic recognizers; pairwise-to-moments, affine/quadratic, separability, reusable matrix factorizations; compare equivalent candidates. Integrate partial evaluation and safe caching. |
 | 0.5 Calculus bridge | Pin Mathlib; bridge the polynomial derivative to real `HasFDerivAt`; add division and transcendental primitives with domain hypotheses; formally check differentiability conditions. |

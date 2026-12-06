@@ -31,11 +31,35 @@ The unit-cost planner chooses four; it retains the original graph when the
 rewrite introduces more instructions (e.g. rewriting a shared `t+t` to `2*t`
 adds a constant register).
 
+## Structure-first optimization in v0.2.0
+
+One native Linux x86-64 run of `lake exe axiomad-structure-bench 64 1000`:
+
+| Family | Arithmetic ops, before/after | Depth, before/after | Value + VJP, before/after | Preparation |
+| --- | ---: | ---: | ---: | ---: |
+| All except one | 2077 / 191 | 62 / 7 | 263.073 / 26.621 us | 42.159 ms |
+| Overlapping windows | 1023 / 127 | 31 / 64 | 130.682 / 27.894 us | 12.088 ms |
+| Reduction chain | 63 / 63 | 63 / 6 | 9.413 / 9.378 us | 0.825 ms |
+
+Each measurement averages 1,000 exact integer evaluations, including workspace
+allocation and checksum but excluding graph preparation. These are local
+measurements, not guarantees of wall-clock speedup. Prefix sums reduce total
+work at the expense of dependency depth; balancing a reduction mainly exposes
+parallelism, not faster serial execution. No parallel runtime is claimed.
+
+Offline `lake exe axiomad-atlas 2 5 1000000 atlas.json` examined 1,000,000
+terminal candidates, including dead circuits, with 52,139 live certified
+circuits. It retained 3,787 nondominated alternatives in 3,688 equivalence
+classes. The resulting 818,528-byte JSON archive was reloaded and re-indexed.
+This run reached the candidate budget, not exhaustive five-instruction
+coverage. Counts and timings depend on enumeration and certificate limits.
+
 ## Performance work to prioritize
 
 1. Workspace reuse, compact instruction/row storage and eliminating allocation
    in the hot loop. Prove refinement against the current array semantics.
-2. Graph-native certificate checking; avoid expanding shared expression trees.
+2. Improve the existing graph-native certificate checker, including compact
+   representations for high-degree or large polynomial expressions.
 3. Exact sparse analysis, coloring, operator factorization, blocked and
    mixed-mode elimination. Add region-level cost models.
 4. Static-data specialization and cross-output CSE/fusion, retaining expensive

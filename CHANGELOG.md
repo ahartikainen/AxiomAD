@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 - 2026-12-06
+
+- Exact dual numbers and graph-native bounded sparse polynomial certificates.
+- Arbitrary sparse vertex elimination, verified array trace and exact/greedy order selection.
+- Shared-factor introduction, residual corrections, balanced sums and interval-prefix recognition.
+- Offline SSA superoptimizer, Pareto atlas, portable reload and safe subgraph replacement.
+- Bounded beam optimizer with an independently checked equivalence and cost bound.
+- Atlas CLI, structural benchmarks, regression/mutation tests, and manually triggered generation workflow.
+- Preserve the existing portable program format and the 0.1 runtime APIs.
+
+
 ## 0.1.0 - 2026-12-06
 
 - Initial Lean 4 exact scalar IR and formal polynomial semantics.

@@ -11,7 +11,7 @@ def main (args : List String) : IO Unit := do
     Expr.add (.mul (.input i) b) (.mul (.input i) c))
   let raw ← get (compileChecked 5 roots)
   let best ← get (compileBest 5 roots)
-  IO.println s!"AxiomAD 0.1.0; exact arithmetic; selected: {repr best.candidate}"
+  IO.println s!"AxiomAD 0.2.0; exact arithmetic; selected: {repr best.candidate}"
   IO.println s!"Raw operations: {raw.graph.instructions.size}; selected: {best.graph.instructions.size}"
   let (v,g) ← get (best.prepare.valueAndVjp (#[2,3,5,7,11] : Array Int) #[1,1,1])
   IO.println s!"values = {v}; weighted VJP = {g}"

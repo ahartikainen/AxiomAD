@@ -92,3 +92,16 @@ selected plans against independent reference semantics and Taylor identities.
 Future work: mutation testing, independently generated adversarial graphs,
 external differential tests, floating-point reference bounds and Rust
 refinement checks.
+
+## 0.2 graph and elimination certificates
+
+The exact dual-number ring and sparse multivariate polynomial interpreter
+establish graph equivalence for all exact commutative rings and formal jets.
+The executable certificate checker walks a bounded register array and does
+not expand source expressions. The graph optimizer can therefore propose
+factorization, shared variables and replacements without trusting its own
+heuristics. The final plan carries a checked cost bound. `LinearSystem`
+proves preservation of the solution equations and output rows at each vertex
+elimination; the SSA trace is proven to solve those equations. The array trace
+refines that specification. See [GraphAtlas](graph-atlas.md) for detailed
+proof names, limitations and the distinction between search and correctness.

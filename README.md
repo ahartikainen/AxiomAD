@@ -7,7 +7,7 @@ precompiled Rust differentiation runtime. Its goal is to discover a cheaper
 mathematical representation of a program and its derivatives, rather than
 blindly differentiating the original representation.
 
-Status: **0.1.0, exact scalar foundation**. This is an executable Lean library,
+Status: **0.2.0, GraphAtlas and generalized elimination**. This is an executable Lean library,
 not yet a Rust/Python package or a Stan/PyMC importer. The current supported
 language is integer literals, inputs, addition, multiplication, and negation.
 The algorithms operate over exact commutative rings, including `Int` and `Rat`.
@@ -16,7 +16,7 @@ The algorithms operate over exact commutative rings, including `Int` and `Rat`.
 
 Prerequisites: Lean/Lake via elan (the toolchain is pinned to 4.36.0), a native
 C toolchain supported by Lean, and Python 3 for the optional CI scripts. No
-Mathlib or third-party Lake package is required for this first milestone.
+Mathlib or third-party Lake package is required for the current milestone.
 
 ```sh
 lake --no-cache --wfail build
@@ -24,6 +24,8 @@ lake exe axiomad-tests
 lake env lean Audit.lean
 lake exe axiomad-demo
 lake exe axiomad-bench 1000 50
+lake exe axiomad-structure-bench 32 100
+lake exe axiomad-atlas 2 5 1000000 atlas.json
 ```
 
 Run the same validation as CI:
@@ -64,6 +66,28 @@ Jacobian. Nested symbolic derivatives and the Taylor reference can already
 produce higher-order quantities; a production higher-order planner is future
 work.
 
+## Structure-first optimization and GraphAtlas
+
+```lean
+let .ok plan := GraphSearch.optimize graph | throw (IO.userError "invalid graph")
+let .ok (values, gradient) := plan.prepare.valueAndVjp inputs weights
+  | throw (IO.userError "evaluation failed")
+```
+
+`GraphSearch.optimize` discovers equivalent graph families, including shared
+sums plus residual corrections, scaled common factors, balanced sums, prefix
+sums and Horner-style factorization. It can optionally use a precomputed atlas
+for bounded subgraph replacements. Every selected alternative carries a
+polynomial equivalence certificate and a checked non-regression cost bound.
+The new checker operates on the SSA graph, not its expanded expression tree.
+If its budget is exceeded, the original valid graph is used instead.
+
+`EliminationPlan.plan` searches arbitrary derivative-elimination orders;
+`PreparedGraph.sparseJacobian` computes sparse rows from the shared array trace.
+For one seed, existing matrix-free JVP/VJP routines are still the default.
+See [GraphAtlas documentation](docs/graph-atlas.md) for APIs, proofs, the
+archive format, the offline workflow and the explicit limits of the approach.
+
 ## Principles
 
 1. Structure first: detect dependencies, degree, shared subexpressions and
@@ -95,20 +119,26 @@ work.
 | `Structure` | Proven degree bound, model classification, exact pairwise moment reformulation |
 | `Plan` | Compare original and rewritten graphs and check the selected candidate |
 | `Portable` | Versioned JSON bytecode, validation before execution |
+| `Dual`, `Polynomial`, `Certificate` | Graph-native exact equivalence and first-order jet certificates |
+| `Elimination`, `EliminationPlan` | Verified arbitrary-order sparse differentiation and bounded order search |
+| `GraphEdit`, `Families` | Graph cuts, shared factors, residuals, prefix sums and balanced reductions |
+| `Atlas`, `Search` | Offline circuit enumeration, Pareto lookup and checked beam optimization |
 
 ## Verification
 
-The initial Linux x86-64 build completed all 50 Lake jobs with warnings as
+The v0.2.0 Linux x86-64 build completed all 88 Lake jobs with warnings as
 errors. The native regression suite passed 200 generated two-output models
-across three execution plans, including exact Int/Rat oracles and rejection of
-malformed graphs. The public theorem audit and whole-module kernel audit
-reported zero unexpected axioms. See [verification](docs/verification.md)
+across four execution plans, with exact oracles and separate rational,
+malformed-graph, elimination, family and atlas tests. The public audit checked
+157 theorems; the whole-module audit inspected 2,016 declarations (815 theorem
+declarations). Both reported zero unexpected axioms. See [verification](docs/verification.md)
 for theorem statements, coverage and limitations.
 
 ## Documentation
 
 - [Architecture and mathematical foundations](docs/architecture.md)
 - [Verification scope and trust boundaries](docs/verification.md)
+- [GraphAtlas and generalized elimination](docs/graph-atlas.md)
 - [Portable bytecode](docs/portable-format.md)
 - [Performance and benchmark design](docs/performance.md)
 - [Research and development roadmap](docs/roadmap.md)
@@ -120,6 +150,9 @@ Linux proof/runtime CI is automatic on every push and pull request. The manual
 portability workflow checks Linux, Windows and macOS. Lean and the top-level
 GitHub actions are pinned. The portability workflows have not been executed
 in the initial authoring environment; only the Linux checks were run locally.
+The manual atlas workflow generates independent archives for 1--4 inputs,
+with bounded candidate counts, and uploads checked results and checksums.
+The new hosted workflows have not been run as part of local validation.
 No performance threshold based on noisy CI wall-clock time is enforced.
 
 License: Apache-2.0. Project name and registry availability are not asserted.
