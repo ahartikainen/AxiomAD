@@ -113,3 +113,23 @@ operations with a passing case and with a failing case may overlap. A passing
 case associated with an operation is not a verified implementation of that
 operation, a proof of all its optimizations, or a measure of runtime coverage.
 The `scope` field of each case in the JSON report explains its limitations.
+
+### Round 2 results and targeted corrections
+
+Run 47702602232, attempt 1 (2026-12-06), completed all 39 cases. The
+uploaded console logs record 30 passing cases and 36 accepted theorems,
+three cases rejected solely by the unused-tactic linter despite clean axiom
+queries, and six other failed cases. Five failed cases emitted `sorryAx`
+via Lean's error recovery; one theorem was not declared. No failed case is
+counted as verified. The AxiomAD build completed all 44 jobs, the selected
+Mathlib cache decompressed 2315 files, and the proof cases took 52.001 seconds
+in aggregate. The research artifact (38603 bytes) was uploaded successfully.
+
+The follow-up patch changes only the nine failing sources and this note:
+use eta-expanded derivative lemmas for pointwise addition and negation;
+replace three redundant tactic combinators as recommended by the linter;
+and delimit finite-sum summands explicitly (including the centered-moment
+hypothesis). The intended aggregation formulas are unchanged, but some
+previously parsed Lean statements had incorrect scope. The 30 passing case
+sources, theorem registry, import list, audit policy, and workflow are
+unchanged. All nine corrections are candidates until the next real CI run.

@@ -10,7 +10,7 @@ theorem normal_residual_moments {I : Type} (s : Finset I) (y : I -> Real) (mu : 
     (∑ i ∈ s, (y i - mu)^2) =
       (∑ i ∈ s, (y i)^2) - 2 * mu * (∑ i ∈ s, y i) + (s.card : Real) * mu^2 := by
   calc
-    (∑ i ∈ s, (y i - mu)^2) = (∑ i ∈ s, (y i)^2 - (2 * mu) * y i + mu^2) := by
+    (∑ i ∈ s, (y i - mu)^2) = (∑ i ∈ s, ((y i)^2 - (2 * mu) * y i + mu^2)) := by
       apply Finset.sum_congr rfl
       intro i _
       ring

@@ -11,6 +11,6 @@ theorem sigmoid_derivative_shared (x : Real) :
       (Real.exp x / (1 + Real.exp x)^2) x := by
   have h : (1 + Real.exp x) ≠ 0 := by positivity
   have hd := (Real.hasDerivAt_exp x).fun_div ((Real.hasDerivAt_exp x).const_add 1) h
-  convert hd using 1 <;> ring
+  convert hd using 1; ring
 
 end AxiomADResearch

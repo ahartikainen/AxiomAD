@@ -19,7 +19,7 @@ theorem logsumexp_shift {I : Type} (s : Finset I) (x : I -> Real) (c : Real)
     apply Finset.sum_congr rfl
     intro i _
     rw [← Real.exp_add]
-    congr 1 <;> ring
+    congr 1; ring
   rw [he, Real.log_mul (Real.exp_ne_zero c) (ne_of_gt hp), Real.log_exp]
 
 end AxiomADResearch

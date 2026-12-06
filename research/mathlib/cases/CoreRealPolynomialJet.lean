@@ -17,10 +17,10 @@ theorem polynomial_jet_real (e : AxiomAD.Expr) (x v : AxiomAD.Env Real) :
     simpa [AxiomAD.Expr.eval, AxiomAD.Expr.jet] using
       (((hasDerivAt_id (0 : Real)).mul_const (v i)).const_add (x i))
   | add a b ha hb =>
-    simpa [AxiomAD.Expr.eval, AxiomAD.Expr.jet] using ha.add hb
+    simpa [AxiomAD.Expr.eval, AxiomAD.Expr.jet] using ha.fun_add hb
   | mul a b ha hb =>
     simpa [AxiomAD.Expr.eval, AxiomAD.Expr.jet, AxiomAD.Expr.jet_primal] using ha.fun_mul hb
   | neg a ha =>
-    simpa [AxiomAD.Expr.eval, AxiomAD.Expr.jet] using ha.neg
+    simpa [AxiomAD.Expr.eval, AxiomAD.Expr.jet] using ha.fun_neg
 
 end AxiomADResearch
