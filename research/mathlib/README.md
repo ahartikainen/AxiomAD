@@ -170,3 +170,60 @@ accepted cases. This is target association, not verified implementation
 coverage. None of the 17 new theorem statements is marked as verified before
 an actual Mathlib run. All previous cases will be rerun. No production library
 files, workflow files, import/cache key, or audit-policy changes are included.
+
+### Round 3 results and round 4 targets
+
+Run 47705043066, attempt 1 (2026-12-06), completed all 53 cases. The
+uploaded report and console archive establish 52 passing cases and 61
+accepted listed theorems, with no unexpected axioms. The only rejected
+case, `cauchy-kernel`, printed a clean axiom audit but two unused-tactic
+linter errors on the same line (`field_simp [hn] <;> ring`). This patch
+removes the redundant tactic without changing the theorem statement or
+weakening the linter. The 52 accepted case sources match the recorded
+SHA-256 hashes and are unchanged. The 44-job library build passed; case
+execution totaled 109.213 seconds. The selected Mathlib build cache was
+restored successfully (572315457 bytes) and the official cache step
+reported 2315 files decompressed.
+
+The classical graph forward/reverse AD proofs, optimizer preservation,
+and research-only smooth expression jet all passed in round 3. These
+are exact-real mathematical contracts, not floating-point verification.
+
+Round 4 registers 16 additional cases, with 23 candidate listed theorems
+(69 cases and 85 listed theorems cumulatively). Its principal goal is to
+extend the exact-real derivative contracts from a smooth expression tree
+to a shared sequential instruction program, reusing the existing
+`LinearPlan.forward` and `LinearPlan.reverse` sparse sweeps. Further cases
+address strictly separated continuous branch guards, finite log-sum-exp
+and softmax derivatives, covariance quadratic positivity, a no-division
+product JVP including zero factors, conditional linear solve tangent and
+adjoint equations, factor reconstruction and its differentiated equation,
+a rank-one updated solve certificate, regular-grid GP lag identities,
+and sufficient-statistic or scale identities for Dirichlet, Student-t,
+uniform, negative binomial and Laplace kernels.
+
+The conditional
+solve/factorization results require their stated hypotheses; they do not
+verify numerical algorithms, existence of differentiable factorizations,
+or full probability density implementations. In particular, branch equality
+and non-smooth boundaries must not be treated as ordinary smooth branches.
+The smooth shared program is a research-only exact-real semantics, not an
+executable floating-point backend. The production library, workflow, Mathlib
+import list, and audit policy remain unchanged.
+
+### Round 4 local verification
+
+The full offline Mathlib v4.36.0 archive was reconstructed and its SHA-256
+verified. Its 9,137 compiled modules and eight dependencies were installed
+with Lean v4.36.0 (revision 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9).
+The 44-job AxiomAD library build and all five harness unit tests passed.
+The 17 new or corrected cases were run using the existing research harness
+with warnings as errors and explicit axiom audits. The initial local run
+passed 16/17; the softmax JVP failed only the unused-tactic linter. Removing
+the redundant `<;> ring` from that proof gave a successful retest, without
+changing the theorem statement. All 17 changed cases (24 listed theorems)
+are now accepted locally. The 52 cases and 61 listed theorems accepted by
+round 3 CI have unchanged source hashes. Together these establish 69 cases
+and 85 listed theorems, with no unexpected axioms. The complete 69-case
+suite still needs a single combined CI run; the local run focused on changed
+cases.

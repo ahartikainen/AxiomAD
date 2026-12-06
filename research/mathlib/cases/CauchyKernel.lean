@@ -15,7 +15,7 @@ theorem cauchy_scale_kernel (y mu sigma : Real) (h : 0 < sigma) :
   have hn : sigma ≠ 0 := ne_of_gt h
   have hp : 0 < sigma^2 + (y - mu)^2 := by positivity
   have he : 1 + ((y - mu) / sigma)^2 = (sigma^2 + (y - mu)^2) / sigma^2 := by
-    field_simp [hn] <;> ring
+    field_simp [hn]
   rw [he, Real.log_div (ne_of_gt hp) (pow_ne_zero 2 hn), Real.log_pow]
   ring
 

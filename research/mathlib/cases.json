@@ -681,6 +681,208 @@
         "cauchy_lpdf"
       ],
       "scope": "Positive-scale exact-real Cauchy kernel identity; the omitted constant is unchanged. Not an accuracy or overflow guarantee."
+    },
+    {
+      "id": "smooth-shared-plan",
+      "file": "cases/SmoothSharedPlan.lean",
+      "theorems": [
+        "AxiomADResearch.SmoothOp.row_classical",
+        "AxiomADResearch.SmoothProgram.forward_classical",
+        "AxiomADResearch.SmoothProgram.reverse_classical"
+      ],
+      "operations": [
+        "Plus__",
+        "Times__",
+        "Minus__",
+        "exp",
+        "log",
+        "Divide__"
+      ],
+      "scope": "Research-only shared sequential instruction program over exact real arithmetic. Domain validity is checked recursively at the primal. Candidate connects real calculus to the existing sparse LinearPlan forward and reverse algorithms, not the array backend or Rust."
+    },
+    {
+      "id": "local-branch-jvp",
+      "file": "cases/LocalBranchJvp.lean",
+      "theorems": [
+        "AxiomADResearch.branch_lt_true_jvp",
+        "AxiomADResearch.branch_lt_false_jvp"
+      ],
+      "operations": [
+        "Less__",
+        "Greater__",
+        "Leq__",
+        "Geq__",
+        "max",
+        "min"
+      ],
+      "scope": "Local differentiability of a selected comparison branch under a strict guard margin and continuity; weak comparisons can use an equivalent branch away from equality. Not a boundary, integer control-flow, NaN or floating-point comparison rule."
+    },
+    {
+      "id": "logsumexp-real-jvp",
+      "file": "cases/LogsumexpRealJvp.lean",
+      "theorems": [
+        "AxiomADResearch.logsumexp_classical_jvp"
+      ],
+      "operations": [
+        "log_sum_exp"
+      ],
+      "scope": "Actual classical first directional derivative of finite log-sum-exp, not only its algebraic shift identity. Nonempty index set. Exact real arithmetic."
+    },
+    {
+      "id": "softmax-real-jvp",
+      "file": "cases/SoftmaxRealJvp.lean",
+      "theorems": [
+        "AxiomADResearch.softmax_classical_jvp"
+      ],
+      "operations": [
+        "softmax",
+        "log_sum_exp",
+        "categorical_logit_lpmf"
+      ],
+      "scope": "Actual softmax derivative for arbitrary differentiable scalar input curves. The normalizer must be nonempty; for a probability vector the output index belongs to the normalizing set. No dense Jacobian or finite precision claim."
+    },
+    {
+      "id": "softmax-covariance",
+      "file": "cases/SoftmaxCovariance.lean",
+      "theorems": [
+        "AxiomADResearch.weighted_covariance_centered",
+        "AxiomADResearch.weighted_covariance_nonnegative"
+      ],
+      "operations": [
+        "softmax",
+        "log_sum_exp"
+      ],
+      "scope": "Algebraic covariance quadratic identity and positivity for nonnegative normalized weights. Together with a softmax derivative these support matrix-free Hessian analysis; this case alone does not prove a Hessian or numerical stability."
+    },
+    {
+      "id": "product-jet-no-division",
+      "file": "cases/ProductJetNoDivision.lean",
+      "theorems": [
+        "AxiomADResearch.productJet_primal",
+        "AxiomADResearch.productJet_classical"
+      ],
+      "operations": [
+        "prod"
+      ],
+      "scope": "Reference product JVP recurrence including zero factors and empty list. Candidate verifies the no-division algorithm in exact reals. Not the parallel prefix/suffix implementation."
+    },
+    {
+      "id": "linear-solve-differential",
+      "file": "cases/LinearSolveDifferential.lean",
+      "theorems": [
+        "AxiomADResearch.linear_solve_tangent_equation"
+      ],
+      "operations": [
+        "cholesky_decompose",
+        "multi_normal_lpdf",
+        "multi_normal_cholesky_lpdf"
+      ],
+      "scope": "Implicit tangent equation for differentiable solutions of a linear system. Applicable to linear solves within factorizations and Gaussian kernels; does not establish a differentiable factorization or the correctness of a numerical solver."
+    },
+    {
+      "id": "linear-solve-adjoint",
+      "file": "cases/LinearSolveAdjoint.lean",
+      "theorems": [
+        "AxiomADResearch.linear_solve_adjoint_contract",
+        "AxiomADResearch.linear_solve_matrix_contraction"
+      ],
+      "operations": [
+        "cholesky_decompose",
+        "multi_normal_lpdf",
+        "multi_normal_cholesky_lpdf"
+      ],
+      "scope": "Conditional linear solve reverse contraction and rank-one matrix sensitivity. The transpose solve and tangent equation are hypotheses, not a proof of their numerical implementation. Supports reuse of factorizations."
+    },
+    {
+      "id": "gram-factor-differential",
+      "file": "cases/GramFactorDifferential.lean",
+      "theorems": [
+        "AxiomADResearch.gram_factor_jvp",
+        "AxiomADResearch.cholesky_tangent_equation"
+      ],
+      "operations": [
+        "multiply_lower_tri_self_transpose",
+        "cholesky_decompose"
+      ],
+      "scope": "Classical derivative of Gram-factor reconstruction L L^T and conditional tangent equation for a differentiable factorization. Does not prove existence of a differentiable Cholesky factor, uniqueness of its tangent, the numerical algorithm, or LKJ normalization."
+    },
+    {
+      "id": "rank-one-solve-certificate",
+      "file": "cases/RankOneSolveCertificate.lean",
+      "theorems": [
+        "AxiomADResearch.rank_one_solve_certificate"
+      ],
+      "operations": [
+        "Times__",
+        "multi_normal_lpdf"
+      ],
+      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+    },
+    {
+      "id": "gp-regular-grid-lags",
+      "file": "cases/GpRegularGridLags.lean",
+      "theorems": [
+        "AxiomADResearch.squared_exponential_grid_lag"
+      ],
+      "operations": [
+        "gp_exp_quad_cov"
+      ],
+      "scope": "Regular one-dimensional grid lag identity in exact reals; kernel interpretation assumes positive lengthscale. Enables caching equal covariance entries; does not prove a Toeplitz solver or factorization."
+    },
+    {
+      "id": "dirichlet-data-statistics",
+      "file": "cases/DirichletDataStatistics.lean",
+      "theorems": [
+        "AxiomADResearch.dirichlet_kernel_statistics"
+      ],
+      "operations": [
+        "dirichlet_lpdf"
+      ],
+      "scope": "Aggregation of the exact-real Dirichlet kernel for common concentration and fixed observations. Statistical interpretation requires positive simplex entries and concentrations. Shared normalizer c is symbolic; no gamma-function or full density proof."
+    },
+    {
+      "id": "student-t-shared-scale",
+      "file": "cases/StudentTSharedScale.lean",
+      "theorems": [
+        "AxiomADResearch.student_t_log_kernel"
+      ],
+      "operations": [
+        "student_t_lpdf"
+      ],
+      "scope": "Positive-scale and positive-degrees-of-freedom Student-t kernel identity. The normalizer and lccdf are not verified; alternative may have different floating-point error."
+    },
+    {
+      "id": "uniform-kernel-statistics",
+      "file": "cases/UniformKernelStatistics.lean",
+      "theorems": [
+        "AxiomADResearch.uniform_inside_support_kernel"
+      ],
+      "operations": [
+        "uniform_lpdf"
+      ],
+      "scope": "Shared log-width kernel on the interior of a valid uniform support. The support/domain predicate and boundary behavior are deliberately outside the identity."
+    },
+    {
+      "id": "negative-binomial-kernel-statistics",
+      "file": "cases/NegativeBinomialKernelStatistics.lean",
+      "theorems": [
+        "AxiomADResearch.nb2_shared_kernel"
+      ],
+      "operations": [
+        "neg_binomial_2_lpmf"
+      ],
+      "scope": "Shared mean and shape negative-binomial kernel aggregation, with all per-count base terms retained. Positive mean/shape and nonnegative integer count domain must be handled by caller; no complete density or normalization proof."
+    },
+    {
+      "id": "laplace-shared-scale",
+      "file": "cases/LaplaceSharedScale.lean",
+      "theorems": [
+        "AxiomADResearch.laplace_kernel_statistics"
+      ],
+      "operations": [
+        "double_exponential_lpdf"
+      ],
+      "scope": "Shared scale Laplace kernel; c includes the normalization. No derivative at an absolute-value kink, domain check or numerical accuracy claim."
     }
   ]
 }
