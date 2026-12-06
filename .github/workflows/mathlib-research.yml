@@ -1,0 +1,114 @@
+name: Mathlib research
+
+on:
+  workflow_dispatch:
+    inputs:
+      case_filter:
+        description: 'Optional case ID substring (blank runs all cases)'
+        required: false
+        type: string
+        default: ''
+  push:
+    paths:
+      - 'research/mathlib/**'
+      - 'scripts/run_mathlib_research.py'
+      - 'scripts/test_mathlib_research.py'
+      - '.github/workflows/mathlib-research.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      MATHLIB_ROOT: ${{ runner.temp }}/axiomad-mathlib
+      RESEARCH_OUTPUT: ${{ runner.temp }}/axiomad-mathlib-results
+      CASE_FILTER: ${{ inputs.case_filter || '' }}
+      MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+    steps:
+      - name: Checkout AxiomAD
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialize report directory
+        run: mkdir -p "$RESEARCH_OUTPUT"
+      - name: Install pinned Lean
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Test research harness
+        run: python3 scripts/test_mathlib_research.py
+      - name: Checkout pinned Mathlib
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_ROOT"
+            test "$(git -C "$MATHLIB_ROOT" rev-parse HEAD)" = "$MATHLIB_REV"
+            cmp lean-toolchain "$MATHLIB_ROOT/lean-toolchain"
+            lean --version
+            lean --version | grep -F 'commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9,'
+          } 2>&1 | tee "$RESEARCH_OUTPUT/setup.log"
+      - name: Restore selected Mathlib build cache
+        id: mathlib-cache
+        continue-on-error: true
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ runner.temp }}/axiomad-mathlib/.lake
+          key: axiomad-research-${{ runner.os }}-${{ runner.arch }}-4.36.0-fc4f59e-${{ hashFiles('research/mathlib/imports.txt') }}
+          restore-keys: axiomad-research-${{ runner.os }}-${{ runner.arch }}-4.36.0-fc4f59e-
+      - name: Fetch official Mathlib cache and verify imports
+        shell: bash
+        run: |
+          set -o pipefail
+          mapfile -t modules < <(grep -vE '^[[:space:]]*(#|$)' research/mathlib/imports.txt)
+          test "${#modules[@]}" -gt 0
+          {
+            cd "$MATHLIB_ROOT"
+            lake exe cache get "${modules[@]}"
+            python3 -c 'import sys; print("\n".join("import " + x for x in sys.argv[1:]))' "${modules[@]}" > "$RUNNER_TEMP/MathlibResearchCheck.lean"
+            lake env lean -DwarningAsError=true "$RUNNER_TEMP/MathlibResearchCheck.lean"
+            git diff --exit-code -- lean-toolchain lake-manifest.json
+          } 2>&1 | tee "$RESEARCH_OUTPUT/cache.log"
+      - name: Save reusable Mathlib build cache
+        if: steps.mathlib-cache.outputs.cache-hit != 'true' && steps.mathlib-cache.outputs.cache-primary-key != ''
+        continue-on-error: true
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ runner.temp }}/axiomad-mathlib/.lake
+          key: ${{ steps.mathlib-cache.outputs.cache-primary-key }}
+      - name: Build AxiomAD library
+        shell: bash
+        run: |
+          set -o pipefail
+          lake --no-cache --wfail build AxiomAD 2>&1 | tee "$RESEARCH_OUTPUT/axiomad-build.log"
+      - name: Run independent proof cases and audit axioms
+        shell: bash
+        run: |
+          python3 scripts/run_mathlib_research.py \
+            --mathlib "$MATHLIB_ROOT" --output "$RESEARCH_OUTPUT" \
+            --case-filter "$CASE_FILTER"
+      - name: Publish job summary
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f "$RESEARCH_OUTPUT/report.md" ]]; then
+            cat "$RESEARCH_OUTPUT/report.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf '## Research did not reach proof execution\nSee setup/cache/build logs and the failed workflow step.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload small research results (including failures)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mathlib-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/axiomad-mathlib-results/
+          if-no-files-found: warn
+          retention-days: 30

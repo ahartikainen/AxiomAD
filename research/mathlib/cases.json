@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "exp-add",
+      "file": "cases/ExpAdd.lean",
+      "theorems": [
+        "AxiomADResearch.exp_add_rewrite"
+      ],
+      "operations": [
+        "exp",
+        "Plus__",
+        "Times__"
+      ]
+    },
+    {
+      "id": "log-product",
+      "file": "cases/LogProduct.lean",
+      "theorems": [
+        "AxiomADResearch.log_product_rewrite"
+      ],
+      "operations": [
+        "log",
+        "Times__",
+        "Plus__"
+      ]
+    },
+    {
+      "id": "log-exp-cancel",
+      "file": "cases/LogExp.lean",
+      "theorems": [
+        "AxiomADResearch.log_exp_cancel",
+        "AxiomADResearch.exp_log_cancel"
+      ],
+      "operations": [
+        "log",
+        "exp"
+      ]
+    },
+    {
+      "id": "exp-derivative",
+      "file": "cases/ExpDerivative.lean",
+      "theorems": [
+        "AxiomADResearch.exp_derivative"
+      ],
+      "operations": [
+        "exp"
+      ]
+    },
+    {
+      "id": "log-derivative",
+      "file": "cases/LogDerivative.lean",
+      "theorems": [
+        "AxiomADResearch.log_derivative"
+      ],
+      "operations": [
+        "log"
+      ]
+    },
+    {
+      "id": "softplus-rewrite",
+      "file": "cases/SoftplusRewrite.lean",
+      "theorems": [
+        "AxiomADResearch.softplus_rewrite"
+      ],
+      "operations": [
+        "log",
+        "exp",
+        "log1p_exp"
+      ]
+    },
+    {
+      "id": "softplus-derivative",
+      "file": "cases/SoftplusDerivative.lean",
+      "theorems": [
+        "AxiomADResearch.softplus_derivative"
+      ],
+      "operations": [
+        "log",
+        "exp",
+        "log1p_exp"
+      ]
+    },
+    {
+      "id": "core-import",
+      "file": "cases/CoreBridge.lean",
+      "theorems": [
+        "AxiomADResearch.core_import_compatible"
+      ],
+      "operations": []
+    }
+  ]
+}
