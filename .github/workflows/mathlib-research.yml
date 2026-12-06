@@ -10,6 +10,26 @@ on:
         default: ''
   push:
     paths:
+      - 'AxiomAD.lean'
+      - 'AxiomAD/**'
+      - 'Tests/**'
+      - 'Audit.lean'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'research/mathlib/**'
+      - 'scripts/run_mathlib_research.py'
+      - 'scripts/test_mathlib_research.py'
+      - '.github/workflows/mathlib-research.yml'
+  pull_request:
+    paths:
+      - 'AxiomAD.lean'
+      - 'AxiomAD/**'
+      - 'Tests/**'
+      - 'Audit.lean'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
       - 'research/mathlib/**'
       - 'scripts/run_mathlib_research.py'
       - 'scripts/test_mathlib_research.py'

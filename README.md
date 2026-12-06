@@ -116,6 +116,7 @@ archive format, the offline workflow and the explicit limits of the approach.
 | `Dense` | Array-backed primal trace and reverse scatter with refinement proofs |
 | `Runtime` | Prepared execution, value/JVP/VJP/gradient, end-to-end workspace theorems |
 | `Taylor` | Independent polynomial coefficient evaluator and first-order correctness |
+| `HigherOrder` | Matrix-free weighted Hessian-vector products via the existing reverse sweep over dual numbers |
 | `Structure` | Proven degree bound, model classification, exact pairwise moment reformulation |
 | `Plan` | Compare original and rewritten graphs and check the selected candidate |
 | `Portable` | Versioned JSON bytecode, validation before execution |
@@ -123,6 +124,17 @@ archive format, the offline workflow and the explicit limits of the approach.
 | `Elimination`, `EliminationPlan` | Verified arbitrary-order sparse differentiation and bounded order search |
 | `GraphEdit`, `Families` | Graph cuts, shared factors, residuals, prefix sums and balanced reductions |
 | `Atlas`, `Search` | Offline circuit enumeration, Pareto lookup and checked beam optimization |
+
+## Second-order API (unreleased)
+
+For a prepared exact polynomial graph `p`, `p.valueGradHvp x v` returns
+`(value, directionalValue, gradient, hvp)` for a single output. For fixed
+output weights `w`, `p.valueVjpHvp x v w` returns the arrays of output values
+and output directional derivatives, followed by the gradient and HVP of the
+weighted scalar objective. Input and seed sizes are checked. Neither API
+forms a Hessian matrix or constructs a symbolic gradient; both call the
+existing array VJP with dual-valued inputs and zero-tangent seeds. These
+APIs do not introduce a floating-point backend or a Mathlib dependency.
 
 ## Verification
 
@@ -146,7 +158,10 @@ for theorem statements, coverage and limitations.
 
 ## CI and release policy
 
-Linux proof/runtime CI is automatic on every push and pull request. The manual
+Linux proof/runtime CI is automatic on every push and pull request. The
+separate Mathlib proof workflow runs on relevant core, proof, test and
+toolchain changes in pushes and pull requests, using the official precompiled
+Mathlib cache. The manual
 portability workflow checks Linux, Windows and macOS. Lean and the top-level
 GitHub actions are pinned. The portability workflows have not been executed
 in the initial authoring environment; only the Linux checks were run locally.

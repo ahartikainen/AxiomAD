@@ -29,7 +29,7 @@ than marking a family complete merely because one case passed.
 | diag(AB) | `matrix-reduction-contracts` | Output indexing and cost |
 | x^T A x | `matrix-reduction-contracts` (fixed symmetric A) | Active A, general typed lowering |
 | (A+B)x | Used in `woodbury-solve-certificate` and `matrix-lowrank-residual` | Dedicated planner rule and costs |
-| (UV^T)x | `matrix-chain`, `matrix-lowrank-residual`, `rank-one-matvec` | Exact factor recognition |
+| (UV^T)x | `matrix-chain`, `matrix-lowrank-residual`, `rank-one-matvec` | Fixed exact rank-at-most-one recognition in `rank-one-recognition`; general rank, active-factor and planner integration remain |
 | (D+UV^T)^-1 b | `woodbury-solve-certificate` | Existence, invertibility/uniqueness, numerical solve implementation |
 | det(A+UV^T) | `structured-log-determinants` | Positive determinant guards, stable logdet |
 | solve(A,B), repeated RHS | `linear-solve-differential`, `linear-solve-adjoint` | Shared numerical factor implementation, lifetime and reuse proof |
@@ -89,7 +89,9 @@ open. Do not enable floating-point reassociation on these proofs alone.
 
 ## Operation semantics and execution
 
-The real-calculus bridge covers the existing polynomial graph JVP/VJP and a
+The real-calculus bridge covers the existing polynomial graph JVP/VJP, the
+actual dual-valued array reverse sweep for weighted polynomial HVP
+(`graph-real-hvp`), and a
 research-only shared smooth instruction program. It is not a full differentiable
 Stan interpreter. In particular, Gamma derivatives use the actual Mathlib real
 Gamma and its derivative (not an implementation of lgamma/digamma). The tail
@@ -105,3 +107,37 @@ Next implementation gate: lower a small set of high-value rules to typed
 compositional operators with explicit guards, compare original/optimized primal,
 JVP, VJP and HVP, verify floating-point contracts independently, and only then
 introduce these rules into the production planner and benchmark on the corpus.
+
+## Round 6: first executable structure and numerical certificates
+
+- `HigherOrder` is a new core module, without a Mathlib dependency. Its
+  workspace theorem establishes the tangent of a fixed-seed VJP over dual
+  numbers equals the directional jet of each symbolic coordinate derivative.
+  `graph-real-hvp` bridges that result to the derivative of the mathematical
+  coordinate derivative of the weighted graph outputs. The convenience API
+  uses that workspace through `valueAndVjp`; its boundary handling is tested,
+  not separately proved end to end. No symbolic gradient or Hessian is built
+  at runtime. Active weights and general smooth-primitive HVP remain open.
+- `rank-one-recognition` implements nonzero-pivot search, materialized
+  shape-typed factors, an independent exact equality check, and action and
+  transpose action. The theorem covers all separable matrices over a
+  decidable field, including zero and empty shapes. Runtime fixtures use
+  exact rational coefficients. Recognition scans the fixed input matrix;
+  use only when amortized over repeated applications. It is not safe to
+  reuse factors of active or mutated matrices, and numerical rank tests
+  need additional error contracts. This remains a research implementation.
+- `computable-error-budget` removes the round-5 dependence on unknown exact
+  intermediate magnitudes. It propagates approximate values and radii, and
+  bounds disagreement of equivalent expressions from both radii. All local
+  rounding bounds and outward rounding of the radius arithmetic remain
+  obligations. The mathematical Real implementation is noncomputable; the
+  formulas can be implemented with exact/enclosing arithmetic. No IEEE
+  reassociation is enabled.
+- `linear-solve-error-certificate` bounds the l1 error of a proposed solution
+  using an approximate inverse and residual. It also proves injectivity
+  when the maximum column sum of |I-BA| is less than one. The error theorem
+  assumes existence of an exact solution; obtaining the approximate inverse,
+  verifying bounds efficiently, proving factorization algorithms and
+  handling ill-conditioning are future work.
+- Mathlib CI now also runs on core changes and relevant pull requests, not
+  merely research-file changes. No full Mathlib source compilation is needed.

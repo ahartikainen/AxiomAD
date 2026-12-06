@@ -1253,6 +1253,73 @@
         "PMinus__"
       ],
       "scope": "Parametric real rounding model with a supplied per-operation absolute error contract. Compositional bound for the actual polynomial Expr semantics and symbolic directional derivative; not verified IEEE rounding, hardware, AD tape or Rust execution."
+    },
+    {
+      "id": "graph-real-hvp",
+      "file": "cases/GraphRealHvp.lean",
+      "theorems": [
+        "AxiomADResearch.graph_workspace_real_hvp"
+      ],
+      "operations": [
+        "Plus__",
+        "Minus__",
+        "Times__"
+      ],
+      "scope": "Classical coordinate derivative along a direction of the actual dual-valued array VJP. Fixed output seeds and exact polynomial graph; no smooth-primitive or IEEE contract."
+    },
+    {
+      "id": "rank-one-recognition",
+      "file": "cases/RankOneRecognition.lean",
+      "theorems": [
+        "AxiomADResearch.RankOne.check_iff",
+        "AxiomADResearch.RankOne.recognize_sound",
+        "AxiomADResearch.RankOne.recognize_zero",
+        "AxiomADResearch.RankOne.recognize_complete",
+        "AxiomADResearch.RankOne.recognized_action",
+        "AxiomADResearch.RankOne.recognized_transpose"
+      ],
+      "operations": [
+        "Times__",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Executable, shape-typed rank-at-most-one recognition over a decidable exact field, sound and complete for a separable matrix; materialized factor action and transpose action. Constant coefficients only; no approximate rank, planner integration or floating-point authorization."
+    },
+    {
+      "id": "computable-error-budget",
+      "file": "cases/ComputableErrorBudget.lean",
+      "theorems": [
+        "AxiomADResearch.Ball.add_sound",
+        "AxiomADResearch.Ball.mul_sound",
+        "AxiomADResearch.Ball.neg_sound",
+        "AxiomADResearch.ballEval_sound",
+        "AxiomADResearch.equivalent_rewrite_error",
+        "AxiomADResearch.rewrite_within_tolerance"
+      ],
+      "operations": [
+        "Plus__",
+        "Minus__",
+        "Times__"
+      ],
+      "scope": "Conditional real error-radius propagation using approximate operands, plus a tolerance gate for equivalent polynomial expressions. Requires exact or outward-rounded radius arithmetic and a local rounding contract. Not IEEE or nonfinite semantics."
+    },
+    {
+      "id": "linear-solve-error-certificate",
+      "file": "cases/LinearSolveErrorCertificate.lean",
+      "theorems": [
+        "AxiomADResearch.vectorL1_nonneg",
+        "AxiomADResearch.vectorL1_zero",
+        "AxiomADResearch.vectorL1_add",
+        "AxiomADResearch.matrixL1_bound",
+        "AxiomADResearch.linear_solve_error_certificate",
+        "AxiomADResearch.certified_solve_unique"
+      ],
+      "operations": [
+        "Divide__",
+        "multi_normal_lpdf",
+        "multi_normal_cholesky_lpdf"
+      ],
+      "scope": "Absolute l1 solution-error and injectivity certificate from a residual and a column-sum bound for I-BA, given mathematical matrices and a known solution for the error statement. No algorithm to obtain the approximate inverse, verified IEEE norm bounds, or existence theorem."
     }
   ]
 }

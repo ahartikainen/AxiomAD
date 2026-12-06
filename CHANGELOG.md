@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Matrix-free exact polynomial weighted HVP and scalar value/gradient/HVP APIs.
+- Classical real-calculus bridge for the dual-valued array reverse sweep.
+- Research contracts for exact rank-one recognition, computable-input error
+  radii and residual-based linear-system error/uniqueness certificates.
+- Run Mathlib verification for core changes and relevant pull requests.
+
 ## 0.2.0 - 2026-12-06
 
 - Exact dual numbers and graph-native bounded sparse polynomial certificates.

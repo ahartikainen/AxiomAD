@@ -94,6 +94,17 @@ def testHigherOrder : IO Unit := do
   let grad ← get (compileOptimized 2 [f.deriveAt 0, f.deriveAt 1])
   expect "HVP via differentiated gradient" (← get (grad.prepare.valueAndJvp (#[2,3] : Array Int) #[1,-2]))
     (#[12,22],#[-2,-8])
+  let direct ← get (compileChecked 2 [f])
+  expect "matrix-free HVP" (← get (direct.prepare.valueGradHvp (#[2,3] : Array Int) #[1,-2]))
+    (39,-32,#[12,22],#[-2,-8])
+  require (rejected (direct.prepare.valueGradHvp (#[2,3] : Array Int) #[1])) "HVP direction count"
+  let dup ← get (compileChecked 1 [Expr.mul (x 0) (x 0), Expr.mul (x 0) (x 0)])
+  expect "fixed repeated output weights" (← get (dup.prepare.valueVjpHvp (#[2] : Array Int) #[3] #[2,-1]))
+    (#[4,4],#[12,12],#[4],#[6])
+  require (rejected (dup.prepare.valueGradHvp (#[2] : Array Int) #[3])) "HVP scalar output count"
+  require (rejected (dup.prepare.valueVjpHvp (#[2] : Array Int) #[3] #[1])) "HVP seed count"
+  let zero ← get (compileChecked 0 [.lit 7])
+  expect "HVP no inputs" (← get (zero.prepare.valueGradHvp (#[] : Array Int) #[])) (7,0,#[],#[])
   let rat ← get (compileChecked 1 [.mul (x 0) (x 0)])
   expect "exact rational" (← get (rat.prepare.valueAndGrad (#[(3:Rat)/2]))) ((9:Rat)/4,#[(3:Rat)])
   expect "cubic family" f.family (.polynomial 3)
@@ -132,6 +143,9 @@ def testGenerated : IO Unit := do
     let wantJvp := (es.map (fun e => (Expr.jet env dir e).2)).toArray
     let wantVjp := (List.range 4 |>.map (fun i =>
       2 * (Expr.jet env (basis i) es[0]!).2 - 3 * (Expr.jet env (basis i) es[1]!).2)).toArray
+    let wantHvp := (List.range 4 |>.map (fun i =>
+      2 * (Expr.jet env dir (es[0]!.deriveAt i)).2 -
+      3 * (Expr.jet env dir (es[1]!.deriveAt i)).2)).toArray
     let plain ← get (compileChecked 4 es)
     let fast ← get (compileOptimized 4 es)
     let best ← get (compileBest 4 es)
@@ -141,6 +155,8 @@ def testGenerated : IO Unit := do
       expect s!"generated value {k}" (← get (p.value inputs)) wantValue
       expect s!"generated JVP {k}" (← get (p.valueAndJvp inputs direction)) (wantValue,wantJvp)
       expect s!"generated VJP {k}" (← get (p.valueAndVjp inputs weights)) (wantValue,wantVjp)
+      expect s!"generated HVP {k}" (← get (p.valueVjpHvp inputs direction weights))
+        (wantValue,wantJvp,wantVjp,wantHvp)
     for e in es do
       let coeff := e.taylor env dir
       expect "generated Taylor linear coefficient" (Poly1.c1 coeff) (Expr.jet env dir e).2
@@ -157,7 +173,7 @@ def main : IO Unit := do
   testCorners
   IO.println "PASS aliasing, repeated seeds, zero sizes, malformed programs"
   testHigherOrder
-  IO.println "PASS Taylor, symbolic Hessian-vector product, rationals, moments"
+  IO.println "PASS Taylor, symbolic and matrix-free Hessian-vector products, rationals, moments"
   testGenerated
   IO.println "PASS 200 generated two-output models, all four execution plans, exact oracle comparisons"
 

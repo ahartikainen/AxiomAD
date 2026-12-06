@@ -18,3 +18,4 @@ import AxiomAD.GraphEdit
 import AxiomAD.Families
 import AxiomAD.Atlas
 import AxiomAD.Search
+import AxiomAD.HigherOrder

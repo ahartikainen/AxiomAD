@@ -7,8 +7,8 @@ v4.36.0 revision already used by the offline-packaging workflow.
 
 ## Run and read results
 
-Pushing changes to this directory, the harness or the research workflow starts a
-run. Alternatively use **Actions > Mathlib research > Run workflow** on the
+Pushing changes to this directory, the core library, tests, toolchain, harness
+or the research workflow starts a run. Relevant pull requests run it too. Alternatively use **Actions > Mathlib research > Run workflow** on the
 GitHub website. Leave `case_filter` empty for the full batch or enter a substring
 such as `softplus` to isolate related cases.
 
@@ -257,3 +257,12 @@ The 69 unchanged baseline sources match their recorded earlier successful
 CI/local source hashes. This gives 95 accepted cases and 155 listed theorems
 cumulatively; a single combined round 5 CI execution is still required. The
 five harness tests and the 44-job core build also passed locally.
+
+## Round 6: matrix-free HVP and checked structure
+
+The four additional cases target the actual polynomial HVP workspace,
+exact rank-one recognition, an error-radius evaluator that needs no exact
+intermediate operands, and a linear-solve residual certificate. The exact
+polynomial HVP is implemented in the core; the other algorithms and
+contracts remain research-only. The mathematical assumptions and remaining
+implementation/IEEE obligations are detailed in `verification-frontier.md`.
