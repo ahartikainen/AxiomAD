@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -1320,6 +1320,176 @@
         "multi_normal_cholesky_lpdf"
       ],
       "scope": "Absolute l1 solution-error and injectivity certificate from a residual and a column-sum bound for I-BA, given mathematical matrices and a known solution for the error statement. No algorithm to obtain the approximate inverse, verified IEEE norm bounds, or existence theorem."
+    },
+    {
+      "id": "round7-diagonal-recognition",
+      "file": "cases/DiagonalRecognition.lean",
+      "theorems": [
+        "AxiomADResearch.Diagonal.recognize_sound",
+        "AxiomADResearch.Diagonal.recognize_complete",
+        "AxiomADResearch.Diagonal.action",
+        "AxiomADResearch.Diagonal.transpose_action"
+      ],
+      "operations": [
+        "Times__",
+        "diag_matrix",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Executable exact fixed diagonal recognition over a decidable field, shape-typed materialized vector, soundness and completeness, action and transpose action. No floating-point recognition."
+    },
+    {
+      "id": "round7-sparse-row-storage",
+      "file": "cases/SparseRowsRecognition.lean",
+      "theorems": [
+        "AxiomADResearch.SparseRows.action",
+        "AxiomADResearch.SparseRows.stored_nonzero"
+      ],
+      "operations": [
+        "Times__"
+      ],
+      "scope": "Executable exact fixed sparse-row construction, materialized nonzero index/value lists and action equal to dense matvec. No compressed sparse column, SIMD or numerical tolerance policy."
+    },
+    {
+      "id": "round7-block-band-check",
+      "file": "cases/BlockStructureRecognition.lean",
+      "theorems": [
+        "AxiomADResearch.Blocks.check_iff",
+        "AxiomADResearch.Blocks.action",
+        "AxiomADResearch.Blocks.transpose_check",
+        "AxiomADResearch.Blocks.band_action"
+      ],
+      "operations": [
+        "Times__",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Exact Boolean verifier for supplied row/column block labels and supplied bandwidths, supports irregular rectangular blocks and transpose. Restricted contractions proved; automatic block discovery and optimized support storage remain open."
+    },
+    {
+      "id": "round7-lowrank-decomposition",
+      "file": "cases/LowRankDecomposition.lean",
+      "theorems": [
+        "AxiomADResearch.LowRank.peel_row",
+        "AxiomADResearch.LowRank.peel_column",
+        "AxiomADResearch.LowRank.no_pivot_zero",
+        "AxiomADResearch.LowRank.pivot_nonzero",
+        "AxiomADResearch.LowRank.reconstruction",
+        "AxiomADResearch.LowRank.factor_bound",
+        "AxiomADResearch.LowRank.peel_progress",
+        "AxiomADResearch.LowRank.zero_residual_of_row_bound",
+        "AxiomADResearch.LowRank.full_decomposition",
+        "AxiomADResearch.LowRank.recognized_exact",
+        "AxiomADResearch.LowRank.full_recognize",
+        "AxiomADResearch.LowRank.action"
+      ],
+      "operations": [
+        "Times__",
+        "Divide__"
+      ],
+      "scope": "Executable fuel-bounded greedy rank-one peeling, exact reconstruction, factor-count bound, strict active-row decrease and full decomposition within row count. Exact zero-residual recognition and factor action. Minimum rank, efficient mutable residual storage, pivot stability and numerical approximation remain open."
+    },
+    {
+      "id": "round7-kronecker-recognition",
+      "file": "cases/KroneckerRecognition.lean",
+      "theorems": [
+        "AxiomADResearch.Kronecker.check_iff",
+        "AxiomADResearch.Kronecker.recognized",
+        "AxiomADResearch.Kronecker.complete",
+        "AxiomADResearch.Kronecker.recognized_action",
+        "AxiomADResearch.Kronecker.transpose_entry",
+        "AxiomADResearch.Kronecker.factor_action",
+        "AxiomADResearch.Kronecker.recognized_transpose"
+      ],
+      "operations": [
+        "Times__",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Executable fixed exact Kronecker recognition with specified factor dimensions and product indices; independently checked factors, soundness/completeness, staged contraction and transpose action. Unknown dimensions, flat-layout lowering and approximate factors remain open."
+    },
+    {
+      "id": "round7-typed-operator",
+      "file": "cases/TypedOperatorPlan.lean",
+      "theorems": [
+        "AxiomADResearch.TypedOperator.run_sound",
+        "AxiomADResearch.TypedOperator.adjoint_sound",
+        "AxiomADResearch.TypedOperator.reverse_action",
+        "AxiomADResearch.TypedOperator.share_scale_sound",
+        "AxiomADResearch.TypedOperator.smart_scale_sound",
+        "AxiomADResearch.TypedOperator.optimize_sound",
+        "AxiomADResearch.TypedOperator.optimize_run",
+        "AxiomADResearch.TypedOperator.optimize_reverse"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__",
+        "Transpose__",
+        "transpose",
+        "rep_matrix",
+        "diag_matrix"
+      ],
+      "scope": "Shape-indexed fixed linear operator IR with materializing vector execution, structural adjoint, shared scales and bottom-up scale fusion/elimination; exact action, transpose and optimizer correctness for every constructed plan. No production planner, active coefficient semantics or floating-point authorization."
+    },
+    {
+      "id": "round7-matrix-chain-planner",
+      "file": "cases/MatrixChainPlanner.lean",
+      "theorems": [
+        "AxiomADResearch.ChainPlanner.choose_min",
+        "AxiomADResearch.ChainPlanner.product_sound",
+        "AxiomADResearch.ChainPlanner.nested_action"
+      ],
+      "operations": [
+        "Times__"
+      ],
+      "scope": "Executable choice of cheaper of two dense three-matrix parenthesizations using scalar multiplication count; optimal within those two orders and exact matrix semantics, with nested matvec equivalence. Does not verify arbitrary-length dynamic programming, measured runtime cost or materialization schedules."
+    },
+    {
+      "id": "round7-finite-plan-search",
+      "file": "cases/FinitePlanSearch.lean",
+      "theorems": [
+        "AxiomADResearch.FiniteSearch.best_valid",
+        "AxiomADResearch.FiniteSearch.best_none",
+        "AxiomADResearch.FiniteSearch.best_min",
+        "AxiomADResearch.FiniteSearch.sameMatrix_iff",
+        "AxiomADResearch.FiniteSearch.certified_selection"
+      ],
+      "operations": [
+        "Times__"
+      ],
+      "scope": "Generic executable finite candidate selection with independent Boolean check, valid minimum score, and none iff no valid candidate; instantiate equality checker for fixed exact matrix denotations to prove action preservation. Enumeration completeness, costs and active/rounded semantics not proved."
+    },
+    {
+      "id": "round7-matrix-affine-composition",
+      "file": "cases/MatrixAffineComposition.lean",
+      "theorems": [
+        "AxiomADResearch.MatrixAffine.compose_sound",
+        "AxiomADResearch.MatrixAffine.compose_assoc",
+        "AxiomADResearch.MatrixAffine.identity_run",
+        "AxiomADResearch.MatrixAffine.compose_reverse",
+        "AxiomADResearch.MatrixAffine.three_stage"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__"
+      ],
+      "scope": "Typed affine operator composition, associativity, identity action, reverse linear action and three-stage action. Fixed coefficients; no parallel scan implementation or active coefficient gradients."
+    },
+    {
+      "id": "round7-approximate-operator-certificate",
+      "file": "cases/ApproximateOperatorCertificate.lean",
+      "theorems": [
+        "AxiomADResearch.ApproximateOperator.action_error",
+        "AxiomADResearch.ApproximateOperator.adjoint_error",
+        "AxiomADResearch.ApproximateOperator.combined_error",
+        "AxiomADResearch.ApproximateOperator.tolerance_gate"
+      ],
+      "operations": [
+        "Times__",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Real row/column residual error certificates for approximate fixed operators, combining approximation with supplied rounding-output error and tolerance gate. Does not construct a low-rank approximation or compute certified IEEE residuals."
     }
   ]
 }

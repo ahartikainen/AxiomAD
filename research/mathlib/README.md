@@ -266,3 +266,23 @@ intermediate operands, and a linear-solve residual certificate. The exact
 polynomial HVP is implemented in the core; the other algorithms and
 contracts remain research-only. The mathematical assumptions and remaining
 implementation/IEEE obligations are detailed in `verification-frontier.md`.
+
+## Round 7: compositional operators and certified planning
+
+Ten new independent cases establish 54 listed theorem statements for exact
+fixed-coefficient diagonal and sparse storage, guarded block/band structure,
+greedy low-rank peeling, Kronecker recognition, shape-indexed operator
+execution and scalar optimization, three-matrix chain choice, finite
+validated candidate selection, matrix affine composition, and approximate
+operator residual certificates. Nine cases also execute exact-rational or
+combinatorial regression fixtures, including 20 generated low-rank cases.
+The ten cases can be selected with `--case-filter round7-` or the matching
+manual CI filter. See `verification-frontier.md` for precise scopes.
+
+All ten new cases passed locally on the pinned Lean and Mathlib versions
+with warnings as errors and every listed theorem audited. The 99 round-6
+case registrations and source bytes are unchanged. The cumulative registry
+has 109 cases and 228 listed theorems. This is a changed-case local run,
+not a combined 109-case run. The pinned imports, existing workflow and
+production AxiomAD library remain unchanged. The research implementations
+are deliberately not enabled in the production optimizer.

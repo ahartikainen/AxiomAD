@@ -141,3 +141,54 @@ introduce these rules into the production planner and benchmark on the corpus.
   handling ill-conditioning are future work.
 - Mathlib CI now also runs on core changes and relevant pull requests, not
   merely research-file changes. No full Mathlib source compilation is needed.
+
+## Round 7: typed operators, exact discovery and finite planning
+
+Ten independent cases extend the structure-first program. They use the
+existing pinned Mathlib import list and do not change the production core.
+
+| Case | Established | Remaining obligations |
+|---|---|---|
+| `round7-diagonal-recognition` | Complete exact diagonal recognition; materialized diagonal; primal/transpose action | Dynamic/active or approximate recognition, backend lowering |
+| `round7-sparse-row-storage` | Exact row compression to nonzero index/value lists; matvec equivalence | CSR/CSC layout, transpose storage reuse, sparse backend costs |
+| `round7-block-band-check` | Sound/complete given-label block checker, band guard, restricted sums | Automatic graph-component/partition and bandwidth discovery; materialized support lists (current sums filter finite index sets) |
+| `round7-lowrank-decomposition` | Nonzero pivot search; row/column elimination; exact factor reconstruction; strict active-row decrease; full decomposition within m row steps; guarded zero residual | Minimum-rank theorem, efficient residual materialization, stable pivoting, approximate rank |
+| `round7-kronecker-recognition` | Complete exact recognition for supplied factor shapes and product indices; stored factors and shared intermediate contraction; transpose action | Factor-shape discovery, flat index/layout lowering, approximate factors |
+| `round7-typed-operator` | Shape-indexed fixed linear IR; materialized vector interpreter; structural transpose; exact adjoint; common scale sharing; bottom-up scalar fusion and zero/unit elimination with primal and adjoint preservation | Integrate separate recognizers as IR producers; active coefficients, DAG sharing, new operator constructors and cost semantics |
+| `round7-matrix-chain-planner` | Exact semantics and minimum multiplication count of the two three-matrix dense products; nested matvec equivalence | Arbitrary length matrix-chain DP, explicit materialization/reuse, additions and memory/backend costs |
+| `round7-finite-plan-search` | Executable best accepted candidate, membership, validity, minimal score and failure iff no valid candidate; exact matrix denotation instantiation | Complete candidate generation, integration with the typed IR, cost/guard/lifetime/numerical policies |
+| `round7-matrix-affine-composition` | Typed affine composition and associativity, identity and reverse linear action | Actual parallel scan and active-coefficient derivative implementation |
+| `round7-approximate-operator-certificate` | Absolute forward row residual and reverse column residual bounds; additive combination with a supplied output rounding bound | Certified residual calculations and IEEE/enclosure backend, approximate-factor construction |
+
+The diagonal, sparse, low-rank and Kronecker experiments concern fixed exact
+coefficients over a decidable field. Recognizers are not automatically valid
+for a matrix whose entries depend on the differentiated inputs. In particular,
+a factorization observed at one parameter value cannot be used to replace an
+active matrix on the basis of equality at that single point. The low-rank
+reference residual can retain earlier matrix expressions; the row-count
+termination theorem does not establish a fast or numerically stable
+elimination implementation. Kronecker completeness applies only to the
+specified factor dimensions and product-index convention.
+
+`TypedOperatorPlan.lean` implements the first shape-indexed compositional
+research IR and proves the semantics of its materializing interpreter and
+structural transpose. The bottom-up optimizer currently changes scalar
+scalings only. `FinitePlanSearch.lean` provides a generic selection algorithm
+and an exact fixed-matrix certificate, not an integrated global optimizer or a
+proof of optimal performance. Its cost ordering is meaningful only relative
+to the supplied finite candidate set and supplied score. The three-matrix
+planner's dense product semantics do not imply that Lean executes the
+matrices with an optimized materialization schedule.
+
+For approximate fixed operators A and P, the real certificates establish
+`|(A*x-P*x)_i| <= sum_j |A_ij-P_ij| * s` when every `|x_j| <= s`.
+The reverse bound uses the column residual sums instead. These can be
+combined with an independent, supplied local rounding enclosure. This does
+not yet authorize rounded or approximate rewrites in the production planner.
+
+Next implementation gate: connect recognizers, typed operators and finite
+search through a single compiler with a fixed-data/active-data distinction;
+verify the emitted plans and their derivative actions; then implement a
+reusable cost-aware DAG and arbitrary-length matrix-chain planner. Continue
+numerical solver, higher-order smooth AD, IEEE and Rust correspondence work
+independently. No production performance improvement is claimed in this round.
