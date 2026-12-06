@@ -286,3 +286,28 @@ has 109 cases and 228 listed theorems. This is a changed-case local run,
 not a combined 109-case run. The pinned imports, existing workflow and
 production AxiomAD library remain unchanged. The research implementations
 are deliberately not enabled in the production optimizer.
+
+## Round 8: structured operator compiler and active execution contracts
+
+The ten additional cases establish 62 listed theorems (119 cases and 290
+listed theorems cumulatively). Run them with `--case-filter round8-`.
+The cases cover automatic support components, Kronecker dimensions, exact
+minimum-rank peeling, interval matrix-chain dynamic programming, certified
+fixed operator compilation, memoized execution, fixed/active staging,
+register liveness, second-order active operator jets, and budgeted exact or
+approximate operator selection. See `verification-frontier.md` for limits.
+
+Cases may now declare `dependencies` in `cases.json`: an ordered, transitively
+closed list of previously registered Lean source paths. The harness compiles
+these sources into a private temporary directory with warnings as errors,
+then checks the requested case and audits its listed theorems. Dependency
+source hashes and snapshots are included in the report. Dependencies do not
+need to be selected by the case filter, and their builds do not rely on prior
+case runs. The timeout applies to each Lean invocation. Two additional unit
+tests exercise dependency compilation and manifest validation. Two Mathlib
+imports extend the official selected-module cache; the revisions are unchanged.
+
+All ten new cases and 62 listed axiom audits passed locally in several
+invocations, using the existing pinned offline Mathlib installation.
+The 109 previous case sources and registrations are unchanged. No production
+library files changed. The complete combined CI run is still outstanding.

@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -1490,6 +1490,246 @@
         "transpose"
       ],
       "scope": "Real row/column residual error certificates for approximate fixed operators, combining approximation with supplied rounding-output error and tolerance gate. Does not construct a low-rank approximation or compute certified IEEE residuals."
+    },
+    {
+      "id": "round8-component-discovery",
+      "file": "cases/ComponentDiscovery.lean",
+      "theorems": [
+        "AxiomADResearch.Components.merge_preserves",
+        "AxiomADResearch.Components.merge_edge",
+        "AxiomADResearch.Components.discover_preserves",
+        "AxiomADResearch.Components.discover_edges",
+        "AxiomADResearch.Components.merge_refines",
+        "AxiomADResearch.Components.discover_refines",
+        "AxiomADResearch.Components.support",
+        "AxiomADResearch.Components.finest",
+        "AxiomADResearch.Components.action"
+      ],
+      "operations": [
+        "Times__",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Executable edge-label merging for the bipartite nonzero support graph. Proves the finest admissible partition and restricted action. Reference implementation, not optimized union-find or dedicated block storage."
+    },
+    {
+      "id": "round8-kronecker-shape-discovery",
+      "file": "cases/KroneckerShapeDiscovery.lean",
+      "theorems": [
+        "AxiomADResearch.KroneckerShapes.splits_complete",
+        "AxiomADResearch.KroneckerShapes.trial_sound",
+        "AxiomADResearch.KroneckerShapes.discovery_sound",
+        "AxiomADResearch.KroneckerShapes.discovery_complete",
+        "AxiomADResearch.KroneckerShapes.run_sound",
+        "AxiomADResearch.KroneckerShapes.transpose_sound"
+      ],
+      "operations": [
+        "Times__",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Enumerates all positive ordered factor shapes, including trivial splits. Exact recognition soundness and completeness, flat-index forward and transpose action. Empty dimensions use fallback; numerical recognition not certified.",
+      "dependencies": [
+        "cases/KroneckerRecognition.lean"
+      ]
+    },
+    {
+      "id": "round8-minimum-rank",
+      "file": "cases/MinimumRankDecomposition.lean",
+      "theorems": [
+        "AxiomADResearch.MinimumRank.peel_rank",
+        "AxiomADResearch.MinimumRank.zero_of_rank_zero",
+        "AxiomADResearch.MinimumRank.optimal_decomposition",
+        "AxiomADResearch.MinimumRank.minimal_factor_count"
+      ],
+      "operations": [
+        "Times__",
+        "Divide__"
+      ],
+      "scope": "Exact field rank drop at every nonzero pivot, minimum-length greedy decomposition with sufficient fuel, and lower bound for all exact rank-one sums. No floating-point rank or stability guarantee.",
+      "dependencies": [
+        "cases/LowRankDecomposition.lean"
+      ]
+    },
+    {
+      "id": "round8-optimal-matrix-chain",
+      "file": "cases/OptimalMatrixChain.lean",
+      "theorems": [
+        "AxiomADResearch.OptimalChain.leaves_pos",
+        "AxiomADResearch.OptimalChain.table_size",
+        "AxiomADResearch.OptimalChain.table_optimal",
+        "AxiomADResearch.OptimalChain.plan_optimal"
+      ],
+      "operations": [
+        "Times__"
+      ],
+      "scope": "Executable bottom-up interval dynamic program with global optimality over binary parenthesizations for the classical dense multiplication count. No measured runtime or schedule-lowering guarantee.",
+      "dependencies": [
+        "cases/FinitePlanSearch.lean"
+      ]
+    },
+    {
+      "id": "round8-fixed-operator-compiler",
+      "file": "cases/FixedOperatorCompiler.lean",
+      "theorems": [
+        "AxiomADResearch.FixedCompiler.factor_plan_sound",
+        "AxiomADResearch.FixedCompiler.primal_sound",
+        "AxiomADResearch.FixedCompiler.adjoint_sound",
+        "AxiomADResearch.FixedCompiler.duality",
+        "AxiomADResearch.FixedCompiler.select_exists",
+        "AxiomADResearch.FixedCompiler.select_optimal"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__",
+        "diag_matrix",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Certified fixed exact operator kernels and finite candidate selection with forward and transpose semantics. Dense fallback, sparse, diagonal, rank-one factors and Kronecker. Scores model multiplications and retained storage, not actual runtime or peak memory.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean"
+      ]
+    },
+    {
+      "id": "round8-shared-operator-memo",
+      "file": "cases/SharedOperatorMemo.lean",
+      "theorems": [
+        "AxiomADResearch.SharedMemo.lookup_sound",
+        "AxiomADResearch.SharedMemo.run_sound",
+        "AxiomADResearch.SharedMemo.cached_run",
+        "AxiomADResearch.SharedMemo.run_cached"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__"
+      ],
+      "scope": "Executable memoization of structural expression keys in a fixed evaluation context. Cache validity and semantic preservation. No cross-context cache reuse or optimized hash-consed DAG.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean"
+      ]
+    },
+    {
+      "id": "round8-fixed-active-staging",
+      "file": "cases/FixedActiveStaging.lean",
+      "theorems": [
+        "AxiomADResearch.Staging.stage_sound",
+        "AxiomADResearch.Staging.fixed_folds",
+        "AxiomADResearch.Staging.fixed_independent",
+        "AxiomADResearch.Staging.stage_matrix_sound",
+        "AxiomADResearch.Staging.staged_independent",
+        "AxiomADResearch.Staging.prepared_all_inputs",
+        "AxiomADResearch.Staging.stage_derivative"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__"
+      ],
+      "scope": "Executable partial evaluation of fixed coefficients, preservation for every active input, and safe compilation only for fully fixed matrices. Exact derivative preservation for scalar residual expressions; mixed structured lowering is open.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean"
+      ]
+    },
+    {
+      "id": "round8-cache-lifetime",
+      "file": "cases/CacheLifetime.lean",
+      "theorems": [
+        "AxiomADResearch.Lifetime.read_write",
+        "AxiomADResearch.Lifetime.trim_live",
+        "AxiomADResearch.Lifetime.trim_dead",
+        "AxiomADResearch.Lifetime.step_agree",
+        "AxiomADResearch.Lifetime.execute_sound",
+        "AxiomADResearch.Lifetime.run_sound",
+        "AxiomADResearch.Lifetime.retained_keys"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__"
+      ],
+      "scope": "Backward liveness and executable register trimming, preserving output reads including overwrite and missing-input behavior. Independent register schedule; no optimal peak-memory or end-to-end lowering proof.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/SharedOperatorMemo.lean"
+      ]
+    },
+    {
+      "id": "round8-second-order-operator",
+      "file": "cases/SecondOrderOperator.lean",
+      "theorems": [
+        "AxiomADResearch.OperatorJet.vmap_get",
+        "AxiomADResearch.OperatorJet.run_map",
+        "AxiomADResearch.OperatorJet.scalar_run",
+        "AxiomADResearch.OperatorJet.primal_sound",
+        "AxiomADResearch.OperatorJet.run_valid",
+        "AxiomADResearch.OperatorJet.point_sound",
+        "AxiomADResearch.OperatorJet.classical_second"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__",
+        "diag_matrix"
+      ],
+      "scope": "Compositional operator jets with active coefficients, forward first and second directional derivatives, conditional on valid twice differentiable leaf curves. Rational executable jets, no general reverse coefficient HVP or certified transcendental leaf implementation.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean"
+      ]
+    },
+    {
+      "id": "round8-budgeted-compiler",
+      "file": "cases/BudgetedOperatorCompiler.lean",
+      "theorems": [
+        "AxiomADResearch.BudgetedCompiler.residual_nonneg",
+        "AxiomADResearch.BudgetedCompiler.action_error",
+        "AxiomADResearch.BudgetedCompiler.choose_valid",
+        "AxiomADResearch.BudgetedCompiler.choose_none",
+        "AxiomADResearch.BudgetedCompiler.choose_optimal",
+        "AxiomADResearch.BudgetedCompiler.selected_bounds",
+        "AxiomADResearch.BudgetedCompiler.selected_forward",
+        "AxiomADResearch.BudgetedCompiler.selected_reverse"
+      ],
+      "operations": [
+        "Times__",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Exact rational residual bounds for forward and reverse actions with bounded inputs and seeds, including truncated greedy rank-one candidates. Finite feasible minimum with work, retained-storage, and tolerance budgets; external rounding reserve conditional, not verified IEEE arithmetic or globally optimal numerical approximation.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean"
+      ]
     }
   ]
 }

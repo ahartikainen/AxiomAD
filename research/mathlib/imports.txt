@@ -18,8 +18,10 @@ Mathlib.Data.Matrix.Block
 Mathlib.Data.Matrix.Mul
 Mathlib.LinearAlgebra.Matrix.Block
 Mathlib.LinearAlgebra.Matrix.Kronecker
+Mathlib.LinearAlgebra.Matrix.Rank
 Mathlib.LinearAlgebra.Matrix.SchurComplement
 Mathlib.LinearAlgebra.Matrix.Trace
+Mathlib.Logic.Equiv.Fin.Basic
 Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 Mathlib.Tactic.Abel
 Mathlib.Tactic.FieldSimp

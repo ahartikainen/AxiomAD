@@ -192,3 +192,37 @@ verify the emitted plans and their derivative actions; then implement a
 reusable cost-aware DAG and arbitrary-length matrix-chain planner. Continue
 numerical solver, higher-order smooth AD, IEEE and Rust correspondence work
 independently. No production performance improvement is claimed in this round.
+
+## Round 8: structured planning, staged execution, and bounded approximation
+
+The following contracts advance the compiler research, without enabling new
+rules in the production optimizer.
+
+| Case | Established contract | Remaining obligations |
+|---|---|---|
+| `round8-component-discovery` | Edge merging finds the finest admissible bipartite nonzero-support partition, with correct restricted matvec | Fast union-find, block storage and block-kernel lowering |
+| `round8-kronecker-shape-discovery` | Enumerates all positive ordered factor shapes; exact recognizer and flat forward/transpose action | Avoid trivial-only choices, efficient shape search, empty-shape policy and numerical recognition |
+| `round8-minimum-rank` | Nonzero pivot drops algebraic rank exactly one; enough fuel gives minimum number of rank-one factors | Stable rank estimation and approximate factor selection |
+| `round8-optimal-matrix-chain` | Bottom-up interval dynamic program finds minimum dense scalar multiplication count over every binary parenthesization | Actual matrix-chain schedule lowering and hardware-aware costs |
+| `round8-fixed-operator-compiler` | Dense fallback and verified sparse, diagonal, low-rank and Kronecker candidates with forward and transpose semantics; minimum modeled score over enumerated candidates | Dedicated block kernels, composition-level search and actual cost/peak-memory measurement |
+| `round8-shared-operator-memo` | Structural memoization is correct in a fixed evaluation context | Heterogeneous DAGs, hash-consing and integration with register allocation |
+| `round8-fixed-active-staging` | Fixed coefficients are folded; residual functions agree for every active input; fixed compiler refuses remaining active coefficients | Mixed fixed/active structure lowering and versioned cache invalidation |
+| `round8-cache-lifetime` | Backward liveness and trimming preserve requested outputs, including overwrite and missing-input cases | End-to-end DAG lowering, fast register allocator and optimal peak-memory scheduling |
+| `round8-second-order-operator` | Composable first and second directional jets of active operators, conditional on valid differentiable leaf curves | Reverse-mode coefficient adjoints, mixed-mode HVP and transcendental leaf implementations |
+| `round8-budgeted-compiler` | Bounded exact-rational forward and transpose residual errors; finite feasible weighted-score minimum with work, storage and tolerance budgets | Certified IEEE rounding reserve, peak memory, globally optimal approximation and end-to-end integration |
+
+The exact low-rank result assumes a field with decidable equality; in a
+floating-point setting, a pivot may be unreliable and rank is not a robust
+numeric predicate. The budgeted compiler tests a finite set of approximate
+candidates rather than proving the best approximation among all matrices.
+Bounds are componentwise absolute errors for bounded inputs or seeds. Rounding
+error is a supplied separate reserve, not a proved property of Rust or IEEE
+arithmetic. Modeled storage counts retained coefficients, not peak resident
+memory or bytes. The exact and budgeted compilers, memo interpreter, staging
+and lifetime scheduler are research modules, not a single fully verified
+model-to-runtime pipeline.
+
+Next implementation gate: lower shared typed plans to a unified executable
+schedule, carry fixed/active and domain information through the pipeline,
+provide actual memory/work measurements, and check the numerical and derivative
+semantics of that lowering before enabling transformations in production.
