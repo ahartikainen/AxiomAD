@@ -42,3 +42,17 @@
   unrolled; unsupported dynamic constructs remain rejected. Compare against
   Stan with an offset for parameter-independent constants and check parameter
   order, gradients and HVP before recording speed.
+
+## Round 14: target semantics and derivative requests
+
+Default general MIR lowering now retains full normalized targets. Legacy
+callers that relied on a parameter-independent offset can explicitly request
+`legacy`. `proportional` respects stanc's density-call mode and supported AD
+annotations, not just an expression's numeric value. Stan 2.40 lognormal's
+normalizing constant is retained in active proportional calls, matching its
+actual implementation. `prepared-full` is explicitly selected: fixed folding
+and hoisting can change binary64 rounding and require future certificates.
+The portable generic runtime remains independent of target mode; the MIR
+frontend emits the appropriate target program, with synthetic input `[1.]`.
+Gradient-only execution has its own requested-output semantics; it must not
+compute unused HVPs or require finite curvature to return a finite gradient.

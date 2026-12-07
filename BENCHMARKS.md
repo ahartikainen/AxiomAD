@@ -85,3 +85,18 @@ workspace. Do not infer cross-round SIMD speedups from separate measurements.
 Checkpointing is slower and allocates more; slot counts are not peak RSS.
 No measured Stan or sampler speedup yet. The optional BridgeStan harness
 requires installed BridgeStan, NumPy and stanc3 v2.40.0, and a release cdylib.
+
+## Round 14: Stan 2.40, absolute target and gradient-only profiling
+
+Clang 17 `-O2`, BridgeStan 2.9 nested AD, Rust 1.100.1 release, synthetic regression data, one Linux x86-64 host. Timings are warm medians, include Python/C boundary except explicitly prepacked ABI calls, exclude compilation/preparation, and are not universal speedups. Stan calls retain Jacobians. All compared values/gradients/HVPs passed absolute/relative 1e-8 checks without an offset.
+
+| N | Mode | Stan level | AxiomAD full-six µs | AxiomAD gradient µs | Stan gradient µs | Stan grad+HVP µs |
+|---:|---|---|---:|---:|---:|---:|
+| 12 | prepared-full | O0 | 9.67 | 5.14 | 6.53 | 15.87 |
+| 100 | prepared-full | O0 | 16.32 | 10.30 | 7.57 | 25.31 |
+| 1000 | prepared-full | O0 | 88.40 | 66.12 | 20.30 | 122.61 |
+| 5000 | prepared-full | O0 | 412.33 | 308.50 | 69.36 | 563.89 |
+| 5000 | prepared-full | O1 | 406.97 | 310.94 | 31.16 | 918.99 |
+| 5000 | prepared-full | Oexperimental | 414.52 | 310.91 | 31.15 | 936.56 |
+
+At N=5000 the original full-density six-vector phase medians were approximately 239 µs forward and 303 µs reverse; prepacked native ABI was 566 µs vs 581 µs including Python. Python packaging overhead is small at this scale. Stan uses vectorized density kernels and analytic partials (O1/Oexperimental also optimize the generated matrix representation). Prepared-full removes repeated log/inverse evaluation but retains primitive vector passes, memory traffic and residual computation. The first-order executor improves small models and avoids unnecessary second-order work, but remains slower than Stan on larger regressions. Fused likelihoods and verified sufficient-statistics/QR compression are the next targets.

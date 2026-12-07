@@ -71,3 +71,43 @@ Stan runtime. It accepts a bounded subset of trusted compiler output only.
 
 Four new proof cases / 25 listed theorems pass; the combined 147-case registry
 contains 553 statements. Complete combined CI has not yet been rerun locally.
+
+## Round 14 verification boundary and priorities
+
+`TargetModeContracts` proves exact summand partition, constant retention/drop
+and equality of first/second derivatives under all-input independence of the
+omitted summands, plus exact broadcast/scale hoisting. `ParameterActivity`
+proves inactive-expression independence, zero directional derivatives and
+cotangent pairing preservation. The existing `CompilerReverse.mixed_primal`
+proof gives scalar projection of the Lean mixed-mode reference. None of these
+is a complete refinement of the new Rust gradient path or the Python Stan
+mode masks. Native differential tests cover all current matrix storage families
+and guards. Stan comparison validates the supported overloads on tested data;
+it does not prove all-input Stan semantics, arbitrary constraints, or NaN/Inf
+and boundary behavior. In particular Stan can allow infinities or return -inf
+where this finite-domain interpreter rejects. Cauchy all-data proportional
+calls may skip some Stan checks, whereas this importer intentionally retains
+finite positive-scale guards. `prepared-full` assumes the fixed synthetic
+input `[1.]` and uses binary64 staging, not exact transcendental folding.
+
+For new optimizations, close the following obligations rather than maximizing
+lemma count:
+
+1. Formalize the actual portable grammar and compiler output, including
+   coefficient/input dependency analysis, guard preservation, activity and
+   the precise first-order and mixed-mode execution semantics.
+2. Prove normalized/proportional masks for each Stan overload and notation,
+   including transforms, Jacobians, empty values, exceptional domains and
+   data-vs-autodiff annotations; compare independently against Stan.
+3. Prove executable fused likelihood kernels (value, gradient, JVP, VJP,
+   HVP), then prove compiler pattern recognition and substitution into the
+   whole graph, preserving guards and fixed/active data boundaries.
+4. Prove exact sufficient-statistics and QR residual lowering plus a
+   conditioning-aware floating error bound/fallback. Existing algebraic
+   identities alone do not justify enabling Gram-matrix reassociation.
+5. Establish native refinement for indexing, arithmetic, memory and FFI;
+   formalize IEEE 754 basic operations, transcendental error contracts,
+   outward rounding and certified numerical solvers. Keep tests and
+   benchmarks for non-formal platform/library assumptions.
+6. Add broader Stan coverage, frontend-level conformance and sampling tests
+   (not a substitute for compiler/runtime proof).

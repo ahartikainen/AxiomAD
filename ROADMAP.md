@@ -76,3 +76,16 @@ Every increment must specify semantics, reference implementation, proof scope, n
 
 These are open work items, not completion claims. Maintain one implementation
 and promote research proofs only at their actual semantic scope.
+
+## Round 14 performance-driven order
+
+With full/proportional target modes and a first-order path in place, the
+measured large-N bottleneck is the separate observation-wise vector primitives.
+Prioritize: (1) fused vector normal/lognormal/etc. kernels and their exact AD
+contracts, (2) fixed-data staging and safe dead-constant elimination, (3)
+QR/sufficient-statistics recognition with explicit numerical policies and
+fallback, (4) typed portable/parser/first-order machine refinement, (5) wider
+Stan frontend/overload and optimized Stan comparisons. Continue the larger
+IEEE, factorization, graph optimizer and cross-platform roadmap in parallel
+with bounded, tested increments. Do not equate exact-real proofs with machine
+correctness or disable domain checks to gain speed.

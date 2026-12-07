@@ -60,3 +60,29 @@ regression: 26 Rust tests, 23 Python tests (including built shared library),
 795 comparisons across the four native differential scripts, of which 582
 use exact rational references. No new Cargo dependency. All results are
 research API results, not a production or end-to-end formal guarantee.
+
+## Round 14: target semantics and execution overhead
+
+- MIR target modes: `full` (new default), `proportional` (Stan 2.40
+  sampling-statement masks), `prepared-full` (fixed-expression staging and
+  scalar-scale hoisting), `legacy` (historical offset target). The supported
+  normalized density subset is normal, Cauchy, logistic and lognormal. All
+  comparisons assume finite valid values, positive finite scales, and the
+  MIR target's synthetic input `[1.]`. Prepared-full is an explicit numerical
+  rewrite, not a bitwise or universally certified policy. It folds eligible
+  fixed operations but does not yet eliminate all fixed register traffic.
+- Native parameter-gradient path: reusable scalar f64 tapes, cached unary
+  slopes, conservative static parameter activity, no input cotangents or
+  mixed-mode output. The old full six-output API is unchanged. The C ABI gains
+  optional `axd_gradient` and diagnostic `axd_profile` symbols; ABI 1 callers
+  remain compatible. The gradient-only path may succeed on a wider finite
+  domain than the HVP path. No new Cargo dependency.
+- Actual Stan: seven compiled models including a mixed sampling/explicit
+  lpdf fixture, plus regression scaling and O1/Oexperimental runs. Both
+  normalized and proportional targets are validated without fitting offsets.
+  See BENCHMARKS.md. Remaining substantial large-N overhead is native
+  observation-wise primitive execution, not just Python overhead or HVPs.
+- Two new proof cases, 15 audited statements; 149 registered cases / 568
+  statements total. Exact target masks and dependency pruning contracts are
+  mathematical abstractions with stated hypotheses, not Python/Rust frontend
+  or machine-level refinement. Full combined CI remains required.

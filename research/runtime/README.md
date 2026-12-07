@@ -230,3 +230,40 @@ python3 research/runtime/compare_bridgestan.py model.stan data.json --stanc /pat
 The harness checks unconstrained parameter names/order, one fixed additive
 log-density offset, gradients and HVPs before timing. It is not executed in
 regular offline CI and has not yet been validated against installed Stan.
+
+### Stan target modes and gradient-only evaluation
+
+```python
+from stan_mir import lower_mir
+from native import PreparedNative
+
+model = lower_mir(mir_text, fixed_data, target_mode="prepared-full")
+with PreparedNative(model.text, model.data) as runtime:
+    value, gradient = runtime.log_density_gradient(theta)  # fixed [1.] input
+    full = runtime.run(theta, [1.], direction=v)  # all six vectors
+```
+
+Modes: `full` (default), `proportional`, `prepared-full`, `legacy`. Full and
+prepared-full retain the supported normalizing constants; proportional follows
+Stan 2.40's sampling-call masks. Prepared-full is opt-in binary64 staging, not
+a certified or bitwise rewrite. Inputs of the MIR-lowered program must be
+exactly `[1.]`; reprepare after any fixed-data change. Domain and shape
+limitations from the MIR importer still apply. The generic portable executor
+accepts arbitrary input vectors, but those are not Stan target evaluations.
+
+`bench_stan_phases.py` compares actual compiled BridgeStan models using its C
+ABI and an AxiomAD release cdylib; no `dllist` or BridgeStan Python package is
+required, but NumPy is needed. Example:
+
+```sh
+python research/runtime/bench_stan_phases.py --stanc /path/to/stanc \
+  --models /path/to/compiled-models --names blr --output result.json
+```
+
+The directory must contain `blr.stan`, `blr.json`, `blr_model.so`; compile
+BridgeStan with `BRIDGESTAN_AD_HESSIAN=true`. Use separate directories for
+Stan compiler levels. AxiomAD imports O0 MIR while the Stan native library
+may be built at O0, O1, or Oexperimental. Compare values without offsets before
+reporting timings. Phase timers measure full-six execution only; prepacked ABI
+measurements exclude Python input packing/result construction but include the
+ctypes call. `compare_bridgestan.py` also accepts target/optimization flags.
