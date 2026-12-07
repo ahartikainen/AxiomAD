@@ -40,7 +40,7 @@ def load_cases(directory):
         if not path.is_relative_to(directory.resolve()) or path.suffix != ".lean":
             raise ValueError(f"Invalid Lean file: {path}")
         source = path.read_text(encoding="utf-8")
-        for module in re.findall(r"^import\s+(Mathlib(?:\.[\w.]+)?)\s*$", source, re.M):
+        for module in re.findall(r"^(?:public\s+)?import\s+(Mathlib(?:\.[\w.]+)?)\s*$", source, re.M):
             if module not in imports and "Mathlib" not in imports:
                 raise ValueError(f"Add {module} to imports.txt for {case_id}")
         dependencies = case.get("dependencies", [])
@@ -51,7 +51,7 @@ def load_cases(directory):
             if dependency not in registered or not set(registered[dependency].get("dependencies", [])) <= ready:
                 raise ValueError(f"Unregistered or out-of-order dependency {dependency} for {case_id}")
             ready.add(dependency)
-        required = {module for module in re.findall(r"^import\s+(\w+)\s*$", source, re.M)
+        required = {module for module in re.findall(r"^(?:public\s+)?import\s+(\w+)\s*$", source, re.M)
                     if module in local_modules}
         if not required <= {Path(name).stem for name in ready}:
             raise ValueError(f"Undeclared research import for {case_id}")

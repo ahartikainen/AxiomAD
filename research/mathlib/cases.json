@@ -5886,6 +5886,176 @@
         "cases/AdaptiveCertificates.lean",
         "cases/ConvergentExponential.lean"
       ]
+    },
+    {
+      "id": "round28-series-tail",
+      "file": "cases/SeriesTailCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.SeriesTailCertificates.ratio_majorant",
+        "AxiomADResearch.SeriesTailCertificates.ratio_tail_summable",
+        "AxiomADResearch.SeriesTailCertificates.ratio_summable",
+        "AxiomADResearch.SeriesTailCertificates.ratio_tail_error",
+        "AxiomADResearch.SeriesTailCertificates.ratio_later_bound",
+        "AxiomADResearch.SeriesTailCertificates.tail_budget_sound"
+      ],
+      "operations": [
+        "sum"
+      ],
+      "scope": "Generic geometric majorant, summability and sound rational tolerance admission."
+    },
+    {
+      "id": "round28-hypergeometric-series",
+      "file": "cases/HypergeometricSeriesCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.HypergeometricSeriesCertificates.cast_term",
+        "AxiomADResearch.HypergeometricSeriesCertificates.term_coefficient",
+        "AxiomADResearch.HypergeometricSeriesCertificates.value_eq_series",
+        "AxiomADResearch.HypergeometricSeriesCertificates.ratio_nonneg",
+        "AxiomADResearch.HypergeometricSeriesCertificates.factor_bound",
+        "AxiomADResearch.HypergeometricSeriesCertificates.ratio_bound",
+        "AxiomADResearch.HypergeometricSeriesCertificates.cast_ratio",
+        "AxiomADResearch.HypergeometricSeriesCertificates.certify_sound"
+      ],
+      "operations": [
+        "hypergeometric_2F1"
+      ],
+      "scope": "Actual Mathlib ordinary hypergeometric 2F1 for positive c; guarded exact rational value enclosure.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean"
+      ]
+    },
+    {
+      "id": "round28-bessel-series",
+      "file": "cases/BesselSeriesCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.BesselSeriesCertificates.cast_term",
+        "AxiomADResearch.BesselSeriesCertificates.term_closed",
+        "AxiomADResearch.BesselSeriesCertificates.ratio_nonneg",
+        "AxiomADResearch.BesselSeriesCertificates.ratio_bound",
+        "AxiomADResearch.BesselSeriesCertificates.ratio_eventual",
+        "AxiomADResearch.BesselSeriesCertificates.summable_terms",
+        "AxiomADResearch.BesselSeriesCertificates.cast_ratio",
+        "AxiomADResearch.BesselSeriesCertificates.certify_sound",
+        "AxiomADResearch.BesselSeriesCertificates.value_regularized",
+        "AxiomADResearch.BesselSeriesCertificates.value_besselJ",
+        "AxiomADResearch.BesselSeriesCertificates.certify_besselJ"
+      ],
+      "operations": [
+        "bessel_first_kind",
+        "modified_bessel_first_kind"
+      ],
+      "scope": "Nonnegative integer order, real argument; actual Mathlib Bessel J real part and modified I defining series; certified value.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean"
+      ]
+    },
+    {
+      "id": "round28-owen-t",
+      "file": "cases/OwenTReference.lean",
+      "theorems": [
+        "AxiomADResearch.OwenTReference.kernel_nonneg",
+        "AxiomADResearch.OwenTReference.kernel_le_one",
+        "AxiomADResearch.OwenTReference.kernel_even_h",
+        "AxiomADResearch.OwenTReference.kernel_even_t",
+        "AxiomADResearch.OwenTReference.kernel_continuous",
+        "AxiomADResearch.OwenTReference.kernel_h_deriv",
+        "AxiomADResearch.OwenTReference.kernel_hh_deriv",
+        "AxiomADResearch.OwenTReference.kernel_a_deriv",
+        "AxiomADResearch.OwenTReference.kernel_antitone",
+        "AxiomADResearch.OwenTReference.value_zero",
+        "AxiomADResearch.OwenTReference.value_even_h",
+        "AxiomADResearch.OwenTReference.value_nonneg",
+        "AxiomADResearch.OwenTReference.value_upper",
+        "AxiomADResearch.OwenTReference.value_a_deriv",
+        "AxiomADResearch.OwenTReference.value_aa_deriv",
+        "AxiomADResearch.OwenTReference.value_h_deriv",
+        "AxiomADResearch.OwenTReference.value_hh_deriv",
+        "AxiomADResearch.OwenTReference.value_ha_deriv",
+        "AxiomADResearch.OwenTReference.value_ah_deriv",
+        "AxiomADResearch.OwenTReference.value_fixed_interval",
+        "AxiomADResearch.OwenTReference.value_joint_smooth",
+        "AxiomADResearch.OwenTReference.grid_bounds"
+      ],
+      "operations": [
+        "owens_t"
+      ],
+      "scope": "Integral-defined Owen T: joint smoothness, both first and all second scalar partial derivatives, real rectangle bounds."
+    },
+    {
+      "id": "round28-hypergeometric-argument-jets",
+      "file": "cases/HypergeometricArgumentJets.lean",
+      "theorems": [
+        "AxiomADResearch.HypergeometricArgumentJets.ratio_tendsto",
+        "AxiomADResearch.HypergeometricArgumentJets.ratio_eventual",
+        "AxiomADResearch.HypergeometricArgumentJets.terms_summable",
+        "AxiomADResearch.HypergeometricArgumentJets.term_power",
+        "AxiomADResearch.HypergeometricArgumentJets.shift_coefficient",
+        "AxiomADResearch.HypergeometricArgumentJets.term_derivative",
+        "AxiomADResearch.HypergeometricArgumentJets.term_abs_mono",
+        "AxiomADResearch.HypergeometricArgumentJets.argument_derivative",
+        "AxiomADResearch.HypergeometricArgumentJets.argument_second_derivative",
+        "AxiomADResearch.HypergeometricArgumentJets.scale_ball_sound",
+        "AxiomADResearch.HypergeometricArgumentJets.certify_encloses",
+        "AxiomADResearch.HypergeometricArgumentJets.certify_jet_sound"
+      ],
+      "operations": [
+        "hypergeometric_2F1"
+      ],
+      "scope": "Fixed a,b,c with c positive and |z|<1; first and second argument derivatives, guarded rational jets; eventual ratio admissibility.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/HypergeometricSeriesCertificates.lean"
+      ]
+    },
+    {
+      "id": "round28-bessel-argument-jets",
+      "file": "cases/BesselArgumentJets.lean",
+      "theorems": [
+        "AxiomADResearch.BesselArgumentJets.base_term_bound",
+        "AxiomADResearch.BesselArgumentJets.base_summable",
+        "AxiomADResearch.BesselArgumentJets.base_term_derivative",
+        "AxiomADResearch.BesselArgumentJets.base_derivative",
+        "AxiomADResearch.BesselArgumentJets.base_second_derivative",
+        "AxiomADResearch.BesselArgumentJets.p_derivative",
+        "AxiomADResearch.BesselArgumentJets.p1_derivative",
+        "AxiomADResearch.BesselArgumentJets.u_derivative",
+        "AxiomADResearch.BesselArgumentJets.value_eq_base",
+        "AxiomADResearch.BesselArgumentJets.value_derivative",
+        "AxiomADResearch.BesselArgumentJets.value_second_derivative"
+      ],
+      "operations": [
+        "bessel_first_kind",
+        "modified_bessel_first_kind"
+      ],
+      "scope": "Entire normalized base series and first/second real argument derivatives for nonnegative integer order, including zero.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/BesselSeriesCertificates.lean"
+      ]
+    },
+    {
+      "id": "round28-bessel-numerical-jets",
+      "file": "cases/BesselNumericalJets.lean",
+      "theorems": [
+        "AxiomADResearch.BesselNumericalJets.cast_rational_term",
+        "AxiomADResearch.BesselNumericalJets.base_term_rec",
+        "AxiomADResearch.BesselNumericalJets.base_ratio_bound",
+        "AxiomADResearch.BesselNumericalJets.certify_base_sound",
+        "AxiomADResearch.BesselNumericalJets.add_ball_sound",
+        "AxiomADResearch.BesselNumericalJets.certify_jet_sound"
+      ],
+      "operations": [
+        "bessel_first_kind",
+        "modified_bessel_first_kind"
+      ],
+      "scope": "Guarded rational value, first and second derivative enclosures for integer-order Bessel defining series.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/HypergeometricSeriesCertificates.lean",
+        "cases/BesselSeriesCertificates.lean",
+        "cases/HypergeometricArgumentJets.lean",
+        "cases/BesselArgumentJets.lean"
+      ]
     }
   ]
 }

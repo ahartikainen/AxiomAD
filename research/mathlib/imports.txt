@@ -17,10 +17,12 @@ Mathlib.Analysis.Calculus.SmoothSeries
 Mathlib.Analysis.Calculus.UniformLimitsDeriv
 Mathlib.Analysis.Complex.Trigonometric
 Mathlib.Analysis.Normed.Group.FunctionSeries
+Mathlib.Analysis.Normed.Group.InfiniteSum
 Mathlib.Analysis.PSeries
 Mathlib.Analysis.SpecialFunctions.Arcosh
 Mathlib.Analysis.SpecialFunctions.Arsinh
 Mathlib.Analysis.SpecialFunctions.Artanh
+Mathlib.Analysis.SpecialFunctions.Bessel
 Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 Mathlib.Analysis.SpecialFunctions.Complex.Arg
 Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
@@ -32,6 +34,7 @@ Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 Mathlib.Analysis.SpecialFunctions.Log.Base
 Mathlib.Analysis.SpecialFunctions.Log.Deriv
+Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -43,6 +46,7 @@ Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 Mathlib.Analysis.SpecificLimits.Basic
+Mathlib.Analysis.SpecificLimits.Normed
 Mathlib.Analysis.SumIntegralComparisons
 Mathlib.Basic.Real.Basic
 Mathlib.Data.EReal.Operations
@@ -63,6 +67,7 @@ Mathlib.LinearAlgebra.Matrix.SchurComplement
 Mathlib.LinearAlgebra.Matrix.Trace
 Mathlib.Logic.Equiv.Fin.Basic
 Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+Mathlib.Tactic
 Mathlib.Tactic.Abel
 Mathlib.Tactic.FieldSimp
 Mathlib.Tactic.Linarith

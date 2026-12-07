@@ -91,7 +91,7 @@ class ResearchHarnessTests(unittest.TestCase):
             a, b, c = (case(name) for name in ("A", "B", "C"))
             (directory / "A.lean").write_text("-- A\n")
             (directory / "B.lean").write_text("import A\n")
-            (directory / "C.lean").write_text("import B\n")
+            (directory / "C.lean").write_text("module\npublic import B\n")
             def write():
                 (directory / "cases.json").write_text(json.dumps({"schema_version": 1, "cases": [a, b, c]}))
             write()
