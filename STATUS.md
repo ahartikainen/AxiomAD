@@ -86,3 +86,25 @@ research API results, not a production or end-to-end formal guarantee.
   statements total. Exact target masks and dependency pruning contracts are
   mathematical abstractions with stated hypotheses, not Python/Rust frontend
   or machine-level refinement. Full combined CI remains required.
+
+## Round 15: explicit fused normal research kernel
+
+- A zero-allocation Rust value/gradient prototype handles nonempty, finite
+  scalar/vector broadcasting with positive scale, explicit target masks and
+  independently inactive argument gradients. Common scale uses one reciprocal
+  when finite and one accumulated scale score. No change to `Ordered`, the
+  portable IR, automatic Stan import or C ABI. It changes floating operation
+  order; empty reductions, Stan's complete domain/exception semantics, HVPs,
+  native correspondence and numerical admission remain open.
+- Four strict Lean axiom-audited exact-real contracts: lane JVP, finite
+  reduction JVP, shared scale score, disjoint shard composition. Registry:
+  150 cases / 572 statements. Full combined CI remains required.
+- Exact-rational reference tests check 1,440 component comparisons against
+  independent second-order jets and check shard recombination. NumPy augmented
+  QR prototype preserves the residual norm rather than subtracting squared
+  norms; not an automatically recognized or certified rewrite. A simple
+  measured-cost selector ranks explicitly admitted plans only.
+- Local Rust release benchmark compares the same explicit normal target with
+  AxiomAD's prepared V3 primitive implementation. It is not a new Stan
+  benchmark. See `research/runtime/round15.md` for measurements, scope and
+  the proof/performance plan.

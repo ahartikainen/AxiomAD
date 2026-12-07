@@ -486,5 +486,8 @@ mod tests {
 /// Vector-register runtime preserving mathematical matrix structure.
 pub mod structured;
 
+/// Explicit experimental fused likelihood kernels (not yet a portable IR rewrite).
+pub mod fused_normal;
+
 // Versioned, dependency-free native binding.
 mod ffi;

@@ -2654,6 +2654,20 @@
       ],
       "operations": [],
       "scope": "Abstract pure dependency analysis, zero parameter derivatives of inactive expressions and cotangent pruning pairing. Not a proof of Rust activity analysis, guards or machine execution."
+    },
+    {
+      "id": "round15-fused-normal",
+      "file": "cases/FusedNormalContract.lean",
+      "theorems": [
+        "AxiomADResearch.FusedNormalContract.lane_jvp",
+        "AxiomADResearch.FusedNormalContract.reduction_jvp",
+        "AxiomADResearch.FusedNormalContract.shared_scale_score",
+        "AxiomADResearch.FusedNormalContract.shard_add"
+      ],
+      "operations": [
+        "normal_lpdf"
+      ],
+      "scope": "Exact-real lane and finite reduction directional derivatives, shared-scale score aggregation and disjoint shard composition. Assumes positive scales and correct masks. Does not verify IEEE arithmetic, broadcast indexing, native execution or automatic rewrite selection."
     }
   ]
 }
