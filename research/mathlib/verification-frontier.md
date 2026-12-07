@@ -226,3 +226,23 @@ Next implementation gate: lower shared typed plans to a unified executable
 schedule, carry fixed/active and domain information through the pipeline,
 provide actual memory/work measurements, and check the numerical and derivative
 semantics of that lowering before enabling transformations in production.
+
+## Round 9: integrated exact compiler and pullbacks
+
+The seven modules documented in [unified-compiler.md](unified-compiler.md)
+close the first end-to-end integration gate for a pure shape-typed matvec/add
+DAG with polynomial coefficients. Fixed literal entries are compiled with the
+certified fixed-operator search; sparse active residuals remain differentiable.
+The prepared API proves dense-reference value and second-order jet equality,
+liveness-scheduled output preservation, shared reverse accumulation for both
+input vectors and active parameters, and classical componentwise and seeded
+real derivative contracts along valid curves. Exact rational execution checks
+exercise repeated use, empty and rectangular shapes, and fixed-data lifetime.
+
+This supersedes the earlier open mixed-kernel and reverse coefficient pairing
+obligations only for the stated source language. Automatic CSE, global graph
+rewrites and optimal scheduling, reverse liveness and mixed-mode HVPs,
+transcendental primitives, numerical error propagation through this entire
+compiler, Rust correspondence and Stan translation remain open. No approximate
+operator is enabled, and there is no claimed native speedup. See the linked
+document for the reproducible test and audit gates for future increments.

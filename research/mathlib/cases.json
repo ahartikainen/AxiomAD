@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -1729,6 +1729,254 @@
         "cases/KroneckerShapeDiscovery.lean",
         "cases/FinitePlanSearch.lean",
         "cases/FixedOperatorCompiler.lean"
+      ]
+    },
+    {
+      "id": "round9-mixed-operator",
+      "file": "cases/MixedOperatorKernel.lean",
+      "theorems": [
+        "AxiomADResearch.MixedOperator.jet_ext",
+        "AxiomADResearch.MixedOperator.stage_jet",
+        "AxiomADResearch.MixedOperator.residual_primal",
+        "AxiomADResearch.MixedOperator.source_primal",
+        "AxiomADResearch.MixedOperator.row_split",
+        "AxiomADResearch.MixedOperator.fixed_jet_sound",
+        "AxiomADResearch.MixedOperator.prepare_jet_sound",
+        "AxiomADResearch.MixedOperator.compile_jet_sound",
+        "AxiomADResearch.MixedOperator.jet_primal",
+        "AxiomADResearch.MixedOperator.prepare_primal_sound",
+        "AxiomADResearch.MixedOperator.prepare_reverse_sound",
+        "AxiomADResearch.MixedOperator.compile_primal_sound",
+        "AxiomADResearch.MixedOperator.compile_reverse_sound",
+        "AxiomADResearch.MixedOperator.reference_jet_primal"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Compile fixed literal entries once and retain sparse active polynomial residuals; exact value, transpose and second-order jet semantics.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/FixedActiveStaging.lean",
+        "cases/SecondOrderOperator.lean"
+      ]
+    },
+    {
+      "id": "round9-typed-dag",
+      "file": "cases/UnifiedOperatorDAG.lean",
+      "theorems": [
+        "AxiomADResearch.UnifiedDAG.env_map_get",
+        "AxiomADResearch.UnifiedDAG.map_execute",
+        "AxiomADResearch.UnifiedDAG.map_addVec",
+        "AxiomADResearch.UnifiedDAG.execute_map_values",
+        "AxiomADResearch.UnifiedDAG.map_instruction_count",
+        "AxiomADResearch.UnifiedDAG.prepare_sound",
+        "AxiomADResearch.UnifiedDAG.prepare_jet_sound",
+        "AxiomADResearch.UnifiedDAG.run_jet_primal"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__"
+      ],
+      "scope": "Shape-indexed shared matvec/add registers and whole-program dense-reference equivalence for values and jets.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/FixedActiveStaging.lean",
+        "cases/SecondOrderOperator.lean",
+        "cases/MixedOperatorKernel.lean"
+      ]
+    },
+    {
+      "id": "round9-dag-calculus",
+      "file": "cases/UnifiedDAGCalculus.lean",
+      "theorems": [
+        "AxiomADResearch.UnifiedCalculus.source_curve_valid",
+        "AxiomADResearch.UnifiedCalculus.curve_action_valid",
+        "AxiomADResearch.UnifiedCalculus.curve_action_point",
+        "AxiomADResearch.UnifiedCalculus.execute_valid",
+        "AxiomADResearch.UnifiedCalculus.reference_curve_point",
+        "AxiomADResearch.UnifiedCalculus.classical_second"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__"
+      ],
+      "scope": "Classical first and second componentwise directional derivative contracts for the prepared shared DAG on valid twice differentiable real curves.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/FixedActiveStaging.lean",
+        "cases/SecondOrderOperator.lean",
+        "cases/MixedOperatorKernel.lean",
+        "cases/UnifiedOperatorDAG.lean"
+      ]
+    },
+    {
+      "id": "round9-dag-schedule",
+      "file": "cases/UnifiedDAGSchedule.lean",
+      "theorems": [
+        "AxiomADResearch.UnifiedSchedule.slots_of_env",
+        "AxiomADResearch.UnifiedSchedule.trim_get",
+        "AxiomADResearch.UnifiedSchedule.eval_slot_sound",
+        "AxiomADResearch.UnifiedSchedule.execute_sound",
+        "AxiomADResearch.UnifiedSchedule.run_sound",
+        "AxiomADResearch.UnifiedSchedule.executed_count_le",
+        "AxiomADResearch.UnifiedSchedule.compile_primal",
+        "AxiomADResearch.UnifiedSchedule.compile_jet"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__"
+      ],
+      "scope": "Backward liveness annotation and safe typed slot trimming; skip dead vector instructions with exact value/jet equivalence and instruction count bound.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/FixedActiveStaging.lean",
+        "cases/SecondOrderOperator.lean",
+        "cases/MixedOperatorKernel.lean",
+        "cases/UnifiedOperatorDAG.lean"
+      ]
+    },
+    {
+      "id": "round9-mixed-pullback",
+      "file": "cases/MixedOperatorPullback.lean",
+      "theorems": [
+        "AxiomADResearch.MixedPullback.pair_append",
+        "AxiomADResearch.MixedPullback.pair_flatMap",
+        "AxiomADResearch.MixedPullback.pair_coordinate",
+        "AxiomADResearch.MixedPullback.tape_value",
+        "AxiomADResearch.MixedPullback.tape_pair",
+        "AxiomADResearch.MixedPullback.parameter_pair",
+        "AxiomADResearch.MixedPullback.prepared_first",
+        "AxiomADResearch.MixedPullback.prepared_pair",
+        "AxiomADResearch.MixedPullback.compiled_pair"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Executable sparse coefficient-expression pullbacks, fixed and active transpose actions, repeated parameter accumulation and exact joint tangent pairing.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/FixedActiveStaging.lean",
+        "cases/SecondOrderOperator.lean",
+        "cases/MixedOperatorKernel.lean"
+      ]
+    },
+    {
+      "id": "round9-dag-reverse",
+      "file": "cases/UnifiedDAGReverse.lean",
+      "theorems": [
+        "AxiomADResearch.UnifiedReverse.inner_add_left",
+        "AxiomADResearch.UnifiedReverse.inner_add_right",
+        "AxiomADResearch.UnifiedReverse.env_zero_pair",
+        "AxiomADResearch.UnifiedReverse.add_at_pair",
+        "AxiomADResearch.UnifiedReverse.run_output",
+        "AxiomADResearch.UnifiedReverse.prepared_valid",
+        "AxiomADResearch.UnifiedReverse.instr_primal",
+        "AxiomADResearch.UnifiedReverse.reverse_pairing",
+        "AxiomADResearch.UnifiedReverse.compile_reverse"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Executable shared-DAG reverse sweep with accumulation for repeated consumers; exact joint input and parameter tangent pairing for compiler-produced programs.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/FixedActiveStaging.lean",
+        "cases/SecondOrderOperator.lean",
+        "cases/MixedOperatorKernel.lean",
+        "cases/UnifiedOperatorDAG.lean",
+        "cases/MixedOperatorPullback.lean"
+      ]
+    },
+    {
+      "id": "round9-unified-compiler",
+      "file": "cases/UnifiedCompiler.lean",
+      "theorems": [
+        "AxiomADResearch.UnifiedCompiler.value_eq",
+        "AxiomADResearch.UnifiedCompiler.jet_eq",
+        "AxiomADResearch.UnifiedCompiler.compile_value",
+        "AxiomADResearch.UnifiedCompiler.compile_jet",
+        "AxiomADResearch.UnifiedCompiler.reverse_value",
+        "AxiomADResearch.UnifiedCompiler.jet_value",
+        "AxiomADResearch.UnifiedCompiler.reverse_duality",
+        "AxiomADResearch.UnifiedCompiler.classical_second",
+        "AxiomADResearch.UnifiedCompiler.classical_vjp",
+        "AxiomADResearch.UnifiedCompiler.live_count_bound"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Total prepared-program interface for scheduled exact values, second-order jets and seeded reverse pullbacks. Classical real derivatives along valid curves. No IEEE or native lowering. Reverse uses full tape; no globally optimal search.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/FixedActiveStaging.lean",
+        "cases/SecondOrderOperator.lean",
+        "cases/MixedOperatorKernel.lean",
+        "cases/UnifiedOperatorDAG.lean",
+        "cases/UnifiedDAGCalculus.lean",
+        "cases/UnifiedDAGSchedule.lean",
+        "cases/MixedOperatorPullback.lean",
+        "cases/UnifiedDAGReverse.lean"
       ]
     }
   ]

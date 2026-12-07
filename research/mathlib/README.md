@@ -46,9 +46,9 @@ console text instead. Review outputs for sensitive information before sharing.
 
 ## Add experiments
 
-1. Add a standalone `.lean` case under `cases/`. Do not import other research
-   cases; this keeps failures isolated. Imports from the ordinary AxiomAD library
-   are supported.
+1. Add a `.lean` case under `cases/`. Prefer independent cases where possible.
+   Imports from the ordinary AxiomAD library are supported; research imports
+   must declare ordered, transitively closed `dependencies` (see round 8).
 2. Add any new Mathlib module imports to `imports.txt` (one module per line).
 3. Register its ID, file, fully qualified theorem names, and relevant operation
    names in `cases.json`. Every intended proof must be listed to receive an audit.
@@ -311,3 +311,19 @@ All ten new cases and 62 listed axiom audits passed locally in several
 invocations, using the existing pinned offline Mathlib installation.
 The 109 previous case sources and registrations are unchanged. No production
 library files changed. The complete combined CI run is still outstanding.
+
+## Round 9: unified exact shared compiler
+
+The seven new modules connect the earlier structured fixed-operator compiler
+and coefficient staging to a single shape-typed DAG. The prepared executable
+exposes scheduled primal and second-order jet evaluation and a seeded reverse
+sweep that accumulates input-vector and active-parameter cotangents. The
+proofs include end-to-end equivalence to dense source semantics and classical
+real derivative contracts for admissible twice differentiable curves.
+
+Run `--case-filter round9-` to check the whole integration layer, including
+its transitive proof dependencies. All new public theorem statements are
+registered for audit. See [the compiler contract and next gates](unified-compiler.md)
+and `verification-frontier.md`. The production library and the pinned
+Mathlib imports remain unchanged. The integrated compiler is an exact-arithmetic
+research implementation, not a floating-point or Rust backend.
