@@ -7312,6 +7312,86 @@
         "cases/AdaptiveInverse.lean",
         "cases/BetaAdaptiveReference.lean"
       ]
+    },
+    {
+      "id": "round38-weighted-normal-transform",
+      "file": "cases/WeightedNormalTransform.lean",
+      "theorems": [
+        "AxiomADResearch.WeightedNormalTransform.residual_correct",
+        "AxiomADResearch.WeightedNormalTransform.rss_correct_weighted",
+        "AxiomADResearch.WeightedNormalTransform.score_correct_weighted",
+        "AxiomADResearch.WeightedNormalTransform.gram_correct_weighted",
+        "AxiomADResearch.WeightedNormalTransform.rss_nonneg",
+        "AxiomADResearch.WeightedNormalTransform.target_correct",
+        "AxiomADResearch.WeightedNormalTransform.target_jvp",
+        "AxiomADResearch.WeightedNormalTransform.anchor_invariant",
+        "AxiomADResearch.WeightedNormalTransform.beta_gradient_correct",
+        "AxiomADResearch.WeightedNormalTransform.log_scale_gradient_correct",
+        "AxiomADResearch.WeightedNormalTransform.beta_hvp_correct",
+        "AxiomADResearch.WeightedNormalTransform.log_scale_hvp_correct",
+        "AxiomADResearch.WeightedNormalTransform.weighted_target_cache_error"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "normal_id_glm_lpdf"
+      ],
+      "scope": "Fixed positive heterogeneous scales, arbitrary fixed parameter anchor, exact normalized cache, original likelihood and first/second directional derivatives, centered cache approximation error. Active parameter subtraction and native rounding remain separate.",
+      "dependencies": [
+        "cases/NormalGlmGram.lean",
+        "cases/NormalCompressionCertificate.lean",
+        "cases/CompressionHvp.lean"
+      ]
+    },
+    {
+      "id": "round38-ordered-dot-certificate",
+      "file": "cases/OrderedDotCertificate.lean",
+      "theorems": [
+        "AxiomADResearch.OrderedDotCertificate.local_sound",
+        "AxiomADResearch.OrderedDotCertificate.local_nonneg",
+        "AxiomADResearch.OrderedDotCertificate.audit_shape",
+        "AxiomADResearch.OrderedDotCertificate.audit_total",
+        "AxiomADResearch.OrderedDotCertificate.audit_sound",
+        "AxiomADResearch.OrderedDotCertificate.audit_nonneg",
+        "AxiomADResearch.OrderedDotCertificate.accept_sound",
+        "AxiomADResearch.OrderedDotCertificate.negative_tolerance_rejected",
+        "AxiomADResearch.OrderedDotCertificate.schedule_difference",
+        "AxiomADResearch.OrderedDotCertificate.accept_real_sound",
+        "AxiomADResearch.OrderedDotCertificate.dot_cast",
+        "AxiomADResearch.OrderedDotCertificate.accept_real_dot_sound",
+        "AxiomADResearch.OrderedDotCertificate.accept_initial_error"
+      ],
+      "operations": [
+        "add",
+        "multiply",
+        "sum"
+      ],
+      "scope": "Exact rational trace audit for separate multiply/add and fused multiply-add schedules, trace length/output binding, rational-to-real dot semantics, initial accumulator error. No universal IEEE semantics or production trace binding."
+    },
+    {
+      "id": "round38-fused-normal-numerical",
+      "file": "cases/FusedNormalNumerical.lean",
+      "theorems": [
+        "AxiomADResearch.FusedNormalNumerical.product_error",
+        "AxiomADResearch.FusedNormalNumerical.product_error_reported",
+        "AxiomADResearch.FusedNormalNumerical.square_error",
+        "AxiomADResearch.FusedNormalNumerical.direct_division_error",
+        "AxiomADResearch.FusedNormalNumerical.standardized_sound",
+        "AxiomADResearch.FusedNormalNumerical.square_sound",
+        "AxiomADResearch.FusedNormalNumerical.mean_sound",
+        "AxiomADResearch.FusedNormalNumerical.observation_sound",
+        "AxiomADResearch.FusedNormalNumerical.sum_error",
+        "AxiomADResearch.FusedNormalNumerical.sum_squares_sound",
+        "AxiomADResearch.FusedNormalNumerical.broadcast_mean_sound",
+        "AxiomADResearch.FusedNormalNumerical.target_error",
+        "AxiomADResearch.FusedNormalNumerical.scale_score_error",
+        "AxiomADResearch.FusedNormalNumerical.shared_target_sound",
+        "AxiomADResearch.FusedNormalNumerical.shared_scale_sound"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "normal_id_glm_lpdf"
+      ],
+      "scope": "Shared-scale reciprocal and direct division error contracts, per-lane square and score budgets, reduction and broadcast bounds, end-to-end target/scale score bounds with explicit log and normalizer errors. Requires finite decoded and bound trace inputs."
     }
   ]
 }

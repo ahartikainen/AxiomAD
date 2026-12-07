@@ -165,3 +165,15 @@ rounding contracts. The six guard functions are used by the native runtime;
 this is not full Rust evaluator, IEEE arithmetic, or machine-code verification.
 See `research/verification/premise-review.md` for the reviewed assumptions,
 reproduction instructions, trust boundary and outstanding proof obligations.
+
+## Round 38: numerical and algebraic gates for faster likelihoods
+
+Three new research modules (41 registered theorems and nine rational
+regression examples) cover weighted/centered normal likelihood compression
+and actual JVP/HVP transfer, an exact rational dot-product trace certificate
+for split and fused multiply-add schedules, and local shared-normal numerical
+error bounds through the final target and scale score. The registry now
+contains 272 cases and 2,046 listed theorems. See
+`research/mathlib/round38-proof-gates.md` for the precise assumptions,
+validation command, and remaining native/IEEE/trace binding obligations.
+No production runtime change or new performance result is claimed.
