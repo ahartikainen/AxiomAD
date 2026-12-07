@@ -82,3 +82,5 @@ Mathlib.Tactic.Positivity
 Mathlib.Tactic.Ring
 Mathlib.Topology.Algebra.Order.Floor
 Mathlib.Topology.Sequences
+Mathlib.Algebra.BigOperators.Fin
+Mathlib.MeasureTheory.Integral.DominatedConvergence

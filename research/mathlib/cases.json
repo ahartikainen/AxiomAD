@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -6913,6 +6913,212 @@
         "cases/RationalLogBounds.lean",
         "cases/ScalarJetReference.lean",
         "cases/NativeUnaryReference.lean"
+      ]
+    },
+    {
+      "id": "round33-gamma-point-convergence",
+      "file": "cases/GammaPointConvergence.lean",
+      "theorems": [
+        "AxiomADResearch.GammaPointConvergence.common_log_precision",
+        "AxiomADResearch.GammaPointConvergence.reciprocal_cutoff_limit",
+        "AxiomADResearch.GammaPointConvergence.log_gamma_width",
+        "AxiomADResearch.GammaPointConvergence.psi_width_bound",
+        "AxiomADResearch.GammaPointConvergence.power_width_limit",
+        "AxiomADResearch.GammaPointConvergence.reciprocal_shift_limit",
+        "AxiomADResearch.GammaPointConvergence.positive_point_tight",
+        "AxiomADResearch.GammaPointConvergence.power_point_tight",
+        "AxiomADResearch.GammaPointConvergence.plus_points",
+        "AxiomADResearch.GammaPointConvergence.product_points",
+        "AxiomADResearch.GammaPointConvergence.product_zero",
+        "AxiomADResearch.GammaPointConvergence.lgamma_positive_point",
+        "AxiomADResearch.GammaPointConvergence.poly_positive_point_tight",
+        "AxiomADResearch.GammaPointConvergence.positive_gamma_jet_tight",
+        "AxiomADResearch.GammaPointConvergence.shifted_point",
+        "AxiomADResearch.GammaPointConvergence.pow_box_point",
+        "AxiomADResearch.GammaPointConvergence.sum_boxes_point",
+        "AxiomADResearch.GammaPointConvergence.prod_boxes_point",
+        "AxiomADResearch.GammaPointConvergence.reciprocal_factors_point",
+        "AxiomADResearch.GammaPointConvergence.shift_product_point",
+        "AxiomADResearch.GammaPointConvergence.automatic_shift",
+        "AxiomADResearch.GammaPointConvergence.point_guards",
+        "AxiomADResearch.GammaPointConvergence.signed_point_inv",
+        "AxiomADResearch.GammaPointConvergence.abs_point",
+        "AxiomADResearch.GammaPointConvergence.log_interval_point",
+        "AxiomADResearch.GammaPointConvergence.shifted_psi_tight",
+        "AxiomADResearch.GammaPointConvergence.shifted_poly_tight",
+        "AxiomADResearch.GammaPointConvergence.narrow_jet_eventually",
+        "AxiomADResearch.GammaPointConvergence.eval_sound",
+        "AxiomADResearch.GammaPointConvergence.eval_achieves_tolerance",
+        "AxiomADResearch.GammaPointConvergence.search_sound",
+        "AxiomADResearch.GammaPointConvergence.search_eventually_accepts"
+      ],
+      "operations": [
+        "gamma",
+        "lgamma",
+        "digamma",
+        "trigamma",
+        "polygamma"
+      ],
+      "scope": "Stage 1. Adaptive exact-rational nonpole point jets; independent cutoff and precision, automatic shifts and eventual finite-budget acceptance.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean",
+        "cases/GammaCalculusReference.lean",
+        "cases/GammaIntervalReference.lean",
+        "cases/AdaptiveGrid.lean"
+      ]
+    },
+    {
+      "id": "round33-beta-inverse-reference",
+      "file": "cases/BetaInverseReference.lean",
+      "theorems": [
+        "AxiomADResearch.BetaInverseReference.beta_norm_pos",
+        "AxiomADResearch.BetaInverseReference.beta_norm_integral",
+        "AxiomADResearch.BetaInverseReference.beta_i_one",
+        "AxiomADResearch.BetaInverseReference.beta_i_zero",
+        "AxiomADResearch.BetaInverseReference.beta_multiplier_continuous",
+        "AxiomADResearch.BetaInverseReference.beta_integrable",
+        "AxiomADResearch.BetaInverseReference.beta_i_x_derivative",
+        "AxiomADResearch.BetaInverseReference.beta_density_reflect",
+        "AxiomADResearch.BetaInverseReference.beta_reflection",
+        "AxiomADResearch.BetaInverseReference.beta_density_derivative",
+        "AxiomADResearch.BetaInverseReference.beta_i_x_second_derivative",
+        "AxiomADResearch.BetaInverseReference.full_integrable",
+        "AxiomADResearch.BetaInverseReference.beta_continuous",
+        "AxiomADResearch.BetaInverseReference.beta_strict_mono",
+        "AxiomADResearch.BetaInverseReference.quantile_exists_unique",
+        "AxiomADResearch.BetaInverseReference.quantile_spec",
+        "AxiomADResearch.BetaInverseReference.quantile_continuous",
+        "AxiomADResearch.BetaInverseReference.pdf_positive",
+        "AxiomADResearch.BetaInverseReference.quantile_derivative",
+        "AxiomADResearch.BetaInverseReference.inverse_slope_derivative",
+        "AxiomADResearch.BetaInverseReference.quantile_second"
+      ],
+      "operations": [
+        "inc_beta",
+        "beta_cdf"
+      ],
+      "scope": "Stage 1. Ported beta integral and threshold derivative facts; fixed-positive-shape inverse existence, uniqueness, continuity and first/second probability derivatives. No executable inverse comparator.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean",
+        "cases/GammaCalculusReference.lean",
+        "cases/GammaIntervalReference.lean",
+        "cases/AdaptiveGrid.lean",
+        "cases/GammaPointConvergence.lean"
+      ]
+    },
+    {
+      "id": "round33-native-interval-unary",
+      "file": "cases/NativeIntervalUnary.lean",
+      "theorems": [
+        "AxiomADResearch.NativeIntervalUnary.exp_interval_nonneg",
+        "AxiomADResearch.NativeIntervalUnary.logistic_boxes_sound",
+        "AxiomADResearch.NativeIntervalUnary.reference_interval_sound",
+        "AxiomADResearch.NativeIntervalUnary.check_call_wide_sound",
+        "AxiomADResearch.NativeIntervalUnary.check_gradient_wide_sound"
+      ],
+      "operations": [
+        "neg",
+        "square",
+        "exp",
+        "log",
+        "inv",
+        "softplus",
+        "sigmoid"
+      ],
+      "scope": "Stage 2. Interval-aware seven unary contracts and independent bit admission with operation-specific resource guards. Not universal native source refinement.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean",
+        "cases/NativeUnaryReference.lean",
+        "cases/NativeUnaryAdmission.lean"
+      ]
+    },
+    {
+      "id": "round33-native-graph-jets",
+      "file": "cases/NativeGraphJets.lean",
+      "theorems": [
+        "AxiomADResearch.NativeGraphJets.tangent_correct",
+        "AxiomADResearch.NativeGraphJets.mixed_correct",
+        "AxiomADResearch.NativeGraphJets.eval_sound",
+        "AxiomADResearch.NativeGraphJets.check_sound"
+      ],
+      "operations": [
+        "add",
+        "multiply",
+        "sum",
+        "neg",
+        "square",
+        "exp",
+        "log",
+        "inv",
+        "softplus",
+        "sigmoid"
+      ],
+      "scope": "Stages 3/4. Exact scalar expression directional and mixed derivative semantics, compositional interval evaluator and sound four-component admission.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean",
+        "cases/NativeUnaryReference.lean",
+        "cases/NativeUnaryAdmission.lean",
+        "cases/NativeIntervalUnary.lean"
+      ]
+    },
+    {
+      "id": "round33-structured-graph-reference",
+      "file": "cases/StructuredGraphReference.lean",
+      "theorems": [
+        "AxiomADResearch.StructuredGraphReference.sum_value",
+        "AxiomADResearch.StructuredGraphReference.sum_tangent",
+        "AxiomADResearch.StructuredGraphReference.sum_mixed",
+        "AxiomADResearch.StructuredGraphReference.gather_value",
+        "AxiomADResearch.StructuredGraphReference.scatter_value",
+        "AxiomADResearch.StructuredGraphReference.scatter_tangent",
+        "AxiomADResearch.StructuredGraphReference.linear_value",
+        "AxiomADResearch.StructuredGraphReference.linear_tangent",
+        "AxiomADResearch.StructuredGraphReference.solve_row_residual",
+        "AxiomADResearch.StructuredGraphReference.solve_row_tangent",
+        "AxiomADResearch.StructuredGraphReference.weighted_value",
+        "AxiomADResearch.StructuredGraphReference.check_value_sound",
+        "AxiomADResearch.StructuredGraphReference.check_pull_sound"
+      ],
+      "operations": [
+        "add",
+        "multiply",
+        "sum",
+        "rows",
+        "cols",
+        "size"
+      ],
+      "scope": "Stages 3/4. Finite indexed scalarization, active linear terms, repeated gather/scatter, triangular row substitution and weighted-output component admission. Not verified wire lowering.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean",
+        "cases/NativeUnaryReference.lean",
+        "cases/NativeUnaryAdmission.lean",
+        "cases/NativeIntervalUnary.lean",
+        "cases/NativeGraphJets.lean"
       ]
     }
   ]

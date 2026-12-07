@@ -18,7 +18,7 @@ ATOL = "(1/10^30)"
 RTOL = "(1/10^12)"
 
 
-def fixtures(path):
+def fixtures(path, interval=False):
     with path.open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         if reader.fieldnames != FIELDS:
@@ -76,7 +76,12 @@ def fixtures(path):
       !(checkGradient .square one one two 28 (-1) 1) do
     throw (IO.userError "admission mutation/domain fixtures")
   IO.println "PASS 14 admission positive/mutation/domain checks"''')
-    return "\n".join(result) + "\n", len(rows)
+    source = "\n".join(result) + "\n"
+    if interval:
+        source = source.replace("import NativeUnaryAdmission", "import NativeIntervalUnary")
+        source = source.replace("open AxiomADResearch.NativeUnaryAdmission", "open AxiomADResearch.NativeUnaryAdmission AxiomADResearch.NativeIntervalUnary")
+        source = source.replace("checkCall ", "checkCallWide ").replace("checkGradient ", "checkGradientWide ")
+    return source, len(rows)
 
 
 def main():
@@ -84,8 +89,9 @@ def main():
     parser.add_argument("trace", type=pathlib.Path)
     parser.add_argument("--lean", default="lean")
     parser.add_argument("--emit", type=pathlib.Path, help="also retain generated Lean fixture")
+    parser.add_argument("--interval", action="store_true", help="use the interval-aware round-33 checker")
     args = parser.parse_args()
-    source, n = fixtures(args.trace)
+    source, n = fixtures(args.trace, args.interval)
     if args.emit:
         args.emit.write_text(source, encoding="utf-8")
     with tempfile.TemporaryDirectory() as tmp:
