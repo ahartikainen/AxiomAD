@@ -4070,6 +4070,310 @@
         "cases/ShapeJetCertificates.lean",
         "cases/IncompleteGammaTail.lean"
       ]
+    },
+    {
+      "id": "round23-certified-bisection",
+      "file": "cases/CertifiedBisection.lean",
+      "theorems": [
+        "AxiomADResearch.CertifiedBisection.bisect_sound",
+        "AxiomADResearch.CertifiedBisection.bisect_total",
+        "AxiomADResearch.CertifiedBisection.sqrt_compare_sound",
+        "AxiomADResearch.CertifiedBisection.sqrt_initial",
+        "AxiomADResearch.CertifiedBisection.sqrt_auto_sound",
+        "AxiomADResearch.CertifiedBisection.sqrt_auto_total",
+        "AxiomADResearch.CertifiedBisection.normal_compare_sound",
+        "AxiomADResearch.CertifiedBisection.normal_refine_sound"
+      ],
+      "operations": [
+        "sqrt",
+        "inv_Phi"
+      ],
+      "scope": "Certified finite bisection and exact rational square-root comparator; normal quantile refinement conditional on a supplied certified bracket and successful comparisons.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean",
+        "cases/GaussianTailCertificates.lean",
+        "cases/NormalDistributionCertificates.lean",
+        "cases/InverseNormalCertificate.lean",
+        "cases/NormalQuantileExistence.lean"
+      ]
+    },
+    {
+      "id": "round23-upper-gamma-moments",
+      "file": "cases/UpperGammaMoments.lean",
+      "theorems": [
+        "AxiomADResearch.UpperGammaMoments.bound_integrable",
+        "AxiomADResearch.UpperGammaMoments.upper_integrable",
+        "AxiomADResearch.UpperGammaMoments.upper_raw_shape",
+        "AxiomADResearch.UpperGammaMoments.upper_moment_shape",
+        "AxiomADResearch.UpperGammaMoments.upper_moment_zero",
+        "AxiomADResearch.UpperGammaMoments.upper_shape_score",
+        "AxiomADResearch.UpperGammaMoments.upper_shape_hessian",
+        "AxiomADResearch.UpperGammaMoments.upper_raw_remainder",
+        "AxiomADResearch.UpperGammaMoments.upper_moment_full_sound"
+      ],
+      "operations": [
+        "gamma_q",
+        "gamma_lccdf"
+      ],
+      "scope": "Improper-integral shape derivatives and direct signed log-moment tail enclosures, conditional on accepted rational guards.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean",
+        "cases/LogPowerMass.lean",
+        "cases/NormalizedShapeMoments.lean",
+        "cases/IncompleteGammaCertificates.lean",
+        "cases/IncompleteGammaShape.lean",
+        "cases/IncompleteBetaShape.lean",
+        "cases/ShapeNumericalCertificates.lean",
+        "cases/ShapeJetCertificates.lean",
+        "cases/IncompleteGammaTail.lean"
+      ]
+    },
+    {
+      "id": "round23-complement-shape-jets",
+      "file": "cases/ComplementShapeJets.lean",
+      "theorems": [
+        "AxiomADResearch.ComplementShapeJets.gamma_upper_jet_sound",
+        "AxiomADResearch.ComplementShapeJets.reflect_shape_a",
+        "AxiomADResearch.ComplementShapeJets.reflect_shape_b",
+        "AxiomADResearch.ComplementShapeJets.reflect_shape_aa",
+        "AxiomADResearch.ComplementShapeJets.reflect_shape_bb",
+        "AxiomADResearch.ComplementShapeJets.reflect_shape_ab",
+        "AxiomADResearch.ComplementShapeJets.reflect_pdf",
+        "AxiomADResearch.ComplementShapeJets.beta_upper_jet_sound"
+      ],
+      "operations": [
+        "gamma_q",
+        "inc_beta",
+        "gamma_lccdf",
+        "beta_lccdf"
+      ],
+      "scope": "Direct upper gamma and reflected beta numerical jets through all scalar partials of order two.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean",
+        "cases/LogPowerMass.lean",
+        "cases/NormalizedShapeMoments.lean",
+        "cases/IncompleteGammaCertificates.lean",
+        "cases/IncompleteGammaShape.lean",
+        "cases/IncompleteBetaShape.lean",
+        "cases/ShapeNumericalCertificates.lean",
+        "cases/ShapeJetCertificates.lean",
+        "cases/IncompleteGammaTail.lean",
+        "cases/UpperGammaMoments.lean",
+        "cases/LogProbabilityJets.lean"
+      ]
+    },
+    {
+      "id": "round23-finite-jet-certificates",
+      "file": "cases/FiniteJetCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.FiniteJetCertificates.gamma_lower_encloses",
+        "AxiomADResearch.FiniteJetCertificates.gamma_upper_encloses",
+        "AxiomADResearch.FiniteJetCertificates.beta_lower_encloses",
+        "AxiomADResearch.FiniteJetCertificates.beta_upper_encloses",
+        "AxiomADResearch.FiniteJetCertificates.log_coordinate_sound",
+        "AxiomADResearch.FiniteJetCertificates.sum_bounds_sound",
+        "AxiomADResearch.FiniteJetCertificates.hvp_bounds_sound",
+        "AxiomADResearch.FiniteJetCertificates.curve_first_sound",
+        "AxiomADResearch.FiniteJetCertificates.curve_second_sound"
+      ],
+      "operations": [
+        "gamma_p",
+        "gamma_q",
+        "inc_beta",
+        "gamma_lcdf",
+        "gamma_lccdf",
+        "beta_lcdf",
+        "beta_lccdf"
+      ],
+      "scope": "Indexed numerical jets, log-jet coordinate and Hessian-vector enclosure; no joint differentiability assertion.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean",
+        "cases/LogPowerMass.lean",
+        "cases/NormalizedShapeMoments.lean",
+        "cases/IncompleteGammaCertificates.lean",
+        "cases/IncompleteGammaShape.lean",
+        "cases/IncompleteBetaShape.lean",
+        "cases/ShapeNumericalCertificates.lean",
+        "cases/ShapeJetCertificates.lean",
+        "cases/IncompleteGammaTail.lean",
+        "cases/UpperGammaMoments.lean",
+        "cases/LogProbabilityJets.lean",
+        "cases/ComplementShapeJets.lean"
+      ]
+    },
+    {
+      "id": "round23-normal-tail-jets",
+      "file": "cases/NormalTailJets.lean",
+      "theorems": [
+        "AxiomADResearch.NormalTailJets.normal_cdf_pos",
+        "AxiomADResearch.NormalTailJets.normal_ccdf_pos",
+        "AxiomADResearch.NormalTailJets.ccdf_derivative",
+        "AxiomADResearch.NormalTailJets.log_ccdf_derivative",
+        "AxiomADResearch.NormalTailJets.hazard_derivative",
+        "AxiomADResearch.NormalTailJets.log_ccdf_second",
+        "AxiomADResearch.NormalTailJets.ccdf_shifted",
+        "AxiomADResearch.NormalTailJets.hazard_shifted",
+        "AxiomADResearch.NormalTailJets.log_pdf_formula",
+        "AxiomADResearch.NormalTailJets.log_pdf_full_sound",
+        "AxiomADResearch.NormalTailJets.hazard_full_sound",
+        "AxiomADResearch.NormalTailJets.normal_log_tail_jet_sound",
+        "AxiomADResearch.NormalTailJets.log_tail_curve_first",
+        "AxiomADResearch.NormalTailJets.log_tail_curve_second",
+        "AxiomADResearch.NormalTailJets.standardize_first",
+        "AxiomADResearch.NormalTailJets.standardize_second",
+        "AxiomADResearch.NormalTailJets.normal_location_scale_jet_sound"
+      ],
+      "operations": [
+        "normal_lcdf",
+        "normal_lccdf"
+      ],
+      "scope": "Actual log-tail derivatives, shifted hazard and directional affine location-scale numerical certificates.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean",
+        "cases/GaussianTailCertificates.lean",
+        "cases/NormalDistributionCertificates.lean",
+        "cases/InverseNormalCertificate.lean",
+        "cases/NormalQuantileExistence.lean",
+        "cases/CertifiedBisection.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean",
+        "cases/LogPowerMass.lean",
+        "cases/NormalizedShapeMoments.lean",
+        "cases/IncompleteGammaCertificates.lean",
+        "cases/IncompleteGammaShape.lean",
+        "cases/IncompleteBetaShape.lean",
+        "cases/ShapeNumericalCertificates.lean",
+        "cases/ShapeJetCertificates.lean",
+        "cases/IncompleteGammaTail.lean",
+        "cases/UpperGammaMoments.lean",
+        "cases/LogProbabilityJets.lean",
+        "cases/ComplementShapeJets.lean",
+        "cases/FiniteJetCertificates.lean"
+      ]
+    },
+    {
+      "id": "round23-branch-derivatives",
+      "file": "cases/BranchDerivatives.lean",
+      "theorems": [
+        "AxiomADResearch.BranchDerivatives.atan2_fderiv",
+        "AxiomADResearch.BranchDerivatives.atan2_grad_x_curve",
+        "AxiomADResearch.BranchDerivatives.atan2_grad_y_curve",
+        "AxiomADResearch.BranchDerivatives.active_power_fderiv",
+        "AxiomADResearch.BranchDerivatives.power_curve_second",
+        "AxiomADResearch.BranchDerivatives.fixed_integer_power_second"
+      ],
+      "operations": [
+        "atan2",
+        "pow"
+      ],
+      "scope": "Joint atan2 derivative off branch cut and positive-base active powers, gradient-curve and fixed integer power second derivatives.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean",
+        "cases/InverseTrigCertificates.lean",
+        "cases/BranchDomainCertificates.lean"
+      ]
+    },
+    {
+      "id": "round23-stable-log-difference-jet",
+      "file": "cases/StableLogDifferenceJet.lean",
+      "theorems": [
+        "AxiomADResearch.StableLogDifferenceJet.gap_positive",
+        "AxiomADResearch.StableLogDifferenceJet.log_diff_identity",
+        "AxiomADResearch.StableLogDifferenceJet.log_gap_derivative",
+        "AxiomADResearch.StableLogDifferenceJet.gap_score_derivative",
+        "AxiomADResearch.StableLogDifferenceJet.log_gap_second",
+        "AxiomADResearch.StableLogDifferenceJet.log_diff_fderiv",
+        "AxiomADResearch.StableLogDifferenceJet.log_diff_grad_curve",
+        "AxiomADResearch.StableLogDifferenceJet.log_diff_jet_sound"
+      ],
+      "operations": [
+        "log_diff_exp",
+        "log1m_exp"
+      ],
+      "scope": "Stable log difference joint first derivative, gradient curve derivative and guarded full numerical jet.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean",
+        "cases/LogPowerMass.lean",
+        "cases/NormalizedShapeMoments.lean",
+        "cases/IncompleteGammaCertificates.lean",
+        "cases/IncompleteGammaShape.lean",
+        "cases/IncompleteBetaShape.lean",
+        "cases/ShapeNumericalCertificates.lean",
+        "cases/ShapeJetCertificates.lean",
+        "cases/IncompleteGammaTail.lean",
+        "cases/UpperGammaMoments.lean",
+        "cases/LogProbabilityJets.lean",
+        "cases/ComplementShapeJets.lean",
+        "cases/FiniteJetCertificates.lean"
+      ]
     }
   ]
 }

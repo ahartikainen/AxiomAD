@@ -18,6 +18,7 @@ Mathlib.Analysis.SpecialFunctions.Arsinh
 Mathlib.Analysis.SpecialFunctions.Artanh
 Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 Mathlib.Analysis.SpecialFunctions.Complex.Arg
+Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
@@ -40,6 +41,7 @@ Mathlib.Analysis.SumIntegralComparisons
 Mathlib.Basic.Real.Basic
 Mathlib.Data.EReal.Operations
 Mathlib.Data.Fin.Tuple.Basic
+Mathlib.Data.Fin.VecNotation
 Mathlib.Data.Finset.Basic
 Mathlib.Data.Fintype.Prod
 Mathlib.Data.Fintype.Sum
