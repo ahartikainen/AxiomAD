@@ -4,7 +4,13 @@
 use super::{
     finite, integer, nat, Builder, Dual, EvalResult, Node, Output, Unary, LIMIT, LITERAL_LIMIT,
 };
+mod adaptive;
+mod execution;
 mod recognition;
+pub use adaptive::{AdaptivePrepared, Backend, Measurement, Sample};
+mod simd;
+pub use execution::{CheckpointStats, Workspace};
+pub use simd::Kernel;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Policy {
@@ -114,6 +120,11 @@ fn budget(total: &mut usize, n: usize) -> EvalResult<()> {
 enum Matrix {
     Dense(Vec<Coeff>),
     Diag(Vec<Coeff>),
+    Runs {
+        starts: Vec<usize>,
+        offsets: Vec<usize>,
+        entries: Vec<Coeff>,
+    },
     Csr {
         offsets: Vec<usize>,
         entries: Vec<(usize, Coeff)>,
@@ -124,6 +135,7 @@ impl Matrix {
         match self {
             Self::Dense(c) | Self::Diag(c) => c.len(),
             Self::Csr { entries, .. } => entries.len(),
+            Self::Runs { entries, .. } => entries.len(),
         }
     }
 }
@@ -164,6 +176,15 @@ impl Linear {
                 }
             }
             Matrix::Diag(c) => f(i, c[i])?,
+            Matrix::Runs {
+                starts,
+                offsets,
+                entries,
+            } => {
+                for (j, &a) in entries[offsets[i]..offsets[i + 1]].iter().enumerate() {
+                    f(starts[i] + j, a)?;
+                }
+            }
             Matrix::Csr { offsets, entries } => {
                 for &(j, a) in &entries[offsets[i]..offsets[i + 1]] {
                     f(j, a)?;
@@ -172,35 +193,44 @@ impl Linear {
         }
         Ok(())
     }
-    fn forward(&self, x: &[Dual], c: &[Dual]) -> EvalResult<Vec<Dual>> {
-        let mut y = vec![Dual::default(); self.output_size()?];
+    fn forward_into(
+        &self,
+        x: &[Dual],
+        c: &[Dual],
+        y: &mut [Dual],
+        kernel: Kernel,
+    ) -> EvalResult<()> {
+        y.fill(Dual::default());
         for b in 0..self.outer {
             for i in 0..self.m {
                 let dest = (b * self.m + i) * self.inner;
                 self.for_row(i, |j, a| {
                     let src = (b * self.n + j) * self.inner;
-                    let v = a.value(c);
-                    for lane in 0..self.inner {
-                        y[dest + lane] = y[dest + lane].add(v.mul(x[src + lane]));
-                    }
+                    simd::axpy(
+                        &mut y[dest..dest + self.inner],
+                        &x[src..src + self.inner],
+                        a.value(c),
+                        kernel,
+                    );
                     Ok(())
                 })?;
             }
         }
-        for v in &y {
+        for &v in y.iter() {
             v.checked()?;
         }
-        Ok(y)
+        Ok(())
     }
-    fn reverse(
+    fn reverse_into(
         &self,
         x: &[Dual],
         w: &[Dual],
         c: &[Dual],
         ca: &mut [Dual],
         cs: &mut [bool],
-    ) -> EvalResult<Vec<Dual>> {
-        let mut dx = vec![Dual::default(); self.input_size()?];
+        dx: &mut [Dual],
+    ) -> EvalResult<()> {
+        dx.fill(Dual::default());
         for b in 0..self.outer {
             for i in 0..self.m {
                 let dest = (b * self.m + i) * self.inner;
@@ -216,10 +246,10 @@ impl Linear {
                 })?;
             }
         }
-        for v in &dx {
+        for &v in dx.iter() {
             v.checked()?;
         }
-        Ok(dx)
+        Ok(())
     }
 }
 
@@ -245,6 +275,11 @@ pub struct Stats {
     pub vector_slots: usize,
     pub coefficient_nodes: usize,
     pub mixed_splits: usize,
+    pub banded: usize,
+    pub triangular: usize,
+    pub blocks: usize,
+    pub batched: usize,
+    pub row_runs: usize,
 }
 
 struct Lower {
@@ -346,6 +381,40 @@ impl Lower {
         self.stats.sparse += 1;
         self.linear(src, m, n, 1, 1, Matrix::Csr { offsets, entries })
     }
+    fn runs(
+        &mut self,
+        src: usize,
+        m: usize,
+        n: usize,
+        rows: &[(usize, usize)],
+        entries: Vec<Coeff>,
+    ) -> EvalResult<usize> {
+        let mut offsets = vec![0];
+        let mut starts = Vec::with_capacity(m);
+        for &(start, width) in rows {
+            if start > n || width > n - start {
+                return Err("invalid row run".into());
+            }
+            starts.push(start);
+            offsets.push(offsets.last().copied().unwrap() + width);
+        }
+        if starts.len() != m || offsets.last().copied() != Some(entries.len()) {
+            return Err("row run count".into());
+        }
+        self.stats.row_runs += 1;
+        self.linear(
+            src,
+            m,
+            n,
+            1,
+            1,
+            Matrix::Runs {
+                starts,
+                offsets,
+                entries,
+            },
+        )
+    }
     fn lowrank(
         &mut self,
         src: usize,
@@ -399,6 +468,7 @@ impl Lower {
             recognition::Choice::Dense => self.dense(src, m, n, c),
             recognition::Choice::Diagonal(d) => self.diagonal(src, n, d),
             recognition::Choice::Sparse(o, e) => self.sparse(src, m, n, o, e),
+            recognition::Choice::Runs(rows, entries) => self.runs(src, m, n, &rows, entries),
             recognition::Choice::LowRank(k, u, v) => self.lowrank(src, m, n, k, u, v),
             recognition::Choice::Kron(shape, a, b) => self.kron(src, shape, a, b),
         }
@@ -606,6 +676,93 @@ impl Prepared {
                     }
                     l.sparse(r, m, n, offsets, entries)?
                 }
+                ["band", s, m, n, lo, hi, cs @ ..] if v3 => {
+                    let (r, m, n, lo, hi) = (l.reference(s)?, nat(m)?, nat(n)?, nat(lo)?, nat(hi)?);
+                    let rows = band_rows(m, n, lo, hi);
+                    let count = rows
+                        .iter()
+                        .try_fold(0usize, |a, &(_, w)| a.checked_add(w))
+                        .ok_or("band size overflow")?;
+                    if cs.len() != count {
+                        return Err("band coefficient count".into());
+                    }
+                    budget(&mut l.wire_coefficients, count)?;
+                    let c = cs
+                        .iter()
+                        .map(|s| coefficient(&mut b, s, data, &params))
+                        .collect::<EvalResult<_>>()?;
+                    l.stats.banded += 1;
+                    l.runs(r, m, n, &rows, c)?
+                }
+                ["tri", s, n, side, cs @ ..] if v3 => {
+                    let (r, n) = (l.reference(s)?, nat(n)?);
+                    let (lo, hi) = match *side {
+                        "lower" => (n, 0),
+                        "upper" => (0, n),
+                        _ => return Err("invalid triangular side".into()),
+                    };
+                    let rows = band_rows(n, n, lo, hi);
+                    let count = n.checked_mul(n + 1).ok_or("triangle size overflow")? / 2;
+                    if cs.len() != count {
+                        return Err("triangle coefficient count".into());
+                    }
+                    budget(&mut l.wire_coefficients, count)?;
+                    let c = cs
+                        .iter()
+                        .map(|s| coefficient(&mut b, s, data, &params))
+                        .collect::<EvalResult<_>>()?;
+                    l.stats.triangular += 1;
+                    l.runs(r, n, n, &rows, c)?
+                }
+                ["block", s, k, ts @ ..] if v3 => {
+                    let (r, k) = (l.reference(s)?, nat(k)?);
+                    if ts.len() < 2 * k {
+                        return Err("block dimension count".into());
+                    }
+                    let (mut m, mut n, mut count) = (0, 0, 0);
+                    let mut shapes = Vec::new();
+                    for pair in ts[..2 * k].chunks_exact(2) {
+                        let (a, c) = (nat(pair[0])?, nat(pair[1])?);
+                        if a == 0 || c == 0 {
+                            return Err("block dimensions must be positive".into());
+                        }
+                        shapes.push((a, c, n));
+                        budget(&mut m, a)?;
+                        budget(&mut n, c)?;
+                        budget(&mut count, size(a, c)?)?;
+                    }
+                    if ts.len() != 2 * k + count {
+                        return Err("block coefficient count".into());
+                    }
+                    budget(&mut l.wire_coefficients, count)?;
+                    let rows = shapes
+                        .into_iter()
+                        .flat_map(|(a, c, start)| std::iter::repeat_n((start, c), a))
+                        .collect::<Vec<_>>();
+                    let c = ts[2 * k..]
+                        .iter()
+                        .map(|s| coefficient(&mut b, s, data, &params))
+                        .collect::<EvalResult<_>>()?;
+                    l.stats.blocks += 1;
+                    l.runs(r, m, n, &rows, c)?
+                }
+                ["batchmat", s, m, n, outer, inner, cs @ ..] if v3 => {
+                    let (r, m, n, o, i) =
+                        (l.reference(s)?, nat(m)?, nat(n)?, nat(outer)?, nat(inner)?);
+                    if o == 0 || i == 0 {
+                        return Err("batch dimensions must be positive".into());
+                    }
+                    if cs.len() != size(m, n)? {
+                        return Err("batch coefficient count".into());
+                    }
+                    budget(&mut l.wire_coefficients, cs.len())?;
+                    let c = cs
+                        .iter()
+                        .map(|s| coefficient(&mut b, s, data, &params))
+                        .collect::<EvalResult<_>>()?;
+                    l.stats.batched += 1;
+                    l.linear(r, m, n, o, i, Matrix::Dense(c))?
+                }
                 ["lowrank", s, m, n, k, cs @ ..] if v3 => {
                     let r = l.reference(s)?;
                     let m = nat(m)?;
@@ -670,195 +827,14 @@ impl Prepared {
     pub fn output_size(&self) -> usize {
         self.widths[self.output]
     }
-
-    fn forward_tape(
-        &self,
-        params: &[f64],
-        inputs: &[f64],
-        direction: &[f64],
-        input_direction: &[f64],
-    ) -> EvalResult<(Vec<Dual>, Vec<Vec<Dual>>)> {
-        if params.len() != self.params.len()
-            || direction.len() != params.len()
-            || inputs.len() != self.shapes.iter().sum::<usize>()
-            || input_direction.len() != inputs.len()
-        {
-            return Err("runtime shape mismatch".into());
-        }
-        let p = super::duals(params, direction)?;
-        let v = super::duals(inputs, input_direction)?;
-        let mut ct: Vec<Dual> = Vec::with_capacity(self.nodes.len());
-        for node in &self.nodes {
-            let d = match *node {
-                Node::Const(x) => Dual {
-                    v: f64::from_bits(x),
-                    d: 0.0,
-                },
-                Node::Param(i) => p[i],
-                Node::Add(a, b) => ct[a].add(ct[b]),
-                Node::Mul(a, b) => ct[a].mul(ct[b]),
-                Node::Unary(Unary::Neg, a) => Dual {
-                    v: -ct[a].v,
-                    d: -ct[a].d,
-                },
-                _ => unreachable!("private polynomial coefficient graph"),
-            };
-            ct.push(d.checked()?);
-        }
-        let mut tape: Vec<Vec<Dual>> = Vec::with_capacity(self.widths.len());
-        let mut off = 0;
-        for &n in &self.shapes {
-            tape.push(v[off..off + n].to_vec());
-            off += n;
-        }
-        for op in &self.ops {
-            let y = match op {
-                Instruction::Linear(a, l) => l.forward(&tape[*a], &ct)?,
-                Instruction::Unary(a, u) => tape[*a]
-                    .iter()
-                    .map(|&x| Ok(u.evaluate(x)?.0))
-                    .collect::<EvalResult<_>>()?,
-                Instruction::Add(a, b) => tape[*a]
-                    .iter()
-                    .zip(&tape[*b])
-                    .map(|(&x, &y)| x.add(y).checked())
-                    .collect::<EvalResult<_>>()?,
-                Instruction::Mul(a, b) => tape[*a]
-                    .iter()
-                    .zip(&tape[*b])
-                    .map(|(&x, &y)| x.mul(y).checked())
-                    .collect::<EvalResult<_>>()?,
-                Instruction::Sum(a) => vec![tape[*a]
-                    .iter()
-                    .fold(Dual::default(), |s, &x| s.add(x))
-                    .checked()?],
-            };
-            tape.push(y);
-        }
-        Ok((ct, tape))
-    }
-
-    /// Forward-only value and JVP. The checked dual evaluation still executes
-    /// every primal instruction, including guards in unused branches.
-    pub fn value_and_jvp(
-        &self,
-        params: &[f64],
-        inputs: &[f64],
-        direction: &[f64],
-        input_direction: &[f64],
-    ) -> EvalResult<(Vec<f64>, Vec<f64>)> {
-        let (_, tape) = self.forward_tape(params, inputs, direction, input_direction)?;
-        let y = &tape[self.output];
-        Ok((
-            y.iter().map(|d| d.v).collect(),
-            y.iter().map(|d| d.d).collect(),
-        ))
-    }
-
-    /// Seeded mixed-mode reverse: dual values + dual cotangents. A scalar
-    /// output, fixed input, seed=1 and seed_direction=0 give a parameter HVP.
-    pub fn run(
-        &self,
-        params: &[f64],
-        inputs: &[f64],
-        direction: &[f64],
-        seed: &[f64],
-        input_direction: &[f64],
-        seed_direction: &[f64],
-    ) -> EvalResult<Output> {
-        if seed.len() != self.output_size() || seed_direction.len() != seed.len() {
-            return Err("runtime shape mismatch".into());
-        }
-        let w = super::duals(seed, seed_direction)?;
-        let (ct, tape) = self.forward_tape(params, inputs, direction, input_direction)?;
-        let mut ca = vec![Dual::default(); ct.len()];
-        let mut cs = vec![false; ct.len()];
-        // Allocate cotangents lazily; drop each consumed vector after its pullback.
-        let mut adj: Vec<Option<Vec<Dual>>> = vec![None; tape.len()];
-        adj[self.output] = Some(w);
-        for (i, op) in self.ops.iter().enumerate().rev() {
-            let r = self.shapes.len() + i;
-            let Some(w) = adj[r].take() else {
-                continue;
-            };
-            match op {
-                Instruction::Linear(a, l) => {
-                    let dx = l.reverse(&tape[*a], &w, &ct, &mut ca, &mut cs)?;
-                    accumulate_vec(&mut adj[*a], dx)?;
-                }
-                Instruction::Unary(a, u) => {
-                    let dx = tape[*a]
-                        .iter()
-                        .zip(&w)
-                        .map(|(&x, &q)| q.mul(u.evaluate(x)?.1).checked())
-                        .collect::<EvalResult<_>>()?;
-                    accumulate_vec(&mut adj[*a], dx)?;
-                }
-                Instruction::Add(a, b) => {
-                    accumulate_vec(&mut adj[*a], w.clone())?;
-                    accumulate_vec(&mut adj[*b], w)?;
-                }
-                Instruction::Mul(a, b) => {
-                    let da = tape[*b]
-                        .iter()
-                        .zip(&w)
-                        .map(|(&x, &q)| q.mul(x).checked())
-                        .collect::<EvalResult<_>>()?;
-                    let db = tape[*a]
-                        .iter()
-                        .zip(&w)
-                        .map(|(&x, &q)| q.mul(x).checked())
-                        .collect::<EvalResult<_>>()?;
-                    accumulate_vec(&mut adj[*a], da)?;
-                    accumulate_vec(&mut adj[*b], db)?;
-                }
-                Instruction::Sum(a) => accumulate_vec(&mut adj[*a], vec![w[0]; self.widths[*a]])?,
-            }
-        }
-        for (i, node) in self.nodes.iter().enumerate().rev() {
-            if !cs[i] {
-                continue;
-            }
-            let w = ca[i];
-            match *node {
-                Node::Add(a, b) => {
-                    super::accumulate(&mut ca, &mut cs, a, w)?;
-                    super::accumulate(&mut ca, &mut cs, b, w)?;
-                }
-                Node::Mul(a, b) => {
-                    super::accumulate(&mut ca, &mut cs, a, w.mul(ct[b]))?;
-                    super::accumulate(&mut ca, &mut cs, b, w.mul(ct[a]))?;
-                }
-                Node::Unary(Unary::Neg, a) => {
-                    super::accumulate(&mut ca, &mut cs, a, Dual { v: -w.v, d: -w.d })?
-                }
-                _ => {}
-            }
-        }
-        let a = self.params.iter().map(|&i| ca[i]).collect::<Vec<_>>();
-        let x = adj
-            .into_iter()
-            .zip(&self.shapes)
-            .flat_map(|(v, &n)| v.unwrap_or_else(|| vec![Dual::default(); n]))
-            .collect::<Vec<_>>();
-        let y = &tape[self.output];
-        Ok(Output {
-            value: y.iter().map(|d| d.v).collect(),
-            jvp: y.iter().map(|d| d.d).collect(),
-            gradient: a.iter().map(|d| d.v).collect(),
-            hvp: a.iter().map(|d| d.d).collect(),
-            input_gradient: x.iter().map(|d| d.v).collect(),
-            input_hvp: x.iter().map(|d| d.d).collect(),
-        })
-    }
 }
-fn accumulate_vec(dst: &mut Option<Vec<Dual>>, src: Vec<Dual>) -> EvalResult<()> {
-    if let Some(v) = dst {
-        for (a, b) in v.iter_mut().zip(src) {
-            *a = a.add(b).checked()?;
-        }
-    } else {
-        *dst = Some(src);
-    }
-    Ok(())
+
+fn band_rows(m: usize, n: usize, lo: usize, hi: usize) -> Vec<(usize, usize)> {
+    (0..m)
+        .map(|i| {
+            let start = i.saturating_sub(lo).min(n);
+            let end = (i + hi + 1).min(n);
+            (start, end - start)
+        })
+        .collect()
 }

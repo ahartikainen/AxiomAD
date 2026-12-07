@@ -6,6 +6,7 @@ pub(super) enum Choice {
     Dense,
     Diagonal(Vec<Coeff>),
     Sparse(Vec<usize>, Vec<(usize, Coeff)>),
+    Runs(Vec<(usize, usize)>, Vec<Coeff>),
     LowRank(usize, Vec<Coeff>, Vec<Coeff>),
     Kron([usize; 4], Vec<Coeff>, Vec<Coeff>),
 }
@@ -24,6 +25,7 @@ pub(super) fn resources(m: usize, n: usize, c: &Choice) -> Resources {
         Choice::Dense => (m * n, m * n, 0, 2 * m * n),
         Choice::Diagonal(d) => (d.len(), d.len(), 0, 2 * d.len()),
         Choice::Sparse(o, e) => (e.len(), e.len(), 0, 3 * e.len() + o.len()),
+        Choice::Runs(rows, e) => (e.len(), e.len(), 0, 2 * e.len() + 2 * rows.len() + 1),
         Choice::LowRank(k, u, v) => (
             u.len() + v.len(),
             u.len() + v.len(),
@@ -214,6 +216,31 @@ pub(super) fn recognize(m: usize, n: usize, c: &[Coeff]) -> Choice {
         }
         best = Choice::Sparse(offsets, entries);
         score = sparse_score;
+    }
+    if m > 0 && n > 0 {
+        let rows: Vec<_> = (0..m)
+            .map(|i| {
+                let row = &c[i * n..(i + 1) * n];
+                match (
+                    row.iter().position(|a| !a.zero()),
+                    row.iter().rposition(|a| !a.zero()),
+                ) {
+                    (Some(a), Some(b)) => (a, b - a + 1),
+                    _ => (0, 0),
+                }
+            })
+            .collect();
+        let count: usize = rows.iter().map(|r| r.1).sum();
+        let cost = 2 * count + 2 * m + 1;
+        if cost < score {
+            let entries = rows
+                .iter()
+                .enumerate()
+                .flat_map(|(i, &(s, w))| c[i * n + s..i * n + s + w].iter().copied())
+                .collect();
+            best = Choice::Runs(rows, entries);
+            score = cost;
+        }
     }
     if c.is_empty() || c.len() > SEARCH_ENTRIES || m < 2 || n < 2 {
         return best;

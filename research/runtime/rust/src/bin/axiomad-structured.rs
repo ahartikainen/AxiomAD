@@ -27,7 +27,7 @@ fn run() -> EvalResult<()> {
     let p = Prepared::prepare(&text, &v[0], policy)?;
     let r = p.run(&v[1], &v[2], &v[3], &v[4], &v[5], &v[6])?;
     let s = p.stats();
-    println!("{{\"value\":{:?},\"jvp\":{:?},\"gradient\":{:?},\"hvp\":{:?},\"input_gradient\":{:?},\"input_hvp\":{:?},\"stats\":{{\"dense\":{},\"diagonal\":{},\"sparse\":{},\"low_rank\":{},\"kronecker\":{},\"stored_coefficients\":{},\"matvec_terms\":{},\"vector_slots\":{},\"coefficient_nodes\":{},\"mixed_splits\":{}}}}}",r.value,r.jvp,r.gradient,r.hvp,r.input_gradient,r.input_hvp,s.dense,s.diagonal,s.sparse,s.low_rank,s.kronecker,s.stored_coefficients,s.matvec_terms,s.vector_slots,s.coefficient_nodes,s.mixed_splits);
+    println!("{{\"value\":{:?},\"jvp\":{:?},\"gradient\":{:?},\"hvp\":{:?},\"input_gradient\":{:?},\"input_hvp\":{:?},\"stats\":{{\"dense\":{},\"diagonal\":{},\"sparse\":{},\"low_rank\":{},\"kronecker\":{},\"stored_coefficients\":{},\"matvec_terms\":{},\"vector_slots\":{},\"coefficient_nodes\":{},\"mixed_splits\":{},\"banded\":{},\"triangular\":{},\"blocks\":{},\"batched\":{},\"row_runs\":{}}}}}",r.value,r.jvp,r.gradient,r.hvp,r.input_gradient,r.input_hvp,s.dense,s.diagonal,s.sparse,s.low_rank,s.kronecker,s.stored_coefficients,s.matvec_terms,s.vector_slots,s.coefficient_nodes,s.mixed_splits,s.banded,s.triangular,s.blocks,s.batched,s.row_runs);
     Ok(())
 }
 fn main() {

@@ -225,6 +225,7 @@ impl Prepared {
 }
 
 #[derive(Clone, Copy, Debug, Default)]
+#[repr(C)]
 struct Dual { v: f64, d: f64 }
 impl Dual {
     fn add(self,b:Self)->Self { Self {v:self.v+b.v,d:self.d+b.d} }
@@ -257,7 +258,7 @@ impl Unary {
     }
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Default)]
 pub struct Output {
     pub value:Vec<f64>, pub jvp:Vec<f64>, pub gradient:Vec<f64>, pub hvp:Vec<f64>,
     pub input_gradient:Vec<f64>, pub input_hvp:Vec<f64>,
