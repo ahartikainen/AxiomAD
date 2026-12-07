@@ -8,6 +8,7 @@ Mathlib.Analysis.Calculus.Deriv.Inv
 Mathlib.Analysis.Calculus.Deriv.Inverse
 Mathlib.Analysis.Calculus.Deriv.Mul
 Mathlib.Analysis.Calculus.Deriv.Pow
+Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 Mathlib.Analysis.Calculus.UniformLimitsDeriv
 Mathlib.Analysis.Complex.Trigonometric
 Mathlib.Analysis.Normed.Group.FunctionSeries

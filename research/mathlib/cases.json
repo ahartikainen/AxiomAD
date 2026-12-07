@@ -3762,6 +3762,314 @@
         "cases/OtherSpecialFunctions.lean",
         "cases/InverseHyperbolicCertificates.lean"
       ]
+    },
+    {
+      "id": "round22-shape-moment-calculus",
+      "file": "cases/ShapeMomentCalculus.lean",
+      "theorems": [
+        "AxiomADResearch.ShapeMomentCalculus.power_log_bound",
+        "AxiomADResearch.ShapeMomentCalculus.moment_integrand_deriv",
+        "AxiomADResearch.ShapeMomentCalculus.moment_bound_integrable",
+        "AxiomADResearch.ShapeMomentCalculus.moment_bound",
+        "AxiomADResearch.ShapeMomentCalculus.moment_integrable",
+        "AxiomADResearch.ShapeMomentCalculus.moment_shape_deriv",
+        "AxiomADResearch.ShapeMomentCalculus.moment_threshold_deriv"
+      ],
+      "operations": [
+        "gamma_p",
+        "gamma_q",
+        "inc_beta"
+      ],
+      "scope": "Dominated differentiation of power-weighted logarithmic moments at arbitrary positive shape; actual finite integrals, including the singular left endpoint; threshold derivative.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean"
+      ]
+    },
+    {
+      "id": "round22-normalized-shape-moments",
+      "file": "cases/NormalizedShapeMoments.lean",
+      "theorems": [
+        "AxiomADResearch.NormalizedShapeMoments.gamma_derivative_score",
+        "AxiomADResearch.NormalizedShapeMoments.normalized_deriv",
+        "AxiomADResearch.NormalizedShapeMoments.normalized_second"
+      ],
+      "operations": [
+        "gamma_p",
+        "gamma_q",
+        "inc_beta"
+      ],
+      "scope": "Gamma normalizer derivative and generic first/second normalized-moment differentiation identities.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean"
+      ]
+    },
+    {
+      "id": "round22-incomplete-gamma-shape",
+      "file": "cases/IncompleteGammaShape.lean",
+      "theorems": [
+        "AxiomADResearch.IncompleteGammaShape.gamma_moment_zero",
+        "AxiomADResearch.IncompleteGammaShape.gamma_moment_shape",
+        "AxiomADResearch.IncompleteGammaShape.gamma_moment_threshold",
+        "AxiomADResearch.IncompleteGammaShape.gamma_p_shape_derivative",
+        "AxiomADResearch.IncompleteGammaShape.gamma_p_shape_second",
+        "AxiomADResearch.IncompleteGammaShape.gamma_pdf_shape_derivative",
+        "AxiomADResearch.IncompleteGammaShape.gamma_p_shape_threshold",
+        "AxiomADResearch.IncompleteGammaShape.gamma_p_threshold_shape",
+        "AxiomADResearch.IncompleteGammaShape.gamma_q_shape_derivative",
+        "AxiomADResearch.IncompleteGammaShape.gamma_q_shape_second",
+        "AxiomADResearch.IncompleteGammaShape.gamma_q_shape_threshold",
+        "AxiomADResearch.IncompleteGammaShape.gamma_q_threshold_shape"
+      ],
+      "operations": [
+        "gamma_p",
+        "gamma_q",
+        "gamma_cdf",
+        "gamma_lcdf",
+        "gamma_lccdf"
+      ],
+      "scope": "Exact first and second shape derivatives of actual regularized P and Q, and both orders of the shape/threshold mixed partial. Smooth threshold interior; does not certify native implementations.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean",
+        "cases/NormalizedShapeMoments.lean",
+        "cases/IncompleteGammaCertificates.lean"
+      ]
+    },
+    {
+      "id": "round22-incomplete-beta-shape",
+      "file": "cases/IncompleteBetaShape.lean",
+      "theorems": [
+        "AxiomADResearch.IncompleteBetaShape.weight_cont_at",
+        "AxiomADResearch.IncompleteBetaShape.weight_cont_on",
+        "AxiomADResearch.IncompleteBetaShape.weight_measurable",
+        "AxiomADResearch.IncompleteBetaShape.beta_raw_shape_a",
+        "AxiomADResearch.IncompleteBetaShape.beta_raw_shape_b",
+        "AxiomADResearch.IncompleteBetaShape.beta_normalizer_a",
+        "AxiomADResearch.IncompleteBetaShape.beta_normalizer_b",
+        "AxiomADResearch.IncompleteBetaShape.beta_moment_a",
+        "AxiomADResearch.IncompleteBetaShape.beta_moment_b",
+        "AxiomADResearch.IncompleteBetaShape.beta_moment_threshold",
+        "AxiomADResearch.IncompleteBetaShape.beta_moment_zero",
+        "AxiomADResearch.IncompleteBetaShape.score_aa",
+        "AxiomADResearch.IncompleteBetaShape.beta_i_shape_a",
+        "AxiomADResearch.IncompleteBetaShape.beta_i_shape_aa",
+        "AxiomADResearch.IncompleteBetaShape.beta_i_shape_a_threshold",
+        "AxiomADResearch.IncompleteBetaShape.beta_pdf_shape_a",
+        "AxiomADResearch.IncompleteBetaShape.beta_i_threshold_shape_a",
+        "AxiomADResearch.IncompleteBetaShape.score_bb",
+        "AxiomADResearch.IncompleteBetaShape.beta_i_shape_b",
+        "AxiomADResearch.IncompleteBetaShape.beta_i_shape_bb",
+        "AxiomADResearch.IncompleteBetaShape.beta_i_shape_b_threshold",
+        "AxiomADResearch.IncompleteBetaShape.beta_pdf_shape_b",
+        "AxiomADResearch.IncompleteBetaShape.beta_i_threshold_shape_b",
+        "AxiomADResearch.IncompleteBetaShape.score_ab",
+        "AxiomADResearch.IncompleteBetaShape.beta_i_shape_ab",
+        "AxiomADResearch.IncompleteBetaShape.score_ba",
+        "AxiomADResearch.IncompleteBetaShape.beta_i_shape_ba"
+      ],
+      "operations": [
+        "inc_beta",
+        "beta_cdf",
+        "beta_lcdf",
+        "beta_lccdf"
+      ],
+      "scope": "Exact first and second shape partials of actual I, including both orders of shape-shape and shape-threshold mixed partials. Interior x<1; x=1 endpoint shape derivative not explicitly covered here.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean",
+        "cases/NormalizedShapeMoments.lean"
+      ]
+    },
+    {
+      "id": "round22-log-power-mass",
+      "file": "cases/LogPowerMass.lean",
+      "theorems": [
+        "AxiomADResearch.LogPowerMass.moment_zero_mass",
+        "AxiomADResearch.LogPowerMass.moment_one_mass",
+        "AxiomADResearch.LogPowerMass.moment_two_mass",
+        "AxiomADResearch.LogPowerMass.log_weight_integrable",
+        "AxiomADResearch.LogPowerMass.log_weight_integral",
+        "AxiomADResearch.LogPowerMass.primitive_full_sound",
+        "AxiomADResearch.LogPowerMass.log_mass_sound",
+        "AxiomADResearch.LogPowerMass.signed_weighted_product",
+        "AxiomADResearch.LogPowerMass.log_weight_sign"
+      ],
+      "operations": [
+        "gamma_p",
+        "gamma_q",
+        "inc_beta"
+      ],
+      "scope": "Analytic masses for log weights of orders zero, one and two, independently certified rational enclosures; signed weighted integral multiplication, sign-change guard.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean"
+      ]
+    },
+    {
+      "id": "round22-shape-numerical-certificates",
+      "file": "cases/ShapeNumericalCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.ShapeNumericalCertificates.bounds_pow_sound",
+        "AxiomADResearch.ShapeNumericalCertificates.gamma_moment_cell_sound",
+        "AxiomADResearch.ShapeNumericalCertificates.gamma_moment_full_sound",
+        "AxiomADResearch.ShapeNumericalCertificates.beta_moment_cell_sound",
+        "AxiomADResearch.ShapeNumericalCertificates.beta_moment_full_sound"
+      ],
+      "operations": [
+        "gamma_p",
+        "inc_beta"
+      ],
+      "scope": "Resource-bounded rational normalized log moment enclosures for P and I, including fractional shapes and split-at-one gamma. No rate/totality or native performance claim.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean",
+        "cases/LogPowerMass.lean",
+        "cases/NormalizedShapeMoments.lean",
+        "cases/IncompleteGammaCertificates.lean",
+        "cases/IncompleteGammaShape.lean",
+        "cases/IncompleteBetaShape.lean"
+      ]
+    },
+    {
+      "id": "round22-shape-jet-certificates",
+      "file": "cases/ShapeJetCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.ShapeJetCertificates.sub_bounds_sound",
+        "AxiomADResearch.ShapeJetCertificates.first_shape_sound",
+        "AxiomADResearch.ShapeJetCertificates.second_shape_sound",
+        "AxiomADResearch.ShapeJetCertificates.cross_shape_sound",
+        "AxiomADResearch.ShapeJetCertificates.gamma_jet_full_sound",
+        "AxiomADResearch.ShapeJetCertificates.beta_jet_full_sound"
+      ],
+      "operations": [
+        "gamma_p",
+        "inc_beta"
+      ],
+      "scope": "All distinct scalar first/second partials and values of P and I enclosed by rational reference jets on the smooth interior. Does not itself prove joint Frechet/HVP correspondence or native accuracy.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean",
+        "cases/LogPowerMass.lean",
+        "cases/NormalizedShapeMoments.lean",
+        "cases/IncompleteGammaCertificates.lean",
+        "cases/IncompleteGammaShape.lean",
+        "cases/IncompleteBetaShape.lean",
+        "cases/ShapeNumericalCertificates.lean"
+      ]
+    },
+    {
+      "id": "round22-log-probability-jets",
+      "file": "cases/LogProbabilityJets.lean",
+      "theorems": [
+        "AxiomADResearch.LogProbabilityJets.log_partial",
+        "AxiomADResearch.LogProbabilityJets.log_score_partial",
+        "AxiomADResearch.LogProbabilityJets.log_first_sound",
+        "AxiomADResearch.LogProbabilityJets.log_second_sound",
+        "AxiomADResearch.LogProbabilityJets.gamma_log_q_full_sound",
+        "AxiomADResearch.LogProbabilityJets.gamma_log_p_full_sound",
+        "AxiomADResearch.LogProbabilityJets.beta_log_i_full_sound",
+        "AxiomADResearch.LogProbabilityJets.beta_log_ccdf_full_sound"
+      ],
+      "operations": [
+        "gamma_lcdf",
+        "gamma_lccdf",
+        "beta_lcdf",
+        "beta_lccdf"
+      ],
+      "scope": "Generic checked log-score and log-Hessian coordinate transformation; direct lower/upper log-probability value enclosures. Shape derivative input enclosures required; direct Q log-moment jet and distribution-level parameter transformations remain open.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteBetaCertificates.lean",
+        "cases/ShapeMomentCalculus.lean",
+        "cases/LogPowerMass.lean",
+        "cases/NormalizedShapeMoments.lean",
+        "cases/IncompleteGammaCertificates.lean",
+        "cases/IncompleteGammaShape.lean",
+        "cases/IncompleteBetaShape.lean",
+        "cases/ShapeNumericalCertificates.lean",
+        "cases/ShapeJetCertificates.lean",
+        "cases/IncompleteGammaTail.lean"
+      ]
     }
   ]
 }
