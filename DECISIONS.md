@@ -7,3 +7,22 @@
 - **Bounded search and dense fallback.** Rank at most four and bounded integer Kronecker search in native V3, not complete algebraic structure discovery. Compare work/storage heuristic and check shape/resource limits. Keep valid dense fallback.
 - **Keep benchmark scope honest.** Measure warm native mixed evaluation and preparation separately; compare equivalent requested outputs. Logical slots/coefficients are not RSS; no claims about Stan or other native libraries until measured.
 - **Incremental compatibility.** Core dependency-free Lean API unchanged by round 11. CI retains Mathlib proof checks and adds structured native tests; no new Cargo dependencies. Benchmarks manually run. Future changes require scope and regression evidence.
+
+
+## Round 12 decisions
+
+- Compact contiguous row ranges represent explicit banded, triangular and
+  rectangular block-diagonal matrix actions. These do not imply solver support.
+- Preserve lane arithmetic order in SIMD; use runtime feature detection and
+  keep scalar execution selectable. No FMA or parallel reduction substitution.
+- Reusable workspaces borrow output buffers; the caller owns the workspace and
+  may not retain a borrowed result across its next mutable use.
+- Checkpointing retains guard execution and reports logical primal slots,
+  not RSS. It trades recomputation and metadata for lower primal retention.
+- Calibration is explicitly opt-in and uses one sample, not a proof over all
+  inputs. The independent certificate gate checks actual result vectors and
+  may reject both reassociated and ordered execution.
+- MIR lowering accepts pinned stanc3 lowered forms, not arbitrary source
+  semantics; normalization constants may be omitted only for direct additive
+  likelihood contributions. Unsupported forms fail closed. Keep the older
+  source-specific translator as an independent regression reference.

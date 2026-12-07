@@ -1,5 +1,48 @@
 # Portable research runtimes
 
+## Round 12: structured execution extensions
+
+Compact `band`, `tri`, `block` and `batchmat` operators, reusable full-tape
+workspaces, forward liveness, checkpoint replay and runtime-selected AVX2
+forward lanes are available. See [the V3 specification](../../docs/structured-ir.md).
+`AdaptivePrepared` is explicit opt-in and only checks calibration samples.
+`native_certificate.certified_run` separately verifies all six actual native
+result vectors against the bounded independent interval oracle, with ordered
+fallback or rejection. It assumes valid reference enclosures.
+
+```sh
+python3 research/runtime/check_next_native.py research/runtime/rust/target/release/axiomad-structured
+cargo run --locked --offline --release --example structured_next_bench --manifest-path research/runtime/rust/Cargo.toml
+```
+
+### Initial generic MIR importer
+
+Use trusted stanc3 v2.40.0 lowered MIR, not optimized MIR or arbitrary text:
+
+```sh
+stanc --O0 --debug-mir model.stan > model.mir
+python3 research/runtime/stan_mir.py model.mir data.json model.axd
+```
+
+This emits V3 and `model.json` with fixed binary64 data, unconstrained
+parameter names in Stan declaration order, constant input `[1.0]` and input
+direction `[0.0]`. The lower-bound transform includes the log-Jacobian. The
+log target is up to additive parameter-independent constants. The output is
+not a normalized density. Pass the fixed data and parameters to the existing
+structured CLI or Prepared API. Reprepare when fixed data changes.
+
+Supported: scalar integer data (dimensions or real promotion), scalar/vector/
+row-vector/real-array values, fixed matrices, simple declarations and whole
+assignments, direct normal/Cauchy target contributions, matrix-vector products,
+selected elementwise arithmetic and reductions. Lower-bound and identity
+parameter transforms only. No zero-sized model variables, arbitrary integer
+arithmetic, indexing, user functions, loops, conditionals, transformed data,
+constrained transformed parameters, or other distributions. Generated
+quantities are ignored, as the importer targets only log probability.
+Unsupported MIR is rejected. This is not a hardened untrusted-input parser.
+Four real MIR fixtures (three PosteriorDB, one synthetic) are regression-tested;
+no executing Stan-runtime comparison or full frontend proof is claimed.
+
 ## Round 11: structured V3
 
 The new Rust `structured::Prepared` API and `axiomad-structured` binary retain
@@ -112,22 +155,23 @@ Logical tape statistics count retained primal/adjoint dual slots, not allocation
 bytes, and exclude other state. Block replay may increase storage on graphs
 with wide live frontiers. Default execution uses the full tape.
 
-## Stan study (not a general Stan translator)
+## Round 10 Stan study (legacy source-specific translator)
 
 `stan_subset.translate(source_bytes, data)` matches exact SHA-256 allowlisted
 sources from PosteriorDB revision `299b77cfbf813ba581620622b2826592512b5d98`.
 The sources were checked with stanc3 v2.40.0. There are three model-specific
 lowerings: centered eight schools, noncentered eight schools, and `blr`. The
 models are manually lowered into this IR; unknown source hashes are rejected.
-No general Stan syntax, MIR, overload, transformation or sampling semantics
-are implemented. Positive scalar scales use an exponential unconstraining
+This older translator does not implement general Stan syntax, MIR, overloads,
+transformation or sampling semantics. Positive scalar scales use an exponential unconstraining
 transform and the log-Jacobian is included. Log targets omit parameter-independent
 additive constants. BLR currently supports at most 48 predictors, with further
 wire resource limits. `lower_named` is an explicit construction interface for
 those model families and does not check a source file. Do not use these as
 production sampling models without independent validation.
 
-No third-party Stan source is vendored. Source hashes are in `stan_subset.py`.
+No third-party Stan source is vendored; round 12 adds captured MIR fixtures.
+Source hashes are in `stan_subset.py`.
 The included tests use an illustrative eight-school dataset and deterministic
 synthetic regression data, not posterior samples. The actual source-specific
 lowerings were separately tested against independent PyTorch eager AD, including

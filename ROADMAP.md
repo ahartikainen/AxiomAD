@@ -20,7 +20,7 @@ The goal is a structure-first mathematical compiler, not a scalar tape with extr
 
 Steps 1-10 are recorded in STATUS.md. Native V3 remains experimental. A partial task is not promoted to complete merely because one theorem or a fixture passes.
 
-## Next batch (in order)
+## Round 12 batch (original priorities, see STATUS.md for scope)
 
 1. Canonical portable grammar and checked parser/refinement for the V3 subset, including active coefficient staging and whole-program nonlinear lowering.
 2. Expand native structured kernels: block/band/triangular, explicit broadcast/gather/scatter, dot and batched axes. Prove the exact interpreter and pullbacks and cross-check each kernel.
@@ -30,3 +30,23 @@ Steps 1-10 are recorded in STATUS.md. Native V3 remains experimental. A partial 
 6. Formal native numeric refinement, including verified bounds and independently checkable certificates; general Stan MIR lowering and independent log-density/gradient comparisons against Stan.
 
 Every increment must specify semantics, reference implementation, proof scope, native implementation, negative/regression tests, measured performance and open obligations. Update STATUS.md rather than erase earlier limitations. No mandatory model-specific native compiler or Lean dependency in the eventual user-facing runtime.
+
+
+## Next implementation order after round 12
+
+1. Close the full portable grammar and active/nonlinear lowering proof gaps;
+   add parser mutation/property tests and a native refinement strategy.
+2. Add explicit gather/scatter/broadcast, reductions and general tensor axes;
+   retain a shape-typed semantics for each. Extend the efficient structured
+   interpreter and derivative contracts, including triangular solves.
+3. Optimize allocation and liveness beyond full-tape workspaces, checkpoint
+   adjoints/coefficient storage, then introduce reverse SIMD and batching.
+4. Extend adaptive planning to V3 scalar/structured mixtures and a reusable
+   hardware cost model; add independent candidate validation beyond one sample.
+5. Improve conditioning-aware transformations and efficient rounding bounds,
+   verify the numerical kernels and prove the checker implementation.
+6. Expand the MIR importer one typed feature at a time (more constraints,
+   indexing, loops, transformed data, user functions and distributions).
+   Compare unconstrained log densities, gradients and HVPs against actual Stan.
+7. Introduce stable Python/Rust APIs and end-to-end PosteriorDB and sampler
+   benchmarks only once their required semantic subsets are supported.

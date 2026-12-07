@@ -31,3 +31,38 @@ Linux x86_64, AMD EPYC 9V74, Rust 1.100.1, one execution thread. Diagnostic benc
 Automatic recognition succeeds for the diagonal, sparse, rank-2, Kronecker and mixed fixtures. The dense fixture remains dense. The mixed fixture is slower than V2 in this run because the scalar DAG already shares repeated subexpressions; it is much faster than the ordered dense vector path. Future planning should consider both strategies. No universal speedup, formal cost optimality, or memory-byte measurement follows from these numbers. Factor counts include all stored matrix coefficient occurrences and the final reduction; term counts count logical matrix terms, not processor instructions. A separate native regression executes a 10000 by 12000 explicit rank-one operator with 22000 stored factors and no dense materialization. No peak RSS or throughput is claimed for that regression.
 
 Timing is not a CI correctness threshold. Manual workflow dispatch publishes a fresh CSV for future comparisons. Real Stan/PyTorch/JAX native comparisons, representative data, allocation counts, RSS and multiple hardware architectures remain open. See previous round reports for scalar/Python research results.
+
+
+## Round 12: workspace, lane SIMD and structured replay
+
+```sh
+cargo run --locked --offline --release --example structured_next_bench --manifest-path research/runtime/rust/Cargo.toml
+```
+
+Linux x86_64, AMD EPYC 9V74, Rust 1.100.1, AVX2 detected, one thread.
+Median of seven batches of 100 successful mixed-mode evaluations after five
+warmups; all six outputs; preparation excluded. Allocator calls count alloc,
+alloc_zeroed and realloc in the benchmark process. No process launches.
+
+| Case | Median us | Allocator calls / 700 evaluations | Retained primal slots | Replay instructions |
+|---|---:|---:|---:|---:|
+| Fresh workspace + auto | 254.231 | 21700 | - | - |
+| Warm workspace + scalar | 200.127 | 0 | - | - |
+| Warm workspace + AVX2 | 178.324 | 0 | - | - |
+| Chain full tape | 274.849 | 435400 | 19264 | 0 |
+| Chain checkpoint block 17 | 425.108 | 737100 | 2176 | 300 |
+
+First three rows: one 16x16 matrix, 4 outer batches, 64 inner lanes, square and
+sum. Last two: 300 negation instructions on width 64. All results match the
+corresponding scalar/full-tape reference. Checkpointing lowers retained primal
+slots by 88.7%, but is slower and has more allocator calls on this example.
+It does not establish a lower peak RSS, since coefficient/adjoint state,
+capacity and allocator overhead are excluded. The zero-allocation result is
+for warmed successful repeated execution of the same prepared plan.
+
+The previous six-operator benchmark also reran successfully. Raw CSV in the
+round 12 report gives warm structured times (us) 141.856 dense, 12.041 diagonal,
+13.562 sparse, 15.137 rank2, 23.345 Kronecker, 14.857 mixed. Corresponding
+legacy scalar times: 256.451, 248.440, 296.689, 74.830, 164.486, 27.675.
+Do not treat differences between separate runs as controlled cross-version
+speedups. No timing pass/fail thresholds or Stan speedup claim.
