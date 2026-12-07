@@ -1,4 +1,4 @@
-name: Portable V2 runtime
+name: Portable runtime
 
 on:
   workflow_dispatch:
@@ -6,11 +6,13 @@ on:
     paths:
       - 'research/runtime/**'
       - 'research/mathlib/cases/Compiler*.lean'
+      - 'research/mathlib/cases/Structured*.lean'
       - '.github/workflows/portable-runtime.yml'
   pull_request:
     paths:
       - 'research/runtime/**'
       - 'research/mathlib/cases/Compiler*.lean'
+      - 'research/mathlib/cases/Structured*.lean'
       - '.github/workflows/portable-runtime.yml'
 
 permissions:
@@ -32,6 +34,20 @@ jobs:
       - name: Rust unit tests
         run: cargo test --locked --offline --manifest-path research/runtime/rust/Cargo.toml
       - name: Rust release build
-        run: cargo build --locked --offline --release --manifest-path research/runtime/rust/Cargo.toml
+        run: cargo build --locked --offline --release --bins --manifest-path research/runtime/rust/Cargo.toml
       - name: Differential tests
         run: python3 research/runtime/check_native.py research/runtime/rust/target/release/axiomad-v2
+      - name: Structured differential tests
+        run: python3 research/runtime/check_structured.py research/runtime/rust/target/release/axiomad-structured
+      - name: Structured diagnostic benchmarks
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo run --locked --offline --release --example structured_bench --manifest-path research/runtime/rust/Cargo.toml | tee structured-benchmark.csv
+      - name: Upload benchmark report
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: structured-benchmark-${{ github.run_id }}-${{ github.run_attempt }}
+          path: structured-benchmark.csv

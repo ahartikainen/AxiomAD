@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.85"
 license = "Apache-2.0"
-description = "Experimental native evaluator of the AxiomAD nonlinear V2 wire format"
+description = "Experimental native evaluator of the AxiomAD scalar V2 and structured V3 wire formats"
 publish = false
 
 [lib]

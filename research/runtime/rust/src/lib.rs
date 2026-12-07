@@ -288,3 +288,6 @@ mod tests {
         assert_eq!(p.run(&[],&[],&[],&[1.0],&[],&[0.0]).unwrap().value,vec![0.0]);
     }
 }
+
+/// Vector-register runtime preserving mathematical matrix structure.
+pub mod structured;
