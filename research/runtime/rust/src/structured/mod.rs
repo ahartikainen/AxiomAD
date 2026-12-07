@@ -6,6 +6,8 @@ use super::{
 };
 mod adaptive;
 mod execution;
+mod first_order;
+pub use first_order::GradientWorkspace;
 mod recognition;
 pub use adaptive::{AdaptivePrepared, Backend, Measurement, Sample};
 mod scalar_lower;
@@ -154,6 +156,14 @@ struct Linear {
     matrix: Matrix,
 }
 impl Linear {
+    fn has_active(&self) -> bool {
+        let active = |a: &Coeff| matches!(a, Coeff::Active(_));
+        match &self.matrix {
+            Matrix::Dense(c) | Matrix::Diag(c) => c.iter().any(active),
+            Matrix::Runs { entries, .. } => entries.iter().any(active),
+            Matrix::Csr { entries, .. } => entries.iter().any(|(_, a)| active(a)),
+        }
+    }
     fn input_size(&self) -> EvalResult<usize> {
         size(size(self.outer, self.n)?, self.inner)
     }
@@ -563,6 +573,7 @@ pub struct Prepared {
     nodes: Vec<Node>,
     params: Vec<usize>,
     stats: Stats,
+    param_active: Vec<bool>,
 }
 impl Prepared {
     pub fn prepare(text: &str, data: &[f64], policy: Policy) -> EvalResult<Self> {
@@ -893,7 +904,9 @@ impl Prepared {
         }
         l.stats.coefficient_nodes = b.nodes.len();
         l.stats.stored_coefficients = l.coefficients;
+        let param_active = first_order::activity(l.shapes.len(), &l.ops);
         Ok(Self {
+            param_active,
             shapes: l.shapes,
             widths: l.widths,
             ops: l.ops,

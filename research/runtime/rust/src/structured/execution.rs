@@ -325,6 +325,41 @@ impl Prepared {
         ws.finish(self)?;
         Ok(&ws.output)
     }
+    /// Diagnostic-only phase timings (nanoseconds); timing calls are not
+    /// present in the ordinary run_with_workspace path.
+    #[allow(clippy::too_many_arguments)]
+    pub fn profile_with_workspace<'w>(
+        &self,
+        ws: &'w mut Workspace,
+        kernel: Kernel,
+        params: &[f64],
+        inputs: &[f64],
+        direction: &[f64],
+        seed: &[f64],
+        input_direction: &[f64],
+        seed_direction: &[f64],
+    ) -> EvalResult<(&'w Output, [u64; 4])> {
+        use std::time::Instant;
+        let t = Instant::now();
+        ws.init(self, params, inputs, direction, input_direction)?;
+        ws.seed(self, seed, seed_direction)?;
+        let a = t.elapsed().as_nanos() as u64;
+        let t = Instant::now();
+        for i in 0..self.ops.len() {
+            ws.eval(self, i, kernel)?;
+        }
+        ws.save_output(self);
+        let b = t.elapsed().as_nanos() as u64;
+        let t = Instant::now();
+        for i in (0..self.ops.len()).rev() {
+            ws.pullback(self, i, kernel)?;
+        }
+        let c = t.elapsed().as_nanos() as u64;
+        let t = Instant::now();
+        ws.finish(self)?;
+        let d = t.elapsed().as_nanos() as u64;
+        Ok((&ws.output, [a, b, c, d]))
+    }
     pub fn run(
         &self,
         params: &[f64],

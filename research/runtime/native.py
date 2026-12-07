@@ -37,6 +37,9 @@ def _load(path):
     lib.axd_sizes.argtypes = [ptr, C.POINTER(size)]; lib.axd_sizes.restype = C.c_int32
     lib.axd_run.argtypes = [ptr, double, size, double, size, ptr, size]
     lib.axd_run.restype = C.c_int32
+    if hasattr(lib,"axd_gradient"):
+        lib.axd_gradient.argtypes = [ptr,double,size,double,size,ptr,size]
+        lib.axd_gradient.restype = C.c_int32
     lib.axd_free.argtypes = [ptr]; lib.axd_free.restype = None
     return lib
 
@@ -57,7 +60,8 @@ class PreparedNative:
     ``run`` supports arbitrary cotangents and directions. For scalar outputs
     ``log_density_gradient`` and ``hessian_vector`` expose the unconstrained
     target contract used by HMC and numerical optimization. All evaluations
-    currently compute the full six-vector output; no reverse-only speed claim.
+    via run compute all six vectors. The scalar log_density_gradient method
+    uses the dedicated first-order executor if the library exports it.
     Reprepare to change fixed data. Reassociation is explicitly opt-in.
     """
     def __init__(self, text, data=(), *, library=None, policy="ordered"):
@@ -82,6 +86,8 @@ class PreparedNative:
             self.parameter_count, self.input_count, self.output_count = map(int,sizes)
             n = 2*sum(sizes)
             self._src = (C.c_double*n)(); self._dst = (C.c_double*n)()
+            self._gradient_src=(C.c_double*(self.parameter_count+self.input_count))()
+            self._gradient_dst=(C.c_double*(self.parameter_count+1))()
             self._error = error
         except BaseException:
             self.close()
@@ -143,8 +149,18 @@ class PreparedNative:
     def log_density_gradient(self, params, inputs=(1.,)):
         if self.output_count != 1:
             raise InvalidProgram("scalar target required")
-        r = self.run(params, inputs)
-        return r.value[0], r.gradient
+        if not hasattr(self._lib,"axd_gradient"):
+            r=self.run(params,inputs)
+            return r.value[0],r.gradient
+        with self._lock:
+            if not self._handle: raise RuntimeError("native plan is closed")
+            p,n=self.parameter_count,self.input_count
+            params,inputs=tuple(params),tuple(inputs)
+            if len(params)!=p or len(inputs)!=n: raise InvalidProgram("native evaluation shape mismatch")
+            self._gradient_src[:p]=params; self._gradient_src[p:]=inputs
+            if self._lib.axd_gradient(self._handle,self._gradient_src,p+n,self._gradient_dst,p+1,self._error,len(self._error)):
+                raise DomainError(self._error.value.decode("utf-8","replace"))
+            return self._gradient_dst[0],tuple(self._gradient_dst[1:])
 
     def hessian_vector(self, params, direction, inputs=(1.,)):
         if self.output_count != 1:

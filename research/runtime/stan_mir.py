@@ -2,8 +2,10 @@
 
 Input is trusted compiler output from `stanc --O0 --debug-mir model.stan`,
 not a Stan source parser or a validator for hostile, hand-authored MIR.
-Returns the unconstrained log target with Jacobian adjustments, up to
-parameter-independent additive constants. Generated quantities are ignored.
+Returns the unconstrained log target with Jacobian adjustments. Full,
+proportional and prepared-full target modes follow the supported Stan 2.40
+finite-domain density semantics; legacy retains the old arbitrary offset.
+Generated quantities are ignored.
 Unsupported operations, types, declarations and control flow are rejected.
 """
 from dataclasses import dataclass
@@ -102,6 +104,7 @@ class MIRLowered:
     text: str
     data: tuple
     param_names: tuple  # Stan parameter order, unconstrained coordinates
+    target_mode: str = "full"
 
     def prepare(self):
         """Independent diagnostic interpreter (bounded, not the native plan)."""
@@ -116,7 +119,11 @@ class Value:
 
 
 class Compiler:
-    def __init__(self, tree, data):
+    def __init__(self, tree, data, target_mode="full"):
+        require(target_mode in ("full", "proportional", "prepared-full", "legacy"), "unknown target mode")
+        self.target_mode = target_mode
+        self.constants = {}  # prepared-full only; register -> finite binary64 values
+        self.const_registers = {}
         self.prog = record(tree)
         require(set(self.prog) == {"functions_block", "input_vars", "prepare_data", "log_prob", "reverse_mode_log_prob", "generate_quantities", "transform_inits", "unconstrain_array", "output_vars", "prog_name", "prog_path"}, "unsupported program fields")
         require(all(self.prog[x] == [] for x in ("functions_block", "reverse_mode_log_prob", "transform_inits", "unconstrain_array")), "requires unoptimized lowered MIR without user functions")
@@ -158,7 +165,7 @@ class Compiler:
             if s.kind == "matrix":
                 self.values[name] = Value(s, matrix=tuple(tuple(self.b.fixed(y) for y in row) for row in x))
             else:
-                self.values[name] = Value(s, self.b.vec([self.b.fixed(y) for y in x]))
+                self.values[name] = self.constant(s, x)
             self.immutable.add(name)
         off = 0
         for name, (s, transform, bounds) in self.params.items():
@@ -260,22 +267,56 @@ class Compiler:
             require((trans[0]=="Lower" and len(bounds)==1 and all(v>=bounds[0] for v in vals)) or (trans[0]=="Upper" and len(bounds)==1 and all(v<=bounds[0] for v in vals)) or (trans[0]=="LowerUpper" and len(bounds)==2 and bounds[0]<=bounds[1] and all(bounds[0]<=v<=bounds[1] for v in vals)),"data constraint failed")
         require(seen==set(self.shapes),"missing data declaration")
 
-    def scalar(self,x): return Value(REAL,self.b.vec([self.b.fixed(x)]))
+    def constant(self, shape, values):
+        if self.target_mode != "prepared-full":
+            return Value(shape,self.b.vec([self.b.fixed(y) for y in values]))
+        values=tuple(map(float,values))
+        require(all(math.isfinite(v) for v in values),"nonfinite prepared constant")
+        # Reuse constants without identifying +0.0 with -0.0.
+        key=(shape,tuple(v.hex() for v in values))
+        if key in self.const_registers: return self.const_registers[key]
+        v=Value(shape,self.b.vec([self.b.fixed(y) for y in values]))
+        self.constants[v.reg]=values; self.const_registers[key]=v
+        return v
+    def scalar(self,x): return self.constant(REAL,(x,))
     def unary(self,x,op):
         require(x.reg is not None and x.shape.kind!="int","unary real operand")
+        if x.reg in self.constants:
+            def apply(v):
+                if op=="neg": return -v
+                if op=="square": return v*v
+                if op=="exp": return math.exp(v)
+                if op=="log":
+                    require(v>0,"log requires positive argument"); return math.log(v)
+                if op=="inv":
+                    require(v!=0,"reciprocal of zero"); return 1/v
+                if op=="softplus": return max(v,0.)+math.log1p(math.exp(-abs(v)))
+                if op=="sigmoid":
+                    e=math.exp(-abs(v)); return (1. if v>=0 else e)/(1.+e)
+                raise InvalidProgram("MIR: unknown unary operation")
+            return self.constant(x.shape,tuple(apply(v) for v in self.constants[x.reg]))
         return Value(x.shape,self.b.unary(x.reg,op))
     def reduce(self,x):
         require(x.reg is not None and x.shape.kind!="int","real reduction")
+        if x.reg in self.constants:
+            # Match the native left-to-right accumulation, not Python's compensated sum.
+            v=0.
+            for a in self.constants[x.reg]: v+=a
+            return self.scalar(v)
         return Value(REAL,self.b.sum(x.reg))
     def broadcast(self,x,s):
         if x.shape==s: return x
         require(x.shape==REAL and s.kind not in ("int","matrix"),"broadcast shape")
         self.work+=s.size; require(self.work<=MAX_TERMS,"broadcast work limit")
+        if x.reg in self.constants: return self.constant(s,self.constants[x.reg]*s.size)
         return Value(s,self.b.emit(f"broadcast {self.b.ref(x.reg)} {s.size}",s.size))
     def binary(self,op,a,b):
         require(a.reg is not None and b.reg is not None and a.shape.kind!="int" and b.shape.kind!="int","binary real operands")
         s=b.shape if a.shape==REAL else a.shape
         a,b=self.broadcast(a,s),self.broadcast(b,s)
+        if a.reg in self.constants and b.reg in self.constants:
+            fn={"add":lambda x,y:x+y,"mul":lambda x,y:x*y}[op]
+            return self.constant(s,tuple(fn(x,y) for x,y in zip(self.constants[a.reg],self.constants[b.reg],strict=True)))
         if op=="add": r=self.b.add(a.reg,b.reg)
         elif op=="mul": r=self.b.emit(f"mul {self.b.ref(a.reg)} {self.b.ref(b.reg)}",s.size)
         else: raise InvalidProgram("MIR: unknown binary operation")
@@ -283,24 +324,45 @@ class Compiler:
     def add_target(self,x):
         require(x.shape==REAL,"nonscalar target")
         self.target=self.binary("add",self.target,x)
-    def density(self,name,args):
+    def density(self,name,args,*,propto=False,active=(True,True,True)):
         require(len(args)==3 and all(a.reg is not None and a.shape.kind!="int" for a in args),"density arguments")
-        # Stan density broadcasting also accepts mixed vector/array/row vector containers.
         lengths={a.shape.size for a in args if a.shape!=REAL}; require(len(lengths)<=1,"density size mismatch")
         s=Shape("vec",(next(iter(lengths)),)) if lengths else REAL
+        # Domain checks are intentionally retained in proportional mode for the
+        # finite positive-scale subset. Stan's nonfinite/-inf behavior is outside it.
         y,mu,sigma=(self.broadcast(a,s) if a.shape==REAL else Value(s,a.reg) for a in args)
-        if name == "lognormal_lpdf":
-            logy = self.unary(y,"log")
-            return self.binary("add", self.density("normal_lpdf",(logy,mu,sigma)), self.unary(self.reduce(logy),"neg"))
-        # log enforces strictly positive scales, even if its contribution is fixed.
-        logscale=self.reduce(self.unary(sigma,"log"))
-        z=self.binary("mul",self.binary("add",y,self.unary(mu,"neg")),self.unary(sigma,"inv"))
+        legacy=self.target_mode=="legacy"
+        # In prepared-full mode, compute the scalar log/reciprocal before
+        # broadcasting; one expensive operation rather than N. Multiplying
+        # the log sum by its multiplicity is an exact-real rewrite, not a
+        # promise of bitwise equality to full mode.
+        original_scale=args[2]
+        if self.target_mode=="prepared-full" and original_scale.shape==REAL and s!=REAL:
+            logscale=self.binary("mul",self.unary(original_scale,"log"),self.scalar(s.size))
+            invscale=self.broadcast(self.unary(original_scale,"inv"),s)
+        else:
+            logscale=self.reduce(self.unary(sigma,"log"))
+            invscale=self.unary(sigma,"inv")
+        logy=self.unary(y,"log") if name=="lognormal_lpdf" else None
+        if propto and not any(active): return self.scalar(0)
+        resid_y=logy if logy is not None else y
+        z=self.binary("mul",self.binary("add",resid_y,self.unary(mu,"neg")),invscale)
         if name == "logistic_lpdf":
             term = self.unary(self.reduce(self.binary("add",self.unary(z,"softplus"),self.unary(self.unary(z,"neg"),"softplus"))),"neg")
-        elif name=="normal_lpdf": term=self.binary("mul",self.reduce(self.unary(z,"square")),self.scalar(Fraction(-1,2)))
+        elif name in ("normal_lpdf","lognormal_lpdf"):
+            term=self.binary("mul",self.reduce(self.unary(z,"square")),self.scalar(Fraction(-1,2)))
         elif name=="cauchy_lpdf": term=self.unary(self.reduce(self.unary(self.binary("add",self.unary(z,"square"),self.scalar(1)),"log")),"neg")
         else: raise InvalidProgram("MIR: density unsupported")
-        return self.binary("add",term,self.unary(logscale,"neg"))
+        if not propto or active[2]: term=self.binary("add",term,self.unary(logscale,"neg"))
+        if logy is not None and (not propto or active[0]):
+            term=self.binary("add",term,self.unary(self.reduce(logy),"neg"))
+        # Stan 2.40.0 lognormal_lpdf includes NEG_LOG_SQRT_TWO_PI even
+        # in proportional mode, unlike normal_lpdf. Do not silently normalize it away.
+        if not legacy and (not propto or name=="lognormal_lpdf"):
+            c=(-0.5*math.log(2*math.pi) if name in ("normal_lpdf","lognormal_lpdf") else
+               -math.log(math.pi) if name=="cauchy_lpdf" else 0.)
+            if c: term=self.binary("add",term,self.scalar(c*s.size))
+        return term
 
     def expression(self,e,allow_density=False):
         p=pattern(e); t=expr_type(e)
@@ -322,7 +384,10 @@ class Compiler:
             f=p[1]; require(tagged(f,"StanLib",4) and f[3]=="AoS","unsupported function dispatch")
             name=f[1]; mode=f[2]; args=[self.expression(a) for a in p[2]]
             if name in ("normal_lpdf","cauchy_lpdf","lognormal_lpdf","logistic_lpdf"):
-                require(allow_density and mode in (["FnLpdf","true"],["FnLpdf","false"]),"density must be a direct target contribution"); x=self.density(name,args)
+                require(allow_density and mode in (["FnLpdf","true"],["FnLpdf","false"]),"density must be a direct target contribution")
+                levels=[record(record(a)["meta"])["adlevel"] for a in p[2]]
+                require(all(a in ("DataOnly","AutoDiffable") for a in levels),"unsupported density AD level")
+                x=self.density(name,args,propto=self.target_mode=="proportional" and mode[1]=="true",active=tuple(a=="AutoDiffable" for a in levels))
             else:
                 require(mode=="FnPlain","unsupported function mode")
                 u={"exp":"exp","log":"log","square":"square","inv":"inv","PMinus__":"neg","log1p_exp":"softplus","inv_logit":"sigmoid"}
@@ -395,13 +460,13 @@ class Compiler:
         text,data=self.b.finish(self.target.reg)
         text=text.replace("AXIOMAD 2\n","AXIOMAD 3\n",1)
         require(len(text)<=16*1024**2,"wire size")
-        return MIRLowered(str(self.prog["prog_name"]),text,data,tuple(self.names))
+        return MIRLowered(str(self.prog["prog_name"]),text,data,tuple(self.names),self.target_mode)
 
 
-def lower_mir(text, data):
+def lower_mir(text, data, *, target_mode="full"):
     """Lower trusted stanc3 v2.40.0 `--O0 --debug-mir` output or reject it."""
     try:
-        return Compiler(sexp(text),data).compile()
+        return Compiler(sexp(text),data,target_mode).compile()
     except (KeyError, TypeError, IndexError, OverflowError, RecursionError, ZeroDivisionError) as e:
         raise InvalidProgram(f"MIR: invalid or unsupported structure ({type(e).__name__})") from e
 
@@ -414,11 +479,12 @@ def main():
     parser.add_argument("mir", type=Path)
     parser.add_argument("data", type=Path, help="Stan data JSON")
     parser.add_argument("output", type=Path, help="portable V3 .axd file")
+    parser.add_argument("--target-mode", choices=("full","proportional","prepared-full","legacy"), default="full")
     args = parser.parse_args()
-    model = lower_mir(args.mir.read_text(encoding="utf-8"), json.loads(args.data.read_text(encoding="utf-8")))
+    model = lower_mir(args.mir.read_text(encoding="utf-8"), json.loads(args.data.read_text(encoding="utf-8")), target_mode=args.target_mode)
     args.output.write_text(model.text, encoding="ascii")
     meta = {"model":model.model, "data":list(map(float,model.data)), "param_names":model.param_names,
-            "input":[1.0], "input_direction":[0.0], "jacobian":True, "normalized":False}
+            "input":[1.0], "input_direction":[0.0], "jacobian":True, "target_mode":model.target_mode, "normalized":model.target_mode in ("full","prepared-full")}
     args.output.with_suffix(".json").write_text(json.dumps(meta,indent=2)+"\n",encoding="utf-8")
 
 

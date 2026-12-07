@@ -53,6 +53,7 @@ jobs:
         run: |
           test -f research/runtime/rust/target/release/libaxiomad_v2.so
           python3 -m unittest discover -s research/runtime -p test_native_binding.py -v
+          python3 -m unittest discover -s research/runtime -p test_first_order.py -v
       - name: Structured diagnostic benchmarks
         if: github.event_name == 'workflow_dispatch'
         shell: bash
