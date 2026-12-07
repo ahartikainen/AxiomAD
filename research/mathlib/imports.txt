@@ -11,6 +11,7 @@ Mathlib.Analysis.Calculus.Deriv.Pow
 Mathlib.Analysis.Calculus.Deriv.ZPow
 Mathlib.Analysis.Calculus.FDeriv.Partial
 Mathlib.Analysis.Calculus.FDeriv.Pi
+Mathlib.Analysis.Calculus.MeanValue
 Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 Mathlib.Analysis.Calculus.SmoothSeries
 Mathlib.Analysis.Calculus.UniformLimitsDeriv
@@ -41,6 +42,7 @@ Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+Mathlib.Analysis.SpecificLimits.Basic
 Mathlib.Analysis.SumIntegralComparisons
 Mathlib.Basic.Real.Basic
 Mathlib.Data.EReal.Operations
@@ -52,6 +54,7 @@ Mathlib.Data.Fintype.Sum
 Mathlib.Data.List.Perm.Basic
 Mathlib.Data.Matrix.Block
 Mathlib.Data.Matrix.Mul
+Mathlib.Data.Nat.Pairing
 Mathlib.Data.Rat.Cast.Order
 Mathlib.LinearAlgebra.Matrix.Block
 Mathlib.LinearAlgebra.Matrix.Kronecker
@@ -66,3 +69,4 @@ Mathlib.Tactic.Linarith
 Mathlib.Tactic.NormNum
 Mathlib.Tactic.Positivity
 Mathlib.Tactic.Ring
+Mathlib.Topology.Algebra.Order.Floor
