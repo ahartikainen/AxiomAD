@@ -123,3 +123,15 @@ research API results, not a production or end-to-end formal guarantee.
   Stan importer or numerical-policy change. See
   `research/mathlib/round16-proof-gates.md` for precise scope and remaining
   compiler, native and IEEE proof gates before performance development.
+
+## Round 17: consolidated proof-first gates
+
+- Ten new Mathlib research cases, 74 new theorem registrations; combined
+  registry 165 cases / 690 statements. Normal-region contextual substitution,
+  reverse trace pairing, indexed wire subset, exact rational binary64 and
+  special-function checkers, compression HVP and rational admission/cache,
+  shared log-link distributions, vector pullbacks and perturbed division.
+- The scope and remaining machine/production obligations are recorded in
+  `research/mathlib/round17-proof-gates.md`. No change to native execution,
+  compiler lowering or numerical policies; the complete previous registry
+  is not re-audited in this increment.

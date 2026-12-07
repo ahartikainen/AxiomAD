@@ -131,3 +131,15 @@ The complete numerical and implementation gate, assumptions and next proof
 priorities are in `research/mathlib/round16-proof-gates.md`. No runtime or
 execution-policy change. All 44 new statements pass strict local axiom
 checks; the combined 155-case research run remains outstanding.
+
+## Round 17: consolidated reference verification
+
+Ten new modules (74 theorem registrations) extend the exact reference and
+numerical-checking proof chain. In particular, binary64 finite bit-pattern
+semantics and independent rational result checks do not assume native
+rounding accuracy. Special-function remainder bounds use Mathlib, and the
+compression gate checks exact rational error budgets and cache input equality.
+Contextual normal fusion, reverse pairing and token-parser roundtrip apply to
+the specified reference languages, not every production instruction. See
+`research/mathlib/round17-proof-gates.md` for precise assumptions and mandatory
+remaining implementation gates. No runtime optimization is activated.

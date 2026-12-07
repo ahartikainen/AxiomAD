@@ -278,3 +278,17 @@ runtime algorithms to exact reference models, without proving machine
 refinement or enabling any optimization. The next proof gate is contextual
 fusion recognition and lowering, followed by concrete executor and parser
 correspondence and IEEE arithmetic/error certification.
+
+## Round 17 consolidated verification
+
+See `round17-proof-gates.md`. The new exact reference contracts cover guarded
+normal recognition and contextual substitution, seeded scalarized reverse
+trace pairing, a bounded indexed token grammar, coefficient-occurrence
+pullbacks, shared Bernoulli/Poisson log-link reductions and compression HVPs.
+Independent exact-rational numerical checkers cover finite binary64 values,
+local basic arithmetic result errors, exp/log/log1p approximation acceptance,
+compression admission and exact cache input equality. These are soundness
+results for checked inputs, not claims that all native outputs are accepted or
+that the production Rust implementations refine the reference programs. The
+complete parser, native trace generation/memory/FFI, floating error composition,
+remaining functions and compiler mask/dependency proofs remain release gates.

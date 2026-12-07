@@ -2774,6 +2774,216 @@
         "sum"
       ],
       "scope": "Explicit reduction tree leaf multiset equivalence, conditional rounded-sum error propagation and cross-schedule difference bound, total shard ownership finite partition. Requires sound local rounding/leaf bounds and matching actual execution schedule."
+    },
+    {
+      "id": "round17-guarded-normal-rewrite",
+      "file": "cases/GuardedNormalRewrite.lean",
+      "theorems": [
+        "AxiomADResearch.GuardedNormalRewrite.recognize_sound",
+        "AxiomADResearch.GuardedNormalRewrite.recognize_complete",
+        "AxiomADResearch.GuardedNormalRewrite.source_value",
+        "AxiomADResearch.GuardedNormalRewrite.rewrite_value",
+        "AxiomADResearch.GuardedNormalRewrite.checked_rewrite",
+        "AxiomADResearch.GuardedNormalRewrite.rejected_unchanged",
+        "AxiomADResearch.GuardedNormalRewrite.contextual_value",
+        "AxiomADResearch.GuardedNormalRewrite.contextual_derivatives",
+        "AxiomADResearch.GuardedNormalRewrite.contextual_checked"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "sum"
+      ],
+      "scope": "Checked exact normal-region syntax and all four explicit masks; exact rewrite and fallback; preservation of supplied guard and arbitrary outer function plus first/second Frechet derivatives. Not a production V3 matcher or proof of frontend mask derivation.",
+      "dependencies": [
+        "cases/FusedNormalContract.lean",
+        "cases/IndexedOperators.lean",
+        "cases/FusedNormalAD.lean",
+        "cases/FusedNormalSchedule.lean"
+      ]
+    },
+    {
+      "id": "round17-reverse-trace-pairing",
+      "file": "cases/ReverseTracePairing.lean",
+      "theorems": [
+        "AxiomADResearch.ReverseTracePairing.add_pair",
+        "AxiomADResearch.ReverseTracePairing.clear_pair",
+        "AxiomADResearch.ReverseTracePairing.propagate_pair",
+        "AxiomADResearch.ReverseTracePairing.propagate_dst",
+        "AxiomADResearch.ReverseTracePairing.step_pair",
+        "AxiomADResearch.ReverseTracePairing.sweep_pair",
+        "AxiomADResearch.ReverseTracePairing.lazy_seeded_pair",
+        "AxiomADResearch.ReverseTracePairing.add_edges",
+        "AxiomADResearch.ReverseTracePairing.mul_edges",
+        "AxiomADResearch.ReverseTracePairing.repeated_mul_edges"
+      ],
+      "operations": [],
+      "scope": "Global seeded forward/reverse pairing for the actual lazy-slot reference sweep with supplied earlier scalarized edges; local add/mul and repeated reads. Native trace construction, schedule completeness, and IEEE memory/error semantics remain open.",
+      "dependencies": [
+        "cases/SeenAdjoint.lean"
+      ]
+    },
+    {
+      "id": "round17-v3-indexed-wire",
+      "file": "cases/V3IndexedWire.lean",
+      "theorems": [
+        "AxiomADResearch.V3IndexedWire.nat_roundtrip",
+        "AxiomADResearch.V3IndexedWire.roundtrip",
+        "AxiomADResearch.V3IndexedWire.bad_broadcast",
+        "AxiomADResearch.V3IndexedWire.bad_mul",
+        "AxiomADResearch.V3IndexedWire.write_roundtrip",
+        "AxiomADResearch.V3IndexedWire.no_output",
+        "AxiomADResearch.V3IndexedWire.trailing_output"
+      ],
+      "operations": [
+        "sum",
+        "rep_vector"
+      ],
+      "scope": "Checked token-level V3 indexed subset (copy, sum, add, mul, gather, scatter, broadcast), dependent shapes, complete subset-program roundtrip, output placement and rejection fixtures. Not full V3 parser, lexical/resource or physical alias refinement.",
+      "dependencies": [
+        "cases/IndexedOperators.lean"
+      ]
+    },
+    {
+      "id": "round17-binary64-certificate",
+      "file": "cases/Binary64Certificate.lean",
+      "theorems": [
+        "AxiomADResearch.Binary64Certificate.bits_roundtrip",
+        "AxiomADResearch.Binary64Certificate.finite_iff",
+        "AxiomADResearch.Binary64Certificate.nonfinite",
+        "AxiomADResearch.Binary64Certificate.signed_zero",
+        "AxiomADResearch.Binary64Certificate.positive_subnormal",
+        "AxiomADResearch.Binary64Certificate.positive_normal",
+        "AxiomADResearch.Binary64Certificate.accept_sound",
+        "AxiomADResearch.Binary64Certificate.accept_real",
+        "AxiomADResearch.Binary64Certificate.check_sound",
+        "AxiomADResearch.Binary64Certificate.budget_nonneg"
+      ],
+      "operations": [],
+      "scope": "Exact finite binary64 bit-field extraction and reconstruction, signed zero real interpretation, subnormal/normal decode, independent exact-rational local operation checker for +,-,*,/,FMA. Not a hardware IEEE compliance proof; no NaN/signed-zero semantic equivalence or complete rounding-mode guarantee."
+    },
+    {
+      "id": "round17-special-function-certificate",
+      "file": "cases/SpecialFunctionCertificate.lean",
+      "theorems": [
+        "AxiomADResearch.SpecialFunctionCertificate.exp_error",
+        "AxiomADResearch.SpecialFunctionCertificate.log_argument",
+        "AxiomADResearch.SpecialFunctionCertificate.log_ratio",
+        "AxiomADResearch.SpecialFunctionCertificate.log_error",
+        "AxiomADResearch.SpecialFunctionCertificate.accept_sound",
+        "AxiomADResearch.SpecialFunctionCertificate.exp_accept",
+        "AxiomADResearch.SpecialFunctionCertificate.log_accept",
+        "AxiomADResearch.SpecialFunctionCertificate.log1p_accept"
+      ],
+      "operations": [
+        "exp",
+        "log",
+        "log1p"
+      ],
+      "scope": "Exact rational Taylor and transformed odd-power series with Mathlib remainder bounds and independently checked admission for exp on [-1,1], log on positive rationals, log1p on x>-1. Does not verify native libm or guarantee practical cost."
+    },
+    {
+      "id": "round17-compression-hvp",
+      "file": "cases/CompressionHvp.lean",
+      "theorems": [
+        "AxiomADResearch.CompressionHvp.gram_error",
+        "AxiomADResearch.CompressionHvp.score_jvp",
+        "AxiomADResearch.CompressionHvp.beta_hvp_derivative",
+        "AxiomADResearch.CompressionHvp.log_scale_hvp_derivative",
+        "AxiomADResearch.CompressionHvp.beta_hvp_error",
+        "AxiomADResearch.CompressionHvp.log_scale_hvp_error"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "normal_id_glm_lpdf"
+      ],
+      "scope": "Actual score directional derivatives and compression-induced Hessian-vector errors in beta/log-sigma coordinates; includes direction bounds, no full-rank assumption. Rounded evaluation and automatic recognition remain open.",
+      "dependencies": [
+        "cases/NormalGlmGram.lean",
+        "cases/NormalCompressionCertificate.lean"
+      ]
+    },
+    {
+      "id": "round17-fused-log-link",
+      "file": "cases/FusedLogLink.lean",
+      "theorems": [
+        "AxiomADResearch.FusedLogLink.successes_bound",
+        "AxiomADResearch.FusedLogLink.bernoulli_value",
+        "AxiomADResearch.FusedLogLink.bernoulli_jvp",
+        "AxiomADResearch.FusedLogLink.bernoulli_score_jvp",
+        "AxiomADResearch.FusedLogLink.poisson_value",
+        "AxiomADResearch.FusedLogLink.poisson_jvp",
+        "AxiomADResearch.FusedLogLink.poisson_score_jvp",
+        "AxiomADResearch.FusedLogLink.poisson_offset_derivatives"
+      ],
+      "operations": [
+        "bernoulli_logit_lpmf",
+        "poisson_log_lpmf"
+      ],
+      "scope": "Fixed binary/count data shared-logit/log-rate statistics, exact value/score/score JVP, fixed Poisson offset omission. No native fused lowering, nonshared logit/rate or numerical libm proof.",
+      "dependencies": [
+        "cases/BernoulliLogitAggregate.lean",
+        "cases/PoissonLogAggregate.lean",
+        "cases/SoftplusDerivative.lean",
+        "cases/SigmoidJvp.lean"
+      ]
+    },
+    {
+      "id": "round17-native-vector-pullback",
+      "file": "cases/NativeVectorPullback.lean",
+      "theorems": [
+        "AxiomADResearch.NativeVectorPullback.mixed_pair",
+        "AxiomADResearch.NativeVectorPullback.forward_jvp",
+        "AxiomADResearch.NativeVectorPullback.address_bound",
+        "AxiomADResearch.NativeVectorPullback.shard_merge",
+        "AxiomADResearch.NativeVectorPullback.shard_coeff_pull"
+      ],
+      "operations": [
+        "sum",
+        "multiply"
+      ],
+      "scope": "Entry-occurrence linear action with repeated active coefficient/source references, actual directional derivative and mixed input/coefficient pullback pairing, batch address bound and exact private-shard scatter/merge. Concrete Rust row-format enumeration, solve and physical synchronization remain open.",
+      "dependencies": [
+        "cases/IndexedOperators.lean",
+        "cases/ReductionTreeError.lean"
+      ]
+    },
+    {
+      "id": "round17-compression-rational-gate",
+      "file": "cases/CompressionRationalGate.lean",
+      "theorems": [
+        "AxiomADResearch.CompressionRationalGate.stats_exact",
+        "AxiomADResearch.CompressionRationalGate.rss_budget_exact",
+        "AxiomADResearch.CompressionRationalGate.score_budget_exact",
+        "AxiomADResearch.CompressionRationalGate.gram_budget_exact",
+        "AxiomADResearch.CompressionRationalGate.accept_sound",
+        "AxiomADResearch.CompressionRationalGate.accept_hvp_sound",
+        "AxiomADResearch.CompressionRationalGate.reuse_sound",
+        "AxiomADResearch.CompressionRationalGate.reuse_same"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "normal_id_glm_lpdf"
+      ],
+      "scope": "Exact rational statistics construction and real cast correspondence, computable value/gradient/HVP admission with parameter/direction box and positive scale, cache reuse only for identical source contents. Compression-only certificate, not full floating evaluation or actual Rust cache proof.",
+      "dependencies": [
+        "cases/NormalGlmGram.lean",
+        "cases/NormalCompressionCertificate.lean",
+        "cases/CompressionHvp.lean"
+      ]
+    },
+    {
+      "id": "round17-quotient-error",
+      "file": "cases/QuotientError.lean",
+      "theorems": [
+        "AxiomADResearch.QuotientError.denominator_margin",
+        "AxiomADResearch.QuotientError.reciprocal_error",
+        "AxiomADResearch.QuotientError.division_error"
+      ],
+      "operations": [
+        "divide",
+        "inv"
+      ],
+      "scope": "Denominator separation using computed value and error radius, reciprocal and perturbed quotient error including a supplied local rounding bound. Not a hardware division proof."
     }
   ]
 }

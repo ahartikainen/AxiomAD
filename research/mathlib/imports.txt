@@ -22,6 +22,7 @@ Mathlib.Data.Fintype.Sum
 Mathlib.Data.List.Perm.Basic
 Mathlib.Data.Matrix.Block
 Mathlib.Data.Matrix.Mul
+Mathlib.Data.Rat.Cast.Order
 Mathlib.LinearAlgebra.Matrix.Block
 Mathlib.LinearAlgebra.Matrix.Kronecker
 Mathlib.LinearAlgebra.Matrix.Rank
