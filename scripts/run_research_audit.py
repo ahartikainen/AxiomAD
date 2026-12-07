@@ -28,6 +28,19 @@ MATHLIB_REV = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 LEAN_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 
 
+def pinned_lean_env(**overrides):
+    """Use the repository pin even when Lean runs outside the checkout.
+
+    elan resolves lean-toolchain relative to cwd; the fresh audit workspace
+    intentionally has no toolchain file. Never fall back to a global default.
+    A standalone Lean binary ignores ELAN_TOOLCHAIN.
+    """
+    pin = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
+    if not pin:
+        raise ValueError("Empty repository Lean toolchain pin")
+    return dict(os.environ, **overrides) | {"ELAN_TOOLCHAIN": pin}
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -151,7 +164,8 @@ def main():
     core = ROOT / ".lake/build/lib/lean"
     if not (core / "AxiomAD.olean").is_file():
         p.error("Build AxiomAD library first")
-    version = subprocess.check_output(["lean", "--version"], text=True).strip()
+    version = subprocess.check_output(["lean", "--version"], cwd=ROOT,
+                                      env=pinned_lean_env(), text=True).strip()
     if LEAN_COMMIT not in version or revision(mathlib) != MATHLIB_REV:
         p.error("Unexpected Lean or Mathlib revision")
     manifest_bytes = (mathlib / "lake-manifest.json").read_bytes()
@@ -176,7 +190,7 @@ def main():
     (source_dir / "ResearchAudit.lean").write_bytes(auditor)
     with tempfile.TemporaryDirectory(prefix="axiomad-audit-") as temp:
         build = Path(temp)
-        env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [build, core, *libs])))
+        env = pinned_lean_env(LEAN_PATH=os.pathsep.join(map(str, [build, core, *libs])))
         (build / "ResearchAudit.lean").write_bytes(auditor)
         subprocess.run(["lean", "-j1", "-DwarningAsError=true", f"--root={build}", "-o",
                         str(build / "ResearchAudit.olean"), str(build / "ResearchAudit.lean")],

@@ -32,9 +32,9 @@ separate. No proof is skipped and no `sorry` inserted. A complete upstream axiom
 audit is a separate task.
 
 Verified in the current environment: the linters, roles, Verso shim, SimprocWP,
-Zaux, Raux, RauxSourceFacade, Defs, and pre-port Digits. The large dependency
+Zaux, Raux, RauxSourceFacade, Defs, and Digits after the import-only port. The large dependency
 build is resource/time limited; the full IEEE754 modules and the import-only
-port across every dependent module have not yet been verified. No FloatSpec
+port across all remaining dependent modules have not yet been verified. No FloatSpec
 IEEE theorem is used to justify Round 37 native arithmetic. The offline
 runner's fresh and cached linter/roles builds succeeded. Build-state JSON and
 logs permit precise distinction between built and unbuilt modules.

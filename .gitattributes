@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.zip binary
 *.bundle binary
+
+# Embedded upstream unified diffs contain intentional context-line spaces.
+research/verification/vendor/*.patch -whitespace

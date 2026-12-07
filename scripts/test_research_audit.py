@@ -6,8 +6,9 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from run_research_audit import ROOT, instrument, run_dag, run_one
+from run_research_audit import ROOT, instrument, pinned_lean_env, run_dag, run_one
 
 
 def case(name, theorem, deps=()):
@@ -22,6 +23,15 @@ class ResearchAuditTests(unittest.TestCase):
         self.assertTrue(instrument(b"import Lean\n", ["foo"]).startswith(b"import ResearchAudit\n"))
         self.assertTrue(instrument(b"-- generated\n-- source\nmodule\npublic import Lean\n", []).startswith(
             b"-- generated\n-- source\nmodule\nimport ResearchAudit\n"))
+
+    def test_explicit_repository_toolchain(self):
+        expected = (ROOT / "lean-toolchain").read_text().strip()
+        for inherited in ("", "stable", "wrong-version"):
+            with patch.dict(os.environ, {"ELAN_TOOLCHAIN": inherited}):
+                env = pinned_lean_env(LEAN_PATH="isolated")
+                self.assertEqual(env["ELAN_TOOLCHAIN"], expected)
+                self.assertEqual(env["LEAN_PATH"], "isolated")
+                self.assertEqual(os.environ["ELAN_TOOLCHAIN"], inherited)
 
     def test_schedule_and_block(self):
         a, b, c = case("A", "a"), case("B", "b", ["A.lean"]), case("C", "c")
@@ -39,7 +49,7 @@ class ResearchAuditTests(unittest.TestCase):
         # These tiny fixtures require Lean itself, not Mathlib.
         with tempfile.TemporaryDirectory() as temp:
             build = Path(temp)
-            env = dict(os.environ, LEAN_PATH=str(build))
+            env = pinned_lean_env(LEAN_PATH=str(build))
             audit = build / "ResearchAudit.lean"
             audit.write_bytes((ROOT / "scripts/ResearchAudit.lean").read_bytes())
             subprocess.run(["lean", "-DwarningAsError=true", f"--root={build}", "-o",
