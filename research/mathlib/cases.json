@@ -1243,7 +1243,10 @@
         "AxiomADResearch.rounded_expr_error_bound",
         "AxiomADResearch.rounded_directional_error_bound",
         "AxiomADResearch.fused_round_error_bound",
-        "AxiomADResearch.unfused_round_error_bound"
+        "AxiomADResearch.unfused_round_error_bound",
+        "AxiomADResearch.global_contract_implies_local",
+        "AxiomADResearch.rounded_expr_error_bound_local",
+        "AxiomADResearch.rounded_directional_error_bound_local"
       ],
       "operations": [
         "Plus__",
@@ -1252,7 +1255,7 @@
         "fma",
         "PMinus__"
       ],
-      "scope": "Parametric real rounding model with a supplied per-operation absolute error contract. Compositional bound for the actual polynomial Expr semantics and symbolic directional derivative; not verified IEEE rounding, hardware, AD tape or Rust execution."
+      "scope": "Parametric real rounding model with a supplied per-operation absolute error contract. Compositional bound for the actual polynomial Expr semantics and symbolic directional derivative; not verified IEEE rounding, hardware, AD tape or Rust execution. Local contracts now require bounds only at reached rounding arguments."
     },
     {
       "id": "graph-real-hvp",
@@ -2863,10 +2866,17 @@
         "AxiomADResearch.Binary64Certificate.accept_sound",
         "AxiomADResearch.Binary64Certificate.accept_real",
         "AxiomADResearch.Binary64Certificate.check_sound",
-        "AxiomADResearch.Binary64Certificate.budget_nonneg"
+        "AxiomADResearch.Binary64Certificate.budget_nonneg",
+        "AxiomADResearch.Binary64Certificate.magnitude_pos_iff",
+        "AxiomADResearch.Binary64Certificate.magnitude_nonneg",
+        "AxiomADResearch.Binary64Certificate.magnitude_ne_zero_iff",
+        "AxiomADResearch.Binary64Certificate.decode_pos_iff",
+        "AxiomADResearch.Binary64Certificate.decode_nonzero_iff",
+        "AxiomADResearch.Binary64Certificate.word_positive_iff",
+        "AxiomADResearch.Binary64Certificate.word_nonzero_iff"
       ],
       "operations": [],
-      "scope": "Exact finite binary64 bit-field extraction and reconstruction, signed zero real interpretation, subnormal/normal decode, independent exact-rational local operation checker for +,-,*,/,FMA. Not a hardware IEEE compliance proof; no NaN/signed-zero semantic equivalence or complete rounding-mode guarantee."
+      "scope": "Exact finite binary64 bit-field extraction and reconstruction, signed zero real interpretation, subnormal/normal decode, independent exact-rational local operation checker for +,-,*,/,FMA. Not a hardware IEEE compliance proof; no NaN/signed-zero semantic equivalence or complete rounding-mode guarantee. Exact finite positivity and nonzero domains, including subnormals and both signed zeros."
     },
     {
       "id": "round17-special-function-certificate",

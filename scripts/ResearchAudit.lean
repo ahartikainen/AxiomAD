@@ -3,7 +3,7 @@ public import Lean
 
 public section
 
-open Lean Elab Command
+open Lean Elab Command Meta
 
 /-! Check the kernel's local environment rather than parsing theorem source.
 The runner inserts this command after the original source. The registered
@@ -28,6 +28,25 @@ elab "#auditResearch" "[" ids:ident,* "]" : command => do
     if info.isUnsafe then unsafeCount := unsafeCount + 1
     if info.isTheorem then
       thms := thms + 1
+      -- The actual kernel type, not source-level binder syntax. Report
+      -- propositional premises and instance arguments separately. These are
+      -- candidates for review, not a claim that conditional theorems are false.
+      let premises ← liftTermElabM do
+        forallTelescope info.type fun xs _ => do
+          let mut items : Array Json := #[]
+          for x in xs do
+            let d ← x.fvarId!.getDecl
+            let isPremise ← isProp d.type
+            if isPremise || d.binderInfo.isInstImplicit then
+              let pp ← ppExpr d.type
+              items := items.push (Json.mkObj [
+                ("binder", toJson d.userName.toString),
+                ("kind", toJson (if isPremise then "proposition" else "instance")),
+                ("type", toJson pp.pretty)])
+          return items
+      let row := Json.mkObj [("theorem", toJson name.toString),
+        ("registered", toJson (expected.contains name)), ("premises", toJson premises)]
+      logInfo m!"PREMISES: {row.compress}"
       unless expected.contains name do
         logInfo m!"UNREGISTERED THEOREM: {name}"
     let bad := (← collectAxioms name).filter (fun ax => !allow.contains ax)

@@ -154,3 +154,14 @@ theorems. The bounded historical run passed eight cases, timed out on two,
 and did not run the remaining 259. No complete historical rebuild or native
 refinement is claimed. See `research/mathlib/round35-proof-audit.md` for the
 exact results, new runner, mathematical contracts and remaining obligations.
+
+## Round 36: premise inventory and extracted native guards
+
+The research auditor records proposition and instance premises from kernel
+binder types. Six native guard specifications and three exact-rational
+binary64 decoder bridges are proved against Charon/Aeneas-extracted source.
+Ten new Mathlib theorem registrations cover decoder domains and local
+rounding contracts. The six guard functions are used by the native runtime;
+this is not full Rust evaluator, IEEE arithmetic, or machine-code verification.
+See `research/verification/premise-review.md` for the reviewed assumptions,
+reproduction instructions, trust boundary and outstanding proof obligations.

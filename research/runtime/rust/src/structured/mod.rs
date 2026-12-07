@@ -109,15 +109,10 @@ fn coefficient(b: &mut Builder, text: &str, data: &[f64], params: &[usize]) -> E
 }
 
 fn size(a: usize, b: usize) -> EvalResult<usize> {
-    a.checked_mul(b)
-        .filter(|&v| v <= LIMIT)
-        .ok_or_else(|| "size limit".into())
+    super::native_guards::bounded_mul(a, b).ok_or_else(|| "size limit".into())
 }
 fn budget(total: &mut usize, n: usize) -> EvalResult<()> {
-    *total = total
-        .checked_add(n)
-        .filter(|&v| v <= LIMIT)
-        .ok_or("aggregate resource limit")?;
+    *total = super::native_guards::bounded_add(*total, n).ok_or("aggregate resource limit")?;
     Ok(())
 }
 
@@ -338,9 +333,7 @@ impl Lower {
     }
     fn reference(&self, s: &str) -> EvalResult<usize> {
         let r = nat(s)?;
-        self.registers
-            .len()
-            .checked_sub(r + 1)
+        super::native_guards::reverse_index(self.registers.len(), r)
             .map(|i| self.registers[i])
             .ok_or_else(|| "invalid register reference".into())
     }

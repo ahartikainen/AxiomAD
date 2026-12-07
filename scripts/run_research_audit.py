@@ -23,6 +23,7 @@ from run_mathlib_research import (ROOT, check_axioms, load_cases,
 
 AUDIT = re.compile(r"RESEARCH AUDIT: (\d+) declarations, (\d+) theorems, (\d+) unsafe declarations")
 UNREGISTERED = re.compile(r"^UNREGISTERED THEOREM: (.+)$", re.M)
+PREMISES = re.compile(r"^PREMISES: (.+)$", re.M)
 MATHLIB_REV = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 LEAN_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 
@@ -40,8 +41,9 @@ def revision(path):
 def instrument(source, names):
     # Lean's module header must precede all imports. Keep the original module
     # name and every other source byte, apart from the added auditor import.
-    if source.startswith(b"module\n"):
-        source = b"module\nimport ResearchAudit\n" + source[len(b"module\n"):]
+    header = re.match(rb"(?:[ \t]*(?:--[^\n]*|)[ \t]*\n)*module[ \t]*\n", source)
+    if header:
+        source = source[:header.end()] + b"import ResearchAudit\n" + source[header.end():]
     else:
         source = b"import ResearchAudit\n" + source
     commands = "\n#auditResearch [" + ", ".join(names) + "]\n"
@@ -72,14 +74,21 @@ def run_one(case, snapshots, build, env, output, timeout):
     local = None
     if len(matches) == 1:
         local = dict(zip(("declarations", "theorems", "unsafe"), map(int, matches[0])))
+    premise_rows = []
+    premise_valid = True
+    try:
+        premise_rows = [json.loads(row) for row in PREMISES.findall(text)]
+        premise_valid = bool(local) and len(premise_rows) == local["theorems"]
+    except (ValueError, KeyError):
+        premise_valid = False
     if code == 0:
-        status = "passed" if local and not missing and not unexpected else "audit_failed"
+        status = "passed" if local and premise_valid and not missing and not unexpected else "audit_failed"
     (output / log).write_text(text, encoding="utf-8")
     return {**case, "status": status, "seconds": round(time.monotonic()-start, 3),
             "returncode": code, "source_sha256": digest(source),
             "dependency_sha256": {d: digest(snapshots[d]) for d in case.get("dependencies", [])},
             "axioms": axioms, "missing_audits": missing, "unexpected_axioms": unexpected,
-            "local_audit": local, "unregistered_theorems": UNREGISTERED.findall(text), "log": log}
+            "local_audit": local, "premise_inventory": premise_rows, "unregistered_theorems": UNREGISTERED.findall(text), "log": log}
 
 
 def run_dag(cases, execute, jobs, budget=None):
@@ -191,6 +200,13 @@ def main():
                     local_theorems_audited=sum(r["local_audit"]["theorems"] for r in results
                                                if r["status"] == "passed"))
     metadata["operation_coverage"] = write_operation_report(directory, output, all_cases, attempted)
+    # Only successful kernel audits may populate the trusted premise inventory.
+    premise_path = output / "premise-inventory.jsonl"
+    with premise_path.open("w", encoding="utf-8") as file:
+        for result in results:
+            if result["status"] == "passed":
+                for item in result["premise_inventory"]:
+                    file.write(json.dumps({"case": result["id"], **item}, ensure_ascii=False) + "\n")
     code = write_report(output, metadata, results)
     with (output / "report.md").open("a", encoding="utf-8") as report:
         report.write(f"\nAttempted: {len(attempted)}; blocked: {metadata['blocked']}; "

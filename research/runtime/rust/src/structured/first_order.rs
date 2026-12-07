@@ -56,13 +56,14 @@ fn scalar_unary(u: Unary, a: f64, need_slope: bool) -> EvalResult<(f64, f64)> {
             (v, v)
         }
         Unary::Log => {
-            if a <= 0. {
+            if !crate::native_guards::positive_finite_word(a.to_bits()) {
                 return Err("log requires positive argument".into());
             }
             (a.ln(), if need_slope { 1. / a } else { 0. })
         }
         Unary::Inv => {
-            if a == 0. {
+            if !crate::native_guards::nonzero_finite_word(a.to_bits()) {
+                finite(a)?;
                 return Err("reciprocal of zero".into());
             }
             let v = 1. / a;

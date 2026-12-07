@@ -2,7 +2,8 @@
 //! Exact-real Lean contracts do not establish correctness of these f64 operations.
 use std::collections::HashMap;
 
-const LIMIT: usize = 1_000_000;
+mod native_guards;
+use native_guards::LIMIT;
 const LITERAL_LIMIT: u64 = 9_007_199_254_740_991;
 pub type EvalResult<T> = Result<T, String>;
 
@@ -56,7 +57,7 @@ fn nat(s: &str) -> EvalResult<usize> {
     Ok(integer(s, LIMIT as u64)? as usize)
 }
 fn finite(v: f64) -> EvalResult<f64> {
-    if v.is_finite() {
+    if native_guards::finite_word(v.to_bits()) {
         Ok(v)
     } else {
         Err("nonfinite value".into())
@@ -385,7 +386,7 @@ impl Unary {
                 (y, y, y)
             }
             Self::Log => {
-                if a <= 0.0 {
+                if !native_guards::positive_finite_word(a.to_bits()) {
                     return Err("log requires positive argument".into());
                 }
                 let s = 1.0 / a;
@@ -409,7 +410,8 @@ impl Unary {
                 }
             }
             Self::Inv => {
-                if a == 0.0 {
+                if !native_guards::nonzero_finite_word(a.to_bits()) {
+                    finite(a)?;
                     return Err("reciprocal of zero".into());
                 }
                 let y = 1.0 / a;

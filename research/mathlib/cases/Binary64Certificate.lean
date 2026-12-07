@@ -56,6 +56,64 @@ theorem positive_normal (b : Fields) (hs : b.negative = false)
     decode b = some (((4503599627370496 + b.fraction.val : Nat) : ℚ)*2^b.exponent.val/2^1075) := by
   simp [decode,magnitude,hs,he,hf]
 
+/-- A nonzero significand or normal exponent gives strictly positive magnitude,
+including every subnormal. This eliminates the need for a machine comparison
+oracle when checking a decoded logarithm or reciprocal domain. -/
+theorem magnitude_pos_iff (b : Fields) :
+    0 < magnitude b ↔ b.exponent.val ≠ 0 ∨ b.fraction.val ≠ 0 := by
+  by_cases he : b.exponent.val = 0
+  · simp [magnitude,he]
+    omega
+  · simp [magnitude,he]
+    positivity
+
+theorem magnitude_nonneg (b : Fields) : 0 ≤ magnitude b := by
+  unfold magnitude
+  split <;> positivity
+
+theorem magnitude_ne_zero_iff (b : Fields) :
+    magnitude b ≠ 0 ↔ b.exponent.val ≠ 0 ∨ b.fraction.val ≠ 0 := by
+  rw [← magnitude_pos_iff]
+  exact ⟨fun h => lt_of_le_of_ne (magnitude_nonneg b) (Ne.symm h), ne_of_gt⟩
+
+/-- The complete exact-rational domain of a finite decoded logarithm. -/
+theorem decode_pos_iff (b : Fields) :
+    (∃ x : ℚ, decode b = some x ∧ 0 < x) ↔
+    b.exponent.val ≠ 2047 ∧ b.negative = false ∧
+      (b.exponent.val ≠ 0 ∨ b.fraction.val ≠ 0) := by
+  by_cases he : b.exponent.val = 2047
+  · simp [decode,he]
+  cases hs : b.negative
+  · simp [decode,he,hs,magnitude_pos_iff]
+  · simp [decode,he,hs,not_lt.mpr (magnitude_nonneg b)]
+
+/-- The complete exact-rational domain of a finite decoded reciprocal. -/
+theorem decode_nonzero_iff (b : Fields) :
+    (∃ x : ℚ, decode b = some x ∧ x ≠ 0) ↔
+    b.exponent.val ≠ 2047 ∧ (b.exponent.val ≠ 0 ∨ b.fraction.val ≠ 0) := by
+  by_cases he : b.exponent.val = 2047
+  · simp [decode,he]
+  cases hs : b.negative <;> simp [decode,he,hs,magnitude_ne_zero_iff]
+
+/-- The word-level domain test used by native logarithm guards. -/
+theorem word_positive_iff (w : Fin 18446744073709551616) :
+    (∃ x : ℚ, decode (fromBits w) = some x ∧ 0 < x) ↔
+    0 < w.val ∧ w.val < 9218868437227405312 := by
+  rw [decode_pos_iff]
+  have hw := w.isLt
+  simp [fromBits]
+  omega
+
+/-- The word-level reciprocal guard strips only the sign bit. -/
+theorem word_nonzero_iff (w : Fin 18446744073709551616) :
+    (∃ x : ℚ, decode (fromBits w) = some x ∧ x ≠ 0) ↔
+    0 < w.val % 9223372036854775808 ∧
+      w.val % 9223372036854775808 < 9218868437227405312 := by
+  rw [decode_nonzero_iff]
+  have hw := w.isLt
+  simp [fromBits]
+  omega
+
 /-- Check the actual finite result bits against an independently computed
     exact rational reference. Unlike assuming a rounding oracle, this can
     reject a wrong result, wrong rounding mode or excessive local error. -/
