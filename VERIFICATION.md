@@ -190,3 +190,14 @@ because of the local build budget. The manually dispatched FloatSpec workflow
 provides a pinned clean-build and audit gate, with a reusable cache artifact
 on success. No FloatSpec IEEE theorem is admitted into AxiomAD's production
 proof chain yet.
+
+## Round 40: FloatSpec CI compatibility
+
+See [the round 40 CI diagnosis](research/verification/round40-floatspec-ci.md).
+The first full-production run built and audited 37 of 66 modules, including
+1,966 theorems, with no unexpected axioms. The sole direct failure was 30
+redundant concrete rounding-mode instance assumptions in `Calc.Round`.
+A second vendor patch removes those binders without weakening the linter
+or modifying proof bodies. Full verification of the repaired library is
+pending a new workflow run. The empty `ErrorBound` scaffold modules do
+not provide numerical error-bound proofs.

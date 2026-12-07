@@ -51,6 +51,7 @@ jobs:
           git -C "$RUNNER_TEMP/FloatSpec" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/FloatSpec" rev-parse HEAD)" = "$FLOATSPEC_REV"
           git -C "$RUNNER_TEMP/FloatSpec" apply "$GITHUB_WORKSPACE/research/verification/vendor/floatspec-lean436-imports.patch"
+          git -C "$RUNNER_TEMP/FloatSpec" apply "$GITHUB_WORKSPACE/research/verification/vendor/floatspec-lean436-round-instances.patch"
       - name: Strict build and kernel axiom audit
         shell: bash
         run: |
