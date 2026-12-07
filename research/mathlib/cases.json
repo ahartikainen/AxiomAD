@@ -2623,6 +2623,37 @@
       "dependencies": [
         "cases/TriangularSubstitution.lean"
       ]
+    },
+    {
+      "id": "round14-target-mode-contracts",
+      "file": "cases/TargetModeContracts.lean",
+      "theorems": [
+        "AxiomADResearch.TargetModeContracts.target_partition",
+        "AxiomADResearch.TargetModeContracts.omitted_independent",
+        "AxiomADResearch.TargetModeContracts.prepared_full",
+        "AxiomADResearch.TargetModeContracts.prepared_full_derivative",
+        "AxiomADResearch.TargetModeContracts.prepared_full_deriv_eq",
+        "AxiomADResearch.TargetModeContracts.prepared_full_second_eq",
+        "AxiomADResearch.TargetModeContracts.broadcast_sum",
+        "AxiomADResearch.TargetModeContracts.hoist_log_scale",
+        "AxiomADResearch.TargetModeContracts.hoist_log_scale_derivative",
+        "AxiomADResearch.TargetModeContracts.hoist_residual_scale"
+      ],
+      "operations": [],
+      "scope": "Exact target partition, constant retention/drop derivative invariance and scalar scale hoisting; assumes correct masks and fixed expressions. Not a Stan frontend or floating-point refinement proof."
+    },
+    {
+      "id": "round14-parameter-activity",
+      "file": "cases/ParameterActivity.lean",
+      "theorems": [
+        "AxiomADResearch.ParameterActivity.inactive_independent",
+        "AxiomADResearch.ParameterActivity.inactive_direction_zero",
+        "AxiomADResearch.ParameterActivity.prune_inactive_pairing",
+        "AxiomADResearch.ParameterActivity.zero_tangent_mul",
+        "AxiomADResearch.ParameterActivity.zero_tangent_add"
+      ],
+      "operations": [],
+      "scope": "Abstract pure dependency analysis, zero parameter derivatives of inactive expressions and cotangent pruning pairing. Not a proof of Rust activity analysis, guards or machine execution."
     }
   ]
 }
