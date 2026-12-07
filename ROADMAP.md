@@ -50,3 +50,29 @@ Every increment must specify semantics, reference implementation, proof scope, n
    Compare unconstrained log densities, gradients and HVPs against actual Stan.
 7. Introduce stable Python/Rust APIs and end-to-end PosteriorDB and sampler
    benchmarks only once their required semantic subsets are supported.
+
+## Remaining integration order after round 13
+
+1. Establish canonical portable grammar, verified complete lowering and a
+   native refinement strategy including FFI ownership, indexing and numeric
+   conversions. Preserve negative tests and independent exact oracle.
+2. Implement gradient-only and primal-only native bindings; fuse eligible
+   kernels, optimize coefficient/adjoint storage and checkpoint planning.
+   Extend tensor axes/reductions and structured solver contracts.
+3. Implement global scalar/structured subgraph planning, contraction search,
+   safe algebraic rewrites and persistent preparation. Do not equate finite
+   calibration agreement with a proof over all inputs.
+4. Extend certified numerical execution: efficient outward rounding,
+   verified IEEE and transcendental contracts, conditioning-aware selection,
+   Cholesky/QR and eigen algorithms. Keep Ordered default.
+5. Expand pinned MIR semantics incrementally: user functions, dynamic loops
+   and indexing, transformed data, all constraints/Jacobians and relevant
+   overloads. Run BridgeStan harness on supported models, then widen to full
+   PosteriorDB with explicit unsupported reporting.
+6. Package Python/Rust APIs for multiple operating systems; integrate the
+   scalar target with numba-samplers and measure full inference (including
+   correctness, ESS/time and memory). Extend JAX/PyTensor frontends after
+   core semantics are stable. Add threading/GPU only with measured need.
+
+These are open work items, not completion claims. Maintain one implementation
+and promote research proofs only at their actual semantic scope.

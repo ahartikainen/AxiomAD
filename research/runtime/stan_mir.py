@@ -123,6 +123,7 @@ class Compiler:
         self.data = dict(data)
         self.shapes = {}; self.fixed = {}; self.params = {}; self.outputs = {}; self.names = []
         self.values = {}; self.declared = {}; self.immutable = set(); self.seen_decls = set()
+        self.loop_env = {}; self.loop_steps = 0
         for entry in self.prog["input_vars"]:
             require(isinstance(entry, list) and len(entry) == 3 and isinstance(entry[0], str), "input declaration")
             name, _, st = entry
@@ -139,9 +140,10 @@ class Compiler:
             require(f["out_block"] in ("Parameters", "TransformedParameters"), "unsupported output block")
             t = f["out_trans"]
             if f["out_block"] == "Parameters":
-                require(t == "Identity" or tagged(t,"Lower",2), "unsupported parameter constraint")
-                bound = None if t == "Identity" else self.fixed_scalar(t[1])
-                self.params[name] = (s, bound)
+                require(t == "Identity" or tagged(t,"Lower",2) or tagged(t,"Upper",2) or tagged(t,"LowerUpper",3), "unsupported parameter constraint")
+                bounds = () if t == "Identity" else tuple(self.fixed_scalar(e) for e in t[1:])
+                if len(bounds) == 2: require(bounds[0] < bounds[1], "invalid parameter interval")
+                self.params[name] = (s, t if t == "Identity" else t[0], bounds)
                 self.names.extend([name] if s.kind == "real" else [f"{name}[{i+1}]" for i in range(s.size)])
             else:
                 require(t == "Identity", "constrained transformed parameter")
@@ -159,17 +161,36 @@ class Compiler:
                 self.values[name] = Value(s, self.b.vec([self.b.fixed(y) for y in x]))
             self.immutable.add(name)
         off = 0
-        for name, (s, bound) in self.params.items():
+        for name, (s, transform, bounds) in self.params.items():
             raw = Value(s, self.b.vec([par(i) for i in range(off, off+s.size)])); off += s.size
-            if bound is not None:
+            if transform in ("Lower", "Upper"):
                 self.add_target(self.reduce(raw)); raw = self.unary(raw,"exp")
-                raw = self.binary("add", raw, self.scalar(bound))
+                if transform == "Upper": raw = self.unary(raw,"neg")
+                raw = self.binary("add", raw, self.scalar(bounds[0]))
+            elif transform == "LowerUpper":
+                lo, hi = bounds; span = self.scalar(hi-lo)
+                jac = self.binary("add", self.unary(span,"log"),
+                    self.unary(self.binary("add",self.unary(raw,"softplus"),
+                        self.unary(self.unary(raw,"neg"),"softplus")),"neg"))
+                self.add_target(self.reduce(jac))
+                raw = self.binary("add", self.scalar(lo), self.binary("mul",span,self.unary(raw,"sigmoid")))
             self.values[name] = raw; self.immutable.add(name)
 
     def fixed_scalar(self, e):
         p = pattern(e)
         if tagged(p,"Lit",3) and p[1] in ("Int","Real"):
             return number(p[2])
+        if tagged(p,"Var",2) and p[1] in self.loop_env:
+            return Fraction(self.loop_env[p[1]])
+        if tagged(p,"FunApp",3) and expr_type(e) == "UInt" and tagged(p[1],"StanLib",4) and p[1][2:] == ["FnPlain","AoS"]:
+            name = p[1][1]; args = list(map(self.fixed_scalar,p[2]))
+            require(all(x.denominator == 1 for x in args),"noninteger fixed index")
+            if name in ("Plus__","Minus__","Times__") and len(args)==2:
+                a,b=args; r=a+b if name=="Plus__" else a-b if name=="Minus__" else a*b
+            elif name=="PMinus__" and len(args)==1: r=-args[0]
+            else: raise InvalidProgram("MIR: unsupported fixed integer expression")
+            require(-2**31 <= r < 2**31,"integer arithmetic overflow")
+            return r
         if tagged(p,"Var",2) and p[1] in self.fixed and self.shapes[p[1]].kind in ("real","int"):
             return self.fixed[p[1]][0]
         if tagged(p,"Promotion",4) and p[2] == "UReal":
@@ -250,7 +271,7 @@ class Compiler:
         if x.shape==s: return x
         require(x.shape==REAL and s.kind not in ("int","matrix"),"broadcast shape")
         self.work+=s.size; require(self.work<=MAX_TERMS,"broadcast work limit")
-        return Value(s,self.b.vec([lit(1)]*s.size,x.reg))
+        return Value(s,self.b.emit(f"broadcast {self.b.ref(x.reg)} {s.size}",s.size))
     def binary(self,op,a,b):
         require(a.reg is not None and b.reg is not None and a.shape.kind!="int" and b.shape.kind!="int","binary real operands")
         s=b.shape if a.shape==REAL else a.shape
@@ -268,19 +289,31 @@ class Compiler:
         lengths={a.shape.size for a in args if a.shape!=REAL}; require(len(lengths)<=1,"density size mismatch")
         s=Shape("vec",(next(iter(lengths)),)) if lengths else REAL
         y,mu,sigma=(self.broadcast(a,s) if a.shape==REAL else Value(s,a.reg) for a in args)
+        if name == "lognormal_lpdf":
+            logy = self.unary(y,"log")
+            return self.binary("add", self.density("normal_lpdf",(logy,mu,sigma)), self.unary(self.reduce(logy),"neg"))
         # log enforces strictly positive scales, even if its contribution is fixed.
         logscale=self.reduce(self.unary(sigma,"log"))
         z=self.binary("mul",self.binary("add",y,self.unary(mu,"neg")),self.unary(sigma,"inv"))
-        sq=self.unary(z,"square")
-        if name=="normal_lpdf": term=self.binary("mul",self.reduce(sq),self.scalar(Fraction(-1,2)))
-        elif name=="cauchy_lpdf": term=self.unary(self.reduce(self.unary(self.binary("add",sq,self.scalar(1)),"log")),"neg")
+        if name == "logistic_lpdf":
+            term = self.unary(self.reduce(self.binary("add",self.unary(z,"softplus"),self.unary(self.unary(z,"neg"),"softplus"))),"neg")
+        elif name=="normal_lpdf": term=self.binary("mul",self.reduce(self.unary(z,"square")),self.scalar(Fraction(-1,2)))
+        elif name=="cauchy_lpdf": term=self.unary(self.reduce(self.unary(self.binary("add",self.unary(z,"square"),self.scalar(1)),"log")),"neg")
         else: raise InvalidProgram("MIR: density unsupported")
         return self.binary("add",term,self.unary(logscale,"neg"))
 
     def expression(self,e,allow_density=False):
         p=pattern(e); t=expr_type(e)
         if tagged(p,"Var",2):
-            require(p[1] in self.values,"uninitialized/unknown variable"); x=self.values[p[1]]
+            if p[1] in self.loop_env: x=Value(INT,self.scalar(self.loop_env[p[1]]).reg)
+            else:
+                require(p[1] in self.values,"uninitialized/unknown variable"); x=self.values[p[1]]
+        elif tagged(p,"Indexed",3):
+            a=self.expression(p[1]); indices=p[2]
+            require(a.shape.kind in ("vec","row","array") and len(indices)==1 and tagged(indices[0],"Single",2),"unsupported indexing")
+            ie=indices[0][1]; require(expr_type(ie)=="UInt","noninteger index")
+            q=self.fixed_scalar(ie); require(q.denominator==1 and 1<=q<=a.shape.size,"index out of range")
+            x=Value(REAL,self.b.emit(f"gather {self.b.ref(a.reg)} {int(q)-1}",1))
         elif tagged(p,"Lit",3) and p[1] in ("Int","Real"):
             x=self.scalar(number(p[2])); x=Value(INT,x.reg) if p[1]=="Int" else x
         elif tagged(p,"Promotion",4) and p[2]=="UReal":
@@ -288,11 +321,11 @@ class Compiler:
         elif tagged(p,"FunApp",3):
             f=p[1]; require(tagged(f,"StanLib",4) and f[3]=="AoS","unsupported function dispatch")
             name=f[1]; mode=f[2]; args=[self.expression(a) for a in p[2]]
-            if name in ("normal_lpdf","cauchy_lpdf"):
+            if name in ("normal_lpdf","cauchy_lpdf","lognormal_lpdf","logistic_lpdf"):
                 require(allow_density and mode in (["FnLpdf","true"],["FnLpdf","false"]),"density must be a direct target contribution"); x=self.density(name,args)
             else:
                 require(mode=="FnPlain","unsupported function mode")
-                u={"exp":"exp","log":"log","square":"square","inv":"inv","PMinus__":"neg"}
+                u={"exp":"exp","log":"log","square":"square","inv":"inv","PMinus__":"neg","log1p_exp":"softplus","inv_logit":"sigmoid"}
                 if name in u and len(args)==1: x=self.unary(args[0],u[name])
                 elif name=="PPlus__" and len(args)==1: x=args[0]
                 elif name=="sum" and len(args)==1: x=self.reduce(args[0])
@@ -332,6 +365,21 @@ class Compiler:
                 x=self.expression(e); require(x.shape==self.declared[name] and t==x.shape.type,"assignment type")
                 self.values[name]=x
             elif tagged(p,"TargetPE",2): self.add_target(self.expression(p[1],allow_density=True))
+            elif tagged(p,"For",5):
+                f=record(p[1:]); require(set(f)=={"loopvar","lower","upper","body"},"loop fields")
+                name=f["loopvar"]; require(isinstance(name,str) and name not in self.values and name not in self.declared and name not in self.loop_env and name not in self.seen_decls,"loop shadowing")
+                require(expr_type(f["lower"])==expr_type(f["upper"])=="UInt","loop bound type")
+                lo,hi=(self.fixed_scalar(f[k]) for k in ("lower","upper"))
+                require(lo.denominator==hi.denominator==1 and -2**31<=lo<2**31 and -2**31<=hi<2**31-1,"loop bound range")
+                count=max(0,int(hi-lo+1)); require(count<=MAX_DIM-self.loop_steps,"loop expansion limit")
+                for i in range(int(lo),int(hi)+1):
+                    self.loop_steps+=1; require(self.loop_steps<=MAX_DIM,"loop expansion limit")
+                    self.loop_env[name]=i; seen=set(self.seen_decls); before=set(self.declared)
+                    self.statements([f["body"]],depth+1)
+                    for local in set(self.declared)-before:
+                        self.declared.pop(local); self.values.pop(local,None)
+                    self.seen_decls=seen
+                    del self.loop_env[name]
             elif tagged(p,"Block",2):
                 before=set(self.declared); self.statements(p[1],depth+1)
                 for name in set(self.declared)-before:

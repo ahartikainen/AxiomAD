@@ -201,3 +201,32 @@ one Torch thread. This is diagnostic performance, not a competitive Stan,
 Rust or sampler benchmark. The Rust CI records compiler versions and uses the
 runner's installed stable toolchain (minimum supported manifest version 1.85);
 it does not pin an exact Rust release yet.
+
+## Round 13 native binding and optional Stan comparison
+
+Build the shared library and binaries before running Python tests, so binding
+checks are not skipped:
+
+```sh
+cargo build --locked --offline --release --lib --bins --manifest-path research/runtime/rust/Cargo.toml
+python3 -m unittest discover -s research/runtime -v
+python3 research/runtime/check_round13.py research/runtime/rust/target/release/axiomad-structured
+```
+
+`native.PreparedNative(text, data)` owns a reusable native plan. Use it as a
+context manager, with `run(params, inputs, direction=...)` or for a scalar
+log-density `log_density_gradient(params, inputs=(1.,))`. `hessian_vector`
+returns the parameter HVP. All these currently compute the full six outputs.
+Set `AXIOMAD_NATIVE_LIBRARY` for a non-default shared library path. This is a
+research interface, not an installed Python package or a verified FFI.
+
+An optional actual Stan comparison requires BridgeStan, NumPy and a matching
+stanc3 v2.40.0. Compile the release shared library first:
+
+```sh
+python3 research/runtime/compare_bridgestan.py model.stan data.json --stanc /path/to/stanc --output report.json
+```
+
+The harness checks unconstrained parameter names/order, one fixed additive
+log-density offset, gradients and HVPs before timing. It is not executed in
+regular offline CI and has not yet been validated against installed Stan.

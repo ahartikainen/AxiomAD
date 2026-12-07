@@ -26,3 +26,19 @@
   semantics; normalization constants may be omitted only for direct additive
   likelihood contributions. Unsupported forms fail closed. Keep the older
   source-specific translator as an independent regression reference.
+
+## Round 13 decisions
+
+- Use direct indexed operators, not dense gather matrices. Repeated scatter
+  indices accumulate; even dead invalid operations preserve domain guards.
+- Store triangular coefficients packed by rows; use substitution and transpose
+  substitution, not an explicit inverse. Reject singular pivots.
+- Keep scalar candidate expansion bounded and ordered; reject unsupported
+  solves rather than silently approximate. Calibration stays opt-in.
+- Python binds a precompiled shared library through a small versioned C ABI
+  with explicit ownership and shapes, no per-model native compilation or new
+  Cargo dependencies. No stable packaging/API guarantee yet.
+- Accept only supported stanc3 MIR forms. Fixed integer loops are bounded and
+  unrolled; unsupported dynamic constructs remain rejected. Compare against
+  Stan with an offset for parameter-independent constants and check parameter
+  order, gradients and HVP before recording speed.

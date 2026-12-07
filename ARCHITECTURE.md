@@ -26,3 +26,17 @@ and vector plans, and an independent Python interval oracle for pointwise native
 result acceptance. The selector is not a numerical certificate. A separate
 bounded stanc3 MIR importer produces V3 wire plus fixed data and ordered
 unconstrained parameter names. It is not a general Stan compiler yet.
+
+Round 13 extends V3 with checked gather, scatter-add, broadcast, and packed
+triangular solves. The reverse solver propagates cotangents via a transpose
+solve and active coefficient contributions rather than a dense inverse. Reverse
+matrix actions share the independent-lane SIMD dispatch. Eligible ordered V3
+plans may be expanded to bounded scalar candidates; solves are explicitly
+excluded from this expansion. Calibration can use several parameter/input
+points, not merely one. It is not global subgraph planning or certification.
+
+The Rust cdylib exposes a versioned C ABI. Python `PreparedNative` owns a
+prepared handle, reusable native workspace, and staging buffers. It returns
+owned result tuples, serializes calls on the same handle and exposes scalar
+log-density/gradient and HVP methods; these currently compute the full six
+vectors. The MIR importer remains a separate bounded frontend.

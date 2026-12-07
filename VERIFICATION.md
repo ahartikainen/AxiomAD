@@ -49,3 +49,25 @@ index/unsafe SIMD and IEEE refinement remain open. The Stan importer is tested
 against independent analytic references and the older model-specific code;
 it is not formally verified, and has not been compared against an executing
 Stan runtime. It accepts a bounded subset of trusted compiler output only.
+
+## Round 13 scope
+
+- `IndexedOperators`: exact checked-index roundtrip, scatter accumulation,
+  gather/transpose pairing, gather composition and broadcast pairing.
+- `TriangularSubstitution`: exact recursive lower-triangular solve is a left
+  and right inverse under nonzero diagonal hypotheses; uniqueness and quotient
+  dual contracts. Rust's upper/lower implementations are differentially tested,
+  not machine-refined by this proof.
+- `StableBoundedTransform`: complementary sigmoid, its slope derivative,
+  softplus derivative and real interval-transform log Jacobian.
+- `TriangularResidual`: componentwise residual-error bound using the exact
+  triangular recurrence. `solve_certificate.py` is an independent bounded
+  rational checker; it does not certify derivatives or floating coefficient
+  formation. No small-residual-only acceptance rule.
+- New FFI requires valid, correctly sized nonaliasing caller buffers and
+  exclusive valid handle ownership. The Python wrapper serializes calls on a
+  handle. Catching panics and testing mutations do not prove memory safety or
+  complete parser/native correspondence. ABI version is experimental.
+
+Four new proof cases / 25 listed theorems pass; the combined 147-case registry
+contains 553 statements. Complete combined CI has not yet been rerun locally.

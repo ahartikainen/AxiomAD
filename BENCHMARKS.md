@@ -66,3 +66,22 @@ round 12 report gives warm structured times (us) 141.856 dense, 12.041 diagonal,
 legacy scalar times: 256.451, 248.440, 296.689, 74.830, 164.486, 27.675.
 Do not treat differences between separate runs as controlled cross-version
 speedups. No timing pass/fail thresholds or Stan speedup claim.
+
+## Round 13 workspace diagnostic rerun
+
+Linux x86-64, release Rust 1.100.1, AVX2 available; same diagnostic workload
+as round 12, 700 warm evaluations, all six vectors. Timing excludes preparation.
+
+| Case | Median us | Allocator calls / 700 evaluations | Retained primal slots |
+|---|---:|---:|---:|
+| Fresh auto | 224.903 | 21700 | - |
+| Reused scalar | 179.373 | 0 | - |
+| Reused auto | 135.982 | 0 | - |
+| Chain full | 280.937 | 435400 | 19264 |
+| Chain checkpoint 17 | 429.951 | 737100 | 2176 |
+
+Within this run, auto is about 1.32x faster than scalar with the same reused
+workspace. Do not infer cross-round SIMD speedups from separate measurements.
+Checkpointing is slower and allocates more; slot counts are not peak RSS.
+No measured Stan or sampler speedup yet. The optional BridgeStan harness
+requires installed BridgeStan, NumPy and stanc3 v2.40.0, and a release cdylib.

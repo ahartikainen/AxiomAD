@@ -58,3 +58,16 @@ New exact proof cases cover fixed-plan register lowering, canonical coefficient
 fields, packed rows, abstract checked checkpoint replay and interval gates.
 They do not yet prove the native text parser, full active/nonlinear lowering,
 or the Rust implementation's indexing, SIMD or floating-point semantics.
+
+## Round 13 extensions
+
+V3 adds `gather SOURCE INDEX...`, `scatter SOURCE WIDTH INDEX...`,
+`broadcast SOURCE WIDTH`, and `trisolve SOURCE N SIDE COEFFICIENT...`.
+Indices are zero-based. Scatter index count equals source width and duplicate
+indices add contributions in input order. Broadcast requires a scalar source.
+Triangular solve coefficients are packed by rows (lower or upper); dimensions,
+coefficient references and domain guards are checked. Nonzero pivots are
+required. See parser and fixtures for the canonical spelling and limits.
+These are additive V3 instructions. Scalar V2/V3 coefficient/unary semantics
+also include stable sigmoid and softplus. Ordered remains default; mathematical
+identities do not guarantee identical floating rounding.

@@ -37,3 +37,26 @@ Five new cases (34 audited statements); previous 138 case sources unchanged.
 Combined Mathlib suite: 143 registered cases and 528 listed theorems. New cases
 passed locally; combined CI must still run. The Rust runtime is experimental;
 `Ordered` remains the default. No user-facing API stability promise.
+
+## Round 13 batch
+
+Baseline: round 12 (`c85e87365de8b3776dac301f0485b74f384eed8b`).
+
+| Priority | Status / remaining obligation |
+|---|---|
+| Portable parser/native refinement | Checked indices, scatter semantics, 1,500 parser mutations; complete ASCII grammar, numeric decoding and Rust refinement still open. |
+| Tensor primitives/solves | Gather, scatter-add, broadcast and packed upper/lower triangular solve; exact lower substitution and adjoint contracts, generated differential checks. General tensor contractions and numerical factorization remain open. |
+| Native execution | Reverse lane AVX2, checkpoint and workspace compatibility. Fusion, reverse-only execution, coefficient/adjoint checkpointing, threading still open. |
+| Adaptive planner | Bounded V3-to-scalar expansion for eligible ordered programs, up to 16 calibration samples. No global mixed-subgraph decomposition or universal numeric certificate. |
+| Numerics | Stable sigmoid/softplus, exact-rational componentwise triangular residual certificate. Not verified IEEE/transcendental semantics or a production error estimator. |
+| Stan MIR | Static integer loops, scalar indexing, upper and two-sided bounds, logistic/lognormal densities. Two new stanc3 fixtures; functions, dynamic control flow, rich constraints, multidimensional arrays and full overloads open. |
+| Stan comparison | Optional BridgeStan correctness-first comparison harness; not executed against Stan locally (dependency unavailable). |
+| Python/samplers | Versioned C ABI and ctypes prepared executor, serialized same-handle calls, scalar target gradient/HVP methods. Wheel packaging, gradient-only fast path and sampler integration benchmarks open. |
+
+Four new cases / 25 theorem statements; combined suite 147 cases / 553
+statements. All four new cases passed strict audit; the previous 143 case
+sources are unchanged. The combined suite awaits independent CI. Native
+regression: 26 Rust tests, 23 Python tests (including built shared library),
+795 comparisons across the four native differential scripts, of which 582
+use exact rational references. No new Cargo dependency. All results are
+research API results, not a production or end-to-end formal guarantee.

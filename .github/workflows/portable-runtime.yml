@@ -40,13 +40,19 @@ jobs:
       - name: Rust unit tests
         run: cargo test --locked --offline --manifest-path research/runtime/rust/Cargo.toml
       - name: Rust release build
-        run: cargo build --locked --offline --release --bins --manifest-path research/runtime/rust/Cargo.toml
+        run: cargo build --locked --offline --release --lib --bins --manifest-path research/runtime/rust/Cargo.toml
       - name: Differential tests
         run: python3 research/runtime/check_native.py research/runtime/rust/target/release/axiomad-v2
       - name: Structured differential tests
         run: python3 research/runtime/check_structured.py research/runtime/rust/target/release/axiomad-structured
       - name: Packed operators, MIR and numerical certificates
         run: python3 research/runtime/check_next_native.py research/runtime/rust/target/release/axiomad-structured
+      - name: Indexed operators, solves, and extended MIR
+        run: python3 research/runtime/check_round13.py research/runtime/rust/target/release/axiomad-structured
+      - name: Native Python binding
+        run: |
+          test -f research/runtime/rust/target/release/libaxiomad_v2.so
+          python3 -m unittest discover -s research/runtime -p test_native_binding.py -v
       - name: Structured diagnostic benchmarks
         if: github.event_name == 'workflow_dispatch'
         shell: bash
