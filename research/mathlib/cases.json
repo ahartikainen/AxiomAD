@@ -2984,6 +2984,183 @@
         "inv"
       ],
       "scope": "Denominator separation using computed value and error radius, reciprocal and perturbed quotient error including a supplied local rounding bound. Not a hardware division proof."
+    },
+    {
+      "id": "round18-binary-range-reduction",
+      "file": "cases/BinaryRangeReduction.lean",
+      "theorems": [
+        "AxiomADResearch.BinaryRangeReduction.around_sound",
+        "AxiomADResearch.BinaryRangeReduction.Bounds.accept_sound",
+        "AxiomADResearch.BinaryRangeReduction.log2_sound",
+        "AxiomADResearch.BinaryRangeReduction.exp_identity",
+        "AxiomADResearch.BinaryRangeReduction.residual_sound",
+        "AxiomADResearch.BinaryRangeReduction.exp_reduced_sound",
+        "AxiomADResearch.BinaryRangeReduction.nearest_residual",
+        "AxiomADResearch.BinaryRangeReduction.residual_guard_core",
+        "AxiomADResearch.BinaryRangeReduction.exp_guard",
+        "AxiomADResearch.BinaryRangeReduction.log2_constants",
+        "AxiomADResearch.BinaryRangeReduction.exp_auto_total",
+        "AxiomADResearch.BinaryRangeReduction.exp_auto_sound",
+        "AxiomADResearch.BinaryRangeReduction.mantissa_range",
+        "AxiomADResearch.BinaryRangeReduction.log_identity",
+        "AxiomADResearch.BinaryRangeReduction.log_reduced_sound",
+        "AxiomADResearch.BinaryRangeReduction.log_auto_sound",
+        "AxiomADResearch.BinaryRangeReduction.log_auto_total",
+        "AxiomADResearch.BinaryRangeReduction.log_arg_bound",
+        "AxiomADResearch.BinaryRangeReduction.log_radius_uniform",
+        "AxiomADResearch.BinaryRangeReduction.log_two_limits",
+        "AxiomADResearch.BinaryRangeReduction.exp_above_pow",
+        "AxiomADResearch.BinaryRangeReduction.exp_below_pow",
+        "AxiomADResearch.BinaryRangeReduction.exp_overflow_tail",
+        "AxiomADResearch.BinaryRangeReduction.exp_zero_tail",
+        "AxiomADResearch.BinaryRangeReduction.exp_full_sound",
+        "AxiomADResearch.BinaryRangeReduction.exp_full_total",
+        "AxiomADResearch.BinaryRangeReduction.exp_full_overflow",
+        "AxiomADResearch.BinaryRangeReduction.log2_constants_of_ge",
+        "AxiomADResearch.BinaryRangeReduction.exp_auto_prec_total",
+        "AxiomADResearch.BinaryRangeReduction.exp_auto_prec_sound"
+      ],
+      "operations": [
+        "exp",
+        "log"
+      ],
+      "scope": "Automatic exact-rational binary exponential and logarithm range reduction, adjustable log2 precision, full guarded binary64 input range, coarse tail classification, normalized mantissa and uniform log remainder. Exact enclosures, not native IEEE rounding or all finite output classification.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean"
+      ]
+    },
+    {
+      "id": "round18-stable-range-certificates",
+      "file": "cases/StableRangeCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.StableRangeCertificates.shift_sound",
+        "AxiomADResearch.StableRangeCertificates.neg_sound",
+        "AxiomADResearch.StableRangeCertificates.add_sound",
+        "AxiomADResearch.StableRangeCertificates.mul_nonneg_sound",
+        "AxiomADResearch.StableRangeCertificates.inv_pos_sound",
+        "AxiomADResearch.StableRangeCertificates.log_interval_sound",
+        "AxiomADResearch.StableRangeCertificates.log_interval_total",
+        "AxiomADResearch.StableRangeCertificates.expm1_full_sound",
+        "AxiomADResearch.StableRangeCertificates.log1p_full_sound",
+        "AxiomADResearch.StableRangeCertificates.unit_exp_sound",
+        "AxiomADResearch.StableRangeCertificates.unit_exp_total",
+        "AxiomADResearch.StableRangeCertificates.softplus_identity",
+        "AxiomADResearch.StableRangeCertificates.softplus_full_sound",
+        "AxiomADResearch.StableRangeCertificates.softplus_full_total",
+        "AxiomADResearch.StableRangeCertificates.sigmoid_identity",
+        "AxiomADResearch.StableRangeCertificates.curvature_identity",
+        "AxiomADResearch.StableRangeCertificates.sigmoid_full_sound",
+        "AxiomADResearch.StableRangeCertificates.curvature_full_sound",
+        "AxiomADResearch.StableRangeCertificates.log_sigmoid_identity",
+        "AxiomADResearch.StableRangeCertificates.log1m_sigmoid_identity",
+        "AxiomADResearch.StableRangeCertificates.log_sigmoid_full_sound",
+        "AxiomADResearch.StableRangeCertificates.log1m_sigmoid_full_sound"
+      ],
+      "operations": [
+        "exp",
+        "log",
+        "inv_logit",
+        "log_inv_logit",
+        "log1m_inv_logit"
+      ],
+      "scope": "Rational interval composition, stable expm1/log1p, softplus, sigmoid, curvature and log-sigmoid enclosures. Value/score/curvature bounds refer to exact mathematical functions, not native libm or full AD propagation.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean"
+      ]
+    },
+    {
+      "id": "round18-stable-reduction-certificates",
+      "file": "cases/StableReductionCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.StableReductionCertificates.shifted_sum_sound",
+        "AxiomADResearch.StableReductionCertificates.shifted_sum_total",
+        "AxiomADResearch.StableReductionCertificates.shifted_exact_nonneg",
+        "AxiomADResearch.StableReductionCertificates.shifted_exact_lower",
+        "AxiomADResearch.StableReductionCertificates.denominator_sound",
+        "AxiomADResearch.StableReductionCertificates.denominator_total",
+        "AxiomADResearch.StableReductionCertificates.shift_identity",
+        "AxiomADResearch.StableReductionCertificates.logsumexp_identity",
+        "AxiomADResearch.StableReductionCertificates.logsumexp_full_sound",
+        "AxiomADResearch.StableReductionCertificates.logsumexp_full_total",
+        "AxiomADResearch.StableReductionCertificates.softmax_full_sound"
+      ],
+      "operations": [
+        "log_sum_exp",
+        "softmax"
+      ],
+      "scope": "Automatic maximum selection, exact list multiplicity, shifted exponential sum, log-sum-exp and individual softmax enclosure, positive denominator and total nonempty log-sum-exp. Not floating native reductions or all derivative bounds.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean"
+      ]
+    },
+    {
+      "id": "round18-elementary-range-certificates",
+      "file": "cases/ElementaryRangeCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.ElementaryRangeCertificates.scale_sound",
+        "AxiomADResearch.ElementaryRangeCertificates.exp_interval_sound",
+        "AxiomADResearch.ElementaryRangeCertificates.pow_full_sound",
+        "AxiomADResearch.ElementaryRangeCertificates.log1mexp_full_sound",
+        "AxiomADResearch.ElementaryRangeCertificates.logit_full_sound",
+        "AxiomADResearch.ElementaryRangeCertificates.sqrt_bracket_sound",
+        "AxiomADResearch.ElementaryRangeCertificates.sqrt_accept_sound"
+      ],
+      "operations": [
+        "pow",
+        "logit",
+        "sqrt",
+        "log",
+        "exp"
+      ],
+      "scope": "Positive-base power enclosure, negative-domain log1mexp, exact-rational logit reduction and independently checked square-root bracket. Guarded, not arbitrary negative-base powers, automatic sqrt computation, or IEEE correct rounding.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean"
+      ]
+    },
+    {
+      "id": "round18-native-range-admission",
+      "file": "cases/NativeRangeAdmission.lean",
+      "theorems": [
+        "AxiomADResearch.NativeRangeAdmission.magnitude_floor_sound",
+        "AxiomADResearch.NativeRangeAdmission.mixed_sound",
+        "AxiomADResearch.NativeRangeAdmission.unary_sound",
+        "AxiomADResearch.NativeRangeAdmission.exp_bits_sound",
+        "AxiomADResearch.NativeRangeAdmission.log_bits_sound"
+      ],
+      "operations": [
+        "exp",
+        "log",
+        "log_sum_exp",
+        "softmax",
+        "inv_logit",
+        "log_inv_logit",
+        "log1m_inv_logit",
+        "pow",
+        "sqrt",
+        "logit"
+      ],
+      "scope": "Finite binary64 input/output acceptance with rigorous mixed absolute-relative error using exact-result magnitude lower bound. 56 independent binary64 fixtures and invalid/shifted reduction/power/sqrt fixtures. Not automatic hardware conformance or a production checker implementation.",
+      "dependencies": [
+        "cases/Binary64Certificate.lean",
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/StableReductionCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean"
+      ]
     }
   ]
 }

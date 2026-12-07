@@ -1,6 +1,8 @@
 Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 Mathlib.Algebra.BigOperators.Ring.Finset
+Mathlib.Algebra.BigOperators.Ring.List
 Mathlib.Algebra.Order.BigOperators.Group.Finset
+Mathlib.Algebra.Order.BigOperators.Group.List
 Mathlib.Analysis.Calculus.Deriv.Add
 Mathlib.Analysis.Calculus.Deriv.Inv
 Mathlib.Analysis.Calculus.Deriv.Mul
@@ -10,6 +12,7 @@ Mathlib.Analysis.SpecialFunctions.Log.Base
 Mathlib.Analysis.SpecialFunctions.Log.Deriv
 Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+Mathlib.Analysis.SpecialFunctions.Pow.Real
 Mathlib.Analysis.SpecialFunctions.Sqrt
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
