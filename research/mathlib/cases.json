@@ -6056,6 +6056,195 @@
         "cases/HypergeometricArgumentJets.lean",
         "cases/BesselArgumentJets.lean"
       ]
+    },
+    {
+      "id": "round29-rational-quadrature",
+      "file": "cases/RationalQuadrature.lean",
+      "theorems": [
+        "AxiomADResearch.RationalQuadrature.point_sound",
+        "AxiomADResearch.RationalQuadrature.plus_sound",
+        "AxiomADResearch.RationalQuadrature.neg_sound",
+        "AxiomADResearch.RationalQuadrature.product_sound",
+        "AxiomADResearch.RationalQuadrature.scale_sound",
+        "AxiomADResearch.RationalQuadrature.square_sound",
+        "AxiomADResearch.RationalQuadrature.inv_sound",
+        "AxiomADResearch.RationalQuadrature.positive_inv_sound",
+        "AxiomADResearch.RationalQuadrature.small_exp_sound",
+        "AxiomADResearch.RationalQuadrature.exp_point_sound",
+        "AxiomADResearch.RationalQuadrature.exp_interval_sound",
+        "AxiomADResearch.RationalQuadrature.pi_sound",
+        "AxiomADResearch.RationalQuadrature.grid_sound"
+      ],
+      "operations": [
+        "exp",
+        "multiply",
+        "divide"
+      ],
+      "scope": "Sound exact-rational interval arithmetic, exponential enclosure and full-cell quadrature over the unit interval.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean"
+      ]
+    },
+    {
+      "id": "round29-owen-numerical-jets",
+      "file": "cases/OwenTNumericalJets.lean",
+      "theorems": [
+        "AxiomADResearch.OwenTNumericalJets.den_positive",
+        "AxiomADResearch.OwenTNumericalJets.den_sound",
+        "AxiomADResearch.OwenTNumericalJets.exponential_sound",
+        "AxiomADResearch.OwenTNumericalJets.value_kernel_sound",
+        "AxiomADResearch.OwenTNumericalJets.h_kernel_sound",
+        "AxiomADResearch.OwenTNumericalJets.hh_kernel_sound",
+        "AxiomADResearch.OwenTNumericalJets.a_kernel_sound",
+        "AxiomADResearch.OwenTNumericalJets.integrate_sound",
+        "AxiomADResearch.OwenTNumericalJets.normalization_sound",
+        "AxiomADResearch.OwenTNumericalJets.normalize_sound",
+        "AxiomADResearch.OwenTNumericalJets.certify_sound",
+        "AxiomADResearch.OwenTNumericalJets.narrow_sound",
+        "AxiomADResearch.OwenTNumericalJets.admit_widths"
+      ],
+      "operations": [
+        "owens_t"
+      ],
+      "scope": "Executable rational enclosures for value and all first and second scalar partials, including uncertain argument intervals and signed integration bounds.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/OwenTReference.lean"
+      ]
+    },
+    {
+      "id": "round29-series-jet-convergence",
+      "file": "cases/SeriesJetConvergence.lean",
+      "theorems": [
+        "AxiomADResearch.SeriesJetConvergence.radius_limit",
+        "AxiomADResearch.SeriesJetConvergence.eventual_radius",
+        "AxiomADResearch.SeriesJetConvergence.admit_sound",
+        "AxiomADResearch.SeriesJetConvergence.admit_eventually",
+        "AxiomADResearch.SeriesJetConvergence.seek_sound",
+        "AxiomADResearch.SeriesJetConvergence.seek_preserves",
+        "AxiomADResearch.SeriesJetConvergence.seek_complete",
+        "AxiomADResearch.SeriesJetConvergence.seek_eventually",
+        "AxiomADResearch.SeriesJetConvergence.good_scale",
+        "AxiomADResearch.SeriesJetConvergence.good_add",
+        "AxiomADResearch.SeriesJetConvergence.good_mono",
+        "AxiomADResearch.SeriesJetConvergence.hg_value_eventually",
+        "AxiomADResearch.SeriesJetConvergence.hg_jet_eventually",
+        "AxiomADResearch.SeriesJetConvergence.hg_search_complete",
+        "AxiomADResearch.SeriesJetConvergence.bessel_ratio_limit",
+        "AxiomADResearch.SeriesJetConvergence.bessel_base_eventually",
+        "AxiomADResearch.SeriesJetConvergence.bessel_jet_eventually",
+        "AxiomADResearch.SeriesJetConvergence.bessel_search_complete"
+      ],
+      "operations": [
+        "bessel_first_kind",
+        "modified_bessel_first_kind",
+        "hypergeometric_2F1"
+      ],
+      "scope": "Actual returned value/first/second derivative radii converge to zero; finite-budget search sound and eventually accepts for fixed parameters in stated domains.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/HypergeometricSeriesCertificates.lean",
+        "cases/BesselSeriesCertificates.lean",
+        "cases/HypergeometricArgumentJets.lean",
+        "cases/BesselArgumentJets.lean",
+        "cases/BesselNumericalJets.lean"
+      ]
+    },
+    {
+      "id": "round29-bessel-k-reference",
+      "file": "cases/BesselKReference.lean",
+      "theorems": [
+        "AxiomADResearch.BesselKReference.cosh_pos",
+        "AxiomADResearch.BesselKReference.cosh_upper",
+        "AxiomADResearch.BesselKReference.cosh_quadratic_lower",
+        "AxiomADResearch.BesselKReference.kernel_nonneg",
+        "AxiomADResearch.BesselKReference.kernel_continuous",
+        "AxiomADResearch.BesselKReference.kernel_even_order",
+        "AxiomADResearch.BesselKReference.kernel_antitone_x",
+        "AxiomADResearch.BesselKReference.kernel_tail_bound",
+        "AxiomADResearch.BesselKReference.tail_integrable",
+        "AxiomADResearch.BesselKReference.moment_integrable",
+        "AxiomADResearch.BesselKReference.tail_integral_bound",
+        "AxiomADResearch.BesselKReference.moment_truncation",
+        "AxiomADResearch.BesselKReference.kernel_derivative",
+        "AxiomADResearch.BesselKReference.moment_derivative",
+        "AxiomADResearch.BesselKReference.value_derivative",
+        "AxiomADResearch.BesselKReference.value_second_derivative",
+        "AxiomADResearch.BesselKReference.value_even_order",
+        "AxiomADResearch.BesselKReference.moment_nonneg",
+        "AxiomADResearch.BesselKReference.value_nonneg",
+        "AxiomADResearch.BesselKReference.value_score_nonpos",
+        "AxiomADResearch.BesselKReference.value_curvature_nonneg"
+      ],
+      "operations": [
+        "modified_bessel_second_kind"
+      ],
+      "scope": "Standard improper-integral reference at fixed real order and positive argument, differentiation and explicit exponential tails for all derivative moments.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean"
+      ]
+    },
+    {
+      "id": "round29-bessel-k-numerical-jets",
+      "file": "cases/BesselKNumericalJets.lean",
+      "theorems": [
+        "AxiomADResearch.BesselKNumericalJets.power_sound",
+        "AxiomADResearch.BesselKNumericalJets.cosh_interval_sound",
+        "AxiomADResearch.BesselKNumericalJets.exp_clipped_sound",
+        "AxiomADResearch.BesselKNumericalJets.kernel_interval_sound",
+        "AxiomADResearch.BesselKNumericalJets.certify_moment_sound",
+        "AxiomADResearch.BesselKNumericalJets.certify_jet_sound"
+      ],
+      "operations": [
+        "modified_bessel_second_kind"
+      ],
+      "scope": "Guarded rational value and first/second argument derivative enclosures for fixed rational order and positive rational arguments.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean",
+        "cases/BesselKReference.lean"
+      ]
+    },
+    {
+      "id": "round29-scaled-bessel-jets",
+      "file": "cases/ScaledBesselJets.lean",
+      "theorems": [
+        "AxiomADResearch.ScaledBesselJets.scale_derivative",
+        "AxiomADResearch.ScaledBesselJets.scale_second_derivative",
+        "AxiomADResearch.ScaledBesselJets.scaled_i_derivative",
+        "AxiomADResearch.ScaledBesselJets.scaled_i_second_derivative",
+        "AxiomADResearch.ScaledBesselJets.scaled_k_derivative",
+        "AxiomADResearch.ScaledBesselJets.scaled_k_second_derivative",
+        "AxiomADResearch.ScaledBesselJets.ball_interval_sound",
+        "AxiomADResearch.ScaledBesselJets.scale_jet_sound",
+        "AxiomADResearch.ScaledBesselJets.certify_scaled_i_sound",
+        "AxiomADResearch.ScaledBesselJets.certify_scaled_k_sound"
+      ],
+      "operations": [
+        "modified_bessel_first_kind",
+        "modified_bessel_second_kind"
+      ],
+      "scope": "Exponential scaling and derivative enclosures for modified I with nonnegative integer order and nonnegative argument, and modified K with fixed real order and positive argument.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean",
+        "cases/BesselKReference.lean",
+        "cases/BesselKNumericalJets.lean",
+        "cases/HypergeometricSeriesCertificates.lean",
+        "cases/BesselSeriesCertificates.lean",
+        "cases/HypergeometricArgumentJets.lean",
+        "cases/BesselArgumentJets.lean",
+        "cases/BesselNumericalJets.lean",
+        "cases/SeriesJetConvergence.lean"
+      ]
     }
   ]
 }
