@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -3160,6 +3160,228 @@
         "cases/StableRangeCertificates.lean",
         "cases/StableReductionCertificates.lean",
         "cases/ElementaryRangeCertificates.lean"
+      ]
+    },
+    {
+      "id": "round19-gamma-derivative-certificates",
+      "file": "cases/GammaDerivativeCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.GammaDerivativeCertificates.lgamma_step",
+        "AxiomADResearch.GammaDerivativeCertificates.lgamma_differentiable",
+        "AxiomADResearch.GammaDerivativeCertificates.psi_step",
+        "AxiomADResearch.GammaDerivativeCertificates.psi_shift",
+        "AxiomADResearch.GammaDerivativeCertificates.psi_upper",
+        "AxiomADResearch.GammaDerivativeCertificates.psi_lower",
+        "AxiomADResearch.GammaDerivativeCertificates.psi_shift_bounds",
+        "AxiomADResearch.GammaDerivativeCertificates.psi_full_sound",
+        "AxiomADResearch.GammaDerivativeCertificates.psi_approx_limit",
+        "AxiomADResearch.GammaDerivativeCertificates.square_summable",
+        "AxiomADResearch.GammaDerivativeCertificates.psi_approx_derivative",
+        "AxiomADResearch.GammaDerivativeCertificates.trigamma_derivative",
+        "AxiomADResearch.GammaDerivativeCertificates.trigamma_tail",
+        "AxiomADResearch.GammaDerivativeCertificates.trigamma_shift",
+        "AxiomADResearch.GammaDerivativeCertificates.trigamma_full_sound"
+      ],
+      "operations": [
+        "lgamma",
+        "digamma",
+        "trigamma"
+      ],
+      "scope": "Positive-domain log-Gamma recurrence and convexity, convergence and derivative correspondence for digamma/trigamma, rational reciprocal-series bounds. Reference cost linear in truncation order.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean"
+      ]
+    },
+    {
+      "id": "round19-log-gamma-certificate",
+      "file": "cases/LogGammaCertificate.lean",
+      "theorems": [
+        "AxiomADResearch.LogGammaCertificate.lgamma_shift",
+        "AxiomADResearch.LogGammaCertificate.gamma_seq_bounds",
+        "AxiomADResearch.LogGammaCertificate.rising_pos",
+        "AxiomADResearch.LogGammaCertificate.log_rising",
+        "AxiomADResearch.LogGammaCertificate.gamma_shift_range",
+        "AxiomADResearch.LogGammaCertificate.gamma_ratio_log",
+        "AxiomADResearch.LogGammaCertificate.lgamma_full_sound",
+        "AxiomADResearch.LogGammaCertificate.gamma_full_sound"
+      ],
+      "operations": [
+        "lgamma",
+        "tgamma",
+        "gamma"
+      ],
+      "scope": "Positive-domain log-Gamma argument shift and Euler-product remainder certificate; guarded Gamma exponentiation. Not negative arguments or efficient asymptotic evaluation.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean"
+      ]
+    },
+    {
+      "id": "round19-signed-interval-certificates",
+      "file": "cases/SignedIntervalCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.SignedIntervalCertificates.product_sound",
+        "AxiomADResearch.SignedIntervalCertificates.reciprocal_sound",
+        "AxiomADResearch.SignedIntervalCertificates.quotient_sound",
+        "AxiomADResearch.SignedIntervalCertificates.widen_sound",
+        "AxiomADResearch.SignedIntervalCertificates.around_sound"
+      ],
+      "operations": [
+        "multiply",
+        "divide"
+      ],
+      "scope": "Sign-aware interval multiplication, reciprocal and division; rejects denominator intervals containing zero; absolute-error widening.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean"
+      ]
+    },
+    {
+      "id": "round19-trig-range-certificates",
+      "file": "cases/TrigRangeCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.TrigRangeCertificates.geometric_tail",
+        "AxiomADResearch.TrigRangeCertificates.atan_error",
+        "AxiomADResearch.TrigRangeCertificates.pi_error",
+        "AxiomADResearch.TrigRangeCertificates.sin_error",
+        "AxiomADResearch.TrigRangeCertificates.cos_error",
+        "AxiomADResearch.TrigRangeCertificates.pi_bounds_sound",
+        "AxiomADResearch.TrigRangeCertificates.quarter_error",
+        "AxiomADResearch.TrigRangeCertificates.quarter_decomposition",
+        "AxiomADResearch.TrigRangeCertificates.quarter_sin_sound",
+        "AxiomADResearch.TrigRangeCertificates.quarter_cos_sound",
+        "AxiomADResearch.TrigRangeCertificates.sincos_reduced_sound",
+        "AxiomADResearch.TrigRangeCertificates.sincos_full_sound",
+        "AxiomADResearch.TrigRangeCertificates.tan_full_sound"
+      ],
+      "operations": [
+        "sin",
+        "cos",
+        "tan",
+        "atan"
+      ],
+      "scope": "Rational Taylor/geometric remainder bounds and Machin pi enclosure, checked quadrant reconstruction, propagation of pi error and guarded tangent. Not total for fixed precision, full inverse trig or correct rounding.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean"
+      ]
+    },
+    {
+      "id": "round19-other-special-functions",
+      "file": "cases/OtherSpecialFunctions.lean",
+      "theorems": [
+        "AxiomADResearch.OtherSpecialFunctions.log_base_full_sound",
+        "AxiomADResearch.OtherSpecialFunctions.sinh_full_sound",
+        "AxiomADResearch.OtherSpecialFunctions.cosh_full_sound",
+        "AxiomADResearch.OtherSpecialFunctions.tanh_pos_sound",
+        "AxiomADResearch.OtherSpecialFunctions.tanh_full_sound"
+      ],
+      "operations": [
+        "log2",
+        "log10",
+        "sinh",
+        "cosh",
+        "tanh"
+      ],
+      "scope": "Logarithm of arbitrary valid positive base, sinh/cosh and sign-reduced tanh certificate.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean"
+      ]
+    },
+    {
+      "id": "round19-gaussian-tail-certificates",
+      "file": "cases/GaussianTailCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.GaussianTailCertificates.kernel_integrable",
+        "AxiomADResearch.GaussianTailCertificates.kernel_antitone",
+        "AxiomADResearch.GaussianTailCertificates.shifted_grid_bounds",
+        "AxiomADResearch.GaussianTailCertificates.grid_sum_sound",
+        "AxiomADResearch.GaussianTailCertificates.shifted_scale",
+        "AxiomADResearch.GaussianTailCertificates.shifted_full_sound",
+        "AxiomADResearch.GaussianTailCertificates.gaussian_tail_translate",
+        "AxiomADResearch.GaussianTailCertificates.shifted_positive",
+        "AxiomADResearch.GaussianTailCertificates.gaussian_log_tail",
+        "AxiomADResearch.GaussianTailCertificates.log_tail_full_sound"
+      ],
+      "operations": [
+        "normal_lcdf",
+        "normal_lccdf",
+        "erf",
+        "erfc"
+      ],
+      "scope": "Shifted Gaussian improper integral, monotone quadrature and exponential tail bound, exact translation and normalized log-tail certificate for nonnegative tail threshold. Slow reference quadrature.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean"
+      ]
+    },
+    {
+      "id": "round19-normal-distribution-certificates",
+      "file": "cases/NormalDistributionCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.NormalDistributionCertificates.gaussian_reflection",
+        "AxiomADResearch.NormalDistributionCertificates.gaussian_tail_positive",
+        "AxiomADResearch.NormalDistributionCertificates.normal_cdf_integral",
+        "AxiomADResearch.NormalDistributionCertificates.tail_full_sound",
+        "AxiomADResearch.NormalDistributionCertificates.log_tail_all_sound",
+        "AxiomADResearch.NormalDistributionCertificates.normal_cdf_full_sound",
+        "AxiomADResearch.NormalDistributionCertificates.normal_log_cdf_full_sound",
+        "AxiomADResearch.NormalDistributionCertificates.normal_ccdf_full_sound",
+        "AxiomADResearch.NormalDistributionCertificates.normal_log_ccdf_full_sound",
+        "AxiomADResearch.NormalDistributionCertificates.erfc_full_sound",
+        "AxiomADResearch.NormalDistributionCertificates.erf_full_sound"
+      ],
+      "operations": [
+        "normal_cdf",
+        "normal_lcdf",
+        "normal_lccdf",
+        "Phi",
+        "erf",
+        "erfc"
+      ],
+      "scope": "Normal CDF and complementary CDF, direct log tail, Gaussian reflection and error function certificates, guarded finite rational quadrature.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean",
+        "cases/GaussianTailCertificates.lean"
       ]
     }
   ]

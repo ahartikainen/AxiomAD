@@ -7,7 +7,14 @@ Mathlib.Analysis.Calculus.Deriv.Add
 Mathlib.Analysis.Calculus.Deriv.Inv
 Mathlib.Analysis.Calculus.Deriv.Mul
 Mathlib.Analysis.Calculus.Deriv.Pow
+Mathlib.Analysis.Calculus.UniformLimitsDeriv
+Mathlib.Analysis.Complex.Trigonometric
+Mathlib.Analysis.Normed.Group.FunctionSeries
+Mathlib.Analysis.PSeries
+Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
+Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 Mathlib.Analysis.SpecialFunctions.Log.Base
 Mathlib.Analysis.SpecialFunctions.Log.Deriv
 Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -15,7 +22,10 @@ Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 Mathlib.Analysis.SpecialFunctions.Pow.Real
 Mathlib.Analysis.SpecialFunctions.Sqrt
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+Mathlib.Analysis.SumIntegralComparisons
 Mathlib.Basic.Real.Basic
 Mathlib.Data.EReal.Operations
 Mathlib.Data.Fin.Tuple.Basic
