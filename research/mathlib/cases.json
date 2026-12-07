@@ -2668,6 +2668,112 @@
         "normal_lpdf"
       ],
       "scope": "Exact-real lane and finite reduction directional derivatives, shared-scale score aggregation and disjoint shard composition. Assumes positive scales and correct masks. Does not verify IEEE arithmetic, broadcast indexing, native execution or automatic rewrite selection."
+    },
+    {
+      "id": "round16-fused-normal-ad",
+      "file": "cases/FusedNormalAD.lean",
+      "theorems": [
+        "AxiomADResearch.FusedNormalAD.broadcast_index_bound",
+        "AxiomADResearch.FusedNormalAD.scalar_index",
+        "AxiomADResearch.FusedNormalAD.vector_index",
+        "AxiomADResearch.FusedNormalAD.score_jvp",
+        "AxiomADResearch.FusedNormalAD.score_tangent",
+        "AxiomADResearch.FusedNormalAD.accumulate_correct",
+        "AxiomADResearch.FusedNormalAD.accumulate_pair",
+        "AxiomADResearch.FusedNormalAD.pullback_pair",
+        "AxiomADResearch.FusedNormalAD.mixed_pullback_correct"
+      ],
+      "operations": [
+        "normal_lpdf"
+      ],
+      "scope": "Typed scalar/vector broadcast indices, exact lane score and score tangent, lane-ordered scatter accumulation, seeded pullback pairing and derivative of seeded pullback. Includes rational fixture. Positive scales, explicit constant masks; no native or IEEE refinement.",
+      "dependencies": [
+        "cases/FusedNormalContract.lean",
+        "cases/IndexedOperators.lean"
+      ]
+    },
+    {
+      "id": "round16-fused-normal-schedule",
+      "file": "cases/FusedNormalSchedule.lean",
+      "theorems": [
+        "AxiomADResearch.FusedNormalSchedule.decode_width_iff",
+        "AxiomADResearch.FusedNormalSchedule.decode_width_bound",
+        "AxiomADResearch.FusedNormalSchedule.sum_loop_correct",
+        "AxiomADResearch.FusedNormalSchedule.reduce_correct",
+        "AxiomADResearch.FusedNormalSchedule.fused_value_correct",
+        "AxiomADResearch.FusedNormalSchedule.shared_value_correct",
+        "AxiomADResearch.FusedNormalSchedule.fused_broadcast_target",
+        "AxiomADResearch.FusedNormalSchedule.shared_gradient_correct",
+        "AxiomADResearch.FusedNormalSchedule.fixed_scale_mask",
+        "AxiomADResearch.FusedNormalSchedule.fixed_scale_derivative"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "sum"
+      ],
+      "scope": "Checked width witnesses, exact fold-to-sum and broadcast target, reciprocal/shared-scale hoisting, accumulated common-scale gradient, fixed-scale normalizer offset and derivative invariance. No Rust parser or Stan mask recognition proof.",
+      "dependencies": [
+        "cases/FusedNormalContract.lean",
+        "cases/IndexedOperators.lean",
+        "cases/FusedNormalAD.lean"
+      ]
+    },
+    {
+      "id": "round16-normal-compression-certificate",
+      "file": "cases/NormalCompressionCertificate.lean",
+      "theorems": [
+        "AxiomADResearch.NormalCompressionCertificate.rss_correct",
+        "AxiomADResearch.NormalCompressionCertificate.score_correct",
+        "AxiomADResearch.NormalCompressionCertificate.rss_error",
+        "AxiomADResearch.NormalCompressionCertificate.score_error",
+        "AxiomADResearch.NormalCompressionCertificate.target_error",
+        "AxiomADResearch.NormalCompressionCertificate.beta_score_error",
+        "AxiomADResearch.NormalCompressionCertificate.log_scale_score_error",
+        "AxiomADResearch.NormalCompressionCertificate.rss_jvp",
+        "AxiomADResearch.NormalCompressionCertificate.log_sigma_target_jvp"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "normal_id_glm_lpdf"
+      ],
+      "scope": "Exact residual and coefficient score identities with constant tail, parameter-box bounds for compression defects in value and coefficient/log-scale gradient, classical directional derivative in beta and log sigma. No factorization construction, HVP certificate or IEEE guarantee.",
+      "dependencies": [
+        "cases/NormalGlmGram.lean"
+      ]
+    },
+    {
+      "id": "round16-seen-adjoint",
+      "file": "cases/SeenAdjoint.lean",
+      "theorems": [
+        "AxiomADResearch.SeenAdjoint.clear_zero",
+        "AxiomADResearch.SeenAdjoint.first_write",
+        "AxiomADResearch.SeenAdjoint.add_read",
+        "AxiomADResearch.SeenAdjoint.reset_zero",
+        "AxiomADResearch.SeenAdjoint.observe_add_at",
+        "AxiomADResearch.SeenAdjoint.observe_clear_at",
+        "AxiomADResearch.SeenAdjoint.observe_propagate",
+        "AxiomADResearch.SeenAdjoint.dense_propagate_zero",
+        "AxiomADResearch.SeenAdjoint.step_correct",
+        "AxiomADResearch.SeenAdjoint.run_correct",
+        "AxiomADResearch.SeenAdjoint.reuse_correct"
+      ],
+      "operations": [],
+      "scope": "Exact lazy seen-bit adjoint-slot and reverse-step refinement against dense zero-initialized accumulation, arbitrary repeated indices and stale workspace. Conditional on supplied local Jacobian entries and schedule. Not machine memory/FFI refinement or bitwise IEEE identity."
+    },
+    {
+      "id": "round16-reduction-tree-error",
+      "file": "cases/ReductionTreeError.lean",
+      "theorems": [
+        "AxiomADResearch.ReductionTreeError.exact_sum_leaves",
+        "AxiomADResearch.ReductionTreeError.same_leaves",
+        "AxiomADResearch.ReductionTreeError.error_bound",
+        "AxiomADResearch.ReductionTreeError.schedule_difference",
+        "AxiomADResearch.ReductionTreeError.shard_partition"
+      ],
+      "operations": [
+        "sum"
+      ],
+      "scope": "Explicit reduction tree leaf multiset equivalence, conditional rounded-sum error propagation and cross-schedule difference bound, total shard ownership finite partition. Requires sound local rounding/leaf bounds and matching actual execution schedule."
     }
   ]
 }

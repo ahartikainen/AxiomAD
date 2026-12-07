@@ -111,3 +111,23 @@ lemma count:
    benchmarks for non-formal platform/library assumptions.
 6. Add broader Stan coverage, frontend-level conformance and sampling tests
    (not a substitute for compiler/runtime proof).
+
+## Round 16: proof-first gates (44 newly audited statements)
+
+- `FusedNormalAD` and `FusedNormalSchedule`: concrete typed broadcast,
+  exact lane scores and tangents, scatter-add, seeded VJP/HVP, checked width
+  and exact fused reduction/share/scale-mask contracts. These are exact
+  reference algorithms, not native or frontend refinement.
+- `NormalCompressionCertificate`: exact residual and coefficient-score
+  identities, classical coefficient/log-scale JVP and componentwise
+  compression-error budgets on a bounded parameter region. The represented
+  compressed factors need not be exactly orthogonal or full rank.
+- `SeenAdjoint`: exact refinement of lazy reset/first-write/accumulation/
+  unseen-skip against dense adjoint updates for a supplied reverse schedule.
+- `ReductionTreeError`: complete leaf multiset equivalence, conditional
+  addition error and inter-schedule bounds, total shard ownership partition.
+
+The complete numerical and implementation gate, assumptions and next proof
+priorities are in `research/mathlib/round16-proof-gates.md`. No runtime or
+execution-policy change. All 44 new statements pass strict local axiom
+checks; the combined 155-case research run remains outstanding.

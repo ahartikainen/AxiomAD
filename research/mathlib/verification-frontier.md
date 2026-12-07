@@ -268,3 +268,13 @@ IEEE and transcendental guarantees, native refinement, verified numerical
 factorizations, globally optimal graph decomposition, full Stan semantics and
 production promotion remain open. See `unified-compiler.md` and the runtime
 README for the exact scope and continuation gates.
+
+## Round 16 proof-first continuation
+
+See `round16-proof-gates.md` for the checked normal derivative and reduction
+schedule, conditional compression error bounds, lazy adjoint state
+refinement, and reduction-tree/shard contracts. These connect specific
+runtime algorithms to exact reference models, without proving machine
+refinement or enabling any optimization. The next proof gate is contextual
+fusion recognition and lowering, followed by concrete executor and parser
+correspondence and IEEE arithmetic/error certification.

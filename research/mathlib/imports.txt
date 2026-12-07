@@ -19,6 +19,7 @@ Mathlib.Data.Fin.Tuple.Basic
 Mathlib.Data.Finset.Basic
 Mathlib.Data.Fintype.Prod
 Mathlib.Data.Fintype.Sum
+Mathlib.Data.List.Perm.Basic
 Mathlib.Data.Matrix.Block
 Mathlib.Data.Matrix.Mul
 Mathlib.LinearAlgebra.Matrix.Block

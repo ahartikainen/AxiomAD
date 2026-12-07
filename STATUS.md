@@ -108,3 +108,18 @@ research API results, not a production or end-to-end formal guarantee.
   AxiomAD's prepared V3 primitive implementation. It is not a new Stan
   benchmark. See `research/runtime/round15.md` for measurements, scope and
   the proof/performance plan.
+
+## Round 16: proof-first continuation
+
+- 5 new research proof modules and 44 newly audited theorem statements;
+  155 registered cases / 616 statements in the combined registry. Prior
+  case sources and registrations unchanged; full combined CI still required.
+- Exact normal broadcast, seeded reverse/mixed derivative and fused schedule
+  contracts; normal-specific fixed-scale offset; conditional residual and
+  gradient compression-error certificate; abstract lazy adjoint refinement;
+  exact shard ownership and conditional reduction-tree error propagation.
+- Core build, tests and axiom audits, research harness tests and unchanged
+  native/Python regression tests pass. No new optimization, runtime, parser,
+  Stan importer or numerical-policy change. See
+  `research/mathlib/round16-proof-gates.md` for precise scope and remaining
+  compiler, native and IEEE proof gates before performance development.
