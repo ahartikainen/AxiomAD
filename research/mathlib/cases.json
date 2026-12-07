@@ -3383,6 +3383,91 @@
         "cases/TrigRangeCertificates.lean",
         "cases/GaussianTailCertificates.lean"
       ]
+    },
+    {
+      "id": "round20-inverse-trig-certificates",
+      "file": "cases/InverseTrigCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.InverseTrigCertificates.atan_small_sound",
+        "AxiomADResearch.InverseTrigCertificates.atan_pos_sound",
+        "AxiomADResearch.InverseTrigCertificates.atan_full_sound",
+        "AxiomADResearch.InverseTrigCertificates.atan_pos_total",
+        "AxiomADResearch.InverseTrigCertificates.atan_full_total",
+        "AxiomADResearch.InverseTrigCertificates.atan_interval_sound",
+        "AxiomADResearch.InverseTrigCertificates.asin_full_sound",
+        "AxiomADResearch.InverseTrigCertificates.acos_full_sound"
+      ],
+      "operations": [
+        "atan",
+        "asin",
+        "acos"
+      ],
+      "scope": "Exact-rational arctangent range reduction, total for rational input; monotone interval composition, guarded asin and acos with checked sqrt bracket and endpoint certificates.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean"
+      ]
+    },
+    {
+      "id": "round20-inverse-hyperbolic-certificates",
+      "file": "cases/InverseHyperbolicCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.InverseHyperbolicCertificates.asinh_pos_sound",
+        "AxiomADResearch.InverseHyperbolicCertificates.asinh_full_sound",
+        "AxiomADResearch.InverseHyperbolicCertificates.acosh_full_sound",
+        "AxiomADResearch.InverseHyperbolicCertificates.atanh_full_sound",
+        "AxiomADResearch.InverseHyperbolicCertificates.asinh_derivative",
+        "AxiomADResearch.InverseHyperbolicCertificates.acosh_derivative"
+      ],
+      "operations": [
+        "asinh",
+        "acosh",
+        "atanh"
+      ],
+      "scope": "Sign-reduced asinh and guarded acosh/atanh enclosures via certified sqrt and log; exact first derivative contracts for asinh and acosh.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean",
+        "cases/OtherSpecialFunctions.lean"
+      ]
+    },
+    {
+      "id": "round20-inverse-normal-certificate",
+      "file": "cases/InverseNormalCertificate.lean",
+      "theorems": [
+        "AxiomADResearch.InverseNormalCertificate.normal_cdf_strict_mono",
+        "AxiomADResearch.InverseNormalCertificate.quantile_bracket_sound"
+      ],
+      "operations": [
+        "inv_Phi",
+        "Phi",
+        "normal_cdf"
+      ],
+      "scope": "Strict monotonicity of the integral-defined normal CDF; independent conditional quantile bracket certificate for all exact solutions. Does not verify a quantile solver or prove existence of a solution.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean",
+        "cases/GaussianTailCertificates.lean",
+        "cases/NormalDistributionCertificates.lean"
+      ]
     }
   ]
 }
