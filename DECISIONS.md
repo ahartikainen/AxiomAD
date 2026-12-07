@@ -1,0 +1,9 @@
+# Design decisions
+
+- **Exact reference first.** Retain executable Lean semantics and proof audits; use independent Python rational/float references for native tests. Do not equate differential testing with Rust refinement.
+- **Preserve structure at the wire boundary.** Version 3 is additive, retains V1/V2 compatibility paths and explicit factors rather than introducing mandatory model-specific code generation. Use vector register shapes and shared scalar coefficient DAGs for this initial subset.
+- **Fixed/active is dependency-based.** Prepare only fixed data, never infer a permanent structure from a sampled parameter. Reprepare when fixed data changes.
+- **Numerical policy explicit.** Default Ordered does not auto-reassociate. Reassociate is opt-in and may alter rounding, domain failures induced by overflow and other exceptional behavior; exact integer reconstruction is not an error certificate. Do not promise bitwise V2 compatibility. Future certified policy needs a verified numerical contract.
+- **Bounded search and dense fallback.** Rank at most four and bounded integer Kronecker search in native V3, not complete algebraic structure discovery. Compare work/storage heuristic and check shape/resource limits. Keep valid dense fallback.
+- **Keep benchmark scope honest.** Measure warm native mixed evaluation and preparation separately; compare equivalent requested outputs. Logical slots/coefficients are not RSS; no claims about Stan or other native libraries until measured.
+- **Incremental compatibility.** Core dependency-free Lean API unchanged by round 11. CI retains Mathlib proof checks and adds structured native tests; no new Cargo dependencies. Benchmarks manually run. Future changes require scope and regression evidence.

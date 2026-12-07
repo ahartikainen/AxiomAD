@@ -1,4 +1,19 @@
-# Portable V2 research runtime
+# Portable research runtimes
+
+## Round 11: structured V3
+
+The new Rust `structured::Prepared` API and `axiomad-structured` binary retain
+vector and matrix operators. The V2 section below describes the legacy scalar
+reference/runtime; it remains available. See [V3 specification](../../docs/structured-ir.md),
+[verification](../../VERIFICATION.md) and [benchmarks](../../BENCHMARKS.md).
+Run the structured tests and benchmark after the commands below:
+
+```sh
+python3 research/runtime/check_structured.py research/runtime/rust/target/release/axiomad-structured
+cargo run --locked --offline --release --example structured_bench --manifest-path research/runtime/rust/Cargo.toml
+```
+
+## Round 10: scalar V2
 
 Round 10 extends the existing unified compiler in `../mathlib/`. This directory
 is an **experimental, independent scalar lowering** of its portable program
@@ -19,8 +34,8 @@ The core dependency-free AxiomAD library is unchanged.
   shape checks. No external dependencies. The `Prepared` API prepares once and
   accepts many parameter, input and direction vectors. It does not yet retain
   structured matrix operators, use the Python block replay policy, or implement
-  the certificate evaluator. Its first native build and differential checks
-  must pass CI; they were not run locally during development of this batch.
+  the certificate evaluator. Native builds and differential checks have since been run locally; V2 remains
+  the scalar compatibility path.
 - Numerical policy: the Lean interval theorems use mathematical endpoints. The
   Python checker uses exact rational endpoints and bounded directed Decimal
   input conversion plus widened correctly rounded Decimal exp/ln endpoints.
@@ -125,7 +140,7 @@ Run from the repository root:
 ```sh
 python3 -m unittest discover -s research/runtime -v
 cargo test --locked --offline --manifest-path research/runtime/rust/Cargo.toml
-cargo build --locked --offline --release --manifest-path research/runtime/rust/Cargo.toml
+cargo build --locked --offline --release --bins --manifest-path research/runtime/rust/Cargo.toml
 python3 research/runtime/check_native.py research/runtime/rust/target/release/axiomad-v2
 ```
 

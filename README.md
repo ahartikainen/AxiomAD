@@ -12,6 +12,20 @@ not yet a Rust/Python package or a Stan/PyMC importer. The current supported
 language is integer literals, inputs, addition, multiplication, and negation.
 The algorithms operate over exact commutative rings, including `Int` and `Rat`.
 
+## Structured native research (round 11)
+
+In addition to the dependency-free exact core below, the Mathlib research
+compiler and native Rust V2/V3 prototypes now support structured matrix
+execution and mixed-mode differentiation. The new V3 runtime retains dense,
+diagonal, CSR, low-rank and Kronecker operators; automatic algebraic recognition
+is opt-in. These are experimental research interfaces, not a released Stan
+translator or formally verified native machine implementation.
+
+See the [development roadmap](ROADMAP.md), [status](STATUS.md),
+[verification ledger](VERIFICATION.md), [architecture](ARCHITECTURE.md),
+[design decisions](DECISIONS.md), [benchmarks](BENCHMARKS.md),
+and [V3 wire specification](docs/structured-ir.md).
+
 ## Quick start
 
 Prerequisites: Lean/Lake via elan (the toolchain is pinned to 4.36.0), a native

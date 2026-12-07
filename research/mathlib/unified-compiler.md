@@ -174,3 +174,14 @@ The source-specific Stan model study covers only three allowlisted models.
 The `Portable V2 runtime` workflow adds Python and native differential checks
 without replacing the existing `Mathlib research` workflow. The production
 library remains independent of Mathlib and the experimental runtimes.
+
+## Round 11: structured native boundary
+
+`StructuredWire` verifies exact fixed operator lowering into vector actions,
+including rank and Kronecker factorized contractions. `StructuredAD` verifies
+axis-action pairing and differentiated coefficient/input pullbacks. The Lean
+wire export is tested against the new V3 native executor. This establishes
+partial formal correspondence plus independent differential tests, not a full
+parser or Rust refinement. The core library and earlier research cases are
+unchanged. Current roadmap and proof obligations are tracked in the root
+`ROADMAP.md`, `STATUS.md` and `VERIFICATION.md`.
