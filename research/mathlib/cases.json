@@ -6534,6 +6534,139 @@
         "cases/BesselKReference.lean",
         "cases/BesselKNumericalJets.lean"
       ]
+    },
+    {
+      "id": "round31-gaussian-inverse-jets",
+      "file": "cases/GaussianInverseJets.lean",
+      "theorems": [
+        "AxiomADResearch.GaussianInverseJets.quantile_spec",
+        "AxiomADResearch.GaussianInverseJets.quantile_continuous",
+        "AxiomADResearch.GaussianInverseJets.slope_positive",
+        "AxiomADResearch.GaussianInverseJets.slope_inverse",
+        "AxiomADResearch.GaussianInverseJets.quantile_derivative",
+        "AxiomADResearch.GaussianInverseJets.slope_derivative",
+        "AxiomADResearch.GaussianInverseJets.quantile_second",
+        "AxiomADResearch.GaussianInverseJets.erfc_inv_spec",
+        "AxiomADResearch.GaussianInverseJets.erfc_inv_derivative",
+        "AxiomADResearch.GaussianInverseJets.erfc_inv_second",
+        "AxiomADResearch.GaussianInverseJets.slope_box_sound",
+        "AxiomADResearch.GaussianInverseJets.curvature_box_sound",
+        "AxiomADResearch.GaussianInverseJets.slope_box_tight",
+        "AxiomADResearch.GaussianInverseJets.curvature_box_tight"
+      ],
+      "operations": [
+        "inv_Phi",
+        "inv_erfc"
+      ],
+      "scope": "Actual Gaussian quantile and inverse erfc first and second derivatives; sound and convergent rational root-bracket derivative enclosures. Some Gaussian quantile derivative results generalize and re-establish existing exact-real results.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/AdaptiveGrid.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean",
+        "cases/OwenTConvergence.lean",
+        "cases/AdaptiveSqrtIntervals.lean",
+        "cases/GaussianAdaptive.lean",
+        "cases/AdaptiveInverse.lean"
+      ]
+    },
+    {
+      "id": "round31-gaussian-inverse-jet-search",
+      "file": "cases/GaussianInverseJetSearch.lean",
+      "theorems": [
+        "AxiomADResearch.GaussianInverseJetSearch.valid_cast",
+        "AxiomADResearch.GaussianInverseJetSearch.target_derivative",
+        "AxiomADResearch.GaussianInverseJetSearch.target_second",
+        "AxiomADResearch.GaussianInverseJetSearch.shape_positive",
+        "AxiomADResearch.GaussianInverseJetSearch.make_jet_sound",
+        "AxiomADResearch.GaussianInverseJetSearch.good_jet_bounds",
+        "AxiomADResearch.GaussianInverseJetSearch.good_jet_centers",
+        "AxiomADResearch.GaussianInverseJetSearch.narrow_eventual",
+        "AxiomADResearch.GaussianInverseJetSearch.make_jet_eventual",
+        "AxiomADResearch.GaussianInverseJetSearch.root_auto_sound",
+        "AxiomADResearch.GaussianInverseJetSearch.inverse_auto_narrow",
+        "AxiomADResearch.GaussianInverseJetSearch.root_auto_narrow",
+        "AxiomADResearch.GaussianInverseJetSearch.root_auto_eventual",
+        "AxiomADResearch.GaussianInverseJetSearch.root_tol_pos",
+        "AxiomADResearch.GaussianInverseJetSearch.root_tol_limit",
+        "AxiomADResearch.GaussianInverseJetSearch.root_sequence_tight",
+        "AxiomADResearch.GaussianInverseJetSearch.candidate_sound",
+        "AxiomADResearch.GaussianInverseJetSearch.auto_sound",
+        "AxiomADResearch.GaussianInverseJetSearch.auto_eventual",
+        "AxiomADResearch.GaussianInverseJetSearch.auto_reject_invalid"
+      ],
+      "operations": [
+        "inv_Phi",
+        "inv_erfc"
+      ],
+      "scope": "Fair finite-budget search over root tolerance and inversion budget with sound joint value/first/second derivative width acceptance and eventual acceptance at every positive rational tolerance on the interior domain.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/AdaptiveGrid.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean",
+        "cases/OwenTConvergence.lean",
+        "cases/AdaptiveSqrtIntervals.lean",
+        "cases/GaussianAdaptive.lean",
+        "cases/AdaptiveInverse.lean",
+        "cases/GaussianInverseJets.lean"
+      ]
+    },
+    {
+      "id": "round31-owen-t-joint-jets",
+      "file": "cases/OwenTJointJets.lean",
+      "theorems": [
+        "AxiomADResearch.OwenTJointJets.restrict_h",
+        "AxiomADResearch.OwenTJointJets.restrict_a",
+        "AxiomADResearch.OwenTJointJets.linear_basis",
+        "AxiomADResearch.OwenTJointJets.pair_lin_apply",
+        "AxiomADResearch.OwenTJointJets.derivative_from_basis",
+        "AxiomADResearch.OwenTJointJets.joint_differentiable",
+        "AxiomADResearch.OwenTJointJets.coord_h_differentiable",
+        "AxiomADResearch.OwenTJointJets.coord_a_differentiable",
+        "AxiomADResearch.OwenTJointJets.h_coordinate",
+        "AxiomADResearch.OwenTJointJets.a_coordinate",
+        "AxiomADResearch.OwenTJointJets.hh_coordinate",
+        "AxiomADResearch.OwenTJointJets.ha_coordinate",
+        "AxiomADResearch.OwenTJointJets.ah_coordinate",
+        "AxiomADResearch.OwenTJointJets.aa_coordinate",
+        "AxiomADResearch.OwenTJointJets.mixed_equal",
+        "AxiomADResearch.OwenTJointJets.joint_gradient",
+        "AxiomADResearch.OwenTJointJets.joint_hessian",
+        "AxiomADResearch.OwenTJointJets.joint_certificate",
+        "AxiomADResearch.OwenTJointJets.jvp_sound",
+        "AxiomADResearch.OwenTJointJets.hvp_sound",
+        "AxiomADResearch.OwenTJointJets.jvp_tight",
+        "AxiomADResearch.OwenTJointJets.hvp_tight",
+        "AxiomADResearch.OwenTJointJets.direction_sound",
+        "AxiomADResearch.OwenTJointJets.direction_auto_sound",
+        "AxiomADResearch.OwenTJointJets.direction_auto_eventual"
+      ],
+      "operations": [
+        "owens_t"
+      ],
+      "scope": "Joint Frechet derivative and Hessian of integral-defined Owen T, existing adaptive numerical jet correspondence, JVP/HVP enclosure and tolerance convergence for fixed rational points and directions.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/AdaptiveGrid.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean",
+        "cases/OwenTConvergence.lean",
+        "cases/AdaptiveSqrtIntervals.lean",
+        "cases/GaussianAdaptive.lean",
+        "cases/AdaptiveInverse.lean",
+        "cases/GaussianInverseJets.lean",
+        "cases/GaussianInverseJetSearch.lean"
+      ]
     }
   ]
 }
