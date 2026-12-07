@@ -6,6 +6,7 @@ Mathlib.Algebra.Order.BigOperators.Group.List
 Mathlib.Analysis.Calculus.Deriv.Add
 Mathlib.Analysis.Calculus.Deriv.Inv
 Mathlib.Analysis.Calculus.Deriv.Inverse
+Mathlib.Analysis.Calculus.Deriv.MeanValue
 Mathlib.Analysis.Calculus.Deriv.Mul
 Mathlib.Analysis.Calculus.Deriv.Pow
 Mathlib.Analysis.Calculus.Deriv.ZPow
@@ -17,6 +18,7 @@ Mathlib.Analysis.Calculus.SmoothSeries
 Mathlib.Analysis.Calculus.UniformLimitsDeriv
 Mathlib.Analysis.Complex.Exponential
 Mathlib.Analysis.Complex.Trigonometric
+Mathlib.Analysis.Convex.Deriv
 Mathlib.Analysis.Normed.Group.FunctionSeries
 Mathlib.Analysis.Normed.Group.InfiniteSum
 Mathlib.Analysis.PSeries
@@ -28,6 +30,7 @@ Mathlib.Analysis.SpecialFunctions.Bessel
 Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 Mathlib.Analysis.SpecialFunctions.Complex.Arg
 Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+Mathlib.Analysis.SpecialFunctions.ExpDeriv
 Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 Mathlib.Analysis.SpecialFunctions.Gamma.Deriv

@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -6666,6 +6666,253 @@
         "cases/AdaptiveInverse.lean",
         "cases/GaussianInverseJets.lean",
         "cases/GaussianInverseJetSearch.lean"
+      ]
+    },
+    {
+      "id": "round32-rational-log-bounds",
+      "file": "cases/RationalLogBounds.lean",
+      "theorems": [
+        "AxiomADResearch.RationalLogBounds.around_sound",
+        "AxiomADResearch.RationalLogBounds.log_argument",
+        "AxiomADResearch.RationalLogBounds.log_ratio",
+        "AxiomADResearch.RationalLogBounds.log_error",
+        "AxiomADResearch.RationalLogBounds.mantissa_range",
+        "AxiomADResearch.RationalLogBounds.log_identity",
+        "AxiomADResearch.RationalLogBounds.log_reduced_sound",
+        "AxiomADResearch.RationalLogBounds.log_arg_bound",
+        "AxiomADResearch.RationalLogBounds.log_radius_uniform",
+        "AxiomADResearch.RationalLogBounds.log_point_sound",
+        "AxiomADResearch.RationalLogBounds.log_width_bound",
+        "AxiomADResearch.RationalLogBounds.log_point_tight",
+        "AxiomADResearch.RationalLogBounds.log_interval_sound",
+        "AxiomADResearch.RationalLogBounds.excludes_zero_sound",
+        "AxiomADResearch.RationalLogBounds.signed_inv_sound",
+        "AxiomADResearch.RationalLogBounds.abs_nonzero_sound"
+      ],
+      "operations": [
+        "log",
+        "log1p",
+        "inv"
+      ],
+      "scope": "Module-mode port of rational log and signed reciprocal, including new positive rational log convergence and sound interval evaluation.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean"
+      ]
+    },
+    {
+      "id": "round32-scalar-jet-reference",
+      "file": "cases/ScalarJetReference.lean",
+      "theorems": [
+        "AxiomADResearch.ScalarJetReference.jet_of_field"
+      ],
+      "operations": [
+        "exp",
+        "log",
+        "inv",
+        "square",
+        "neg",
+        "sigmoid",
+        "softplus"
+      ],
+      "scope": "Ported scalar jet contract; actual first/second derivatives on a neighborhood.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/RationalLogBounds.lean"
+      ]
+    },
+    {
+      "id": "round32-gamma-calculus-reference",
+      "file": "cases/GammaCalculusReference.lean",
+      "theorems": [
+        "AxiomADResearch.GammaCalculusReference.lgamma_step",
+        "AxiomADResearch.GammaCalculusReference.lgamma_differentiable",
+        "AxiomADResearch.GammaCalculusReference.psi_step",
+        "AxiomADResearch.GammaCalculusReference.psi_shift",
+        "AxiomADResearch.GammaCalculusReference.psi_upper",
+        "AxiomADResearch.GammaCalculusReference.psi_lower",
+        "AxiomADResearch.GammaCalculusReference.psi_shift_bounds",
+        "AxiomADResearch.GammaCalculusReference.psi_approx_limit",
+        "AxiomADResearch.GammaCalculusReference.square_summable",
+        "AxiomADResearch.GammaCalculusReference.psi_approx_derivative",
+        "AxiomADResearch.GammaCalculusReference.trigamma_derivative",
+        "AxiomADResearch.GammaCalculusReference.trigamma_tail",
+        "AxiomADResearch.GammaCalculusReference.trigamma_shift",
+        "AxiomADResearch.GammaCalculusReference.power_series_summable",
+        "AxiomADResearch.GammaCalculusReference.power_series_nonneg",
+        "AxiomADResearch.GammaCalculusReference.power_series_shift",
+        "AxiomADResearch.GammaCalculusReference.power_series_derivative",
+        "AxiomADResearch.GammaCalculusReference.power_series_tail",
+        "AxiomADResearch.GammaCalculusReference.poly_one",
+        "AxiomADResearch.GammaCalculusReference.poly_derivative",
+        "AxiomADResearch.GammaCalculusReference.poly_deriv_eq",
+        "AxiomADResearch.GammaCalculusReference.gamma_shift_product",
+        "AxiomADResearch.GammaCalculusReference.gamma_shift_nonpole",
+        "AxiomADResearch.GammaCalculusReference.lgamma_shift_identity",
+        "AxiomADResearch.GammaCalculusReference.shift_guards_eventually",
+        "AxiomADResearch.GammaCalculusReference.lgamma_shift_derivative",
+        "AxiomADResearch.GammaCalculusReference.psi_shift_general",
+        "AxiomADResearch.GammaCalculusReference.trigamma_shift_general",
+        "AxiomADResearch.GammaCalculusReference.poly_actual_one",
+        "AxiomADResearch.GammaCalculusReference.poly_actual_positive",
+        "AxiomADResearch.GammaCalculusReference.reciprocal_power_derivative",
+        "AxiomADResearch.GammaCalculusReference.shifted_poly_derivative",
+        "AxiomADResearch.GammaCalculusReference.poly_actual_shifted",
+        "AxiomADResearch.GammaCalculusReference.poly_actual_derivative",
+        "AxiomADResearch.GammaCalculusReference.lgamma_actual_jet",
+        "AxiomADResearch.GammaCalculusReference.psi_actual_jet",
+        "AxiomADResearch.GammaCalculusReference.poly_actual_jet",
+        "AxiomADResearch.GammaCalculusReference.gamma_actual_first",
+        "AxiomADResearch.GammaCalculusReference.gamma_actual_jet",
+        "AxiomADResearch.GammaCalculusReference.power_series_antitone",
+        "AxiomADResearch.GammaCalculusReference.psi_monotone"
+      ],
+      "operations": [
+        "gamma",
+        "lgamma",
+        "digamma",
+        "trigamma",
+        "polygamma"
+      ],
+      "scope": "Module-mode ports of actual Gamma/log-Gamma and iterated digamma recurrence, local jet and monotonicity proofs.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean"
+      ]
+    },
+    {
+      "id": "round32-gamma-interval-reference",
+      "file": "cases/GammaIntervalReference.lean",
+      "theorems": [
+        "AxiomADResearch.GammaIntervalReference.lgamma_shift",
+        "AxiomADResearch.GammaIntervalReference.gamma_seq_bounds",
+        "AxiomADResearch.GammaIntervalReference.rising_pos",
+        "AxiomADResearch.GammaIntervalReference.log_rising",
+        "AxiomADResearch.GammaIntervalReference.gamma_shift_range",
+        "AxiomADResearch.GammaIntervalReference.gamma_ratio_log",
+        "AxiomADResearch.GammaIntervalReference.lgamma_point_sound",
+        "AxiomADResearch.GammaIntervalReference.psi_point_sound",
+        "AxiomADResearch.GammaIntervalReference.power_point_sound",
+        "AxiomADResearch.GammaIntervalReference.psi_positive_sound",
+        "AxiomADResearch.GammaIntervalReference.power_positive_sound",
+        "AxiomADResearch.GammaIntervalReference.poly_positive_sound",
+        "AxiomADResearch.GammaIntervalReference.lgamma_positive_sound",
+        "AxiomADResearch.GammaIntervalReference.shifted_sound",
+        "AxiomADResearch.GammaIntervalReference.shift_guard_sound",
+        "AxiomADResearch.GammaIntervalReference.sum_boxes_sound",
+        "AxiomADResearch.GammaIntervalReference.prod_boxes_sound",
+        "AxiomADResearch.GammaIntervalReference.pow_box_sound",
+        "AxiomADResearch.GammaIntervalReference.reciprocal_factors_sound",
+        "AxiomADResearch.GammaIntervalReference.psi_shift_interval_sound",
+        "AxiomADResearch.GammaIntervalReference.poly_shift_interval_sound",
+        "AxiomADResearch.GammaIntervalReference.shift_product_sound",
+        "AxiomADResearch.GammaIntervalReference.lgamma_shift_interval_sound",
+        "AxiomADResearch.GammaIntervalReference.gamma_shift_interval_sound",
+        "AxiomADResearch.GammaIntervalReference.lgamma_interval_jet_sound",
+        "AxiomADResearch.GammaIntervalReference.gamma_interval_jet_sound",
+        "AxiomADResearch.GammaIntervalReference.psi_interval_jet_sound",
+        "AxiomADResearch.GammaIntervalReference.poly_interval_jet_sound"
+      ],
+      "operations": [
+        "gamma",
+        "lgamma",
+        "digamma",
+        "trigamma",
+        "polygamma"
+      ],
+      "scope": "New uncertain-input Gamma/log-Gamma/digamma/polygamma jets across positive and negative nonpole intervals, with ported point bounds. Sound acceptance, not adaptive convergence.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean",
+        "cases/GammaCalculusReference.lean"
+      ]
+    },
+    {
+      "id": "round32-native-unary-reference",
+      "file": "cases/NativeUnaryReference.lean",
+      "theorems": [
+        "AxiomADResearch.NativeUnaryReference.logistic_derivative",
+        "AxiomADResearch.NativeUnaryReference.softplus_derivative",
+        "AxiomADResearch.NativeUnaryReference.first_sound",
+        "AxiomADResearch.NativeUnaryReference.slope_sound",
+        "AxiomADResearch.NativeUnaryReference.valid_local",
+        "AxiomADResearch.NativeUnaryReference.unary_jet",
+        "AxiomADResearch.NativeUnaryReference.seeded_pullback_derivative",
+        "AxiomADResearch.NativeUnaryReference.tail_nonneg",
+        "AxiomADResearch.NativeUnaryReference.stable_p",
+        "AxiomADResearch.NativeUnaryReference.stable_q",
+        "AxiomADResearch.NativeUnaryReference.stable_softplus",
+        "AxiomADResearch.NativeUnaryReference.pq_sound",
+        "AxiomADResearch.NativeUnaryReference.reference_sound"
+      ],
+      "operations": [
+        "exp",
+        "log",
+        "inv",
+        "square",
+        "neg",
+        "sigmoid",
+        "softplus"
+      ],
+      "scope": "Seven actual-real unary jet contracts and stable two-tail formulas with sound independent rational enclosures; changing reverse-seed differentiation.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean"
+      ]
+    },
+    {
+      "id": "round32-native-unary-admission",
+      "file": "cases/NativeUnaryAdmission.lean",
+      "theorems": [
+        "AxiomADResearch.NativeUnaryAdmission.bits_roundtrip",
+        "AxiomADResearch.NativeUnaryAdmission.finite_iff",
+        "AxiomADResearch.NativeUnaryAdmission.nonfinite",
+        "AxiomADResearch.NativeUnaryAdmission.signed_zero",
+        "AxiomADResearch.NativeUnaryAdmission.positive_subnormal",
+        "AxiomADResearch.NativeUnaryAdmission.positive_normal",
+        "AxiomADResearch.NativeUnaryAdmission.decode_word_sound",
+        "AxiomADResearch.NativeUnaryAdmission.magnitude_lower_sound",
+        "AxiomADResearch.NativeUnaryAdmission.within_sound",
+        "AxiomADResearch.NativeUnaryAdmission.contract_sound",
+        "AxiomADResearch.NativeUnaryAdmission.within4_sound",
+        "AxiomADResearch.NativeUnaryAdmission.check_call_sound",
+        "AxiomADResearch.NativeUnaryAdmission.check_gradient_sound"
+      ],
+      "operations": [
+        "exp",
+        "log",
+        "inv",
+        "square",
+        "neg",
+        "sigmoid",
+        "softplus"
+      ],
+      "scope": "Ported binary64 decode and new offline sound admission for native finite value/JVP/seeded VJP/HVP and dedicated parameter gradient. Not universal native refinement.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean",
+        "cases/NativeUnaryReference.lean"
       ]
     }
   ]
