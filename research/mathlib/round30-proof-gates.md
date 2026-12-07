@@ -1,0 +1,28 @@
+# Round 30 — convergence of adaptive rational references
+
+Base: round 29, commit `3f10833906a009c8c539c2a934c938f0abd9c72a`, tree `7ae52d6584f42d745bfc81ce0660e6162cae8686`. Pinned Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Registry increases from 243 cases and 1,548 theorem statements to 251 cases and 1,681 statements. All 133 added declarations compiled and passed the axiom audit (allowed: propext, Classical.choice, Quot.sound). This count includes 32 round-27 generic inverse-search theorems ported and rechecked for the module-mode rational interval representation, as well as adapted pi and sqrt foundations; it is not a count of 133 independent novel mathematical results. All eight new modules rebuilt in an empty output directory using existing pinned precompiled dependencies. All 39 final fixtures and seven registry tests passed. No runtime changes.
+
+| Module | Statements | Master backlog |
+|---|---:|---|
+| AdaptivePi | 8 | B11 |
+| IntervalConvergence | 17 | B11 |
+| AdaptiveGrid | 9 | B11 |
+| OwenTConvergence | 18 | C03 |
+| AdaptiveSqrtIntervals | 6 | B06/B11 |
+| GaussianAdaptive | 26 | B04/B05/C06 |
+| AdaptiveInverse | 36 | B05/C06 |
+| BesselKConvergence | 13 | C01/B11 |
+
+## Checked scope
+
+- **AdaptivePi:** Machin identity, arctangent series and geometric remainder enclosure, with radius and width tending to zero. At any positive rational tolerance, all sufficiently large budgets satisfy the width target. Removes the fixed-pi precision limit from new adaptive evaluators; historical fixed-pi evaluators are retained.
+- **IntervalConvergence / AdaptiveGrid:** `Tight` means convergence of both endpoints to the mathematical result; sound enclosure is a separate premise/result. Arithmetic, products, square, positive reciprocal, varying-input exponential with changing integer scale, and full-cell compact quadrature convergence. Requires sound, sequentially consistent interval extensions and continuity of the integrand; not every arbitrary interval program is proved consistent. Uniform shrinking cell widths and convergence of actual returned integral endpoints are proved.
+- **OwenTConvergence:** executable rational certificate encloses six components (value, h, a, hh, ha=ah, aa) even for uncertain rational boxes. At fixed rational h,a, all six widths shrink and arbitrary positive tolerance is eventually accepted. Negative and zero upper limits included. Fixed nonzero input uncertainty need not shrink. Full joint Frechet/HVP interface and efficient machine arithmetic remain unproved.
+- **AdaptiveSqrtIntervals:** automatic bisection on exact rational nonnegative arguments; convergence for varying shrinking input intervals including zero. Does not assert derivative smoothness at zero or binary64 rounding.
+- **GaussianAdaptive:** normalized Gaussian improper integral, for real b>0 density exp(-b*t^2), with central finite integral identity; strict monotonicity and unique quantile for 0<p<1; erfc=2*(1-CDF_b=1), with unique inverse for 0<p<2. The reference uses rational central quadrature and adaptive sqrt(pi/b), proving actual CDF enclosures shrink at each rational argument. The comparator is sound when it returns a decision and eventually decides every rational probe different from the exact root. Standard normal uses b=1/2. Extreme tails may be computationally expensive; no efficient log-tail or IEEE underflow proof.
+- **AdaptiveInverse:** generic finite-budget search and two-probe refinement ported from round 27 and rechecked (32 statements). Four new concrete applications connect the normal/erfc comparators to automatic bracket discovery and refinement: accepted output encloses the unique root at the requested width, and some finite budget accepts for any positive rational tolerance and interior rational probability. Each finite-budget call terminates; the existential budget theorem does not give a practical resource bound. Derivative and endpoint acceptance policies still open.
+- **BesselKConvergence:** fixed rational order, strictly positive rational argument. Kernel bounds include clipping and hyperbolic functions; finite-cutoff quadrature widths converge to zero. An explicit tail bound tends to zero as cutoff increases. Fair search over cutoff and precision proves some finite budget accepts all three requested value/argument-derivative widths simultaneously. Reference is the round-29 improper-integral K, not an independently named Mathlib K function. Active order derivatives, scaled/logarithmic kernels, noninteger J/I, and Y remain open.
+
+## Validation and limits
+
+39 fixtures compare exact rational reference enclosures to independent high-precision mpmath samples (90 decimal digits, rounded to rationals with denominator 10^75), as well as domain and budget rejection checks. Some tolerances, particularly for K and inverse search, are deliberately coarse to make executable tests inexpensive. The fixtures do not formally certify the rounded mpmath reference values; the Lean contracts do certify the mathematical enclosures. Fixture import syntax was corrected before the final clean run. Audit reused the historical compiled module outputs and pinned Mathlib dependencies; it did not rebuild all 243 prior cases or rerun native Rust/Python runtime suites. No new proof placeholders. The full A--J master backlog is not complete. Inverse beta convergence, gamma-family intervals, Bessel Y and other J/I orders, hypergeometric parameter derivatives/generalized families, Lambert W derivative convergence and many other mathematical/implementation gates remain. No performance claims. See updated 72-package backlog.

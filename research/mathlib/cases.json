@@ -6245,6 +6245,295 @@
         "cases/BesselNumericalJets.lean",
         "cases/SeriesJetConvergence.lean"
       ]
+    },
+    {
+      "id": "round30-adaptive-pi",
+      "file": "cases/AdaptivePi.lean",
+      "theorems": [
+        "AxiomADResearch.AdaptivePi.geometric_tail",
+        "AxiomADResearch.AdaptivePi.atan_error",
+        "AxiomADResearch.AdaptivePi.pi_error",
+        "AxiomADResearch.AdaptivePi.enclosure_sound",
+        "AxiomADResearch.AdaptivePi.odd_radius_limit",
+        "AxiomADResearch.AdaptivePi.radius_limit",
+        "AxiomADResearch.AdaptivePi.width_limit",
+        "AxiomADResearch.AdaptivePi.eventual_precision"
+      ],
+      "operations": [
+        "pi",
+        "atan"
+      ],
+      "scope": "Arbitrary-precision rational pi enclosure, verified shrinking width; Machin and series proof adapted.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean"
+      ]
+    },
+    {
+      "id": "round30-interval-convergence",
+      "file": "cases/IntervalConvergence.lean",
+      "theorems": [
+        "AxiomADResearch.IntervalConvergence.width_nonneg",
+        "AxiomADResearch.IntervalConvergence.tight_width",
+        "AxiomADResearch.IntervalConvergence.tight_of_width",
+        "AxiomADResearch.IntervalConvergence.point_tight",
+        "AxiomADResearch.IntervalConvergence.const_tight",
+        "AxiomADResearch.IntervalConvergence.plus_tight",
+        "AxiomADResearch.IntervalConvergence.neg_tight",
+        "AxiomADResearch.IntervalConvergence.product_tight",
+        "AxiomADResearch.IntervalConvergence.scale_tight",
+        "AxiomADResearch.IntervalConvergence.square_tight",
+        "AxiomADResearch.IntervalConvergence.positive_inv_tight",
+        "AxiomADResearch.IntervalConvergence.eventual_positive",
+        "AxiomADResearch.IntervalConvergence.pi_tight",
+        "AxiomADResearch.IntervalConvergence.small_exp_width",
+        "AxiomADResearch.IntervalConvergence.small_exp_tight",
+        "AxiomADResearch.IntervalConvergence.fixed_exp_point_sound",
+        "AxiomADResearch.IntervalConvergence.fixed_exp_point_tight"
+      ],
+      "operations": [
+        "exp",
+        "multiply",
+        "divide"
+      ],
+      "scope": "Endpoint convergence through interval arithmetic, positive reciprocals and fixed exponential scaling.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean"
+      ]
+    },
+    {
+      "id": "round30-adaptive-grid",
+      "file": "cases/AdaptiveGrid.lean",
+      "theorems": [
+        "AxiomADResearch.AdaptiveGrid.exp_point_tight",
+        "AxiomADResearch.AdaptiveGrid.exp_interval_tight",
+        "AxiomADResearch.AdaptiveGrid.cell_width",
+        "AxiomADResearch.AdaptiveGrid.cell_low_mem",
+        "AxiomADResearch.AdaptiveGrid.grid_width_eq",
+        "AxiomADResearch.AdaptiveGrid.grid_width_le",
+        "AxiomADResearch.AdaptiveGrid.uniform_cell_width",
+        "AxiomADResearch.AdaptiveGrid.grid_width_limit",
+        "AxiomADResearch.AdaptiveGrid.grid_tight"
+      ],
+      "operations": [
+        "exp",
+        "integrate_1d"
+      ],
+      "scope": "Dynamic range reduction and compact uniform cell-width convergence; sound consistent quadrature extension.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean"
+      ]
+    },
+    {
+      "id": "round30-owen-convergence",
+      "file": "cases/OwenTConvergence.lean",
+      "theorems": [
+        "AxiomADResearch.OwenTConvergence.positive_pi_sound",
+        "AxiomADResearch.OwenTConvergence.positive_pi_low",
+        "AxiomADResearch.OwenTConvergence.positive_pi_tight",
+        "AxiomADResearch.OwenTConvergence.normalization_at_sound",
+        "AxiomADResearch.OwenTConvergence.normalization_at_tight",
+        "AxiomADResearch.OwenTConvergence.normalize_at_sound",
+        "AxiomADResearch.OwenTConvergence.normalize_at_tight",
+        "AxiomADResearch.OwenTConvergence.den_tight",
+        "AxiomADResearch.OwenTConvergence.exponential_tight",
+        "AxiomADResearch.OwenTConvergence.value_kernel_tight",
+        "AxiomADResearch.OwenTConvergence.h_kernel_tight",
+        "AxiomADResearch.OwenTConvergence.hh_kernel_tight",
+        "AxiomADResearch.OwenTConvergence.a_kernel_tight",
+        "AxiomADResearch.OwenTConvergence.integrate_tight",
+        "AxiomADResearch.OwenTConvergence.adaptive_sound",
+        "AxiomADResearch.OwenTConvergence.adaptive_tight",
+        "AxiomADResearch.OwenTConvergence.narrow_eventual",
+        "AxiomADResearch.OwenTConvergence.adaptive_admit_eventual"
+      ],
+      "operations": [
+        "owens_t"
+      ],
+      "scope": "Six adaptive rational enclosures; arbitrary positive tolerance at fixed rational inputs.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/AdaptiveGrid.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean"
+      ]
+    },
+    {
+      "id": "round30-adaptive-sqrt-intervals",
+      "file": "cases/AdaptiveSqrtIntervals.lean",
+      "theorems": [
+        "AxiomADResearch.AdaptiveSqrtIntervals.step_sound",
+        "AxiomADResearch.AdaptiveSqrtIntervals.refine_sound",
+        "AxiomADResearch.AdaptiveSqrtIntervals.sqrt_point_sound",
+        "AxiomADResearch.AdaptiveSqrtIntervals.sqrt_point_tight",
+        "AxiomADResearch.AdaptiveSqrtIntervals.sqrt_interval_sound",
+        "AxiomADResearch.AdaptiveSqrtIntervals.sqrt_interval_tight"
+      ],
+      "operations": [
+        "sqrt"
+      ],
+      "scope": "Bisection width and shrinking nonnegative input-interval convergence.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean"
+      ]
+    },
+    {
+      "id": "round30-gaussian-adaptive",
+      "file": "cases/GaussianAdaptive.lean",
+      "theorems": [
+        "AxiomADResearch.GaussianAdaptive.density_continuous",
+        "AxiomADResearch.GaussianAdaptive.density_integrable",
+        "AxiomADResearch.GaussianAdaptive.cdf_centered",
+        "AxiomADResearch.GaussianAdaptive.erfc_tail",
+        "AxiomADResearch.GaussianAdaptive.cdf_derivative",
+        "AxiomADResearch.GaussianAdaptive.cdf_strict_mono",
+        "AxiomADResearch.GaussianAdaptive.cdf_continuous",
+        "AxiomADResearch.GaussianAdaptive.cdf_at_bot",
+        "AxiomADResearch.GaussianAdaptive.cdf_at_top",
+        "AxiomADResearch.GaussianAdaptive.quantile_exists_unique",
+        "AxiomADResearch.GaussianAdaptive.erfc_exists_unique",
+        "AxiomADResearch.GaussianAdaptive.kernel_box_sound",
+        "AxiomADResearch.GaussianAdaptive.kernel_box_consistent",
+        "AxiomADResearch.GaussianAdaptive.normalizer_sound",
+        "AxiomADResearch.GaussianAdaptive.normalizer_tight",
+        "AxiomADResearch.GaussianAdaptive.raw_cdf_sound",
+        "AxiomADResearch.GaussianAdaptive.certify_cdf_sound",
+        "AxiomADResearch.GaussianAdaptive.raw_cdf_tight",
+        "AxiomADResearch.GaussianAdaptive.certify_cdf_eventual",
+        "AxiomADResearch.GaussianAdaptive.compare_box_sound",
+        "AxiomADResearch.GaussianAdaptive.compare_cdf_sound",
+        "AxiomADResearch.GaussianAdaptive.compare_cdf_eventual",
+        "AxiomADResearch.GaussianAdaptive.normal_compare_sound",
+        "AxiomADResearch.GaussianAdaptive.normal_compare_eventual",
+        "AxiomADResearch.GaussianAdaptive.erfc_compare_sound",
+        "AxiomADResearch.GaussianAdaptive.erfc_compare_eventual"
+      ],
+      "operations": [
+        "normal_cdf",
+        "erfc",
+        "Phi",
+        "inv_Phi"
+      ],
+      "scope": "Normalized Gaussian integral and concrete convergent CDF/erfc comparators, fixed rational arguments.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/AdaptiveGrid.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean",
+        "cases/OwenTConvergence.lean",
+        "cases/AdaptiveSqrtIntervals.lean"
+      ]
+    },
+    {
+      "id": "round30-adaptive-inverse",
+      "file": "cases/AdaptiveInverse.lean",
+      "theorems": [
+        "AxiomADResearch.AdaptiveInverse.seek_sound",
+        "AxiomADResearch.AdaptiveInverse.seek_complete",
+        "AxiomADResearch.AdaptiveInverse.seek_persistent",
+        "AxiomADResearch.AdaptiveInverse.narrow_sound",
+        "AxiomADResearch.AdaptiveInverse.adaptive_sound",
+        "AxiomADResearch.AdaptiveInverse.adaptive_complete",
+        "AxiomADResearch.AdaptiveInverse.cut_sound",
+        "AxiomADResearch.AdaptiveInverse.cut_width",
+        "AxiomADResearch.AdaptiveInverse.first_point_between",
+        "AxiomADResearch.AdaptiveInverse.second_point_between",
+        "AxiomADResearch.AdaptiveInverse.distinct_points",
+        "AxiomADResearch.AdaptiveInverse.tri_candidate_sound",
+        "AxiomADResearch.AdaptiveInverse.tri_candidate_eventual",
+        "AxiomADResearch.AdaptiveInverse.tri_search_sound",
+        "AxiomADResearch.AdaptiveInverse.tri_search_eventual",
+        "AxiomADResearch.AdaptiveInverse.tri_search_persistent",
+        "AxiomADResearch.AdaptiveInverse.tri_refine_sound",
+        "AxiomADResearch.AdaptiveInverse.tri_refine_persistent",
+        "AxiomADResearch.AdaptiveInverse.tri_refine_eventual",
+        "AxiomADResearch.AdaptiveInverse.inverse_adaptive_sound",
+        "AxiomADResearch.AdaptiveInverse.inverse_adaptive_eventual",
+        "AxiomADResearch.AdaptiveInverse.side_at_sound",
+        "AxiomADResearch.AdaptiveInverse.side_at_eventual",
+        "AxiomADResearch.AdaptiveInverse.side_at_persistent",
+        "AxiomADResearch.AdaptiveInverse.bracket_at_sound",
+        "AxiomADResearch.AdaptiveInverse.bracket_at_eventual",
+        "AxiomADResearch.AdaptiveInverse.discover_sound",
+        "AxiomADResearch.AdaptiveInverse.discover_eventual",
+        "AxiomADResearch.AdaptiveInverse.discover_persistent",
+        "AxiomADResearch.AdaptiveInverse.symmetric_grid_covers",
+        "AxiomADResearch.AdaptiveInverse.inverse_auto_sound",
+        "AxiomADResearch.AdaptiveInverse.inverse_auto_eventual",
+        "AxiomADResearch.AdaptiveInverse.normal_auto_sound",
+        "AxiomADResearch.AdaptiveInverse.erfc_auto_sound",
+        "AxiomADResearch.AdaptiveInverse.normal_auto_eventual",
+        "AxiomADResearch.AdaptiveInverse.erfc_auto_eventual"
+      ],
+      "operations": [
+        "inv_Phi",
+        "inv_erfc"
+      ],
+      "scope": "Port of finite-budget two-probe inversion with four concrete normal/erfc soundness and eventual-acceptance results.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/AdaptiveGrid.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean",
+        "cases/OwenTConvergence.lean",
+        "cases/AdaptiveSqrtIntervals.lean",
+        "cases/GaussianAdaptive.lean"
+      ]
+    },
+    {
+      "id": "round30-bessel-k-convergence",
+      "file": "cases/BesselKConvergence.lean",
+      "theorems": [
+        "AxiomADResearch.BesselKConvergence.power_tight",
+        "AxiomADResearch.BesselKConvergence.cosh_interval_tight",
+        "AxiomADResearch.BesselKConvergence.exp_clipped_tight",
+        "AxiomADResearch.BesselKConvergence.kernel_interval_tight",
+        "AxiomADResearch.BesselKConvergence.finite_box_tight",
+        "AxiomADResearch.BesselKConvergence.moment_width_limit",
+        "AxiomADResearch.BesselKConvergence.certify_moment_eq",
+        "AxiomADResearch.BesselKConvergence.certify_jet_eq",
+        "AxiomADResearch.BesselKConvergence.neg_width",
+        "AxiomADResearch.BesselKConvergence.finite_cutoff_exists",
+        "AxiomADResearch.BesselKConvergence.good_jet_eventually",
+        "AxiomADResearch.BesselKConvergence.auto_sound",
+        "AxiomADResearch.BesselKConvergence.auto_eventual"
+      ],
+      "operations": [
+        "modified_bessel_second_kind"
+      ],
+      "scope": "Fair adaptive cutoff and precision search for value and both argument derivatives, fixed rational order and positive rational argument.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/AdaptiveGrid.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean",
+        "cases/OwenTConvergence.lean",
+        "cases/AdaptiveSqrtIntervals.lean",
+        "cases/GaussianAdaptive.lean",
+        "cases/AdaptiveInverse.lean",
+        "cases/BesselKReference.lean",
+        "cases/BesselKNumericalJets.lean"
+      ]
     }
   ]
 }

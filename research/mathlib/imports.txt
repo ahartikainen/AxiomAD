@@ -78,3 +78,4 @@ Mathlib.Tactic.NormNum
 Mathlib.Tactic.Positivity
 Mathlib.Tactic.Ring
 Mathlib.Topology.Algebra.Order.Floor
+Mathlib.Topology.Sequences
