@@ -7120,6 +7120,181 @@
         "cases/NativeIntervalUnary.lean",
         "cases/NativeGraphJets.lean"
       ]
+    },
+    {
+      "id": "round34-native-tape-reference",
+      "file": "cases/NativeTapeReference.lean",
+      "theorems": [
+        "AxiomADResearch.NativeTapeReference.subst_value",
+        "AxiomADResearch.NativeTapeReference.subst_tangent",
+        "AxiomADResearch.NativeTapeReference.subst_mixed",
+        "AxiomADResearch.NativeTapeReference.subst_valid",
+        "AxiomADResearch.NativeTapeReference.subst_jet",
+        "AxiomADResearch.NativeTapeReference.run_sound",
+        "AxiomADResearch.NativeTapeReference.admit_slot_sound",
+        "AxiomADResearch.NativeTapeReference.admit_trace_sound",
+        "AxiomADResearch.NativeTapeReference.read_slot_valid",
+        "AxiomADResearch.NativeTapeReference.complete_trace_sound"
+      ],
+      "operations": [
+        "add",
+        "multiply",
+        "sum",
+        "neg",
+        "square",
+        "exp",
+        "log",
+        "inv",
+        "softplus",
+        "sigmoid"
+      ],
+      "scope": "Stages 3/4: typed scalarized SSA, local interval propagation, raw index checks, and sound complete per-slot admission. Not production V3 wire lowering or universal Rust refinement.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean",
+        "cases/NativeUnaryReference.lean",
+        "cases/NativeUnaryAdmission.lean",
+        "cases/NativeIntervalUnary.lean",
+        "cases/NativeGraphJets.lean",
+        "cases/StructuredGraphReference.lean"
+      ]
+    },
+    {
+      "id": "round34-rational-root-powers",
+      "file": "cases/RationalRootPowers.lean",
+      "theorems": [
+        "AxiomADResearch.RationalRootPowers.root_step_sound",
+        "AxiomADResearch.RationalRootPowers.refine_root_sound",
+        "AxiomADResearch.RationalRootPowers.root_point_sound",
+        "AxiomADResearch.RationalRootPowers.root_point_tight",
+        "AxiomADResearch.RationalRootPowers.positive_power_point_sound",
+        "AxiomADResearch.RationalRootPowers.positive_power_point_tight",
+        "AxiomADResearch.RationalRootPowers.positive_power_sound",
+        "AxiomADResearch.RationalRootPowers.positive_power_tight",
+        "AxiomADResearch.RationalRootPowers.exponent_magnitude",
+        "AxiomADResearch.RationalRootPowers.pow_magnitude_sound",
+        "AxiomADResearch.RationalRootPowers.pow_magnitude_tight",
+        "AxiomADResearch.RationalRootPowers.clip_lower_sound",
+        "AxiomADResearch.RationalRootPowers.clip_lower_tight",
+        "AxiomADResearch.RationalRootPowers.clip_unit_sound",
+        "AxiomADResearch.RationalRootPowers.clip_unit_tight",
+        "AxiomADResearch.RationalRootPowers.signed_power_sound",
+        "AxiomADResearch.RationalRootPowers.signed_power_tight",
+        "AxiomADResearch.RationalRootPowers.signed_positive_sound",
+        "AxiomADResearch.RationalRootPowers.signed_positive_tight"
+      ],
+      "operations": [
+        "pow",
+        "sqrt"
+      ],
+      "scope": "Stage 1: nonnegative rational roots and guarded rational powers, exact rational soundness and endpoint convergence.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/AdaptiveGrid.lean"
+      ]
+    },
+    {
+      "id": "round34-beta-adaptive-reference",
+      "file": "cases/BetaAdaptiveReference.lean",
+      "theorems": [
+        "AxiomADResearch.BetaAdaptiveReference.kernel_continuous",
+        "AxiomADResearch.BetaAdaptiveReference.kernel_on_unit",
+        "AxiomADResearch.BetaAdaptiveReference.substitution_integrand",
+        "AxiomADResearch.BetaAdaptiveReference.beta_mass_substitution",
+        "AxiomADResearch.BetaAdaptiveReference.kernel_box_sound",
+        "AxiomADResearch.BetaAdaptiveReference.kernel_box_consistent",
+        "AxiomADResearch.BetaAdaptiveReference.mass_box_sound",
+        "AxiomADResearch.BetaAdaptiveReference.mass_box_tight",
+        "AxiomADResearch.BetaAdaptiveReference.norm_split",
+        "AxiomADResearch.BetaAdaptiveReference.norm_box_sound",
+        "AxiomADResearch.BetaAdaptiveReference.norm_box_tight",
+        "AxiomADResearch.BetaAdaptiveReference.cdf_box_sound",
+        "AxiomADResearch.BetaAdaptiveReference.cdf_candidate_tight",
+        "AxiomADResearch.BetaAdaptiveReference.cdf_candidate_eventually",
+        "AxiomADResearch.BetaAdaptiveReference.compare_sound",
+        "AxiomADResearch.BetaAdaptiveReference.compare_decides",
+        "AxiomADResearch.BetaAdaptiveReference.inverse_sound",
+        "AxiomADResearch.BetaAdaptiveReference.inverse_eventual"
+      ],
+      "operations": [
+        "beta_cdf",
+        "beta_inc",
+        "inc_beta",
+        "inv_inc_beta"
+      ],
+      "scope": "Stage 1: positive rational shape beta CDF, endpoint-removing substitution, adaptive value comparator and inverse convergence.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/AdaptiveGrid.lean",
+        "cases/RationalRootPowers.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean",
+        "cases/GammaCalculusReference.lean",
+        "cases/GammaIntervalReference.lean",
+        "cases/GammaPointConvergence.lean",
+        "cases/BetaInverseReference.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean",
+        "cases/OwenTConvergence.lean",
+        "cases/AdaptiveSqrtIntervals.lean",
+        "cases/GaussianAdaptive.lean",
+        "cases/AdaptiveInverse.lean"
+      ]
+    },
+    {
+      "id": "round34-beta-inverse-jets",
+      "file": "cases/BetaInverseJets.lean",
+      "theorems": [
+        "AxiomADResearch.BetaInverseJets.complement_sound",
+        "AxiomADResearch.BetaInverseJets.complement_tight",
+        "AxiomADResearch.BetaInverseJets.pdf_box_sound",
+        "AxiomADResearch.BetaInverseJets.score_box_sound",
+        "AxiomADResearch.BetaInverseJets.pdf_box_tight",
+        "AxiomADResearch.BetaInverseJets.score_box_tight",
+        "AxiomADResearch.BetaInverseJets.jet_box_sound",
+        "AxiomADResearch.BetaInverseJets.good_widths",
+        "AxiomADResearch.BetaInverseJets.eventual_guard",
+        "AxiomADResearch.BetaInverseJets.eventual_narrow",
+        "AxiomADResearch.BetaInverseJets.eventual_jet",
+        "AxiomADResearch.BetaInverseJets.candidate_sound",
+        "AxiomADResearch.BetaInverseJets.auto_sound",
+        "AxiomADResearch.BetaInverseJets.auto_eventual"
+      ],
+      "operations": [
+        "inv_inc_beta"
+      ],
+      "scope": "Stage 1: fixed positive rational shapes and interior rational probability; certified value and first two probability derivatives; eventual tolerance acceptance. Active shape derivatives and machine implementation not covered.",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/RationalQuadrature.lean",
+        "cases/AdaptivePi.lean",
+        "cases/IntervalConvergence.lean",
+        "cases/AdaptiveGrid.lean",
+        "cases/RationalRootPowers.lean",
+        "cases/RationalLogBounds.lean",
+        "cases/ScalarJetReference.lean",
+        "cases/GammaCalculusReference.lean",
+        "cases/GammaIntervalReference.lean",
+        "cases/GammaPointConvergence.lean",
+        "cases/BetaInverseReference.lean",
+        "cases/OwenTReference.lean",
+        "cases/OwenTNumericalJets.lean",
+        "cases/OwenTConvergence.lean",
+        "cases/AdaptiveSqrtIntervals.lean",
+        "cases/GaussianAdaptive.lean",
+        "cases/AdaptiveInverse.lean",
+        "cases/BetaAdaptiveReference.lean"
+      ]
     }
   ]
 }

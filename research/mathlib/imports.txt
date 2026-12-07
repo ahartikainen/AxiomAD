@@ -84,3 +84,5 @@ Mathlib.Topology.Algebra.Order.Floor
 Mathlib.Topology.Sequences
 Mathlib.Algebra.BigOperators.Fin
 Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
