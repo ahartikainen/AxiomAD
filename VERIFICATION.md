@@ -177,3 +177,16 @@ contains 272 cases and 2,046 listed theorems. See
 `research/mathlib/round38-proof-gates.md` for the precise assumptions,
 validation command, and remaining native/IEEE/trace binding obligations.
 No production runtime change or new performance result is claimed.
+
+## Round 39: FloatSpec verification gates
+
+See [the FloatSpec verification notes](research/verification/round39-floatspec.md).
+The offline builder can now audit transitive axiom dependencies of every
+loaded FloatSpec declaration and report incomplete compilation separately.
+A clean partial build and audit passed 11 modules (996 declarations, 561
+theorems); no unexpected axioms were found. Six negative/positive harness
+regression tests passed. The full IEEE/ErrorBound closure remains incomplete
+because of the local build budget. The manually dispatched FloatSpec workflow
+provides a pinned clean-build and audit gate, with a reusable cache artifact
+on success. No FloatSpec IEEE theorem is admitted into AxiomAD's production
+proof chain yet.

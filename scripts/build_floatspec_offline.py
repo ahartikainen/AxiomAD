@@ -4,7 +4,8 @@
 No network, no Lake update, no modifications to FloatSpec source. Compile
 local imports once in dependency order, preserving upstream package options.
 Cache only successful builds with matching source/dependency/artifact hashes.
-A passed build is not an audit of every theorem's foundational axioms.
+With --audit, also inspect the kernel axiom dependencies of declarations
+loaded from the freshly validated build cache.
 """
 
 import argparse
@@ -21,16 +22,65 @@ ROOT = Path(__file__).resolve().parents[1]
 OPTIONS = re.compile(r"⟨`([\w.]+),\s*(true|false)⟩")
 
 
+def audit_modules(modules, build, env, args):
+    """Audit loaded declarations of validated modules; fail closed on missing coverage."""
+    if not modules:
+        return dict(status="not_run", reason="No validated FloatSpec modules")
+    audit_dir = build/'kernel-audit'
+    audit_dir.mkdir(exist_ok=True)
+    audit_source = ROOT/'scripts/FloatSpecAudit.lean'
+    audit_env = dict(env, LEAN_PATH=os.pathsep.join([str(audit_dir), env['LEAN_PATH']]))
+    log_path = audit_dir/'audit.log'
+    flags = ['lean', '-j', str(args.threads), '-M', str(args.memory_mib), '-DwarningAsError=true']
+    source = audit_dir/'AuditLoaded.lean'
+    source.write_text('import FloatSpecAudit\n' + ''.join('import '+m+'\n' for m in modules)
+                      + '\n#auditFloatSpec\n')
+    rc = 1
+    start = time.monotonic()
+    try:
+        with log_path.open('w') as log:
+            result = subprocess.run([*flags, f'--root={audit_source.parent}', '-o',
+                                     str(audit_dir/'FloatSpecAudit.olean'), str(audit_source)],
+                                    cwd=audit_dir, env=audit_env, stdout=log, stderr=subprocess.STDOUT,
+                                    timeout=args.audit_timeout)
+            rc = result.returncode
+            if rc == 0:
+                remaining = max(0.01, args.audit_timeout - (time.monotonic()-start))
+                rc = subprocess.run([*flags, source.name], cwd=audit_dir, env=audit_env,
+                                    stdout=log, stderr=subprocess.STDOUT, timeout=remaining).returncode
+    except subprocess.TimeoutExpired:
+        rc = 124
+    text = log_path.read_text(errors='replace')
+    rows = [json.loads(m) for m in re.findall(r'^FLOATSPEC MODULE: (.+)$', text, re.M)]
+    covered = {row['module'] for row in rows}
+    missing = sorted(set(modules)-covered)
+    unexpected = sorted(covered-set(modules))
+    expected_axioms = {'propext', 'Classical.choice', 'Quot.sound'}
+    bad = sorted({ax for row in rows for ax in row['axioms'] if ax not in expected_axioms})
+    summary = re.findall(r'^FLOATSPEC AUDIT: (\d+) modules, (\d+) declarations, (\d+) theorems$', text, re.M)
+    counts = [len(rows), sum(row['declarations'] for row in rows), sum(row['theorems'] for row in rows)]
+    consistent = len(summary) == 1 and list(map(int, summary[0])) == counts and len(covered) == len(rows)
+    status = ('timeout' if rc == 124 else 'passed' if rc == 0 and not missing and not unexpected
+              and not bad and consistent and not re.search(r'^.*:\d+:\d+: warning:', text, re.M) else 'failed')
+    return dict(status=status, returncode=rc, seconds=round(time.monotonic()-start, 3),
+                requested=modules, missing=missing, unexpected=unexpected, unexpected_axioms=bad,
+                modules=rows, log=str(log_path), auditor_sha256=digest(audit_source.read_bytes()))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ('source', 'mathlib', 'build'):
         p.add_argument('--'+key, type=Path, required=True)
     p.add_argument('--module', action='append', help='Build only this module and dependencies (repeatable)')
     p.add_argument('--timeout', type=int, default=900, help='Seconds per module')
+    p.add_argument('--budget', type=int, help='Total build budget in seconds (excluding audit)')
+    p.add_argument('--audit', action='store_true', help='Audit all successfully built modules, even after a partial build')
+    p.add_argument('--audit-timeout', type=int, default=900, help='Seconds allowed for the kernel audit')
     p.add_argument('--threads', type=int, default=2)
     p.add_argument('--memory-mib', type=int, default=3000)
     args = p.parse_args()
-    if min(args.timeout, args.threads, args.memory_mib) < 1:
+    if min(args.timeout, args.threads, args.memory_mib, args.audit_timeout,
+           args.budget if args.budget is not None else 1) < 1:
         p.error('Positive resource limits required')
     src, mathlib, build = (getattr(args, name).resolve() for name in ('source', 'mathlib', 'build'))
     if build == src or build.is_relative_to(src):
@@ -68,6 +118,8 @@ def main():
     state = json.loads(state_file.read_text()) if state_file.exists() else {}
     entries = state.get('modules', {}) if state.get('config') == config else {}
     completed, visiting, failures = {}, set(), []
+    deadline = None if args.budget is None else time.monotonic() + args.budget
+    outcomes = {}
 
     def write_state():
         tmp = state_file.with_suffix('.tmp')
@@ -100,6 +152,7 @@ def main():
             print('BLOCKED', module, flush=True)
             completed[module] = None
             failures.append(module)
+            outcomes[module] = "blocked"
             return None
         signature = digest(json.dumps([digest(path.read_bytes()), fingerprints, config], sort_keys=True).encode())
         dst = build/path.relative_to(src).with_suffix('.olean')
@@ -108,7 +161,15 @@ def main():
         if dst.is_file() and old.get('signature') == signature and old.get('artifacts') == artifact_hashes(dst):
             print('CACHED', module, flush=True)
             completed[module] = entry_fingerprint(old)
+            outcomes[module] = "cached"
             return completed[module]
+        remaining = None if deadline is None else deadline - time.monotonic()
+        if remaining is not None and remaining <= 0:
+            print('NOT_RUN', module, flush=True)
+            completed[module] = None
+            failures.append(module)
+            outcomes[module] = "not_run"
+            return None
         for f in artifacts(dst):
             f.unlink()
         entries.pop(module, None)
@@ -120,7 +181,7 @@ def main():
                 rc = subprocess.run(['lean', '-j', str(args.threads), '-M', str(args.memory_mib),
                                      *options, '-o', str(dst), str(path.relative_to(src))],
                                     cwd=src, env=env, stdout=f, stderr=subprocess.STDOUT,
-                                    timeout=args.timeout).returncode
+                                    timeout=args.timeout if remaining is None else min(args.timeout, remaining)).returncode
         except subprocess.TimeoutExpired:
             rc = 124
         elapsed = round(time.monotonic()-start, 3)
@@ -135,7 +196,9 @@ def main():
                 f.unlink()
             failures.append(module)
             completed[module] = None
+            outcomes[module] = "timeout" if rc == 124 else "failed"
         else:
+            outcomes[module] = "built"
             entries[module] = dict(signature=signature, artifacts=artifact_hashes(dst), elapsed_seconds=elapsed)
             write_state()
             completed[module] = entry_fingerprint(entries[module])
@@ -151,9 +214,17 @@ def main():
         if not path.is_file() or not path.resolve().is_relative_to(src):
             p.error(f'Invalid source module: {path}')
         build_module(path)
-    print(json.dumps(dict(successful=sum(v is not None for v in completed.values()),
-                          failed_or_blocked=failures, requested=len(targets))), flush=True)
-    return int(bool(failures))
+    successful = sorted(k for k, v in completed.items() if v is not None)
+    audit = None
+    if args.audit:
+        audit = audit_modules(successful, build, env, args)
+    report = dict(successful=len(successful), failed_or_blocked=failures,
+                  requested=len(targets), outcomes=outcomes, audit=audit,
+                  source_sha256={k: digest(src.joinpath(*k.split('.')).with_suffix('.lean').read_bytes())
+                                 for k in completed})
+    (build/'verification-report.json').write_text(json.dumps(report, indent=2)+'\n')
+    print(json.dumps({k: v for k, v in report.items() if k != 'source_sha256'}), flush=True)
+    return int(bool(failures) or (args.audit and audit['status'] != 'passed'))
 
 
 if __name__ == '__main__':

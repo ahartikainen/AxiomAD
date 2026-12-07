@@ -1,0 +1,100 @@
+name: FloatSpec verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Modules to compile and audit
+        type: choice
+        options:
+          - ieee-and-error-bounds
+          - all-production
+        default: ieee-and-error-bounds
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      FLOATSPEC_REV: 158263e983ec3925e02b10f5b312498bf414e0f1
+      MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      AUDIT_SCOPE: ${{ inputs.scope }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Test verification harness
+        run: python3 scripts/test_floatspec_audit.py
+      - name: Fetch pinned sources and Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "$MATHLIB_REV"
+          cmp lean-toolchain "$RUNNER_TEMP/mathlib4/lean-toolchain"
+          (cd "$RUNNER_TEMP/mathlib4" && lake exe cache get)
+          mkdir "$RUNNER_TEMP/FloatSpec"
+          git -C "$RUNNER_TEMP/FloatSpec" init -q
+          git -C "$RUNNER_TEMP/FloatSpec" remote add origin https://github.com/Beneficial-AI-Foundation/FloatSpec.git
+          git -C "$RUNNER_TEMP/FloatSpec" fetch --depth 1 origin "$FLOATSPEC_REV"
+          git -C "$RUNNER_TEMP/FloatSpec" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/FloatSpec" rev-parse HEAD)" = "$FLOATSPEC_REV"
+          git -C "$RUNNER_TEMP/FloatSpec" apply "$GITHUB_WORKSPACE/research/verification/vendor/floatspec-lean436-imports.patch"
+      - name: Strict build and kernel axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          modules=()
+          case "$AUDIT_SCOPE" in
+            ieee-and-error-bounds) modules=(--module FloatSpec.src.IEEE754 --module FloatSpec.src.ErrorBound --module FloatSpec.src.Prop.Relative) ;;
+            all-production) ;;
+            *) exit 2 ;;
+          esac
+          mkdir -p "$RUNNER_TEMP/floatspec-build"
+          python3 scripts/build_floatspec_offline.py \
+            --source "$RUNNER_TEMP/FloatSpec" --mathlib "$RUNNER_TEMP/mathlib4" \
+            --build "$RUNNER_TEMP/floatspec-build" --threads 2 --memory-mib 6000 \
+            --timeout 3600 --budget 16000 --audit --audit-timeout 1800 \
+            "${modules[@]}" 2>&1 | tee "$RUNNER_TEMP/floatspec-build/run.log"
+      - name: Upload verification report even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: floatspec-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/floatspec-build/run.log
+            ${{ runner.temp }}/floatspec-build/logs/
+            ${{ runner.temp }}/floatspec-build/kernel-audit/audit.log
+            ${{ runner.temp }}/floatspec-build/build-state.json
+            ${{ runner.temp }}/floatspec-build/verification-report.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Pack verified FloatSpec-only artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/floatspec-build"
+          tar -czf "$RUNNER_TEMP/floatspec-lean436-cache.tar.gz" FloatSpec* build-state.json verification-report.json logs kernel-audit
+          cd "$RUNNER_TEMP"
+          sha256sum floatspec-lean436-cache.tar.gz > floatspec-lean436-cache.sha256
+      - name: Upload verified reusable FloatSpec cache
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: floatspec-lean436-cache-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/floatspec-lean436-cache.tar.gz
+            ${{ runner.temp }}/floatspec-lean436-cache.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
