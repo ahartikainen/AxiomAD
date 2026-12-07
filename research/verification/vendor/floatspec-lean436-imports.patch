@@ -1,0 +1,307 @@
+--- a/FloatSpec/src/Calc/Bracket.lean
++++ b/FloatSpec/src/Calc/Bracket.lean
+@@ -11,7 +11,7 @@
+ import FloatSpec.src.Core.Raux
+ import FloatSpec.src.Core.Defs
+ import FloatSpec.src.Core.Float_prop
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Mathlib.Tactic
+ import Std.Do.Triple
+ import Std.Tactic.Do
+--- a/FloatSpec/src/Calc/Div.lean
++++ b/FloatSpec/src/Calc/Div.lean
+@@ -13,7 +13,7 @@
+ import FloatSpec.src.Core.Float_prop
+ import FloatSpec.src.Core.Digits
+ import FloatSpec.src.Calc.Bracket
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Std.Do.Triple
+ import Std.Tactic.Do
+ import FloatSpec.src.SimprocWP
+--- a/FloatSpec/src/Calc/Operations.lean
++++ b/FloatSpec/src/Calc/Operations.lean
+@@ -10,7 +10,7 @@
+ import FloatSpec.src.Core.Raux
+ import FloatSpec.src.Core.Defs
+ import FloatSpec.src.Core.Float_prop
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Std.Do.Triple
+ import Std.Tactic.Do
+ import FloatSpec.src.SimprocWP
+--- a/FloatSpec/src/Calc/Plus.lean
++++ b/FloatSpec/src/Calc/Plus.lean
+@@ -11,7 +11,7 @@
+ import FloatSpec.src.Calc.Round
+ import FloatSpec.src.Core.Digits
+ import FloatSpec.src.Core.Generic_fmt
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Std.Do.Triple
+ import Std.Tactic.Do
+ import FloatSpec.src.SimprocWP
+--- a/FloatSpec/src/Calc/Round.lean
++++ b/FloatSpec/src/Calc/Round.lean
+@@ -12,7 +12,7 @@
+ import FloatSpec.src.Core.Digits
+ import FloatSpec.src.Core.Generic_fmt
+ import FloatSpec.src.Core.Raux
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Mathlib.Data.Int.Basic
+ import Std.Do.Triple
+ import Std.Tactic.Do
+--- a/FloatSpec/src/Calc/Sqrt.lean
++++ b/FloatSpec/src/Calc/Sqrt.lean
+@@ -13,7 +13,7 @@
+ import FloatSpec.src.Core.Generic_fmt
+ import FloatSpec.src.Core.Float_prop
+ import FloatSpec.src.Calc.Bracket
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Mathlib.Analysis.Real.Sqrt
+ import Std.Do.Triple
+ import Std.Tactic.Do
+--- a/FloatSpec/src/Compat.lean
++++ b/FloatSpec/src/Compat.lean
+@@ -11,7 +11,7 @@
+ import FloatSpec.src.Calc.Operations
+ import FloatSpec.src.Calc.Round
+ import FloatSpec.src.Calc.Operations
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+ open FloatSpec.Core
+ open FloatSpec.Core.Defs
+--- a/FloatSpec/src/Core/Digits.lean
++++ b/FloatSpec/src/Core/Digits.lean
+@@ -19,7 +19,7 @@
+ import FloatSpec.src.Core.Zaux
+ import FloatSpecRoles
+ import FloatSpec.VersoExt
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Mathlib.Data.Int.Basic
+ import Mathlib.Data.Nat.Digits.Defs
+ import Mathlib.Data.Nat.Log
+--- a/FloatSpec/src/Core/FIX.lean
++++ b/FloatSpec/src/Core/FIX.lean
+@@ -20,7 +20,7 @@
+ import FloatSpec.src.Core.Generic_fmt
+ import FloatSpec.src.Core.Round_NE
+ import FloatSpec.src.Core.Ulp
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Std.Do.Triple
+ import Std.Tactic.Do
+ import FloatSpec.src.SimprocWP
+--- a/FloatSpec/src/Core/FLT.lean
++++ b/FloatSpec/src/Core/FLT.lean
+@@ -23,7 +23,7 @@
+ import FloatSpec.src.Core.Ulp
+ import FloatSpec.src.Core.FLX
+ import FloatSpec.src.Core.FIX
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Std.Do.Triple
+ import Std.Tactic.Do
+ 
+--- a/FloatSpec/src/Core/FLX.lean
++++ b/FloatSpec/src/Core/FLX.lean
+@@ -20,7 +20,7 @@
+ import FloatSpec.src.Core.Defs
+ import FloatSpec.src.Core.Generic_fmt
+ import FloatSpec.src.Core.Round_NE
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Mathlib.Algebra.Ring.Defs
+ import Mathlib.Algebra.Ring.Basic
+ import Std.Do.Triple
+--- a/FloatSpec/src/Core/Float_prop.lean
++++ b/FloatSpec/src/Core/Float_prop.lean
+@@ -20,7 +20,7 @@
+ import FloatSpec.src.Core.Raux
+ import FloatSpec.src.Core.Defs
+ import FloatSpec.src.Core.Digits
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Mathlib.Data.Int.Basic
+ import FloatSpec.src.SimprocWP
+ 
+--- a/FloatSpec/src/Core/Ulp.lean
++++ b/FloatSpec/src/Core/Ulp.lean
+@@ -31,7 +31,7 @@
+ import FloatSpec.src.Core.Float_prop
+ import FloatSpec.src.SimprocWP
+ import FloatSpec.VersoExt
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Std.Do.Triple
+ import Std.Tactic.Do
+ 
+--- a/FloatSpec/src/IEEE754/Binary.lean
++++ b/FloatSpec/src/IEEE754/Binary.lean
+@@ -4,7 +4,7 @@
+ import FloatSpec.src.Core
+ import FloatSpec.src.Compat
+ import FloatSpec.src.Calc
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Std.Do.Triple
+ import Std.Tactic.Do
+ import FloatSpec.src.SimprocWP
+--- a/FloatSpec/src/IEEE754/BinarySingleNaN.lean
++++ b/FloatSpec/src/IEEE754/BinarySingleNaN.lean
+@@ -9,7 +9,7 @@
+ import Init.Data.Float
+ import Std.Do.Triple
+ import Std.Tactic.Do
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Batteries.Data.Float.Lemmas
+ 
+ open Real
+--- a/FloatSpec/src/IEEE754/Bits.lean
++++ b/FloatSpec/src/IEEE754/Bits.lean
+@@ -7,7 +7,7 @@
+ import FloatSpec.src.IEEE754.Binary
+ import FloatSpec.src.IEEE754.BinarySingleNaN
+ import Batteries.Data.Float.Lemmas
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+ open Real
+ open Std.Do
+--- a/FloatSpec/src/IEEE754/Decoder.lean
++++ b/FloatSpec/src/IEEE754/Decoder.lean
+@@ -5,7 +5,7 @@
+ -/
+ import FloatSpec.src.IEEE754.Binary
+ import FloatSpec.src.IEEE754.Bits
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+ /-!
+ # Pure-Lean IEEE-754 Binary64 Decoder
+--- a/FloatSpec/src/IEEE754/PrimFloat.lean
++++ b/FloatSpec/src/IEEE754/PrimFloat.lean
+@@ -5,7 +5,7 @@
+ import FloatSpec.src.IEEE754.BinarySingleNaN
+ import FloatSpec.src.IEEE754.Bits
+ import FloatSpec.src.SimprocWP
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Std.Do.Triple
+ import Std.Tactic.Do
+ 
+--- a/FloatSpec/src/Pff/Pff.lean
++++ b/FloatSpec/src/Pff/Pff.lean
+@@ -1,7 +1,7 @@
+ import Std.Do.Triple
+ import FloatSpec.src.Core
+ import FloatSpec.src.Compat
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import FloatSpec.src.Calc.Operations
+ import FloatSpec.src.SimprocWP
+ 
+--- a/FloatSpec/src/Pff/Pff2Flocq.lean
++++ b/FloatSpec/src/Pff/Pff2Flocq.lean
+@@ -5,7 +5,7 @@
+ import FloatSpec.src.Prop.Mult_error
+ import FloatSpec.src.Prop.Plus_error
+ import FloatSpec.src.Prop.Sterbenz
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Std.Do.Triple
+ 
+ -- Conversion from Pff to Flocq formats
+--- a/FloatSpec/src/Pff/Pff2FlocqAux.lean
++++ b/FloatSpec/src/Pff/Pff2FlocqAux.lean
+@@ -1,7 +1,7 @@
+ import FloatSpec.src.Pff.Pff
+ import FloatSpec.src.Compat
+ import FloatSpec.src.Core.Round_NE
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Std.Do.Triple
+ import FloatSpec.src.SimprocWP
+ 
+--- a/FloatSpec/src/Prop/Div_sqrt_error.lean
++++ b/FloatSpec/src/Prop/Div_sqrt_error.lean
+@@ -6,7 +6,7 @@
+ import FloatSpec.src.Prop.Sterbenz
+ import FloatSpec.src.Prop.Mult_error
+ import FloatSpec.src.Prop.Plus_error
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+ set_option linter.style.haveILetI false
+ 
+--- a/FloatSpec/src/Prop/Double_rounding.lean
++++ b/FloatSpec/src/Prop/Double_rounding.lean
+@@ -2,7 +2,7 @@
+ import FloatSpec.src.Core.FTZ
+ import FloatSpec.src.Compat
+ import FloatSpec.src.Calc.Round
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+ set_option linter.style.haveILetI false
+ 
+--- a/FloatSpec/src/Prop/Mult_error.lean
++++ b/FloatSpec/src/Prop/Mult_error.lean
+@@ -3,7 +3,7 @@
+ import FloatSpec.src.Calc.Round
+ import FloatSpec.src.Calc.Sqrt
+ import FloatSpec.src.Prop.Plus_error
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+ -- Error of the multiplication is in the FLX/FLT format
+ -- Translated from Coq file: flocq/src/Prop/Mult_error.v
+--- a/FloatSpec/src/Prop/Plus_error.lean
++++ b/FloatSpec/src/Prop/Plus_error.lean
+@@ -2,7 +2,7 @@
+ import FloatSpec.src.Compat
+ import FloatSpec.src.Calc.Round
+ import FloatSpec.src.Prop.Relative
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+ set_option linter.style.haveILetI false
+ 
+--- a/FloatSpec/src/Prop/Relative.lean
++++ b/FloatSpec/src/Prop/Relative.lean
+@@ -1,7 +1,7 @@
+ import FloatSpec.src.Core
+ import FloatSpec.src.Compat
+ import FloatSpec.src.Calc.Round
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+ -- Relative error of the roundings
+ -- Translated from Coq file: flocq/src/Prop/Relative.v
+--- a/FloatSpec/src/Prop/Round_odd.lean
++++ b/FloatSpec/src/Prop/Round_odd.lean
+@@ -1,7 +1,7 @@
+ import FloatSpec.src.Core
+ import FloatSpec.src.Compat
+ import FloatSpec.src.Calc.Round
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+ set_option linter.style.haveILetI false
+ 
+--- a/FloatSpec/src/Prop/Sterbenz.lean
++++ b/FloatSpec/src/Prop/Sterbenz.lean
+@@ -1,6 +1,6 @@
+ import FloatSpec.src.Core
+ import FloatSpec.src.Compat
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+ -- Sterbenz conditions for exact subtraction
+ -- Translated from Coq file: flocq/src/Prop/Sterbenz.v

@@ -1,6 +1,7 @@
 """Parameter-only path versus independent exact and full mixed-mode execution."""
 import math
 import random
+import struct
 import unittest
 from native import PreparedNative, default_library
 from axiomad_v2 import DomainError
@@ -58,6 +59,36 @@ class FirstOrderTests(unittest.TestCase):
             with self.assertRaises(DomainError):p.log_density_gradient([2.],[-1.])
             self.assertEqual(p.log_density_gradient([2.],[1.]),(2.,(1.,)))
         with PreparedNative('AXIOMAD 3\ninputs 0 1 1\noutput 0') as p:self.assertEqual(p.log_density_gradient([4.],[2.]),(2.,(0.,)))
+
+
+    def test_fixed_dense_cancellation_and_signed_zero(self):
+        text = ('AXIOMAD 3\ninputs 6 3 1\nmat 0 3 1 p:0 p:1 p:2\n'
+                'mat 0 2 3 d:0 d:1 d:2 d:3 d:4 d:5\nunary 0 square\nsum 0\noutput 0')
+        data = [1., 1., 1., -0., 1e-200, -1.]
+        # The first row must reduce in order: (1e16 - 1e16) + 1.
+        with PreparedNative(text, data) as p:
+            for params in ([1e16, -1e16, 1.], [-0., 0., -0.], [1e-200, -1e-200, 1e-200]):
+                value, grad = p.log_density_gradient(params)
+                full = p.run(params, [1.])
+                self.assertEqual(value, full.value[0])
+                self.assertEqual(grad, full.gradient)
+                if params[0] == 1e16:
+                    self.assertEqual(value, 2.)
+            value, grad = p.log_density_gradient([-0., 0., -0.])
+            self.assertEqual(struct.pack('d', value), struct.pack('d', 0.))
+
+    def test_batched_overflow_and_workspace_recovery(self):
+        # Primal is finite at p0=0, but its reverse broadcast accumulation
+        # overflows at p1=1e308. The next valid call must not see stale adjoints.
+        text = ('AXIOMAD 3\ninputs 0 2 1\nmat 0 1 1 p:0\nmat 1 1 1 p:1\n'
+                'broadcast 1 3\nbroadcast 1 3\nmul 1 0\nsum 0\noutput 0')
+        with PreparedNative(text) as p:
+            self.assertEqual(p.log_density_gradient([2., 3.]), (18., (9., 6.)))
+            with self.assertRaises(DomainError):
+                p.log_density_gradient([0., 1e308])
+            with self.assertRaises(DomainError):
+                p.log_density_gradient([1e308, 1e308])
+            self.assertEqual(p.log_density_gradient([2., 3.]), (18., (9., 6.)))
 
 
 if __name__=='__main__':unittest.main()

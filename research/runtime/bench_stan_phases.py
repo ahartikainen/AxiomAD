@@ -24,7 +24,7 @@ E = C.POINTER(P)
 
 
 class BridgeNative:
-    def __init__(self, path, data):
+    def __init__(self, path, data, *, require_hessian=True):
         self.lib = C.CDLL(str(Path(path).resolve()), mode=C.RTLD_LOCAL)
         self.model = None
         signatures = {
@@ -47,7 +47,8 @@ class BridgeNative:
         self.info = self.lib.bs_model_info(self.model).decode()
         self.names = self.lib.bs_param_unc_names(self.model).decode().split(',')
         self.n = self.lib.bs_param_unc_num(self.model)
-        if self.n != len(self.names) or 'BRIDGESTAN_AD_HESSIAN=true' not in self.info or 'Stan version: 2.40.0' not in self.info:
+        if (self.n != len(self.names) or 'Stan version: 2.40.0' not in self.info
+                or (require_hessian and 'BRIDGESTAN_AD_HESSIAN=true' not in self.info)):
             self.close()
             raise RuntimeError('invalid names, Stan version, or nested AD disabled')
 

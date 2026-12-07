@@ -100,3 +100,55 @@ Clang 17 `-O2`, BridgeStan 2.9 nested AD, Rust 1.100.1 release, synthetic regres
 | 5000 | prepared-full | Oexperimental | 414.52 | 310.91 | 31.15 | 936.56 |
 
 At N=5000 the original full-density six-vector phase medians were approximately 239 µs forward and 303 µs reverse; prepacked native ABI was 566 µs vs 581 µs including Python. Python packaging overhead is small at this scale. Stan uses vectorized density kernels and analytic partials (O1/Oexperimental also optimize the generated matrix representation). Prepared-full removes repeated log/inverse evaluation but retains primitive vector passes, memory traffic and residual computation. The first-order executor improves small models and avoids unnecessary second-order work, but remains slower than Stan on larger regressions. Fused likelihoods and verified sufficient-statistics/QR compression are the next targets.
+
+## Round 37: ordered parameter-gradient kernels
+
+One synthetic Stan model (`research/runtime/fixtures/bench/regression.stan`),
+4 predictors, unconstrained sigma, complete normalized target including the
+Jacobian, AxiomAD `prepared-full` with `Policy::Ordered`. Actual Stan 2.40.0
+via BridgeStan 2.9.0, stanc `--O1`, Clang 17 `-O2`, stable Rust 1.100.1
+release, AMD EPYC 9V74, single-thread execution. The raw-ABI timing uses
+prepacked inputs and reusable output buffers on both sides; no compilation,
+preparation, Python array packing or result conversion in timed calls. The
+ctypes call and Python loop remain included. 128 moderate deterministic points
+and 9 rotated warm timing batches per size; shared host with other build work.
+
+| N | Round 36 us | Round 37 us | Stan O1 us | Round 36 / Round 37 |
+|---:|---:|---:|---:|---:|
+| 100 | 9.798 | 3.499 | 2.434 | 2.80x |
+| 1000 | 135.172 | 22.029 | 6.342 | 6.14x |
+| 5000 | 436.671 | 86.442 | 16.248 | 5.05x |
+
+A second run with explicit binary hashes and compiler-level validation gave
+2.70x, 5.00x and 4.68x respectively. Both runs passed bitwise equality against
+the Round 36 release at all 384 points and tolerance 1e-8 absolute plus relative
+against Stan, with no additive offset. First-run maximum absolute value and
+gradient errors versus Stan were 1.31e-10 and 2.91e-10 respectively. The
+initial exploratory O0 run is not an O1 comparison. No HVP or whole-sampler
+speedup claimed. Times are not CI pass/fail thresholds.
+
+The improvement is generic: pack fixed dense matrices once, retain row and
+transpose accumulation order, batch lane finite checks, specialize negation,
+square and scalar gathers, and write cotangent products directly into their
+owned destination buffers. Fixed dense packing duplicates up to 8 bytes per
+stored fixed coefficient (within the existing coefficient limit); logical
+coefficient statistics do not count this extra storage. Finite checks are
+still required before a successful ABI response. No FMA or fast-math options,
+no density fusion, no reassociation, and no new accepted mathematical domain
+are intended. The tests are not a formal machine refinement of these kernels.
+
+Reproduce using the exact same fixture and compiled Stan model:
+
+```sh
+# Save the baseline library before updating the repository.
+cargo build --locked --offline --release --lib --manifest-path research/runtime/rust/Cargo.toml
+cp research/runtime/rust/target/release/libaxiomad_v2.so /tmp/baseline.so
+# Apply the update and rebuild the candidate.
+# Generate the Stan header explicitly at --O1 before compiling BridgeStan.
+# This avoids accidentally reusing an --O0 --debug-mir header.
+python research/runtime/bench_gradient_upgrade.py \
+  --baseline /tmp/baseline.so \
+  --candidate research/runtime/rust/target/release/libaxiomad_v2.so \
+  --stan-model /path/to/regression_model.so --stanc /path/to/stanc \
+  --stan-optimization O1 --output gradient-comparison.json
+```

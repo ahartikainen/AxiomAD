@@ -149,6 +149,9 @@ struct Linear {
     outer: usize,
     inner: usize,
     matrix: Matrix,
+    // Contiguous fixed coefficients for the parameter-gradient dense kernel.
+    // This is a layout-only optimization, not a change to the reduction order.
+    gradient_fixed: Option<Box<[f64]>>,
 }
 impl Linear {
     fn has_active(&self) -> bool {
@@ -356,12 +359,13 @@ impl Lower {
         inner: usize,
         matrix: Matrix,
     ) -> EvalResult<usize> {
-        let l = Linear {
+        let mut l = Linear {
             m,
             n,
             outer,
             inner,
             matrix,
+            gradient_fixed: None,
         };
         if l.input_size()? != self.widths[src] {
             return Err("matrix input shape mismatch".into());
@@ -377,6 +381,14 @@ impl Lower {
             .filter(|&v| v <= 100_000_000)
             .ok_or("matrix work limit")?;
         self.stats.stored_coefficients = self.coefficients;
+        if outer == 1 && inner == 1 {
+            if let Matrix::Dense(entries) = &l.matrix {
+                // Bound the extra storage by the existing coefficient budget.
+                if entries.iter().all(|c| matches!(c, Coeff::Fixed(_))) {
+                    l.gradient_fixed = Some(entries.iter().map(|c| c.scalar(&[])).collect());
+                }
+            }
+        }
         self.emit(Instruction::Linear(src, l), width)
     }
     fn dense(&mut self, src: usize, m: usize, n: usize, c: Vec<Coeff>) -> EvalResult<usize> {
