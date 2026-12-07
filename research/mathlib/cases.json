@@ -2441,6 +2441,121 @@
         "cases/FixedOperatorCompiler.lean",
         "cases/StructuredWire.lean"
       ]
+    },
+    {
+      "id": "round12-structured-bytecode",
+      "file": "cases/StructuredBytecode.lean",
+      "theorems": [
+        "AxiomADResearch.StructuredBytecode.read_roundtrip",
+        "AxiomADResearch.StructuredBytecode.read_missing",
+        "AxiomADResearch.StructuredBytecode.read_wrong_width",
+        "AxiomADResearch.StructuredBytecode.execute_append",
+        "AxiomADResearch.StructuredBytecode.lower_exec"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__"
+      ],
+      "scope": "Checked token-level register execution and whole fixed-plan lowering; raw text and native refinement remain separate.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/StructuredWire.lean"
+      ]
+    },
+    {
+      "id": "round12-packed-rows-wire",
+      "file": "cases/PackedRowsWire.lean",
+      "theorems": [
+        "AxiomADResearch.PackedRowsWire.row_roundtrip",
+        "AxiomADResearch.PackedRowsWire.row_reject",
+        "AxiomADResearch.PackedRowsWire.row_index",
+        "AxiomADResearch.PackedRowsWire.packed_action",
+        "AxiomADResearch.PackedRowsWire.packed_reverse",
+        "AxiomADResearch.PackedRowsWire.band_range",
+        "AxiomADResearch.PackedRowsWire.band_index",
+        "AxiomADResearch.PackedRowsWire.block_index",
+        "AxiomADResearch.PackedRowsWire.packed_offset"
+      ],
+      "operations": [
+        "Times__"
+      ],
+      "scope": "Checked packed row decoding, forward and transpose exact actions, clipped band and block addresses. Not raw text or native parser refinement.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/StructuredWire.lean"
+      ]
+    },
+    {
+      "id": "round12-coefficient-bytecode",
+      "file": "cases/CoefficientBytecode.lean",
+      "theorems": [
+        "AxiomADResearch.CoefficientBytecode.nat_field_roundtrip",
+        "AxiomADResearch.CoefficientBytecode.literal_roundtrip",
+        "AxiomADResearch.CoefficientBytecode.zero_denominator",
+        "AxiomADResearch.CoefficientBytecode.parse_append",
+        "AxiomADResearch.CoefficientBytecode.emit_push",
+        "AxiomADResearch.CoefficientBytecode.decode_roundtrip",
+        "AxiomADResearch.CoefficientBytecode.decode_empty",
+        "AxiomADResearch.CoefficientBytecode.add_underflow",
+        "AxiomADResearch.CoefficientBytecode.invalid_data",
+        "AxiomADResearch.CoefficientBytecode.decode_eval"
+      ],
+      "operations": [
+        "Plus__",
+        "Times__"
+      ],
+      "scope": "Canonical numeric fields, checked postfix token decoder, exact rational evaluation and roundtrip. Raw ASCII splitting and binary64 conversion not proved.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/StructuredWire.lean"
+      ]
+    },
+    {
+      "id": "round12-structured-replay",
+      "file": "cases/StructuredReplay.lean",
+      "theorems": [
+        "AxiomADResearch.StructuredReplay.mask_agrees",
+        "AxiomADResearch.StructuredReplay.read_agrees",
+        "AxiomADResearch.StructuredReplay.step_agrees",
+        "AxiomADResearch.StructuredReplay.execute_agrees",
+        "AxiomADResearch.StructuredReplay.replay_agrees",
+        "AxiomADResearch.StructuredReplay.replay_failure",
+        "AxiomADResearch.StructuredReplay.replay_success"
+      ],
+      "operations": [],
+      "scope": "Generic dependency-frontier replay preserves required outputs and failures for deterministic checked instructions. Native schedule conformance tested separately."
+    },
+    {
+      "id": "round12-native-interval-gate",
+      "file": "cases/NativeIntervalGate.lean",
+      "theorems": [
+        "AxiomADResearch.NativeIntervalGate.radius_sound",
+        "AxiomADResearch.NativeIntervalGate.gate_sound",
+        "AxiomADResearch.NativeIntervalGate.vector_gate"
+      ],
+      "operations": [],
+      "scope": "Pointwise error guarantee given a valid ideal enclosure and a reported result; conditional on reference enclosure and representation contracts."
     }
   ]
 }

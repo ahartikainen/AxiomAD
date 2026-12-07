@@ -11,7 +11,9 @@ Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 Mathlib.Analysis.SpecialFunctions.Sqrt
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+Mathlib.Basic.Real.Basic
 Mathlib.Data.EReal.Operations
+Mathlib.Data.Finset.Basic
 Mathlib.Data.Fintype.Prod
 Mathlib.Data.Fintype.Sum
 Mathlib.Data.Matrix.Block
