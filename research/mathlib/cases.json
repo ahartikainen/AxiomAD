@@ -2556,6 +2556,73 @@
       ],
       "operations": [],
       "scope": "Pointwise error guarantee given a valid ideal enclosure and a reported result; conditional on reference enclosure and representation contracts."
+    },
+    {
+      "id": "round13-indexed-operators",
+      "file": "cases/IndexedOperators.lean",
+      "theorems": [
+        "AxiomADResearch.IndexedOperators.index_roundtrip",
+        "AxiomADResearch.IndexedOperators.index_outside",
+        "AxiomADResearch.IndexedOperators.indices_roundtrip",
+        "AxiomADResearch.IndexedOperators.scatterLoop_sum",
+        "AxiomADResearch.IndexedOperators.scatterLoop_correct",
+        "AxiomADResearch.IndexedOperators.gather_pair",
+        "AxiomADResearch.IndexedOperators.gather_composition",
+        "AxiomADResearch.IndexedOperators.broadcast_pair"
+      ],
+      "operations": [
+        "rows",
+        "cols",
+        "size"
+      ],
+      "scope": "Checked natural/index token decoding and exact gather/scatter accumulator and adjoint; no raw ASCII lexer or Rust indexing proof."
+    },
+    {
+      "id": "round13-triangular-substitution",
+      "file": "cases/TriangularSubstitution.lean",
+      "theorems": [
+        "AxiomADResearch.TriangularSubstitution.action_solve",
+        "AxiomADResearch.TriangularSubstitution.solve_action",
+        "AxiomADResearch.TriangularSubstitution.unique",
+        "AxiomADResearch.TriangularSubstitution.quotient_value",
+        "AxiomADResearch.TriangularSubstitution.quotient_tangent"
+      ],
+      "operations": [],
+      "scope": "Exact lower triangular recursive substitution inverse and uniqueness; nonzero pivots; quotient dual equations. Not floating or native refinement."
+    },
+    {
+      "id": "round13-stable-bounded-transform",
+      "file": "cases/StableBoundedTransform.lean",
+      "theorems": [
+        "AxiomADResearch.StableBoundedTransform.complement_sum",
+        "AxiomADResearch.StableBoundedTransform.sigmoid_negative",
+        "AxiomADResearch.StableBoundedTransform.sigmoid_derivative",
+        "AxiomADResearch.StableBoundedTransform.complement_derivative",
+        "AxiomADResearch.StableBoundedTransform.sigmoid_slope_derivative",
+        "AxiomADResearch.StableBoundedTransform.softplus_derivative",
+        "AxiomADResearch.StableBoundedTransform.bounded_derivative",
+        "AxiomADResearch.StableBoundedTransform.bounded_logjac"
+      ],
+      "operations": [
+        "inv_logit",
+        "log1p_exp"
+      ],
+      "scope": "Exact classical sigmoid/softplus first and second slopes and two-sided transform log-Jacobian."
+    },
+    {
+      "id": "round13-triangular-residual",
+      "file": "cases/TriangularResidual.lean",
+      "theorems": [
+        "AxiomADResearch.TriangularResidual.bound_sound",
+        "AxiomADResearch.TriangularResidual.bound_nonnegative",
+        "AxiomADResearch.TriangularResidual.action_sub",
+        "AxiomADResearch.TriangularResidual.residual_error"
+      ],
+      "operations": [],
+      "scope": "Componentwise exact triangular residual bound, conditional on coefficients and computed residual; not full native numerical guarantee.",
+      "dependencies": [
+        "cases/TriangularSubstitution.lean"
+      ]
     }
   ]
 }

@@ -1,4 +1,6 @@
+Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 Mathlib.Algebra.BigOperators.Ring.Finset
+Mathlib.Algebra.Order.BigOperators.Group.Finset
 Mathlib.Analysis.Calculus.Deriv.Add
 Mathlib.Analysis.Calculus.Deriv.Inv
 Mathlib.Analysis.Calculus.Deriv.Mul
@@ -13,6 +15,7 @@ Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 Mathlib.Basic.Real.Basic
 Mathlib.Data.EReal.Operations
+Mathlib.Data.Fin.Tuple.Basic
 Mathlib.Data.Finset.Basic
 Mathlib.Data.Fintype.Prod
 Mathlib.Data.Fintype.Sum
