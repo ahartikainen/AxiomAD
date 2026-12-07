@@ -3468,6 +3468,300 @@
         "cases/GaussianTailCertificates.lean",
         "cases/NormalDistributionCertificates.lean"
       ]
+    },
+    {
+      "id": "round21-general-gamma-certificates",
+      "file": "cases/GeneralGammaCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.GeneralGammaCertificates.gamma_shift_product",
+        "AxiomADResearch.GeneralGammaCertificates.gamma_shift_nonpole",
+        "AxiomADResearch.GeneralGammaCertificates.gamma_reflection",
+        "AxiomADResearch.GeneralGammaCertificates.gamma_shifted_sound",
+        "AxiomADResearch.GeneralGammaCertificates.lgamma_shifted_sound"
+      ],
+      "operations": [
+        "gamma",
+        "tgamma",
+        "lgamma"
+      ],
+      "scope": "Signed Gamma and log-absolute-Gamma certificates via checked recurrence shifts; exact reflection identity; excludes every nonpositive integer pole.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean"
+      ]
+    },
+    {
+      "id": "round21-general-gamma-derivatives",
+      "file": "cases/GeneralGammaDerivatives.lean",
+      "theorems": [
+        "AxiomADResearch.GeneralGammaDerivatives.lgamma_shift_identity",
+        "AxiomADResearch.GeneralGammaDerivatives.shift_guards_eventually",
+        "AxiomADResearch.GeneralGammaDerivatives.lgamma_shift_derivative",
+        "AxiomADResearch.GeneralGammaDerivatives.psi_shift_general",
+        "AxiomADResearch.GeneralGammaDerivatives.trigamma_shift_general",
+        "AxiomADResearch.GeneralGammaDerivatives.psi_shifted_sound",
+        "AxiomADResearch.GeneralGammaDerivatives.trigamma_shifted_sound"
+      ],
+      "operations": [
+        "lgamma",
+        "digamma",
+        "trigamma"
+      ],
+      "scope": "Actual first and second derivatives of log-absolute-Gamma on guarded nonpole shifts, with rational digamma/trigamma enclosures. Shift count is caller supplied.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/GeneralGammaCertificates.lean"
+      ]
+    },
+    {
+      "id": "round21-normal-quantile-existence",
+      "file": "cases/NormalQuantileExistence.lean",
+      "theorems": [
+        "AxiomADResearch.NormalQuantileExistence.normal_pdf_pos",
+        "AxiomADResearch.NormalQuantileExistence.normal_cdf_derivative",
+        "AxiomADResearch.NormalQuantileExistence.normal_cdf_continuous",
+        "AxiomADResearch.NormalQuantileExistence.normal_cdf_atBot",
+        "AxiomADResearch.NormalQuantileExistence.normal_cdf_atTop",
+        "AxiomADResearch.NormalQuantileExistence.normal_quantile_exists_unique",
+        "AxiomADResearch.NormalQuantileExistence.normal_quantile_spec",
+        "AxiomADResearch.NormalQuantileExistence.quantile_bracket_encloses_quantile",
+        "AxiomADResearch.NormalQuantileExistence.normal_quantile_continuousAt",
+        "AxiomADResearch.NormalQuantileExistence.normal_quantile_derivative",
+        "AxiomADResearch.NormalQuantileExistence.normal_pdf_derivative",
+        "AxiomADResearch.NormalQuantileExistence.normal_quantile_second_derivative"
+      ],
+      "operations": [
+        "inv_Phi",
+        "Phi",
+        "normal_cdf"
+      ],
+      "scope": "Existence, uniqueness and specification of the inverse normal CDF on (0,1); bracket certificate applies to actual quantile; exact density and quantile first/second derivatives. No numerical search or native rounding claim.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean",
+        "cases/GaussianTailCertificates.lean",
+        "cases/NormalDistributionCertificates.lean",
+        "cases/InverseNormalCertificate.lean"
+      ]
+    },
+    {
+      "id": "round21-branch-domain-certificates",
+      "file": "cases/BranchDomainCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.BranchDomainCertificates.arg_pos_re",
+        "AxiomADResearch.BranchDomainCertificates.atan2_branches",
+        "AxiomADResearch.BranchDomainCertificates.atan2_full_sound",
+        "AxiomADResearch.BranchDomainCertificates.pow_general_sound"
+      ],
+      "operations": [
+        "atan2",
+        "pow",
+        "Pow__"
+      ],
+      "scope": "Principal atan2 certified against Complex.arg for all nonzero rational pairs, including axes; negative-base integral and defined zero-base powers. No IEEE signed-zero/nonfinite table, or derivative at branch discontinuities.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean",
+        "cases/InverseTrigCertificates.lean"
+      ]
+    },
+    {
+      "id": "round21-weighted-probability-integrals",
+      "file": "cases/WeightedProbabilityIntegrals.lean",
+      "theorems": [
+        "AxiomADResearch.WeightedProbabilityIntegrals.power_weight_integral",
+        "AxiomADResearch.WeightedProbabilityIntegrals.power_at_sound",
+        "AxiomADResearch.WeightedProbabilityIntegrals.power_mass_sound",
+        "AxiomADResearch.WeightedProbabilityIntegrals.weighted_integral_bound",
+        "AxiomADResearch.WeightedProbabilityIntegrals.weighted_product_sound",
+        "AxiomADResearch.WeightedProbabilityIntegrals.split_integral_sound"
+      ],
+      "operations": [
+        "pow",
+        "gamma_p",
+        "gamma_q",
+        "inc_beta"
+      ],
+      "scope": "Analytic power-weight mass, sound interval multiplication for continuous multipliers and checked dyadic partitions; handles integrable singular left endpoint. No rate or resource claim.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean"
+      ]
+    },
+    {
+      "id": "round21-incomplete-gamma-certificates",
+      "file": "cases/IncompleteGammaCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.IncompleteGammaCertificates.gamma_integrable",
+        "AxiomADResearch.IncompleteGammaCertificates.gamma_q_tail",
+        "AxiomADResearch.IncompleteGammaCertificates.gamma_cell_sound",
+        "AxiomADResearch.IncompleteGammaCertificates.gamma_p_full_sound",
+        "AxiomADResearch.IncompleteGammaCertificates.gamma_q_full_sound",
+        "AxiomADResearch.IncompleteGammaCertificates.gamma_p_x_derivative",
+        "AxiomADResearch.IncompleteGammaCertificates.gamma_density_derivative",
+        "AxiomADResearch.IncompleteGammaCertificates.gamma_p_x_second_derivative",
+        "AxiomADResearch.IncompleteGammaCertificates.gamma_q_x_derivative",
+        "AxiomADResearch.IncompleteGammaCertificates.gamma_q_x_second_derivative"
+      ],
+      "operations": [
+        "gamma_p",
+        "gamma_q",
+        "gamma_cdf"
+      ],
+      "scope": "Regularized incomplete gamma P/Q via weighted integral, positive shape and nonnegative threshold; improper-tail equality; exact first/second threshold derivatives; shape derivatives and tight relative error not claimed.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean"
+      ]
+    },
+    {
+      "id": "round21-incomplete-beta-certificates",
+      "file": "cases/IncompleteBetaCertificates.lean",
+      "theorems": [
+        "AxiomADResearch.IncompleteBetaCertificates.beta_norm_pos",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_norm_integral",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_i_one",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_i_zero",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_multiplier_continuous",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_integrable",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_multiplier_range",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_cell_sound",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_norm_full_sound",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_i_full_sound",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_i_x_derivative",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_density_reflect",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_reflection",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_ccdf_full_sound",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_density_derivative",
+        "AxiomADResearch.IncompleteBetaCertificates.beta_i_x_second_derivative"
+      ],
+      "operations": [
+        "inc_beta",
+        "beta_cdf"
+      ],
+      "scope": "Regularized incomplete beta for positive shapes and thresholds in [0,1], independently verified Gamma-ratio normalization, symmetry-based direct complementary tail, exact first/second threshold derivatives. Shape derivatives open.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean"
+      ]
+    },
+    {
+      "id": "round21-incomplete-gamma-tail",
+      "file": "cases/IncompleteGammaTail.lean",
+      "theorems": [
+        "AxiomADResearch.IncompleteGammaTail.gamma_tail_density_bound",
+        "AxiomADResearch.IncompleteGammaTail.gamma_tail_remainder",
+        "AxiomADResearch.IncompleteGammaTail.gamma_tail_split",
+        "AxiomADResearch.IncompleteGammaTail.gamma_density_full_sound",
+        "AxiomADResearch.IncompleteGammaTail.gamma_q_direct_sound"
+      ],
+      "operations": [
+        "gamma_q"
+      ],
+      "scope": "Direct upper regularized Gamma tail with analytically bounded infinite remainder and checked cutoff; no complement subtraction; accuracy/resource bounds depend on depth, cutoff and series order.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/WeightedProbabilityIntegrals.lean",
+        "cases/IncompleteGammaCertificates.lean"
+      ]
+    },
+    {
+      "id": "round21-inverse-function-derivatives",
+      "file": "cases/InverseFunctionDerivatives.lean",
+      "theorems": [
+        "AxiomADResearch.InverseFunctionDerivatives.atan_derivative",
+        "AxiomADResearch.InverseFunctionDerivatives.atan_second_derivative",
+        "AxiomADResearch.InverseFunctionDerivatives.asin_derivative",
+        "AxiomADResearch.InverseFunctionDerivatives.acos_derivative",
+        "AxiomADResearch.InverseFunctionDerivatives.inv_sqrt_derivative",
+        "AxiomADResearch.InverseFunctionDerivatives.asin_second_derivative",
+        "AxiomADResearch.InverseFunctionDerivatives.acos_second_derivative",
+        "AxiomADResearch.InverseFunctionDerivatives.asinh_second_derivative",
+        "AxiomADResearch.InverseFunctionDerivatives.acosh_second_derivative",
+        "AxiomADResearch.InverseFunctionDerivatives.atanh_derivative",
+        "AxiomADResearch.InverseFunctionDerivatives.atanh_second_derivative"
+      ],
+      "operations": [
+        "atan",
+        "asin",
+        "acos",
+        "asinh",
+        "acosh",
+        "atanh"
+      ],
+      "scope": "First/second derivative contracts for inverse trig/hyperbolic functions on smooth real domains; generic reciprocal-square-root derivative; no numerical derivative rounding claim.",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean",
+        "cases/InverseTrigCertificates.lean",
+        "cases/BranchDomainCertificates.lean",
+        "cases/OtherSpecialFunctions.lean",
+        "cases/InverseHyperbolicCertificates.lean"
+      ]
     }
   ]
 }

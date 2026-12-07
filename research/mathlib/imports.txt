@@ -5,6 +5,7 @@ Mathlib.Algebra.Order.BigOperators.Group.Finset
 Mathlib.Algebra.Order.BigOperators.Group.List
 Mathlib.Analysis.Calculus.Deriv.Add
 Mathlib.Analysis.Calculus.Deriv.Inv
+Mathlib.Analysis.Calculus.Deriv.Inverse
 Mathlib.Analysis.Calculus.Deriv.Mul
 Mathlib.Analysis.Calculus.Deriv.Pow
 Mathlib.Analysis.Calculus.UniformLimitsDeriv
@@ -15,9 +16,13 @@ Mathlib.Analysis.SpecialFunctions.Arcosh
 Mathlib.Analysis.SpecialFunctions.Arsinh
 Mathlib.Analysis.SpecialFunctions.Artanh
 Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+Mathlib.Analysis.SpecialFunctions.Complex.Arg
+Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
 Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 Mathlib.Analysis.SpecialFunctions.Log.Base
 Mathlib.Analysis.SpecialFunctions.Log.Deriv
 Mathlib.Analysis.SpecialFunctions.Pow.Continuity

@@ -1,0 +1,39 @@
+# Round 21: special-function domain and partial-proof closure
+
+Base: round 20 (`782e49f68aca5e7469a7a3502af5089979866227`). Proof-only increment. No changes to native runtime, compiler, execution policies or native numerical algorithms.
+
+## Checked scope
+
+| Module | New theorems | Scope |
+|---|---:|---|
+| GeneralGammaCertificates | 5 | Checked recurrence shift and nonpole guard, signed Gamma and log-absolute-Gamma enclosures, exact reflection identity. |
+| GeneralGammaDerivatives | 7 | Local shift identity and first/second derivatives of log-absolute-Gamma; guarded digamma/trigamma enclosures including negative noninteger inputs. |
+| NormalQuantileExistence | 12 | Actual normal CDF derivative, continuity, endpoint limits, existence/uniqueness of quantile, connection to checked brackets, exact first/second quantile derivatives. |
+| BranchDomainCertificates | 4 | Principal atan2 against Complex.arg including all nonzero axes, negative integral powers and defined zero-base values. |
+| WeightedProbabilityIntegrals | 6 | Analytic singular power-weight mass, multiplier range and dyadic partition enclosure. |
+| IncompleteGammaCertificates | 10 | Regularized P/Q on positive shapes and nonnegative thresholds, normalized improper upper tail, threshold first/second derivatives. |
+| IncompleteBetaCertificates | 16 | Independently normalized incomplete beta, endpoints and reflected direct CCDF, threshold first/second derivatives. |
+| IncompleteGammaTail | 5 | Direct upper gamma tail without subtraction from one, certified cutoff and exponential infinite remainder. |
+| InverseFunctionDerivatives | 11 | Exact inverse trig/hyperbolic derivative contracts on smooth domains. |
+
+76 new theorem statements; 189 total registered research cases and 924 registered theorem statements. All nine new modules compiled with Lean 4.36.0, Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, and `-DwarningAsError=true`. The new modules were then rebuilt in an empty output directory using existing historical dependency oleans. The import-based audit of all 76 new registered declarations found no missing or unexpected axioms (permitted: `propext`, `Classical.choice`, `Quot.sound`). All 43 executable numerical and rejection fixtures passed twice, and the seven registry tests passed. Historical 180 cases, isolated rebuilds of all historical dependencies, and unchanged Rust/Python runtime suites were not rerun.
+
+## What the proof contracts actually guarantee
+
+- Gamma/log-absolute-Gamma, digamma and trigamma: the caller supplies a finite shift `m` and the checker rejects unless the shifted argument is positive and the exact rational rising product is nonzero. The derivative theorems apply on an open neighborhood satisfying the same shift conditions. This rejects Mathlib's totalized values at poles. The reflection identity is proved independently; the executable checker uses the recurrence, not a numerically certified reflection approximation. An automatic resource-bounded shift planner and efficient near-pole/high-precision implementation are not included.
+- Inverse normal: the exact integral-defined CDF is strictly increasing, continuous, differentiable and tends to zero/one at the two ends of the real line. The proof constructs a unique mathematical inverse on the interior domain, and the existing endpoint checker encloses that inverse whenever it accepts. First/second derivatives refer to the actual inverse. No claim that a numerical bracket search terminates, produces an arbitrarily sharp bracket within a resource budget, or satisfies correct rounding. Derivative numerical enclosures remain open.
+- atan2: the mathematical principal argument is in `(-pi,pi]`. The origin is deliberately rejected by the certificate even though Mathlib totalizes its value. Rational zero has no sign, so no IEEE signed-zero axis semantics, infinity/NaN semantics, or native derivative/HVP claim for atan2. Branch-cut smoothness must be handled separately.
+- Power: for negative bases, only exactly integral rational exponents are admitted. For zero bases, this reference adopts `0^0=1`, `0^y=0` for positive y and rejects negative y. Positive-base evaluation delegates to the existing guarded power certificate. This is a conservative real-domain policy, not a full C/IEEE pow table, and exact rational integer exponentiation can be expensive. Variable-exponent derivatives at negative bases and derivative behavior at zero require explicit compiler activity/domain guards.
+- Incomplete gamma/beta: for a positive shape `a`, integrate the weight `t^(a-1)` analytically on each cell and multiply its enclosure by a certified range of the other factor. A checked dyadic recursion combines the cells. This treats the integrable singularity at zero without assuming continuity there. The beta normalizer is connected to the actual integral via the Mathlib beta/gamma identity; beta complement uses reflected threshold and swapped shapes. For `gammaQDirect`, `T>0`, `T>=x`, `a-1<=T/2` are checked and the unintegrated tail is bounded by `2*T^(a-1)*exp(-T)`; a finite integral enclosure is combined with this remainder and normalized by a checked nonzero Gamma enclosure. It does not subtract a rounded probability from one. The independent intervals can be wide, especially after mass subtraction, for extreme shapes, or at large thresholds. The certificate is sound on acceptance, not a proof of totality, convergence rate, correct rounding or efficient asymptotic evaluation. The numerical fixtures use explicit coarse absolute tolerances and independently calculated reference approximations. The exact threshold derivative contracts exclude singular endpoints. Shape/mixed derivatives, direct log-CDF/log-CCDF certificates, and numerical gradient/HVP enclosures remain open.
+- Inverse trig/hyperbolic: exact first/second derivatives proved on the interior/smooth domains; singular endpoints excluded. Numerical derivative enclosures and implementation correspondence remain open.
+
+## Remaining proof priorities
+
+1. Incomplete gamma and beta shape derivatives, including mixed second derivatives, and their numerical error contracts; direct log-tail certificates for all statistical distributions. Higher-order polygamma where the actual instruction set requires it.
+2. Numerical inverse-CDF search/bracketing totality and derivative enclosures; atan2 smooth-domain derivative/HVP, signed zero/branch cut/native special cases; explicit power activity and native IEEE branch policy.
+3. Correct IEEE rounding including subnormals, tie-to-even, signed zeros, nonfinite results, precise overflow/underflow; machine-level correspondence, and propagated value/gradient/HVP errors. A proof of enclosure is not a proof of correctly rounded native results.
+4. Full production IR/parser/compiler/native execution correspondence. Quantitative operation coverage (value, derivative, HVP, domains, numerical policy, native correspondence) rather than raw theorem count should drive the next audit.
+
+## Reproduction
+
+Run `python scripts/run_mathlib_research.py --mathlib /path/to/mathlib4 --output /path/to/results --case-filter round21 --timeout 240` under the pinned toolchain for the isolated harness (not executed in this increment). Alternatively compile the nine modules in registry order with `lean -DwarningAsError=true -o <module>.olean research/mathlib/cases/<module>.lean` with the Mathlib and previously built research modules on `LEAN_PATH`. Import the nine modules and issue `#print axioms` for all registered names. Execute `lean -DwarningAsError=true research/mathlib/round21-fixtures.lean` with those oleans on `LEAN_PATH`. The fixture values were checked independently with high-precision mpmath for gamma-family and incomplete gamma/beta cases; the tolerances are in the fixture source. These are certificate tests, not native ULP or performance measurements.
