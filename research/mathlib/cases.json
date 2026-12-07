@@ -2552,10 +2552,17 @@
       "theorems": [
         "AxiomADResearch.NativeIntervalGate.radius_sound",
         "AxiomADResearch.NativeIntervalGate.gate_sound",
-        "AxiomADResearch.NativeIntervalGate.vector_gate"
+        "AxiomADResearch.NativeIntervalGate.vector_gate",
+        "AxiomADResearch.NativeIntervalGate.radius_le_iff",
+        "AxiomADResearch.NativeIntervalGate.linear_le_between",
+        "AxiomADResearch.NativeIntervalGate.relative_nonneg_between",
+        "AxiomADResearch.NativeIntervalGate.relative_nonpos_between",
+        "AxiomADResearch.NativeIntervalGate.relative_interval_iff",
+        "AxiomADResearch.NativeIntervalGate.relative_gate_iff",
+        "AxiomADResearch.NativeIntervalGate.relative_gate_sound"
       ],
       "operations": [],
-      "scope": "Pointwise error guarantee given a valid ideal enclosure and a reported result; conditional on reference enclosure and representation contracts."
+      "scope": "Pointwise error guarantee given a valid ideal enclosure and a reported result; conditional on reference enclosure and representation contracts. Sharp absolute-plus-relative interval acceptance iff every enclosed real result satisfies the error budget; rejects inverted intervals and negative tolerances. The rational gate is a reference, not yet integrated into native execution."
     },
     {
       "id": "round13-indexed-operators",

@@ -19,6 +19,9 @@ on:
       - 'lean-toolchain'
       - 'research/mathlib/**'
       - 'scripts/run_mathlib_research.py'
+      - 'scripts/run_research_audit.py'
+      - 'scripts/ResearchAudit.lean'
+      - 'scripts/test_research_audit.py'
       - 'scripts/test_mathlib_research.py'
       - 'scripts/check_structured_fixture.py'
       - 'research/runtime/fixtures/structured*'
@@ -34,6 +37,9 @@ on:
       - 'lean-toolchain'
       - 'research/mathlib/**'
       - 'scripts/run_mathlib_research.py'
+      - 'scripts/run_research_audit.py'
+      - 'scripts/ResearchAudit.lean'
+      - 'scripts/test_research_audit.py'
       - 'scripts/test_mathlib_research.py'
       - 'scripts/check_structured_fixture.py'
       - 'research/runtime/fixtures/structured*'
@@ -71,7 +77,9 @@ jobs:
           use-mathlib-cache: false
           use-github-cache: false
       - name: Test research harness
-        run: python3 scripts/test_mathlib_research.py
+        run: |
+          python3 scripts/test_mathlib_research.py
+          python3 scripts/test_research_audit.py
       - name: Checkout pinned Mathlib
         shell: bash
         run: |
@@ -116,12 +124,12 @@ jobs:
         run: |
           set -o pipefail
           lake --no-cache --wfail build AxiomAD 2>&1 | tee "$RESEARCH_OUTPUT/axiomad-build.log"
-      - name: Run independent proof cases and audit axioms
+      - name: Rebuild proof dependency DAG and audit all declarations
         shell: bash
         run: |
-          python3 scripts/run_mathlib_research.py \
+          python3 scripts/run_research_audit.py \
             --mathlib "$MATHLIB_ROOT" --output "$RESEARCH_OUTPUT" \
-            --case-filter "$CASE_FILTER"
+            --case-filter "$CASE_FILTER" --jobs 2
       - name: Verify native fixtures against Lean export
         shell: bash
         run: |

@@ -143,3 +143,14 @@ Contextual normal fusion, reverse pairing and token-parser roundtrip apply to
 the specified reference languages, not every production instruction. See
 `research/mathlib/round17-proof-gates.md` for precise assumptions and mandatory
 remaining implementation gates. No runtime optimization is activated.
+
+## Round 35: historical audit and sharper interval gate
+
+The strict core audit passed (822 theorem declarations, zero unexpected axioms).
+A fresh shared-dependency audit runner checks every local research declaration,
+not only registered theorems. The seven new interval-gate theorems and four
+rational regression examples pass; the 269-case registry now lists 1,995
+theorems. The bounded historical run passed eight cases, timed out on two,
+and did not run the remaining 259. No complete historical rebuild or native
+refinement is claimed. See `research/mathlib/round35-proof-audit.md` for the
+exact results, new runner, mathematical contracts and remaining obligations.
