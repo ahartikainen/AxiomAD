@@ -1,0 +1,37 @@
+name: Portable V2 runtime
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/runtime/**'
+      - 'research/mathlib/cases/Compiler*.lean'
+      - '.github/workflows/portable-runtime.yml'
+  pull_request:
+    paths:
+      - 'research/runtime/**'
+      - 'research/mathlib/cases/Compiler*.lean'
+      - '.github/workflows/portable-runtime.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Toolchain versions
+        run: |
+          python3 --version
+          rustc --version
+          cargo --version
+      - name: Reference tests
+        run: python3 -m unittest discover -s research/runtime -v
+      - name: Rust unit tests
+        run: cargo test --locked --offline --manifest-path research/runtime/rust/Cargo.toml
+      - name: Rust release build
+        run: cargo build --locked --offline --release --manifest-path research/runtime/rust/Cargo.toml
+      - name: Differential tests
+        run: python3 research/runtime/check_native.py research/runtime/rust/target/release/axiomad-v2

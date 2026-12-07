@@ -246,3 +246,25 @@ transcendental primitives, numerical error propagation through this entire
 compiler, Rust correspondence and Stan translation remain open. No approximate
 operator is enabled, and there is no claimed native speedup. See the linked
 document for the reproducible test and audit gates for future increments.
+
+## Round 10: nonlinear compiler and portable research execution
+
+The ten `Compiler*.lean` modules extend the integrated compiler to checked
+nonlinear unary operations, vector reductions, exact syntactic sharing,
+guard-aware scheduling, full reverse sweeps and mixed-mode differentiation.
+Classical calculus and pullback differentiation are established along admissible
+curves, and prefix replay has an exact equality proof. The interval module
+provides mathematical enclosure and error-gating rules. The checked portable
+loader accepts V2 shape-indexed programs and has executable rational fixtures.
+
+The independent `research/runtime/` implementations and model-specific Stan
+lowerings provide a runtime test path, not a proof of native correspondence.
+The Python runtime has exact-rational, floating and interval modes and logical
+block-replay storage measurements. The native f64 scalar runtime requires CI
+compilation and testing; it lacks the structured kernels and replay/certification
+features of the other implementations. Three allowlisted Stan sources have
+manual lowerings, not a general importer. Numerical endpoint implementation,
+IEEE and transcendental guarantees, native refinement, verified numerical
+factorizations, globally optimal graph decomposition, full Stan semantics and
+production promotion remain open. See `unified-compiler.md` and the runtime
+README for the exact scope and continuation gates.

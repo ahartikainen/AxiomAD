@@ -155,6 +155,8 @@ for theorem statements, coverage and limitations.
 - [Performance and benchmark design](docs/performance.md)
 - [Research and development roadmap](docs/roadmap.md)
 - [Contribution and verification workflow](CONTRIBUTING.md)
+- [Unified mathematical compiler research](research/mathlib/unified-compiler.md)
+- [Experimental portable V2 runtime and Stan study](research/runtime/README.md)
 
 ## CI and release policy
 

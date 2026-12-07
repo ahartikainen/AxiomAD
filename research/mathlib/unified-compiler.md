@@ -117,3 +117,60 @@ Each increment should preserve prior proof statements where possible, pass
 strict local audits and executable regression cases, and be independently
 verified by the complete CI suite. Record unresolved conditions and any proof
 changes rather than weakening the contract to make CI pass.
+
+## Round 10: nonlinear compiler extension
+
+The original interface above remains the verified polynomial/matrix compiler.
+The V2 extension builds on its typed DAG and prepared kernels. It adds unary
+negation, square, exp, log and reciprocal; vector sum, copy and addition;
+checked domains; global syntactic CSE for supported instructions; and a
+reverse/mixed-reverse interpreter. Guard-aware scheduling checks every original
+partial operation even if its value is dead. Identical instruction reuse does
+not change the success/failure of the checked domain test. Opaque matrix
+kernels are not merged by CSE. All mathematical correctness is exact-real
+and the classical derivative results assume the stated valid input curves.
+
+| Module | Contract |
+|---|---|
+| `CompilerScalarLaws` | Exact first and second scalar calculus and local differentiated pullbacks |
+| `CompilerNonlinearDAG` | Typed extension, checked evaluation and source preparation |
+| `CompilerCSE` | Exact syntactic reuse, successful value and domain preservation |
+| `CompilerMatrixTangents` | Derivative of the actual mixed-matrix pullback |
+| `CompilerReverse` | Whole-program pairing, reverse projection, replay equivalence |
+| `CompilerCalculus` | Classical derivatives of prepared nonlinear outputs |
+| `CompilerMixedCalculus` | Derivative of the actual reverse executor's input and parameter pullbacks |
+| `CompilerNumerical` | Real interval rules and error/tolerance certificates |
+| `CompilerSchedule` | Guard-aware liveness and checked integrated API |
+| `CompilerPortable` | Checked typed loader, bounded shape/address checks and rational fixture |
+
+The portable V2 loader and independent Python/Rust experimental runtimes are
+explained in `../runtime/README.md`. The latter two scalar lowerings are not
+proved refinements of the Lean implementation. Exact interval theorems require
+certified endpoints; they do not prove machine arithmetic. The Python block
+checkpoint implementation has regression tests and logical-storage counters;
+it is not the same implementation as the formally verified Lean prefix replay.
+The source-specific Stan model study covers only three allowlisted models.
+
+### Durable integration gates for the next iteration
+
+1. Keep all earlier exact semantics and calculus theorems passing; test domain
+   rejection as well as successful outputs.
+2. Prove neighborhood/domain conditions, stronger global sharing and structured
+   fusion on the actual typed graph rather than enabling unsafe algebraic
+   reassociation. Extend special functions and matrix/solver kernels with
+   derivative and numerical contracts.
+3. Establish an actual refinement proof for the portable lowering and the
+   native executor. Carry shape, structure and data lifetimes into native plans;
+   add bounded-memory checkpointing, native allocation tests and certified
+   floating-point/error policies. Do not advertise machine-code verification
+   until the proof covers it.
+4. Extend source-specific models to a real stanc MIR importer with explicit
+   Stan semantics and constraints. Test log-target differences and derivatives
+   against actual Stan Math execution, then all supported PosteriorDB models.
+5. Benchmark native implementations only after the native CI and numerical
+   checks pass; report preparation, repeated evaluation, peak storage, error,
+   model dimensions and toolchain separately.
+
+The `Portable V2 runtime` workflow adds Python and native differential checks
+without replacing the existing `Mathlib research` workflow. The production
+library remains independent of Mathlib and the experimental runtimes.

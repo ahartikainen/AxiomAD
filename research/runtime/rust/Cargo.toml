@@ -1,0 +1,16 @@
+[package]
+name = "axiomad-v2-research"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+description = "Experimental native evaluator of the AxiomAD nonlinear V2 wire format"
+publish = false
+
+[lib]
+name = "axiomad_v2"
+path = "src/lib.rs"
+
+[[bin]]
+name = "axiomad-v2"
+path = "src/main.rs"
