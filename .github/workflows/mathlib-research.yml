@@ -20,6 +20,8 @@ on:
       - 'research/mathlib/**'
       - 'scripts/run_mathlib_research.py'
       - 'scripts/test_mathlib_research.py'
+      - 'scripts/check_structured_fixture.py'
+      - 'research/runtime/fixtures/structured*'
       - '.github/workflows/mathlib-research.yml'
   pull_request:
     paths:
@@ -33,6 +35,8 @@ on:
       - 'research/mathlib/**'
       - 'scripts/run_mathlib_research.py'
       - 'scripts/test_mathlib_research.py'
+      - 'scripts/check_structured_fixture.py'
+      - 'research/runtime/fixtures/structured*'
       - '.github/workflows/mathlib-research.yml'
 
 permissions:
@@ -118,6 +122,14 @@ jobs:
           python3 scripts/run_mathlib_research.py \
             --mathlib "$MATHLIB_ROOT" --output "$RESEARCH_OUTPUT" \
             --case-filter "$CASE_FILTER"
+      - name: Verify native fixtures against Lean export
+        shell: bash
+        run: |
+          for log in "$RESEARCH_OUTPUT"/round11-structured-wire.log; do
+            if [[ -f "$log" ]]; then
+              python3 scripts/check_structured_fixture.py "$log"
+            fi
+          done
       - name: Publish job summary
         if: always()
         shell: bash

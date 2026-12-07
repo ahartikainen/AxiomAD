@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -2362,6 +2362,84 @@
         "cases/CompilerCalculus.lean",
         "cases/CompilerMixedCalculus.lean",
         "cases/CompilerSchedule.lean"
+      ]
+    },
+    {
+      "id": "round11-structured-wire",
+      "file": "cases/StructuredWire.lean",
+      "theorems": [
+        "AxiomADResearch.StructuredWire.row_apply_sound",
+        "AxiomADResearch.StructuredWire.row_scatter_sound",
+        "AxiomADResearch.StructuredWire.store_action",
+        "AxiomADResearch.StructuredWire.store_reverse",
+        "AxiomADResearch.StructuredWire.rank_action",
+        "AxiomADResearch.StructuredWire.rank_reverse",
+        "AxiomADResearch.StructuredWire.axis_action",
+        "AxiomADResearch.StructuredWire.axis_reverse",
+        "AxiomADResearch.StructuredWire.flatten_val",
+        "AxiomADResearch.StructuredWire.flatten_equiv",
+        "AxiomADResearch.StructuredWire.kron_action",
+        "AxiomADResearch.StructuredWire.kron_reverse",
+        "AxiomADResearch.StructuredWire.run_sound",
+        "AxiomADResearch.StructuredWire.reverse_sound",
+        "AxiomADResearch.StructuredWire.lower_typed_sound",
+        "AxiomADResearch.StructuredWire.lower_primal",
+        "AxiomADResearch.StructuredWire.lower_certified",
+        "AxiomADResearch.StructuredWire.lower_certified_reverse",
+        "AxiomADResearch.StructuredWire.emit_nonempty",
+        "AxiomADResearch.StructuredWire.depth_roundtrip",
+        "AxiomADResearch.StructuredWire.emit_length"
+      ],
+      "operations": [
+        "Times__",
+        "Plus__",
+        "diag_matrix",
+        "Transpose__",
+        "transpose"
+      ],
+      "scope": "Typed fixed-operator lowering, row storage, rank and Kronecker axes, flattening and emission accounting; text export fixture. Not a complete parsing roundtrip or Rust refinement.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean"
+      ]
+    },
+    {
+      "id": "round11-structured-ad",
+      "file": "cases/StructuredAD.lean",
+      "theorems": [
+        "AxiomADResearch.StructuredAD.axis_pair",
+        "AxiomADResearch.StructuredAD.sum_value",
+        "AxiomADResearch.StructuredAD.sum_tangent",
+        "AxiomADResearch.StructuredAD.dual_action_value",
+        "AxiomADResearch.StructuredAD.dual_action_tangent",
+        "AxiomADResearch.StructuredAD.dual_input_value",
+        "AxiomADResearch.StructuredAD.dual_coeff_value",
+        "AxiomADResearch.StructuredAD.dual_input_derivative",
+        "AxiomADResearch.StructuredAD.dual_coeff_derivative",
+        "AxiomADResearch.StructuredAD.dual_action_derivative"
+      ],
+      "operations": [
+        "Times__",
+        "EltTimes__",
+        "sum"
+      ],
+      "scope": "Exact dual axis actions, shared coefficient and input pullbacks, and classical derivatives along admissible real curves. Not native floating-point verification.",
+      "dependencies": [
+        "cases/TypedOperatorPlan.lean",
+        "cases/DiagonalRecognition.lean",
+        "cases/SparseRowsRecognition.lean",
+        "cases/LowRankDecomposition.lean",
+        "cases/KroneckerRecognition.lean",
+        "cases/KroneckerShapeDiscovery.lean",
+        "cases/FinitePlanSearch.lean",
+        "cases/FixedOperatorCompiler.lean",
+        "cases/StructuredWire.lean"
       ]
     }
   ]
