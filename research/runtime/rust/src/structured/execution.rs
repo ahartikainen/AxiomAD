@@ -28,7 +28,12 @@ pub struct CheckpointStats {
 impl Instruction {
     fn reads(&self) -> [Option<usize>; 2] {
         match *self {
-            Self::Linear(a, _) | Self::Unary(a, _) | Self::Sum(a) => [Some(a), None],
+            Self::Linear(a, _)
+            | Self::Unary(a, _)
+            | Self::Sum(a)
+            | Self::Gather(a, _)
+            | Self::Scatter(a, _)
+            | Self::Solve(a, _) => [Some(a), None],
             Self::Add(a, b) | Self::Mul(a, b) => [Some(a), Some(b)],
         }
     }
@@ -140,6 +145,18 @@ impl Workspace {
                     *v = x.mul(z).checked()?;
                 }
             }
+            Instruction::Gather(a, ix) => {
+                for (v, &i) in y.iter_mut().zip(ix) {
+                    *v = before[*a][i];
+                }
+            }
+            Instruction::Scatter(a, ix) => {
+                y.fill(Dual::default());
+                for (&v, &i) in before[*a].iter().zip(ix) {
+                    y[i] = y[i].add(v).checked()?;
+                }
+            }
+            Instruction::Solve(a, tri) => tri.forward(&before[*a], &self.ct, y)?,
             Instruction::Sum(a) => {
                 y[0] = before[*a]
                     .iter()
@@ -157,7 +174,7 @@ impl Workspace {
         self.seen[p.output] = true;
         Ok(())
     }
-    fn pullback(&mut self, p: &Prepared, i: usize) -> EvalResult<()> {
+    fn pullback(&mut self, p: &Prepared, i: usize, kernel: Kernel) -> EvalResult<()> {
         let r = p.shapes.len() + i;
         if !self.seen[r] {
             return Ok(());
@@ -169,7 +186,7 @@ impl Workspace {
         match &p.ops[i] {
             Instruction::Linear(a, l) => {
                 buf.resize(p.widths[*a], Dual::default());
-                l.reverse_into(&x[*a], w, &self.ct, &mut self.ca, &mut self.cs, buf)?;
+                l.reverse_into(&x[*a], w, &self.ct, &mut self.ca, &mut self.cs, buf, kernel)?;
                 accum(&mut before[*a], &mut self.seen[*a], buf)?;
             }
             Instruction::Unary(a, u) => {
@@ -191,6 +208,25 @@ impl Workspace {
                     }
                     accum(&mut before[a], &mut self.seen[a], buf)?;
                 }
+            }
+            Instruction::Gather(a, ix) => {
+                buf.resize(p.widths[*a], Dual::default());
+                buf.fill(Dual::default());
+                for (&v, &i) in w.iter().zip(ix) {
+                    buf[i] = buf[i].add(v).checked()?;
+                }
+                accum(&mut before[*a], &mut self.seen[*a], buf)?;
+            }
+            Instruction::Scatter(a, ix) => {
+                buf.clear();
+                buf.extend(ix.iter().map(|&i| w[i]));
+                accum(&mut before[*a], &mut self.seen[*a], buf)?;
+            }
+            Instruction::Solve(a, tri) => {
+                buf.clear();
+                buf.extend_from_slice(w);
+                tri.reverse(&x[r], &self.ct, &mut self.ca, &mut self.cs, buf)?;
+                accum(&mut before[*a], &mut self.seen[*a], buf)?;
             }
             Instruction::Sum(a) => {
                 buf.resize(p.widths[*a], Dual::default());
@@ -284,7 +320,7 @@ impl Prepared {
         }
         ws.save_output(self);
         for i in (0..self.ops.len()).rev() {
-            ws.pullback(self, i)?;
+            ws.pullback(self, i, kernel)?;
         }
         ws.finish(self)?;
         Ok(&ws.output)
@@ -463,7 +499,7 @@ impl Prepared {
                 stats.peak_primal_slots = stats.peak_primal_slots.max(saved + slots);
             }
             for i in (start..end).rev() {
-                ws.pullback(self, i)?;
+                ws.pullback(self, i, kernel)?;
                 ws.adj[self.shapes.len() + i] = Vec::new();
             }
             for r in live {

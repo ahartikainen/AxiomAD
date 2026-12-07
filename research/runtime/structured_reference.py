@@ -96,6 +96,42 @@ def prepare_ideal(text, data):
             v = tuple(b.emit(op, x, y) for x, y in zip(a, c, strict=True))
         elif op == "mat" and len(ts) >= 4:
             m, n = map(nat, ts[2:4]); v = dense(ref(ts[1]), m, n, ts[4:])
+        elif v3 and op == "gather" and len(ts) >= 2:
+            src = ref(ts[1]); ix = tuple(map(nat, ts[2:]))
+            if len(ix) > REFERENCE_NODES or any(i >= len(src) for i in ix):
+                raise InvalidProgram("reference gather index")
+            v = tuple(src[i] for i in ix)
+        elif v3 and op == "broadcast" and len(ts) == 3:
+            src = ref(ts[1]); n = nat(ts[2])
+            if len(src) != 1 or n > REFERENCE_NODES:
+                raise InvalidProgram("reference broadcast shape")
+            v = src * n
+        elif v3 and op == "scatter" and len(ts) >= 3:
+            src = ref(ts[1]); n = nat(ts[2]); ix = tuple(map(nat, ts[3:]))
+            if len(src) != len(ix) or n > REFERENCE_NODES or any(i >= n for i in ix):
+                raise InvalidProgram("reference scatter shape")
+            groups = [[] for _ in range(n)]
+            for i, a in zip(ix, src, strict=True): groups[i].append(a)
+            v = tuple(b.sum(row) for row in groups)
+        elif v3 and op == "trisolve" and len(ts) >= 4:
+            src = ref(ts[1]); n = nat(ts[2]); side = ts[3]
+            count = n*(n+1)//2
+            if len(src) != n or side not in {"lower", "upper"} or len(ts[4:]) != count:
+                raise InvalidProgram("reference solve shape")
+            total_work += count
+            if total_work > REFERENCE_TERMS: raise InvalidProgram("reference solve work limit")
+            cs = coeff(ts[4:]); rows = []; off = 0
+            for i in range(n):
+                width = i+1 if side == "lower" else n-i
+                rows.append(dict(zip(range(0 if side == "lower" else i, (i+1) if side == "lower" else n), cs[off:off+width], strict=True)))
+                off += width
+            z = [None]*n
+            for i in (range(n) if side == "lower" else reversed(range(n))):
+                r = src[i]
+                for j,a in rows[i].items():
+                    if j != i: r = b.emit("add", r, b.emit("neg", b.emit("mul", a, z[j])))
+                z[i] = b.emit("mul", r, b.emit("inv", rows[i][i]))
+            v = tuple(z)
         elif v3 and op == "diag" and len(ts) >= 3:
             n = nat(ts[2]); v = packed(ref(ts[1]), n, n, [(i, 1) for i in range(n)], ts[3:])
         elif v3 and op == "csr" and len(ts) >= 5:

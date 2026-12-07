@@ -12,7 +12,7 @@ import re
 
 LIMIT = 1_000_000
 LITERAL_LIMIT = 2**53 - 1
-UNARY = {"neg", "square", "exp", "log", "inv"}
+UNARY = {"neg", "square", "exp", "log", "inv", "softplus", "sigmoid"}
 
 
 class InvalidProgram(ValueError):
@@ -341,6 +341,21 @@ def unary(op, x, one, two, zero):
         y = _trans(op, a); s = _inverse(a); c = -(s*s)
     elif op == "inv":
         y = _inverse(a); s = -(y*y); c = two*y*y*y
+    elif op in {"softplus", "sigmoid"}:
+        if isinstance(a, Interval):
+            # Independent exact-real formulas; the bounded interval exp/ln
+            # contract still applies (extreme arguments may reject).
+            p = _inverse(one + _trans("exp", -a))
+            q = _inverse(one + _trans("exp", a))
+            v = _trans("log", one + _trans("exp", a)) if op == "softplus" else p
+        elif isinstance(a, Fraction):
+            raise DomainError("transcendental not supported by rational backend")
+        else:
+            e = math.exp(-abs(a)); den = 1+e
+            p, q = (1/den, e/den) if a >= 0 else (e/den, 1/den)
+            v = max(0., a) + math.log1p(e) if op == "softplus" else p
+        if op == "softplus": y, s, c = v, p, p*q
+        else: y, s, c = v, p*q, p*q*(q + (-p))
     else:
         raise AssertionError(op)
     return Dual(y, s*d), Dual(s, c*d)

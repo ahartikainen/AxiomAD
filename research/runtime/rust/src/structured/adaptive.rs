@@ -9,6 +9,7 @@ pub enum Backend {
     OrderedVector,
     ReassociatedVector,
     ScalarV2,
+    ScalarV3,
 }
 
 /// One caller-supplied calibration point. The same six vectors are requested
@@ -75,15 +76,17 @@ impl Candidate {
         }
     }
     // Measure the actual public owned-output path, including output copies.
-    fn median(&mut self, s: &Sample<'_>, repeats: usize) -> EvalResult<u128> {
-        let mut times = Vec::with_capacity(repeats);
+    fn median(&mut self, samples: &[Sample<'_>], repeats: usize) -> EvalResult<u128> {
+        let mut times = Vec::with_capacity(repeats * samples.len());
         for _ in 0..repeats {
-            let t = Instant::now();
-            black_box(self.evaluate(black_box(s))?);
-            times.push(t.elapsed().as_nanos());
+            for s in samples {
+                let t = Instant::now();
+                black_box(self.evaluate(black_box(s))?);
+                times.push(t.elapsed().as_nanos());
+            }
         }
         times.sort_unstable();
-        Ok(times[repeats / 2])
+        Ok(times[times.len() / 2])
     }
 }
 fn agrees(a: &Output, b: &Output, atol: f64, rtol: f64) -> bool {
@@ -126,7 +129,30 @@ impl AdaptivePrepared {
         atol: f64,
         rtol: f64,
     ) -> EvalResult<Self> {
-        if expected_evaluations == 0
+        Self::calibrate_samples(
+            text,
+            data,
+            std::slice::from_ref(sample),
+            expected_evaluations,
+            repeats,
+            atol,
+            rtol,
+        )
+    }
+    /// Multiple caller-supplied calibration points; median timing across the
+    /// full sample set. Agreement here is still not an all-input certificate.
+    pub fn calibrate_samples(
+        text: &str,
+        data: &[f64],
+        samples: &[Sample<'_>],
+        expected_evaluations: u64,
+        repeats: usize,
+        atol: f64,
+        rtol: f64,
+    ) -> EvalResult<Self> {
+        if samples.is_empty()
+            || samples.len() > 16
+            || expected_evaluations == 0
             || !(3..=101).contains(&repeats)
             || !atol.is_finite()
             || !rtol.is_finite()
@@ -139,13 +165,18 @@ impl AdaptivePrepared {
         let ordered = Prepared::prepare(text, data, Policy::Ordered)?;
         let prep = start.elapsed().as_nanos();
         let stats = ordered.stats();
-        // Bound scalar expansion; unsupported V3 is not lowered to V2.
-        let try_scalar = text.lines().find(|s| !s.is_empty()) == Some("AXIOMAD 2")
-            && stats.matvec_terms <= 200_000
-            && stats.vector_slots <= 200_000;
+        let scalar_backend = if text.lines().find(|s| !s.is_empty()) == Some("AXIOMAD 2") {
+            Backend::ScalarV2
+        } else {
+            Backend::ScalarV3
+        };
+        let try_scalar = stats.matvec_terms <= 200_000 && stats.vector_slots <= 200_000;
         let mut best = Candidate::Vector(Box::new(ordered), Box::default());
-        let reference = best.evaluate(sample)?;
-        let warm = best.median(sample, repeats)?;
+        let references = samples
+            .iter()
+            .map(|s| best.evaluate(s))
+            .collect::<EvalResult<Vec<_>>>()?;
+        let warm = best.median(samples, repeats)?;
         let mut measurements = vec![Measurement {
             backend: Backend::OrderedVector,
             prepare_ns: prep,
@@ -154,8 +185,8 @@ impl AdaptivePrepared {
         }];
         let mut chosen = Backend::OrderedVector;
         let mut best_cost = measurements[0].total(expected_evaluations).unwrap();
-        for backend in [Backend::ReassociatedVector, Backend::ScalarV2] {
-            if backend == Backend::ScalarV2 && !try_scalar {
+        for backend in [Backend::ReassociatedVector, scalar_backend] {
+            if backend == scalar_backend && !try_scalar {
                 continue;
             }
             let start = Instant::now();
@@ -163,6 +194,9 @@ impl AdaptivePrepared {
                 Backend::ReassociatedVector => Prepared::prepare(text, data, Policy::Reassociate)
                     .map(|p| Candidate::Vector(Box::new(p), Box::default())),
                 Backend::ScalarV2 => Scalar::prepare(text, data).map(Candidate::Scalar),
+                Backend::ScalarV3 => Prepared::prepare(text, data, Policy::Ordered)
+                    .and_then(|p| p.scalar_candidate())
+                    .map(Candidate::Scalar),
                 _ => unreachable!(),
             };
             let mut measure = Measurement {
@@ -173,12 +207,21 @@ impl AdaptivePrepared {
             };
             match result {
                 Err(e) => measure.rejected = Some(e),
-                Ok(mut candidate) => match candidate.evaluate(sample) {
+                Ok(mut candidate) => match samples
+                    .iter()
+                    .map(|s| candidate.evaluate(s))
+                    .collect::<EvalResult<Vec<_>>>()
+                {
                     Err(e) => measure.rejected = Some(e),
-                    Ok(r) if !agrees(&r, &reference, atol, rtol) => {
+                    Ok(rs)
+                        if !rs
+                            .iter()
+                            .zip(&references)
+                            .all(|(r, reference)| agrees(r, reference, atol, rtol)) =>
+                    {
                         measure.rejected = Some("calibration output mismatch".into())
                     }
-                    Ok(_) => match candidate.median(sample, repeats) {
+                    Ok(_) => match candidate.median(samples, repeats) {
                         Err(e) => measure.rejected = Some(e),
                         Ok(warm) => {
                             measure.warm_ns = Some(warm);

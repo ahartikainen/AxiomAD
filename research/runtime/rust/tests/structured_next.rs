@@ -309,7 +309,7 @@ fn adaptive_calibration_respects_sample_and_cost() {
         seed_direction: &[0.; 8],
     };
     let a = AdaptivePrepared::calibrate(&t, &[], &s, 100, 3, 0., 0.).unwrap();
-    assert_eq!(a.measurements().len(), 2);
-    assert_eq!(a.backend(), Backend::OrderedVector);
+    assert_eq!(a.measurements().len(), 3);
+    assert_ne!(a.backend(), Backend::ReassociatedVector);
     assert!(a.measurements()[1].rejected.is_some());
 }

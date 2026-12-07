@@ -8,9 +8,12 @@ mod adaptive;
 mod execution;
 mod recognition;
 pub use adaptive::{AdaptivePrepared, Backend, Measurement, Sample};
+mod scalar_lower;
 mod simd;
+mod solve;
 pub use execution::{CheckpointStats, Workspace};
 pub use simd::Kernel;
+use solve::Triangle;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Policy {
@@ -221,6 +224,7 @@ impl Linear {
         }
         Ok(())
     }
+    #[allow(clippy::too_many_arguments)] // Explicit nonaliasing primal, cotangent, and workspace buffers.
     fn reverse_into(
         &self,
         x: &[Dual],
@@ -229,6 +233,7 @@ impl Linear {
         ca: &mut [Dual],
         cs: &mut [bool],
         dx: &mut [Dual],
+        kernel: Kernel,
     ) -> EvalResult<()> {
         dx.fill(Dual::default());
         for b in 0..self.outer {
@@ -237,10 +242,16 @@ impl Linear {
                 self.for_row(i, |j, a| {
                     let src = (b * self.n + j) * self.inner;
                     let v = a.value(c);
-                    for lane in 0..self.inner {
-                        let q = w[dest + lane];
-                        dx[src + lane] = dx[src + lane].add(q.mul(v));
-                        a.accumulate(ca, cs, q.mul(x[src + lane]))?;
+                    simd::axpy(
+                        &mut dx[src..src + self.inner],
+                        &w[dest..dest + self.inner],
+                        v,
+                        kernel,
+                    );
+                    if let Coeff::Active(_) = a {
+                        for lane in 0..self.inner {
+                            a.accumulate(ca, cs, w[dest + lane].mul(x[src + lane]))?;
+                        }
                     }
                     Ok(())
                 })?;
@@ -260,6 +271,9 @@ enum Instruction {
     Add(usize, usize),
     Mul(usize, usize),
     Sum(usize),
+    Gather(usize, Vec<usize>),
+    Scatter(usize, Vec<usize>),
+    Solve(usize, Triangle),
 }
 
 /// Logical plan metrics (not process memory or measured FLOPs).
@@ -607,6 +621,76 @@ impl Prepared {
                     let r = l.reference(s)?;
                     l.emit(Instruction::Sum(r), 1)?
                 }
+                ["gather", s, indices @ ..] if v3 => {
+                    let r = l.reference(s)?;
+                    budget(&mut l.wire_coefficients, indices.len())?;
+                    let ix = indices
+                        .iter()
+                        .map(|v| nat(v))
+                        .collect::<EvalResult<Vec<_>>>()?;
+                    if ix.iter().any(|&i| i >= l.widths[r]) {
+                        return Err("gather index".into());
+                    }
+                    l.emit(Instruction::Gather(r, ix), indices.len())?
+                }
+                ["broadcast", s, n] if v3 => {
+                    let r = l.reference(s)?;
+                    let n = nat(n)?;
+                    if l.widths[r] != 1 {
+                        return Err("broadcast input width".into());
+                    }
+                    budget(&mut l.wire_coefficients, n)?;
+                    l.emit(Instruction::Gather(r, vec![0; n]), n)?
+                }
+                ["scatter", s, n, indices @ ..] if v3 => {
+                    let r = l.reference(s)?;
+                    let n = nat(n)?;
+                    if indices.len() != l.widths[r] {
+                        return Err("scatter index count".into());
+                    }
+                    budget(&mut l.wire_coefficients, indices.len())?;
+                    let ix = indices
+                        .iter()
+                        .map(|v| nat(v))
+                        .collect::<EvalResult<Vec<_>>>()?;
+                    if ix.iter().any(|&i| i >= n) {
+                        return Err("scatter index".into());
+                    }
+                    l.emit(Instruction::Scatter(r, ix), n)?
+                }
+                ["trisolve", s, n, side, cs @ ..] if v3 => {
+                    let r = l.reference(s)?;
+                    let n = nat(n)?;
+                    if n != l.widths[r] {
+                        return Err("solve input width".into());
+                    }
+                    let count = n
+                        .checked_mul(n + 1)
+                        .map(|k| k / 2)
+                        .ok_or("solve size overflow")?;
+                    if count != cs.len() {
+                        return Err("solve coefficient count".into());
+                    }
+                    budget(&mut l.wire_coefficients, count)?;
+                    budget(&mut l.coefficients, count)?;
+                    let lower = match *side {
+                        "lower" => true,
+                        "upper" => false,
+                        _ => return Err("solve side".into()),
+                    };
+                    let entries = cs
+                        .iter()
+                        .map(|v| coefficient(&mut b, v, data, &params))
+                        .collect::<EvalResult<Vec<_>>>()?;
+                    let tri = Triangle::new(n, lower, entries)?;
+                    l.stats.matvec_terms = l
+                        .stats
+                        .matvec_terms
+                        .checked_add(count)
+                        .filter(|&v| v <= 100_000_000)
+                        .ok_or("solve work limit")?;
+                    l.emit(Instruction::Solve(r, tri), n)?
+                }
                 [op @ ("add" | "mul"), s, t] if *op == "add" || v3 => {
                     let r = l.reference(s)?;
                     let q = l.reference(t)?;
@@ -808,6 +892,7 @@ impl Prepared {
             l.registers.push(r);
         }
         l.stats.coefficient_nodes = b.nodes.len();
+        l.stats.stored_coefficients = l.coefficients;
         Ok(Self {
             shapes: l.shapes,
             widths: l.widths,
@@ -823,6 +908,9 @@ impl Prepared {
     }
     pub fn input_shapes(&self) -> &[usize] {
         &self.shapes
+    }
+    pub fn parameter_count(&self) -> usize {
+        self.params.len()
     }
     pub fn output_size(&self) -> usize {
         self.widths[self.output]
