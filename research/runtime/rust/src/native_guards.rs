@@ -497,6 +497,263 @@ pub(crate) fn admit_layout(
     }
 }
 
+/// Required logical lifetime, independent of the allocator's physical choice.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct LifetimeRequirement {
+    pub(crate) first: usize,
+    pub(crate) last: usize,
+    pub(crate) len: usize,
+}
+
+/// The claimed inverse must point to an entry with exactly the requested
+/// register, width and inclusive lifetime; absent requests must stay absent.
+pub(crate) fn requirement_matches(
+    register: usize,
+    requirement: Option<LifetimeRequirement>,
+    index: Option<usize>,
+    xs: &[LayoutEntry],
+) -> bool {
+    match (requirement, index) {
+        (None, None) => true,
+        (Some(q), Some(i)) => {
+            if i >= xs.len() {
+                return false;
+            }
+            let a = xs[i];
+            a.register == register && a.first == q.first && a.last == q.last && a.len == q.len
+        }
+        _ => false,
+    }
+}
+
+/// Every actual entry must be named by the inverse: duplicates and extras
+/// cannot hide behind an otherwise correct required-register lookup.
+pub(crate) fn inverse_matches(index: usize, a: LayoutEntry, inverse: &[Option<usize>]) -> bool {
+    if a.register >= inverse.len() {
+        return false;
+    }
+    let claimed = inverse[a.register];
+    match claimed {
+        Some(i) => i == index,
+        None => false,
+    }
+}
+
+pub(crate) fn check_required_rows(
+    required: &[Option<LifetimeRequirement>],
+    xs: &[LayoutEntry],
+    inverse: &[Option<usize>],
+) -> bool {
+    if required.len() != inverse.len() {
+        return false;
+    }
+    let mut i = 0;
+    while i < required.len() {
+        if !requirement_matches(i, required[i], inverse[i], xs) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+pub(crate) fn check_inverse_rows(xs: &[LayoutEntry], inverse: &[Option<usize>]) -> bool {
+    let mut i = 0;
+    while i < xs.len() {
+        if !inverse_matches(i, xs[i], inverse) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+/// Independently check both directions of the allocation bijection. The
+/// inverse is untrusted allocator output. This performs no allocations.
+pub(crate) fn check_layout_requirements(
+    required: &[Option<LifetimeRequirement>],
+    xs: &[LayoutEntry],
+    inverse: &[Option<usize>],
+) -> bool {
+    check_required_rows(required, xs, inverse) && check_inverse_rows(xs, inverse)
+}
+
+/// Single admission boundary: accept only the complete requested logical
+/// layout and an independently valid physical allocation/table. None denotes
+/// a requirement mismatch, distinct from physical admission errors.
+pub(crate) fn admit_required_layout(
+    required: &[Option<LifetimeRequirement>],
+    xs: &[LayoutEntry],
+    inverse: &[Option<usize>],
+    cells: &mut [Option<usize>],
+    slots: &mut [Option<Span>],
+) -> Option<ArenaValidation> {
+    if slots.len() != required.len() || !check_layout_requirements(required, xs, inverse) {
+        return None;
+    }
+    Some(admit_layout(cells, slots, xs))
+}
+
+#[cfg(test)]
+mod requirement_tests {
+    use super::*;
+
+    // Independent lookup by register, without trusting the inverse or the
+    // checker's traversal order. Physical validity is a separate predicate.
+    fn oracle(
+        required: &[Option<LifetimeRequirement>],
+        xs: &[LayoutEntry],
+        inverse: &[Option<usize>],
+    ) -> bool {
+        if required.len() != inverse.len() || xs.iter().any(|a| a.register >= required.len()) {
+            return false;
+        }
+        for (reg, q) in required.iter().enumerate() {
+            let mut matching = xs.iter().enumerate().filter(|(_, a)| a.register == reg);
+            let first = matching.next();
+            if matching.next().is_some() {
+                return false;
+            }
+            match (q, first) {
+                (None, None) if inverse[reg].is_none() => {}
+                (Some(q), Some((index, a)))
+                    if (a.first, a.last, a.len) == (q.first, q.last, q.len)
+                        && inverse[reg] == Some(index) => {}
+                _ => return false,
+            }
+        }
+        true
+    }
+
+    #[test]
+    fn required_layout_matches_independent_register_oracle() {
+        let reqs = [
+            None,
+            Some(LifetimeRequirement {
+                first: 0,
+                last: 0,
+                len: 1,
+            }),
+            Some(LifetimeRequirement {
+                first: 0,
+                last: 1,
+                len: 1,
+            }),
+            Some(LifetimeRequirement {
+                first: 1,
+                last: 1,
+                len: 2,
+            }),
+        ];
+        let mut entries = Vec::new();
+        for register in 0..=2 {
+            for first in 0..=1 {
+                for last in 0..=1 {
+                    for len in 1..=2 {
+                        entries.push(LayoutEntry {
+                            register,
+                            first,
+                            last,
+                            offset: 0,
+                            len,
+                        });
+                    }
+                }
+            }
+        }
+        let indices = [None, Some(0), Some(1), Some(2), Some(usize::MAX)];
+        for q in reqs {
+            for t in reqs {
+                let required = [q, t];
+                for i in indices {
+                    for j in indices {
+                        let inverse = [i, j];
+                        let check = |xs: &[LayoutEntry]| {
+                            assert_eq!(
+                                check_layout_requirements(&required, xs, &inverse),
+                                oracle(&required, xs, &inverse)
+                            );
+                        };
+                        check(&[]);
+                        for &a in &entries {
+                            check(&[a]);
+                            for &b in &entries {
+                                check(&[a, b]);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        assert!(check_layout_requirements(&[], &[], &[]));
+        assert!(!check_layout_requirements(&[None], &[], &[]));
+        assert!(!check_layout_requirements(&[], &[], &[None]));
+    }
+
+    #[test]
+    fn required_admission_separates_logical_and_physical_failures() {
+        let q = LifetimeRequirement {
+            first: 0,
+            last: 2,
+            len: 1,
+        };
+        let required = [Some(q), Some(q), None];
+        let a = LayoutEntry {
+            register: 0,
+            first: 0,
+            last: 2,
+            offset: 0,
+            len: 1,
+        };
+        let b = LayoutEntry {
+            register: 1,
+            first: 0,
+            last: 2,
+            offset: 1,
+            len: 1,
+        };
+        let inverse = [Some(0), Some(1), None];
+        let mut cells = [None; 2];
+        let mut slots = [None; 3];
+        let wrong_width = LayoutEntry { len: 2, ..b };
+        assert!(admit_required_layout(
+            &required,
+            &[a, wrong_width],
+            &inverse,
+            &mut cells,
+            &mut slots
+        )
+        .is_none());
+        assert_eq!(cells, [None; 2]);
+        assert_eq!(slots, [None; 3]);
+        assert!(
+            admit_required_layout(&required, &[a, b], &inverse, &mut cells, &mut slots[..2])
+                .is_none()
+        );
+        assert_eq!(cells, [None; 2]);
+        assert_eq!(slots, [None; 3]);
+        let overlap = LayoutEntry { offset: 0, ..b };
+        assert!(matches!(
+            admit_required_layout(&required, &[a, overlap], &inverse, &mut cells, &mut slots),
+            Some(ArenaValidation::LiveOverlap)
+        ));
+        assert_eq!(slots, [None; 3]);
+        cells.fill(None);
+        assert!(matches!(
+            admit_required_layout(&required, &[a, b], &inverse, &mut cells, &mut slots),
+            Some(ArenaValidation::Valid)
+        ));
+        assert_eq!(
+            slots,
+            [
+                Some(Span { start: 0, len: 1 }),
+                Some(Span { start: 1, len: 1 }),
+                None
+            ]
+        );
+    }
+}
+
 #[cfg(test)]
 mod arena_loop_tests {
     use super::*;

@@ -30,7 +30,7 @@
     "research/runtime/rust/src/fused_normal.rs": "ad995856329490da53a33d11e26f8c09cb289b83382dafd8498eba35690ad7a8",
     "research/runtime/rust/src/lib.rs": "15bf62c5f3e399608e4a4ef48b9ed6172d00c4b4c2bcee93b2d078a8c4979c7e",
     "research/runtime/rust/src/main.rs": "fe62e928cd454eb17557764b7b9f4fb15022828c9bdeccd4698b5a2e1ae9a809",
-    "research/runtime/rust/src/native_guards.rs": "d333bd295e377e156b96c83769581c01adfd7f8484206f2b4475b1f6deb7cd95",
+    "research/runtime/rust/src/native_guards.rs": "0e5e9044d7b60e285695996ca4acba4e0418651ecb2dc7b55a25bca1418cdcda",
     "research/runtime/rust/src/structured/adaptive.rs": "df293b5972a3fdbe8bc07a1923902f07835a82e1dbc4f7c74935d1bc176853cc",
     "research/runtime/rust/src/structured/execution.rs": "90ddb57593df8cc9921e10fda02870b8b2ff557cdaeaa7f1be312908f6a20f0b",
     "research/runtime/rust/src/structured/first_order.rs": "a6ca50c68d8ef4d4e7ec662208572fb2e3211f7d4055d527ff0dbdf5a43c0756",
@@ -40,7 +40,7 @@
     "research/runtime/rust/src/structured/simd.rs": "6243858e2598190a7eb883d9ee96993412cff0c8542638862144ad1c2201e253",
     "research/runtime/rust/src/structured/solve.rs": "9ee459d3eb2f7cf5c44d3fdd8e7e550ca42fcddc6ef1c44237c145f11ecf78dc",
     "research/runtime/rust/src/v4.rs": "b6175dffa59324660b63c0544b08a468ce34b30fd0b4bc1b8e66e51139fc86b5",
-    "research/runtime/rust/src/v4_bulk.rs": "bc519be2ffb8d0acffa402847440fb4b775a2b87f39fca582c193e972a83097f",
+    "research/runtime/rust/src/v4_bulk.rs": "4ff222d0ce4a49f64b01eca35ffcdaa2b11d320e76e87bb5c9f6d0b6da9d8d43",
     "research/runtime/rust/src/v4_bulk/blocked32.rs": "1d13f36aeb6086c62e37ad93ceaf05866664b669e3a620cd4fd390c926b7bfe2",
     "research/runtime/rust/src/v4_bulk/blocked_glm.rs": "a8a208369c64bbeb9fa30208263e1ff782243565cb578b318e2de19615a9584f",
     "research/runtime/rust/src/v4_bulk/blocked_logit.rs": "aebc1f64cb316e6d162a55c02e8f06b3e967b41ccfb46f9259a8ba39e16be7f4",
@@ -58,7 +58,7 @@
     "research/runtime/rust/tests/structured_next.rs": "1d11e52800d8fe20acfe596c7b576d1fb296299b69fd21c7915ae55f2a980326",
     "research/runtime/rust/tests/structured_solve.rs": "f57d36e576aaafaab955e0b00e8669f01865860ea9720973c50963b2e8452244",
     "research/runtime/rust/tests/v4.rs": "4300ab7964a35c3b3f3cc81f5fc4dff0ebf9e89fde375c9dd87a22ccea57b4b9",
-    "research/runtime/rust/tests/v4_bulk.rs": "3bae216e16464b33e4b42aa278c567aec07b1dd38b068a5399e49e5cddbc84b3"
+    "research/runtime/rust/tests/v4_bulk.rs": "de2b3d6eb494f1866a644f8fb1b0d516024aaa9c34dcefc451954b67868bb9ba"
   },
   "schema_version": 1
 }

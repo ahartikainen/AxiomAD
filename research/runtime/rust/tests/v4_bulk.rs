@@ -2517,3 +2517,47 @@ fn round58_active_cdf_complement_and_cross_partials() {
         }
     }
 }
+
+#[test]
+fn required_certificate_preserves_graph_event_lifetimes() {
+    // Hand-derived event schedule. Four scalar inputs (one inactive and one
+    // disconnected), followed by multiplication, addition, repeated operands,
+    // and a disconnected tail. n=8, reverse event=16-r, export=17.
+    let inputs = [
+        active(Shape::Scalar),
+        active(Shape::Scalar),
+        inactive(Shape::Scalar),
+        active(Shape::Scalar),
+    ];
+    let ops = [Op::Mul(0, 2), Op::Add(4, 1), Op::Mul(5, 5), Op::Add(3, 2)];
+    let expected_primal = [
+        (0, 0, 4, 1),
+        (1, 1, 5, 1),
+        (2, 2, 12, 1),
+        (3, 3, 7, 1),
+        (4, 4, 5, 1),
+        (5, 5, 10, 1),
+        (6, 6, 8, 1),
+        (7, 7, 7, 1),
+    ];
+    let expected_adjoint = [
+        (0, 12, 17, 1),
+        (1, 11, 17, 1),
+        (4, 11, 12, 1),
+        (5, 10, 11, 1),
+        (6, 8, 10, 1),
+    ];
+    for reuse in [false, true] {
+        let (_, certificate) = Plan::prepare_with_layout(&inputs, &ops, 6, reuse).unwrap();
+        let fields = |entries: &[axiomad_v2::v4_bulk::LayoutEntry]| {
+            let mut rows: Vec<_> = entries
+                .iter()
+                .map(|a| (a.register, a.first, a.last, a.len))
+                .collect();
+            rows.sort_unstable();
+            rows
+        };
+        assert_eq!(fields(&certificate.primal), expected_primal);
+        assert_eq!(fields(&certificate.adjoint), expected_adjoint);
+    }
+}

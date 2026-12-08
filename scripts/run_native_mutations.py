@@ -30,11 +30,20 @@ MUTANTS = [
      "if advance_span(cells, a.offset, end, a.first, a.last) {", "validator_loop_spec", False),
     ("slot-width-substitution", "slots[a.register] = Some(Span {\n            start: a.offset,\n            len: a.len,\n        });",
      "slots[a.register] = Some(Span {\n            start: a.offset,\n            len: a.offset,\n        });", "bind_loop_spec", False),
+    ("requirement-last-substitution", "a.register == register && a.first == q.first && a.last == q.last && a.len == q.len",
+     "a.register == register && a.first == q.first && a.last == q.first && a.len == q.len", "requirement_matches_spec", False),
+    ("inverse-index-substitution", "Some(i) => i == index,\n        None => false,",
+     "Some(i) => i != index,\n        None => false,", "inverse_matches_spec", False),
+    ("skip-inverse-check", "check_required_rows(required, xs, inverse) && check_inverse_rows(xs, inverse)",
+     "check_required_rows(required, xs, inverse)", "check_layout_requirements_spec", False),
 ]
 THEOREM_MODULES = {
     "span_loop_spec": "NativeV4SpanLoop.lean",
     "validator_loop_spec": "NativeV4ArenaLoop.lean",
     "bind_loop_spec": "NativeV4SlotBinding.lean",
+    "requirement_matches_spec": "NativeV4Requirements.lean",
+    "inverse_matches_spec": "NativeV4Requirements.lean",
+    "check_layout_requirements_spec": "NativeV4Requirements.lean",
 }
 
 

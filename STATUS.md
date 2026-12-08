@@ -194,3 +194,18 @@ Rust debug 100/100, strict Clippy passed. No whole-operation L4 promotion.
 Full allocator heap/free-list, input lifetime correspondence, scalar validator,
 graph scheduling and numerical execution proofs remain open. See
 `research/verification/round61-native-arena-validation.md`.
+
+### Round 62: exact required-lifetime admission
+
+The bulk planner now retains its original register-indexed lifetime requirements
+and checks the allocation certificate against them in both directions. The
+actual combined Rust admission function checks logical correspondence before
+physical admission and slot binding. A successful result preserves every
+requested register, width and inclusive lifetime; no missing, duplicate or
+extra entry can be hidden by a forged inverse map. The returned required slots
+are in bounds and disjoint whenever their required lifetimes overlap.
+118 native registrations (17 new), 35 directly bound Rust functions, 16
+freshly audited modules and 1,070 local declarations; all 101 prior contract
+fingerprints preserved, zero unexpected axioms. The graph-to-requirement
+analysis, allocator generation and executor callers remain open. No whole-group
+L4 promotion. See `research/verification/round62-native-required-layout.md`.

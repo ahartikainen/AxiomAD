@@ -23,9 +23,9 @@ use simd::AdmittedBackend;
 pub use simd::SimdBackend;
 
 use crate::native_guards::{
-    admit_layout, bounded_add, coalesce_spans, export_event, lifetime_reusable, matrix_extent,
-    prior_reference, retain_until, reverse_event, split_span, vector_width_valid, ArenaValidation,
-    Span, LIMIT,
+    admit_required_layout, bounded_add, coalesce_spans, export_event, lifetime_reusable,
+    matrix_extent, prior_reference, retain_until, reverse_event, split_span, vector_width_valid,
+    ArenaValidation, LifetimeRequirement, Span, LIMIT,
 };
 use crate::v4_probability::{Coordinates, PreparedDensity};
 use crate::v4_special::{
@@ -513,12 +513,26 @@ struct Packed {
 }
 /// Variable-size first-fit allocator with coalescing. Inclusive lifetimes:
 /// the source and destination of the same instruction cannot overlap.
-fn pack(mut life: Vec<Life>, n: usize, reuse: bool) -> Result<Packed> {
+fn pack(required: &[Option<LifetimeRequirement>], reuse: bool) -> Result<Packed> {
+    let n = required.len();
+    let mut life = required
+        .iter()
+        .enumerate()
+        .filter_map(|(reg, q)| {
+            q.map(|q| Life {
+                reg,
+                first: q.first,
+                last: q.last,
+                len: q.len,
+            })
+        })
+        .collect::<Vec<_>>();
     life.sort_unstable_by_key(|l| (l.first, l.reg));
     let mut slots = vec![None; n];
     let mut busy = BinaryHeap::<Reverse<(usize, usize, usize)>>::new();
     let mut free = Vec::<Span>::new();
     let mut allocations = Vec::with_capacity(life.len());
+    let mut inverse = vec![None; n];
     let mut capacity = 0;
     for l in life {
         while let Some(&Reverse((last, start, len))) = busy.peek() {
@@ -561,6 +575,7 @@ fn pack(mut life: Vec<Life>, n: usize, reuse: bool) -> Result<Packed> {
             start
         };
         let span = Span { start, len: l.len };
+        inverse[l.reg] = Some(allocations.len());
         allocations.push(LayoutEntry {
             register: l.reg,
             first: l.first,
@@ -572,20 +587,27 @@ fn pack(mut life: Vec<Life>, n: usize, reuse: bool) -> Result<Packed> {
     }
     // Independent per-cell chronological admission, not the allocator's
     // free-list bookkeeping. Total checked cells are resource bounded.
-    validate(&allocations, capacity, &mut slots)?;
+    validate(required, &allocations, &inverse, capacity, &mut slots)?;
     Ok(Packed {
         slots,
         capacity,
         entries: allocations,
     })
 }
-fn validate(xs: &[LayoutEntry], capacity: usize, slots: &mut [Option<Span>]) -> Result<()> {
+fn validate(
+    required: &[Option<LifetimeRequirement>],
+    xs: &[LayoutEntry],
+    inverse: &[Option<usize>],
+    capacity: usize,
+    slots: &mut [Option<Span>],
+) -> Result<()> {
     let mut last = vec![None; capacity];
-    match admit_layout(&mut last, slots, xs) {
-        ArenaValidation::Valid => Ok(()),
-        ArenaValidation::InvalidLayout => Err("invalid layout"),
-        ArenaValidation::LiveOverlap => Err("live overlap"),
-        ArenaValidation::InvalidRegisterMapping => Err("invalid allocation register mapping"),
+    match admit_required_layout(required, xs, inverse, &mut last, slots) {
+        None => Err("allocation does not match required lifetimes"),
+        Some(ArenaValidation::Valid) => Ok(()),
+        Some(ArenaValidation::InvalidLayout) => Err("invalid layout"),
+        Some(ArenaValidation::LiveOverlap) => Err("live overlap"),
+        Some(ArenaValidation::InvalidRegisterMapping) => Err("invalid allocation register mapping"),
     }
 }
 #[derive(Clone, Copy, Debug)]
@@ -835,15 +857,13 @@ impl Plan {
             capacity: primal_slots,
             entries: primal_entries,
         } = pack(
-            (0..n)
-                .map(|r| Life {
-                    reg: r,
+            &(0..n)
+                .map(|r| Some(LifetimeRequirement {
                     first: r,
                     last: last[r],
                     len: widths[r],
-                })
-                .collect(),
-            n,
+                }))
+                .collect::<Vec<_>>(),
             reuse,
         )?;
         let Packed {
@@ -851,17 +871,15 @@ impl Plan {
             capacity: adjoint_slots,
             entries: adjoint_entries,
         } = pack(
-            (0..n)
-                .filter_map(|r| {
-                    first_adj[r].map(|first| Life {
-                        reg: r,
+            &(0..n)
+                .map(|r| {
+                    first_adj[r].map(|first| LifetimeRequirement {
                         first,
                         last: last_adj[r],
                         len: widths[r],
                     })
                 })
-                .collect(),
-            n,
+                .collect::<Vec<_>>(),
             reuse,
         )?;
         let mut init = (0..n)

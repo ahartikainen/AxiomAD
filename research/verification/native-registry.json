@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Actual extracted shared guards and bulk admission/table-binding loops; external callers listed for review, not proved.",
+  "scope": "Actual extracted shared guards, bulk physical admission, table binding and exact required-lifetime certificate matching; external callers listed for review, not proved.",
   "modules": [
     {
       "file": "NativeGuards.lean",
@@ -219,6 +219,44 @@
       ],
       "dependencies": [
         "NativeV4ArenaLoop.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4Requirements.lean",
+      "namespace": "AxiomADResearch.NativeV4Requirements",
+      "theorems": [
+        "requirement_matches_spec",
+        "inverse_matches_spec",
+        "check_required_rows_spec",
+        "check_inverse_rows_spec",
+        "check_layout_requirements_spec"
+      ],
+      "dependencies": [
+        "NativeGuards.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4RequiredAdmission.lean",
+      "namespace": "AxiomADResearch.NativeV4RequiredAdmission",
+      "theorems": [
+        "required_present",
+        "actual_entry_required",
+        "unique_entry_register",
+        "required_unique",
+        "absent_register",
+        "admit_required_layout_spec",
+        "admitted_required_iff",
+        "admitted_required_slot",
+        "admitted_absent_slot",
+        "admitted_required_slots_disjoint",
+        "reject_slot_length",
+        "reject_missing_requirement"
+      ],
+      "dependencies": [
+        "NativeV4SlotBinding.lean",
+        "NativeV4Requirements.lean"
       ],
       "kind": "native"
     }
@@ -538,6 +576,60 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "generated_symbol": "native_guards.admit_layout",
       "theorem": "AxiomADResearch.NativeV4SlotBinding.admit_layout_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.requirement_matches",
+      "rust_symbol": "requirement_matches",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.requirement_matches",
+      "theorem": "AxiomADResearch.NativeV4Requirements.requirement_matches_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.inverse_matches",
+      "rust_symbol": "inverse_matches",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.inverse_matches",
+      "theorem": "AxiomADResearch.NativeV4Requirements.inverse_matches_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.check_required_rows",
+      "rust_symbol": "check_required_rows",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.check_required_rows",
+      "theorem": "AxiomADResearch.NativeV4Requirements.check_required_rows_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.check_inverse_rows",
+      "rust_symbol": "check_inverse_rows",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.check_inverse_rows",
+      "theorem": "AxiomADResearch.NativeV4Requirements.check_inverse_rows_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.check_layout_requirements",
+      "rust_symbol": "check_layout_requirements",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.check_layout_requirements",
+      "theorem": "AxiomADResearch.NativeV4Requirements.check_layout_requirements_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.admit_required_layout",
+      "rust_symbol": "admit_required_layout",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.admit_required_layout",
+      "theorem": "AxiomADResearch.NativeV4RequiredAdmission.admit_required_layout_spec",
       "callers": [
         "research/runtime/rust/src/v4_bulk.rs"
       ],
@@ -553,7 +645,7 @@
     {
       "id": "v4.bulk.allocator",
       "module": "NativeV4SlotBinding.lean",
-      "remaining": "Heap/free-list search, liveness generation, complete allocation record coverage, scratch initialization and caller refinement; admitted certificate/table nonaliasing is proved."
+      "remaining": "Heap/free-list search termination/completeness and resource behavior, semantic graph-to-requirement liveness generation, scratch initialization and caller/executor refinement. Exact logical requirement coverage, widths, lifetimes and admitted certificate/table nonaliasing are now checked and proved."
     }
   ]
 }

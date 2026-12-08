@@ -569,3 +569,20 @@ for the extracted `ArenaValidation` enum), no unsafe definitions in the new
 proof modules. The heap/free-list planner itself, graph-to-certificate and
 caller/execution correspondence are not claimed verified. See
 `research/verification/round61-native-arena-validation.md`.
+
+### Round 62: required logical layout and native admission
+
+`NativeV4Requirements.lean` verifies both extracted certificate lookup loops
+against an independent two-way specification. `NativeV4RequiredAdmission.lean`
+proves the actual combined admission entry point and connects its result to
+required-register existence, exact widths, absence, and nonaliasing of the
+returned physical slots at overlapping requested lifetimes. Requirement
+mismatch leaves the supplied scratch buffers unchanged. All 17 new public
+statements were appended to the lock; the 101 previous fingerprints and 29
+algorithm bindings are preserved. The complete native audit covers 118
+registrations, 35 algorithm bindings, 16 modules, and 1,070 local declarations,
+with zero unexpected axioms and three previously reported Lean-generated unsafe
+constructor-index definitions. This is a verified checker for the supplied
+logical requirements, not a proof of the graph liveness producer, the heap/free
+list allocator, the caller, or the complete numerical executor. See
+`research/verification/round62-native-required-layout.md`.
