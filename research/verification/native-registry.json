@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "scope": "Actual extracted shared guards; callers listed for review, not proved.",
+  "modules": [
+    {
+      "file": "NativeGuards.lean",
+      "namespace": "",
+      "theorems": [],
+      "dependencies": [],
+      "kind": "generated"
+    },
+    {
+      "file": "NativeGuardsProof.lean",
+      "namespace": "AxiomADResearch.NativeGuards",
+      "theorems": [
+        "bounded_mul_spec",
+        "bounded_add_spec",
+        "reverse_index_spec",
+        "finite_word_spec",
+        "positive_word_spec",
+        "nonzero_word_spec"
+      ],
+      "dependencies": [
+        "NativeGuards.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "Binary64Certificate.lean",
+      "kind": "reference",
+      "full_only": true
+    },
+    {
+      "file": "NativeBinary64Refinement.lean",
+      "namespace": "AxiomADResearch.NativeBinary64Refinement",
+      "theorems": [
+        "finite_decode",
+        "positive_decode",
+        "nonzero_decode"
+      ],
+      "dependencies": [
+        "NativeGuards.lean",
+        "NativeGuardsProof.lean",
+        "Binary64Certificate.lean"
+      ],
+      "kind": "native",
+      "full_only": true
+    },
+    {
+      "file": "TypedArenaContracts.lean",
+      "kind": "reference"
+    },
+    {
+      "file": "BulkArenaContracts.lean",
+      "kind": "reference"
+    },
+    {
+      "file": "ChronologicalArena.lean",
+      "kind": "reference"
+    },
+    {
+      "file": "NativeV4Admission.lean",
+      "namespace": "AxiomADResearch.NativeV4Admission",
+      "theorems": [
+        "prior_reference_spec",
+        "register_count_spec",
+        "vector_width_spec",
+        "category_valid_spec",
+        "category_member_spec",
+        "activity_spec",
+        "lifetime_spec",
+        "reusable_spec",
+        "cell_advance_spec",
+        "layout_end_spec",
+        "matrix_extent_spec",
+        "reverse_event_spec",
+        "export_event_spec",
+        "signed_add_spec"
+      ],
+      "dependencies": [
+        "NativeGuardsProof.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4Consequences.lean",
+      "namespace": "AxiomADResearch.NativeV4Consequences",
+      "theorems": [
+        "bounded_register_count",
+        "output_nonempty",
+        "category_member_nonempty",
+        "activity_discrete",
+        "layout_index",
+        "layout_nonempty",
+        "layout_complete",
+        "layout_reject",
+        "span_model",
+        "reuse_model",
+        "cell_expiration_monotone",
+        "cell_same_event_rejected",
+        "cell_previous_dead",
+        "matrix_complete",
+        "matrix_index",
+        "reverse_event_bounds",
+        "reverse_event_order",
+        "export_after_reverse"
+      ],
+      "dependencies": [
+        "NativeV4Admission.lean",
+        "BulkArenaContracts.lean",
+        "ChronologicalArena.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4ArenaTrace.lean",
+      "namespace": "AxiomADResearch.NativeV4ArenaTrace",
+      "theorems": [
+        "cell_bridge",
+        "project_update",
+        "fits_bridge",
+        "trace_sound",
+        "trace_pairwise",
+        "trace_no_alias",
+        "trace_represents_run"
+      ],
+      "dependencies": [
+        "NativeV4Consequences.lean"
+      ],
+      "kind": "native"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "native_guards.bounded_mul",
+      "rust_symbol": "bounded_mul",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.bounded_mul",
+      "theorem": "AxiomADResearch.NativeGuards.bounded_mul_spec",
+      "callers": [
+        "research/runtime/rust/src/structured/mod.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.bounded_add",
+      "rust_symbol": "bounded_add",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.bounded_add",
+      "theorem": "AxiomADResearch.NativeGuards.bounded_add_spec",
+      "callers": [
+        "research/runtime/rust/src/structured/mod.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.reverse_index",
+      "rust_symbol": "reverse_index",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.reverse_index",
+      "theorem": "AxiomADResearch.NativeGuards.reverse_index_spec",
+      "callers": [
+        "research/runtime/rust/src/structured/mod.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.finite_word",
+      "rust_symbol": "finite_word",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.finite_word",
+      "theorem": "AxiomADResearch.NativeGuards.finite_word_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/structured/first_order.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.positive_finite_word",
+      "rust_symbol": "positive_finite_word",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.positive_finite_word",
+      "theorem": "AxiomADResearch.NativeGuards.positive_word_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/structured/first_order.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.nonzero_finite_word",
+      "rust_symbol": "nonzero_finite_word",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.nonzero_finite_word",
+      "theorem": "AxiomADResearch.NativeGuards.nonzero_word_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/structured/first_order.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.prior_reference",
+      "rust_symbol": "prior_reference",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.prior_reference",
+      "theorem": "AxiomADResearch.NativeV4Admission.prior_reference_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.register_count_valid",
+      "rust_symbol": "register_count_valid",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.register_count_valid",
+      "theorem": "AxiomADResearch.NativeV4Admission.register_count_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.vector_width_valid",
+      "rust_symbol": "vector_width_valid",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.vector_width_valid",
+      "theorem": "AxiomADResearch.NativeV4Admission.vector_width_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.category_valid",
+      "rust_symbol": "category_valid",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.category_valid",
+      "theorem": "AxiomADResearch.NativeV4Admission.category_valid_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.category_member",
+      "rust_symbol": "category_member",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.category_member",
+      "theorem": "AxiomADResearch.NativeV4Admission.category_member_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.activity_valid",
+      "rust_symbol": "activity_valid",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.activity_valid",
+      "theorem": "AxiomADResearch.NativeV4Admission.activity_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.lifetime_valid",
+      "rust_symbol": "lifetime_valid",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.lifetime_valid",
+      "theorem": "AxiomADResearch.NativeV4Admission.lifetime_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.lifetime_reusable",
+      "rust_symbol": "lifetime_reusable",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.lifetime_reusable",
+      "theorem": "AxiomADResearch.NativeV4Admission.reusable_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.cell_advance",
+      "rust_symbol": "cell_advance",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.cell_advance",
+      "theorem": "AxiomADResearch.NativeV4Admission.cell_advance_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.layout_end",
+      "rust_symbol": "layout_end",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.layout_end",
+      "theorem": "AxiomADResearch.NativeV4Admission.layout_end_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.matrix_extent",
+      "rust_symbol": "matrix_extent",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.matrix_extent",
+      "theorem": "AxiomADResearch.NativeV4Admission.matrix_extent_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.reverse_event",
+      "rust_symbol": "reverse_event",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.reverse_event",
+      "theorem": "AxiomADResearch.NativeV4Admission.reverse_event_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.export_event",
+      "rust_symbol": "export_event",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.export_event",
+      "theorem": "AxiomADResearch.NativeV4Admission.export_event_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.signed_add",
+      "rust_symbol": "signed_add",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.signed_add",
+      "theorem": "AxiomADResearch.NativeV4Admission.signed_add_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ],
+      "caller_status": "unproved"
+    }
+  ],
+  "conditional": [
+    {
+      "id": "v4.arena.trace",
+      "module": "NativeV4ArenaTrace.lean",
+      "remaining": "Actual Vec/slice loop and complete event trace producer correspondence"
+    }
+  ]
+}

@@ -13,7 +13,11 @@ import subprocess
 import tempfile
 
 from run_mathlib_research import ROOT, ALLOW, load_cases
-from run_research_audit import LEAN_COMMIT, MATHLIB_REV, digest, revision, run_dag, run_one
+from run_research_audit import (LEAN_COMMIT, MATHLIB_REV, digest, revision, run_dag, run_one,
+                                pinned_lean_env)
+from native_integrity import (SCOPE, REGISTRY, load_registry, read, source_scope,
+                              check_scope, check_caller_inventory, parse_declarations, fingerprints, proof_dependencies,
+                              verify_or_update_lock, write, CONTRACTS)
 
 AENEAS_PIN = "nightly-2026.12.07-7d2dc39"
 CHARON_PIN = "e24d723784bbaf54f33165d3b50ef1fe056de168"
@@ -42,7 +46,15 @@ def main():
     parser.add_argument("--timeout", type=int, default=240)
     parser.add_argument("--v4-only", action="store_true",
                         help="Audit the integer/arena V4 refinement and its dependency closure only")
+    parser.add_argument("--update-contract-lock", action="store_true",
+                        help="Bootstrap or append to the reviewed lock after a full successful audit")
     args = parser.parse_args()
+    if args.v4_only and args.update_contract_lock:
+        parser.error("a focused audit cannot update the contract lock")
+    registry = load_registry()
+    check_caller_inventory(registry)
+    scope = source_scope()
+    check_scope(read(SCOPE)["files"], scope)
     if args.timeout <= 0:
         parser.error("timeout must be positive")
     mathlib, aeneas, nightly, output = (getattr(args, n).resolve() for n in
@@ -50,7 +62,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     source_dir = output / "sources"
     source_dir.mkdir(exist_ok=True)
-    env = dict(os.environ)
+    env = pinned_lean_env()
     charon_env = dict(env, PATH=str(nightly / "bin") + os.pathsep + env["PATH"],
                       LD_LIBRARY_PATH=os.pathsep.join(filter(None, (str(nightly / "lib"), env.get("LD_LIBRARY_PATH")))),
                       CHARON_TOOLCHAIN_IS_IN_PATH="1", CARGO_NET_OFFLINE="true")
@@ -95,46 +107,23 @@ def main():
         run([str(aeneas / "aeneas"), "-backend", "lean", "-abort-on-error", "-warnings-as-errors",
              "-dest", str(build), str(build / "native_guards.llbc")], build, env, "aeneas.log")
         registered = {Path(c["file"]).name: c for c in load_cases(RESEARCH)}
-        cases = [module("NativeGuards.lean", "", []),
-                 module("NativeGuardsProof.lean", "AxiomADResearch.NativeGuards",
-                        ["bounded_mul_spec", "bounded_add_spec", "reverse_index_spec", "finite_word_spec",
-                         "positive_word_spec", "nonzero_word_spec"], ["NativeGuards.lean"])]
+        cases = []
         snapshots = {"NativeGuards.lean": (build / "NativeGuards.lean").read_bytes()}
-
-        def add_reference(name):
-            case = registered[name]
-            cases.append({**case, "file": name,
-                          "dependencies": [Path(d).name for d in case.get("dependencies", [])]})
-            snapshots[name] = (RESEARCH / case["file"]).read_bytes()
-
-        if not args.v4_only:
-            add_reference("Binary64Certificate.lean")
-            cases.append(module("NativeBinary64Refinement.lean", "AxiomADResearch.NativeBinary64Refinement",
-                                ["finite_decode", "positive_decode", "nonzero_decode"],
-                                ["NativeGuards.lean", "NativeGuardsProof.lean", "Binary64Certificate.lean"]))
-        add_reference("TypedArenaContracts.lean")
-        add_reference("BulkArenaContracts.lean")
-        add_reference("ChronologicalArena.lean")
-        cases.append(module("NativeV4Admission.lean", "AxiomADResearch.NativeV4Admission",
-                                ["prior_reference_spec", "register_count_spec", "vector_width_spec",
-                                 "category_valid_spec", "category_member_spec", "activity_spec",
-                                 "lifetime_spec", "reusable_spec", "cell_advance_spec",
-                                 "layout_end_spec", "matrix_extent_spec", "reverse_event_spec",
-                                 "export_event_spec", "signed_add_spec"],
-                                ["NativeGuardsProof.lean"]))
-        cases.append(module("NativeV4Consequences.lean", "AxiomADResearch.NativeV4Consequences",
-                                ["bounded_register_count", "output_nonempty", "category_member_nonempty",
-                                 "activity_discrete", "layout_index", "layout_nonempty",
-                                 "layout_complete", "layout_reject", "span_model",
-                                 "reuse_model", "cell_expiration_monotone", "cell_same_event_rejected",
-                                 "cell_previous_dead", "matrix_complete", "matrix_index",
-                                 "reverse_event_bounds", "reverse_event_order", "export_after_reverse"],
-                                ["NativeV4Admission.lean", "BulkArenaContracts.lean", "ChronologicalArena.lean"]))
-        cases.append(module("NativeV4ArenaTrace.lean", "AxiomADResearch.NativeV4ArenaTrace",
-                                ["cell_bridge", "project_update", "fits_bridge",
-                                 "trace_sound", "trace_pairwise", "trace_no_alias",
-                                 "trace_represents_run"],
-                                ["NativeV4Consequences.lean"]))
+        for entry in registry["modules"]:
+            if entry.get("full_only") and args.v4_only:
+                continue
+            name = entry["file"]
+            if entry["kind"] == "reference":
+                case = registered[name]
+                cases.append({**case, "file": name,
+                              "dependencies": [Path(d).name for d in case.get("dependencies", [])]})
+                snapshots[name] = (RESEARCH / case["file"]).read_bytes()
+            else:
+                cases.append(module(name, entry["namespace"], entry["theorems"], entry["dependencies"]))
+        case_files = {case["file"] for case in cases}
+        for case in cases:
+            if not set(case.get("dependencies", [])) <= case_files:
+                parser.error(f"unregistered native proof dependency in {case['file']}")
         for case in cases:
             name = case["file"]
             if name not in snapshots:
@@ -146,14 +135,48 @@ def main():
         (source_dir / "ResearchAudit.lean").write_bytes(auditor)
         run(["lean", "-j1", "-DwarningAsError=true", f"--root={build}", "-o", "ResearchAudit.olean",
              "ResearchAudit.lean"], build, env, "audit-build.log")
-        results = run_dag(cases, lambda c, _: run_one(c, snapshots, build, env, output, args.timeout), 1)
-    report = {"schema_version": 1, "versions": versions, "charon_distribution_date": NIGHTLY_DATE,
+        integrity = (ROOT / "scripts/NativeIntegrity.lean").read_bytes()
+        (build / "NativeIntegrity.lean").write_bytes(integrity)
+        (source_dir / "NativeIntegrity.lean").write_bytes(integrity)
+        run(["lean", "-j1", "-DwarningAsError=true", f"--root={build}", "-o", "NativeIntegrity.olean",
+             "NativeIntegrity.lean"], build, env, "integrity-build.log")
+        results = run_dag(cases, lambda c, _: run_one(c, snapshots, build, env, output, args.timeout,
+                                                    native_contracts=True), 1)
+    report = {"schema_version": 2, "axiomad_revision": revision(ROOT),
+              "registry_sha256": digest(REGISTRY.read_bytes()), "rust_scope": scope,
+              "working_tree_status": subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], text=True),
+              "integrity_auditor_sha256": digest(integrity), "versions": versions, "charon_distribution_date": NIGHTLY_DATE,
               "mathlib_revision": MATHLIB_REV, "mathlib_manifest_sha256": digest(manifest_bytes),
               "rust_source_sha256": digest(rust_source), "auditor_sha256": digest(auditor),
               "v4_only": args.v4_only,
               "allowed_axioms": sorted(ALLOW), "cases": results}
-    (output / "results.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    return 0 if all(r["status"] == "passed" for r in results) else 1
+    report["contract_integrity"] = "not_checked"
+    code = 1
+    if all(r["status"] == "passed" for r in results):
+        try:
+            check_scope(scope, source_scope())
+            # Pin the specification/extraction TCB. CI checks the exact Aeneas
+            # release archive digest; the external Lean/Mathlib cache is trusted.
+            pins = {"lean_commit": LEAN_COMMIT, "mathlib_revision": MATHLIB_REV,
+                    "mathlib_manifest_sha256": digest(manifest_bytes), "aeneas": AENEAS_PIN,
+                    "charon": CHARON_PIN, "nightly": NIGHTLY_DATE}
+            rows = parse_declarations(results, output)
+            observed = fingerprints(rows, registry, full=not args.v4_only)
+            lock = verify_or_update_lock(observed, registry, pins, full=not args.v4_only,
+                                         update=args.update_contract_lock)
+            write(output / "contract-fingerprints.json", lock)
+            write(output / "proof-dependencies.json", proof_dependencies(rows, observed))
+            report["contract_lock_sha256"] = digest(CONTRACTS.read_bytes())
+            report["contract_integrity"] = "passed"
+            report["native_contracts_checked"] = len(observed)
+            report["native_helpers_checked"] = len(registry["algorithms"])
+            code = 0
+        except (ValueError, KeyError) as exc:
+            report["contract_integrity"] = "failed"
+            report["contract_error"] = str(exc)
+            print(f"Contract integrity failed: {exc}", flush=True)
+    write(output / "results.json", report)
+    return code
 
 
 if __name__ == "__main__":

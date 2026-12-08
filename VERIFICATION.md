@@ -531,3 +531,12 @@ transition trace and the existing valid-event contract. Whole Rust
 validator/allocator/SSA lowering, actual event/value binding, floating-point
 arithmetic, FFI and machine-code refinement remain open. No full native
 operation maturity promotion, historical rebuild or remote CI is claimed.
+
+### Continuous native refinement integrity (Round 60)
+
+See [the native integrity policy](research/verification/round60-proof-integrity.md).
+The complete native audit now checks a reviewed registry, kernel contract
+fingerprints and a source-scope snapshot. New registrations require a full
+successful rebuild; old contract fingerprints are protected against PR changes.
+The required GitHub workflow, mutation challenges and clean-source build
+provenance are distinct from the still-open proof of entire runtime callers.

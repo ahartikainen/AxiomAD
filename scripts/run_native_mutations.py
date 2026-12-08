@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Challenge the real Rust-to-Lean connection in disposable Git checkouts.
+
+A negative mutation counts only if fresh extraction succeeds and the expected
+contract module reports a proof error. Timeout or setup failure is not a kill.
+The scope lock is deliberately refreshed inside the isolated mutant so it
+cannot be the reason an implementation mutation is detected.
+"""
+import argparse
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+from native_integrity import ROOT, RUST, git, write
+
+GUARDS = RUST + "src/native_guards.rs"
+# (name, original, replacement, expected theorem, should pass)
+MUTANTS = [
+    ("style-only", "/// Absolute SSA references", "// Style-only mutation.\n/// Absolute SSA references", None, True),
+    ("ssa-off-by-one", "    reference < count\n", "    reference <= count\n", "prior_reference_spec", False),
+    ("same-event-reuse", "    last < first\n", "    last <= first\n", "reusable_spec", False),
+    ("signed-add-substitution", "    a.checked_add(b)\n}\n\n#[cfg(test)]", "    a.checked_sub(b)\n}\n\n#[cfg(test)]", "signed_add_spec", False),
+]
+
+
+def copy_checkout(destination):
+    paths = sorted(set(git("ls-files", "-z", "--cached", "--others", "--exclude-standard").decode().split("\0")) - {""})
+    for name in paths:
+        src, dst = ROOT / name, destination / name
+        if not src.is_file() or src.is_symlink():
+            raise ValueError(f"unsupported or absent fixture input {name}")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+    subprocess.run(["git", "init", "-q", str(destination)], check=True)
+    subprocess.run(["git", "-C", str(destination), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(destination), "-c", "user.name=Verification fixture", "-c",
+                    "user.email=fixture@example.invalid", "commit", "-qm", "Isolated mutation fixture"], check=True)
+
+
+def classify(run, output, theorem, should_pass):
+    if should_pass:
+        return run.returncode == 0 and json.loads((output / "results.json").read_text())["contract_integrity"] == "passed"
+    report_file = output / "results.json"
+    if run.returncode == 0 or not report_file.is_file():
+        return False
+    report = json.loads(report_file.read_text())
+    cases = {c["file"]: c for c in report["cases"]}
+    target = cases.get("NativeV4Admission.lean", {})
+    if cases.get("NativeGuards.lean", {}).get("status") != "passed" or target.get("status") != "proof_failed":
+        return False
+    # Require a proof error in the actual expected theorem, rather than a
+    # generic compile error elsewhere. The runner prepends two imports.
+    source = (output / "sources/NativeV4Admission.lean").read_text().splitlines()
+    start = next(i for i, line in enumerate(source, 1) if line.startswith("theorem " + theorem + " "))
+    stop = next((i for i, line in enumerate(source, 1) if i > start and line.startswith("theorem ")), len(source) + 1)
+    log = (output / target["log"]).read_text()
+    errors = [int(n) for n in re.findall(r"NativeV4Admission\.lean:(\d+):\d+: error:", log)]
+    return any(start + 2 <= n < stop + 2 for n in errors)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("mathlib", "aeneas", "nightly", "output"):
+        parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument("--timeout", type=int, default=240)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    results = []
+    for name, old, new, theorem, should_pass in MUTANTS:
+        out = output / name
+        out.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="axiomad-mutant-") as tmp:
+            checkout = Path(tmp)
+            copy_checkout(checkout)
+            path = checkout / GUARDS
+            text = path.read_text()
+            if text.count(old) != 1:
+                raise ValueError(f"mutation anchor changed: {name}; review the challenge")
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            subprocess.run([sys.executable, "scripts/native_integrity.py", "refresh-scope"], cwd=checkout, check=True)
+            command = [sys.executable, "scripts/run_native_refinement.py", "--v4-only", "--timeout", str(args.timeout)]
+            for key in ("mathlib", "aeneas", "nightly"):
+                command += ["--" + key, str(getattr(args, key).resolve())]
+            command += ["--output", str(out)]
+            with (out / "run.log").open("w") as log:
+                run = subprocess.run(command, cwd=checkout, stdout=log, stderr=subprocess.STDOUT)
+            passed = classify(run, out, theorem, should_pass)
+        results.append({"mutation": name, "expected_theorem": theorem, "expected_acceptance": should_pass,
+                        "returncode": run.returncode, "challenge_passed": passed})
+        write(output / "mutation-results.json", results)
+        print(f"[{ 'passed' if passed else 'FAILED' }] {name}", flush=True)
+    return 0 if all(r["challenge_passed"] for r in results) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

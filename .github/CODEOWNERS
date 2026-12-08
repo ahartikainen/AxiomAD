@@ -1,0 +1,10 @@
+# Configure the default branch to require CODEOWNER review and the
+# proof-integrity / native-refinement checks. This file alone cannot enforce it.
+/.github/ @ahartikainen
+/scripts/ @ahartikainen
+/research/verification/ @ahartikainen
+/research/mathlib/ @ahartikainen
+/research/runtime/rust/ @ahartikainen
+/lean-toolchain @ahartikainen
+/.cargo/ @ahartikainen
+/.gitattributes @ahartikainen

@@ -161,3 +161,13 @@ research API results, not a production or end-to-end formal guarantee.
 - 95 Rust tests passed debug and AVX-512 release; strict Clippy passed.
   See [round 59](research/verification/round59-native-v4-refinement.md) for
   exact scope, reproducibility, and outstanding validation.
+
+### Round 60A: native proof integrity
+
+The 48 Round 59 native registrations and 20 directly extracted helpers have a
+full fresh 10-module baseline audit (587 local declarations, no unexpected
+axioms), including the binary64 decoder bridge. Contract and Rust scope locks,
+a registry, proof dependency reports, CI and mutation checks are added. See
+`research/verification/round60-proof-integrity.md`. This is not a promotion of
+any full operation group to L4. Repository branch protection and first remote
+workflow execution remain owner-side work.

@@ -51,23 +51,28 @@ def revision(path):
         text=True).strip()
 
 
-def instrument(source, names):
+def instrument(source, names, native_contracts=False):
     # Lean's module header must precede all imports. Keep the original module
     # name and every other source byte, apart from the added auditor import.
     header = re.match(rb"(?:[ \t]*(?:--[^\n]*|)[ \t]*\n)*module[ \t]*\n", source)
+    imports = b"import ResearchAudit\n"
+    if native_contracts:
+        imports += b"import NativeIntegrity\n"
     if header:
-        source = source[:header.end()] + b"import ResearchAudit\n" + source[header.end():]
+        source = source[:header.end()] + imports + source[header.end():]
     else:
-        source = b"import ResearchAudit\n" + source
+        source = imports + source
     commands = "\n#auditResearch [" + ", ".join(names) + "]\n"
     commands += "\n".join(f"#print axioms {name}" for name in names) + "\n"
+    if native_contracts:
+        commands += "#auditNativeContracts\n"
     return source + commands.encode()
 
 
-def run_one(case, snapshots, build, env, output, timeout):
+def run_one(case, snapshots, build, env, output, timeout, *, native_contracts=False):
     source = snapshots[case["file"]]
     path = build / Path(case["file"]).name
-    path.write_bytes(instrument(source, case["theorems"]))
+    path.write_bytes(instrument(source, case["theorems"], native_contracts))
     start = time.monotonic()
     log = case["id"] + ".log"
     status, code, text = "proof_failed", None, ""
