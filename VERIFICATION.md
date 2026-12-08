@@ -675,3 +675,15 @@ previously reported Lean-generated unsafe definitions remain, with no new
 handwritten unsafe definitions. Complete caller, primitive, derivative-error
 and executor integration remain unresolved. No L4 promotion. See
 `research/verification/round67-native-scalar-arithmetic.md`.
+
+### Round 68: finite binary64 certificate refinement
+
+The extracted integer-only raw-word checker is independent of hardware
+floating-point rounding. `certify_scalar_word_nearest` proves accepted words
+satisfy the exact operation-specific sign/domain certificate and global
+nearest-even magnitude criterion. Finite results only; bounded alignment may
+reject a correct add/sub/FMA candidate. No default V4 replacement or complete
+AD/rounding-error theorem. Fresh native audit: 364 contracts, 97 Rust bindings,
+44 modules, 2,780 local declarations, zero unexpected axioms; all 310 prior
+fingerprints preserved. See `research/verification/round68-binary64-certificates.md`
+for the scope, oracle evidence and remaining work.

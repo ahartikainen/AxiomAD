@@ -2213,3 +2213,229 @@ fn negation_word_preserves_every_sampled_payload() {
         }
     }
 }
+
+/// Scale an unsigned coefficient by a power of two, rejecting exact overflow.
+/// No wrapped shifts and no reliance on a floating-point rounding mode.
+pub(crate) fn exact_scale(mut coefficient: u128, mut power: u32) -> Option<u128> {
+    while power != 0 && coefficient != 0 {
+        if coefficient > 170141183460469231731687303715884105727 {
+            return None;
+        }
+        coefficient *= 2;
+        power -= 1;
+    }
+    Some(coefficient)
+}
+
+/// Three-way comparison of a*2^p and b*2^q (0: less, 1: equal, 2: greater).
+/// If alignment would overflow, that operand is strictly larger than the
+/// other machine coefficient. Thus comparison never needs a big integer.
+pub(crate) fn compare_scaled(a: u128, p: u32, b: u128, q: u32) -> u8 {
+    let (a, b) = if p >= q {
+        match exact_scale(a, p - q) {
+            Some(v) => (v, b),
+            None => return 2,
+        }
+    } else {
+        match exact_scale(b, q - p) {
+            Some(v) => (a, v),
+            None => return 0,
+        }
+    };
+    if a < b { 0 } else if a == b { 1 } else { 2 }
+}
+
+/// Finite binary64 word, interpreted as (-1)^negative * coefficient *
+/// 2^power / 2^1074. Subnormals and signed zeros use power zero.
+pub(crate) struct BinaryParts {
+    pub(crate) negative: bool,
+    pub(crate) coefficient: u128,
+    pub(crate) power: u32,
+}
+
+pub(crate) fn binary_parts(word: u64) -> Option<BinaryParts> {
+    let exponent = (word / 4_503_599_627_370_496 % 2048) as u32;
+    if exponent == 2047 {
+        return None;
+    }
+    let fraction = (word % 4_503_599_627_370_496) as u128;
+    let negative = word >= 9_223_372_036_854_775_808;
+    if exponent == 0 {
+        Some(BinaryParts { negative, coefficient: fraction, power: 0 })
+    } else {
+        Some(BinaryParts { negative, coefficient: 4_503_599_627_370_496 + fraction, power: exponent - 1 })
+    }
+}
+
+/// Rounding interval in units of 2^power / 2^1076, for a finite
+/// nonnegative magnitude. The lower midpoint of a normal power of two
+/// above the smallest binade is asymmetric. Zero has no negative lower bound.
+/// The largest finite value uses the virtual successor 2^1024, whose
+/// midpoint is excluded (odd significand, so ties overflow).
+pub(crate) fn rounding_cell(coefficient: u128, power: u32) -> (u128, u128, bool) {
+    let center = 4 * coefficient;
+    let lower = if coefficient == 0 {
+        0
+    } else if power != 0 && coefficient == 4_503_599_627_370_496 {
+        center - 1
+    } else {
+        center - 2
+    };
+    (lower, center + 2, coefficient % 2 == 0)
+}
+
+/// Exact inclusive/exclusive midpoint test. Both boundaries have exponent q.
+/// No rounding oracle is involved, including when a scaled coefficient
+/// exceeds the machine-word width.
+pub(crate) fn check_scaled_interval(n: u128, p: u32, lo: u128, hi: u128, q: u32, even: bool) -> bool {
+    let l = compare_scaled(n, p, lo, q);
+    let h = compare_scaled(n, p, hi, q);
+    (l == 2 || (even && l == 1)) && (h == 0 || (even && h == 1))
+}
+
+/// Check a nonnegative rational in a binary64 rounding cell. Exponents are
+/// supplied in a common unit by the operation-specific checker.
+pub(crate) fn check_ratio_cell(n: u128, p: u32, d: u128, m: u128, q: u32, power: u32) -> bool {
+    if d == 0 || d > 9_007_199_254_740_991 || m > 9_007_199_254_740_991 {
+        return false;
+    }
+    let (lo, hi, even) = rounding_cell(m, power);
+    check_scaled_interval(n, p, lo * d, hi * d, q, even)
+}
+
+/// Squared midpoint test for a square root of a nonnegative dyadic input.
+/// Squaring these <= 55-bit endpoints fits in u128 without rounding.
+pub(crate) fn check_root_cell(n: u128, p: u32, m: u128, power: u32) -> bool {
+    if m > 9_007_199_254_740_991 || power > 2045 {
+        return false;
+    }
+    let (lo, hi, even) = rounding_cell(m, power);
+    check_scaled_interval(n, p, lo * lo, hi * hi, 2 * power, even)
+}
+
+/// Exact signed sum at a common exponent. None means coefficient overflow,
+/// not a rounded result. Exact cancellation rounds to +0 in RNE; -0 + -0
+/// remains negative zero.
+// Explicit branches keep the extraction and proof structure stable.
+#[allow(clippy::manual_map)]
+pub(crate) fn combine_coefficients(a: u128, an: bool, b: u128, bn: bool) -> Option<(bool, u128)> {
+    if an == bn {
+        match a.checked_add(b) {
+            Some(v) => Some((an, v)),
+            None => None,
+        }
+    } else if a < b {
+        Some((bn, b - a))
+    } else if b < a {
+        Some((an, a - b))
+    } else {
+        Some((false, 0))
+    }
+}
+
+/// Exact addition of two signed scaled coefficients. An exponent gap that
+/// cannot be represented in 128 bits is rejected, not silently truncated.
+// Explicit branches keep the extraction and proof structure stable.
+#[allow(clippy::manual_map, clippy::question_mark)]
+pub(crate) fn sum_binary_parts(a: BinaryParts, b: BinaryParts) -> Option<BinaryParts> {
+    if a.coefficient == 0 {
+        if b.coefficient == 0 {
+            return Some(BinaryParts { negative: a.negative && b.negative, coefficient: 0, power: 0 });
+        }
+        return Some(b);
+    }
+    if b.coefficient == 0 {
+        return Some(a);
+    }
+    let (a_coeff, b_coeff, power) = if a.power >= b.power {
+        match exact_scale(a.coefficient, a.power - b.power) {
+            Some(v) => (v, b.coefficient, b.power),
+            None => return None,
+        }
+    } else {
+        match exact_scale(b.coefficient, b.power - a.power) {
+            Some(v) => (a.coefficient, v, a.power),
+            None => return None,
+        }
+    };
+    match combine_coefficients(a_coeff, a.negative, b_coeff, b.negative) {
+        Some((negative, coefficient)) => Some(BinaryParts { negative, coefficient, power }),
+        None => None,
+    }
+}
+
+/// Check the finite hardware product, including sign of an underflowed zero.
+pub(crate) fn certify_product(a: &BinaryParts, b: &BinaryParts, out: &BinaryParts) -> bool {
+    if out.negative != (a.negative != b.negative) {
+        return false;
+    }
+    check_ratio_cell(a.coefficient * b.coefficient, a.power + b.power, 1,
+                     out.coefficient, out.power + 1072, out.power)
+}
+
+/// Check the finite quotient, rejecting both signs of a zero denominator.
+pub(crate) fn certify_quotient(a: &BinaryParts, b: &BinaryParts, out: &BinaryParts) -> bool {
+    if out.negative != (a.negative != b.negative) {
+        return false;
+    }
+    check_ratio_cell(a.coefficient, a.power + 1076, b.coefficient,
+                     out.coefficient, out.power + b.power, out.power)
+}
+
+/// Check the square root without executing floating point in the checker.
+pub(crate) fn certify_root(a: &BinaryParts, out: &BinaryParts) -> bool {
+    if (a.negative && a.coefficient != 0) || a.negative != out.negative {
+        return false;
+    }
+    check_root_cell(a.coefficient, a.power + 1078, out.coefficient, out.power)
+}
+
+/// Check a sum in units of the smallest subnormal.
+pub(crate) fn certify_sum(a: BinaryParts, b: BinaryParts, out: &BinaryParts) -> bool {
+    match sum_binary_parts(a, b) {
+        None => false,
+        Some(v) => {
+            if v.negative != out.negative { return false; }
+            check_ratio_cell(v.coefficient, v.power + 2, 1, out.coefficient, out.power, out.power)
+        }
+    }
+}
+
+/// Check a single rounded fused multiply-add, not two rounded operations.
+pub(crate) fn certify_fused(a: BinaryParts, b: BinaryParts, c: BinaryParts, out: &BinaryParts) -> bool {
+    let ab = BinaryParts { negative: a.negative != b.negative, coefficient: a.coefficient * b.coefficient, power: a.power + b.power };
+    let c = BinaryParts { negative: c.negative, coefficient: c.coefficient, power: c.power + 1074 };
+    match sum_binary_parts(ab, c) {
+        None => false,
+        Some(v) => {
+            if v.negative != out.negative { return false; }
+            check_ratio_cell(v.coefficient, v.power, 1, out.coefficient, out.power + 1072, out.power)
+        }
+    }
+}
+
+/// The public checked API dispatches here on raw words; the verifier never
+/// executes a floating-point operation. Tags 0..8 are the API's explicit ABI.
+pub(crate) fn certify_scalar_word(op: u8, a: u64, b: u64, c: u64, out: u64) -> bool {
+    let x = match binary_parts(a) { Some(v) => v, None => return false };
+    let y = match binary_parts(out) { Some(v) => v, None => return false };
+    if op == 0 { return negate_word(a) == out; }
+    if op == 1 { return certify_product(&x, &x, &y); }
+    if op == 2 {
+        let one = BinaryParts { negative: false, coefficient: 4_503_599_627_370_496, power: 1022 };
+        return certify_quotient(&one, &x, &y);
+    }
+    if op == 7 { return certify_root(&x, &y); }
+    let b_word = if op == 4 { negate_word(b) } else { b };
+    let z = match binary_parts(b_word) { Some(v) => v, None => return false };
+    if op == 3 || op == 4 { return certify_sum(x, z, &y); }
+    if op == 5 { return certify_product(&x, &z, &y); }
+    if op == 6 { return certify_quotient(&x, &z, &y); }
+    if op == 8 {
+        return match binary_parts(c) {
+            Some(v) => certify_fused(x, z, v, &y),
+            None => false,
+        };
+    }
+    false
+}

@@ -3,6 +3,8 @@
 use std::collections::HashMap;
 
 mod native_guards;
+mod checked_scalar;
+pub use checked_scalar::{checked_scalar, verify_scalar_candidate, CheckedScalarOp, ScalarCertificateError};
 use native_guards::LIMIT;
 /// Rust bit reinterpretation is a trusted representation boundary; the
 /// sign-word transformation itself is extracted and proved.

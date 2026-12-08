@@ -682,6 +682,124 @@
       ],
       "kind": "native",
       "full_only": true
+    },
+    {
+      "file": "NativeBinary64Scale.lean",
+      "namespace": "AxiomADResearch.NativeBinary64Scale",
+      "theorems": [
+        "exact_scale_spec",
+        "compareCode_scale",
+        "scale_factor",
+        "compare_scaled_spec",
+        "compareCode_lt",
+        "compareCode_eq",
+        "compareCode_gt"
+      ],
+      "dependencies": [
+        "NativeGuards.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeBinary64Cells.lean",
+      "namespace": "AxiomADResearch.NativeBinary64Cells",
+      "theorems": [
+        "binary_parts_spec",
+        "partsPost_valid",
+        "binary_parts_bounds",
+        "rounding_cell_spec",
+        "lower_le_upper",
+        "check_scaled_interval_spec",
+        "check_ratio_cell_spec",
+        "check_root_cell_spec"
+      ],
+      "dependencies": [
+        "NativeBinary64Scale.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeBinary64Arithmetic.lean",
+      "namespace": "AxiomADResearch.NativeBinary64Arithmetic",
+      "theorems": [
+        "signedCoeff_zero",
+        "signedCoeff_mul",
+        "combine_coefficients_spec",
+        "sum_binary_parts_spec",
+        "certify_product_spec",
+        "certify_quotient_spec",
+        "certify_root_spec",
+        "signedScaled_abs",
+        "signedScaled_zero_iff",
+        "certify_sum_spec",
+        "signedCoeff_product",
+        "certify_fused_spec"
+      ],
+      "dependencies": [
+        "NativeBinary64Cells.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeBinary64Dispatch.lean",
+      "namespace": "AxiomADResearch.NativeBinary64Dispatch",
+      "theorems": [
+        "oneParts_valid",
+        "certify_scalar_word_spec"
+      ],
+      "dependencies": [
+        "NativeBinary64Arithmetic.lean",
+        "NativeNegateWord.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeBinary64Rounding.lean",
+      "namespace": "AxiomADResearch.NativeBinary64Rounding",
+      "theorems": [
+        "index_succ",
+        "index_strictMono",
+        "index_zero",
+        "upper_midpoint",
+        "predecessor_power",
+        "lower_midpoint",
+        "index_parity",
+        "parts_index",
+        "parts_index_finite",
+        "parts_decode",
+        "between_cast",
+        "between_divide",
+        "cell_nearest",
+        "ratio_real_cell",
+        "signed_real_cell",
+        "root_real_cell"
+      ],
+      "dependencies": [
+        "NativeBinary64Dispatch.lean",
+        "Binary64Certificate.lean"
+      ],
+      "kind": "native",
+      "full_only": true
+    },
+    {
+      "file": "NativeBinary64OperationRounding.lean",
+      "namespace": "AxiomADResearch.NativeBinary64OperationRounding",
+      "theorems": [
+        "parts_signed_scaled",
+        "parts_real_magnitude",
+        "product_real_cell",
+        "quotient_real_cell",
+        "root_magnitude_cell",
+        "sum_magnitude_cell",
+        "fused_magnitude_cell",
+        "word_certificate_nearest",
+        "certify_scalar_word_nearest"
+      ],
+      "dependencies": [
+        "NativeBinary64Rounding.lean"
+      ],
+      "kind": "native",
+      "full_only": true
     }
   ],
   "algorithms": [
@@ -726,6 +844,7 @@
       "generated_symbol": "native_guards.finite_word",
       "theorem": "AxiomADResearch.NativeGuards.finite_word_spec",
       "callers": [
+        "research/runtime/rust/src/checked_scalar.rs",
         "research/runtime/rust/src/lib.rs",
         "research/runtime/rust/src/structured/first_order.rs"
       ],
@@ -1538,6 +1657,143 @@
       "theorem": "AxiomADResearch.NativeNegateWord.negate_word_spec",
       "callers": [
         "research/runtime/rust/src/lib.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.exact_scale",
+      "rust_symbol": "exact_scale",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.exact_scale",
+      "theorem": "AxiomADResearch.NativeBinary64Scale.exact_scale_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.compare_scaled",
+      "rust_symbol": "compare_scaled",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.compare_scaled",
+      "theorem": "AxiomADResearch.NativeBinary64Scale.compare_scaled_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.binary_parts",
+      "rust_symbol": "binary_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.binary_parts",
+      "theorem": "AxiomADResearch.NativeBinary64Cells.binary_parts_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.rounding_cell",
+      "rust_symbol": "rounding_cell",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.rounding_cell",
+      "theorem": "AxiomADResearch.NativeBinary64Cells.rounding_cell_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.check_scaled_interval",
+      "rust_symbol": "check_scaled_interval",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.check_scaled_interval",
+      "theorem": "AxiomADResearch.NativeBinary64Cells.check_scaled_interval_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.check_ratio_cell",
+      "rust_symbol": "check_ratio_cell",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.check_ratio_cell",
+      "theorem": "AxiomADResearch.NativeBinary64Cells.check_ratio_cell_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.check_root_cell",
+      "rust_symbol": "check_root_cell",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.check_root_cell",
+      "theorem": "AxiomADResearch.NativeBinary64Cells.check_root_cell_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.combine_coefficients",
+      "rust_symbol": "combine_coefficients",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.combine_coefficients",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.combine_coefficients_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.sum_binary_parts",
+      "rust_symbol": "sum_binary_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.sum_binary_parts",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.sum_binary_parts_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.certify_product",
+      "rust_symbol": "certify_product",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.certify_product",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.certify_product_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.certify_quotient",
+      "rust_symbol": "certify_quotient",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.certify_quotient",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.certify_quotient_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.certify_root",
+      "rust_symbol": "certify_root",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.certify_root",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.certify_root_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.certify_sum",
+      "rust_symbol": "certify_sum",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.certify_sum",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.certify_sum_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.certify_fused",
+      "rust_symbol": "certify_fused",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.certify_fused",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.certify_fused_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.certify_scalar_word",
+      "rust_symbol": "certify_scalar_word",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.certify_scalar_word",
+      "theorem": "AxiomADResearch.NativeBinary64Dispatch.certify_scalar_word_spec",
+      "callers": [
+        "research/runtime/rust/src/checked_scalar.rs"
       ],
       "caller_status": "unproved"
     }

@@ -280,3 +280,16 @@ f64 arithmetic translation is blocked by the tested pinned Aeneas backend;
 primitive instance, numerical error and complete executor correspondence
 remain open. No whole-operation L4 promotion. See
 `research/verification/round67-native-scalar-arithmetic.md`.
+
+### Round 68: concrete binary64 rounding certificates
+
+All nine finite scalar primitives have an opt-in checked candidate API.
+Six new modules add 54 registrations and 15 Rust bindings: 364 native
+registrations, 97 bindings, 44 audited modules, 2,780 local declarations,
+zero unexpected axioms; all 310 earlier fingerprints and 82 bindings preserved.
+Universal acceptance soundness includes nearest-even rounding, sign and domain
+checks. Rust 117/117, strict Clippy and 154,818 independent rational challenges
+passed with no false acceptances. Add/sub/FMA may conservatively reject large
+exponent alignments; the ordinary V4 primitive instances and integrated
+value/gradient/HVP error bounds remain open. No whole-operation L4 promotion.
+See `research/verification/round68-binary64-certificates.md`.

@@ -14,46 +14,62 @@
     {
       "operation": "neg",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; reference and admission contracts; V4 typed scalar reverse prototype with differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Exact sign-word/decoder refinement.",
+      "native_status": "V3 executor; reference and admission contracts; V4 typed scalar reverse prototype with differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Exact sign-word/decoder refinement. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API.",
       "research_cases": [
         "round32-native-unary-reference",
         "round32-native-unary-admission",
         "round47-typed-graph-reverse"
       ],
       "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46; whole typed scalar exact reverse transpose now proven",
-      "remaining": "The binary64 sign-word transformation and decoded exact negation are proved; the Rust bit reinterpretation boundary, dispatch, adjoint/jet and complete executor integration remain open. Actual native numerical provider and domain/refinement proof, including exceptional values; Rust lowering and floating-point schedule correspondence",
+      "remaining": "The binary64 sign-word transformation and decoded exact negation are proved; the Rust bit reinterpretation boundary, dispatch, adjoint/jet and complete executor integration remain open. Actual native numerical provider and domain/refinement proof, including exceptional values; Rust lowering and floating-point schedule correspondence Round 68 establishes primitive soundness on acceptance; compose checked instance, exact-real derivative/error propagation, V4 caller/dispatch/arena execution. Nonfinite outcomes remain excluded.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
         "evidence": [
           "NativeNegateWord.negate_word_spec",
           "NativeBinary64Negation.negate_word_decode",
-          "NativeV4ScalarFormula.jet_neg_spec"
+          "NativeV4ScalarFormula.jet_neg_spec",
+          "NativeBinary64Dispatch.certify_scalar_word_spec",
+          "NativeBinary64OperationRounding.certify_scalar_word_nearest"
         ],
-        "primitive_correspondence": "exact binary64 sign-word model, representation boundary trusted",
+        "primitive_correspondence": "Universal exact nearest-even certificate on accepted finite raw words; ordinary shaped V4 hardware instance is not certified.",
         "caller_and_executor_correspondence": "open",
-        "rounding_propagation": "open"
+        "rounding_propagation": "open",
+        "checked_primitive": {
+          "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
+          "correct_rounding_on_acceptance": true,
+          "complete_finite_admission": true,
+          "limitation": "Nonfinite inputs/results and invalid real domains are outside the certificate."
+        }
       }
     },
     {
       "operation": "square",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise.",
+      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API.",
       "research_cases": [
         "round32-native-unary-reference",
         "round32-native-unary-admission"
       ],
       "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
-      "remaining": "Ordered square value/slope/curvature extracted; concrete multiplication rounding, constants, domain admission and executor correspondence remain open. Actual native numerical provider and domain/refinement proof, including exceptional values",
+      "remaining": "Ordered square value/slope/curvature extracted; concrete multiplication rounding, constants, domain admission and executor correspondence remain open. Actual native numerical provider and domain/refinement proof, including exceptional values Round 68 establishes primitive soundness on acceptance; compose checked instance, exact-real derivative/error propagation, V4 caller/dispatch/arena execution. Nonfinite outcomes remain excluded.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
         "evidence": [
-          "NativeV4ScalarFormula.square_parts_spec"
+          "NativeV4ScalarFormula.square_parts_spec",
+          "NativeBinary64Dispatch.certify_scalar_word_spec",
+          "NativeBinary64OperationRounding.certify_scalar_word_nearest"
         ],
-        "primitive_correspondence": "conditional",
+        "primitive_correspondence": "Universal exact nearest-even certificate on accepted finite raw words; ordinary shaped V4 hardware instance is not certified.",
         "caller_and_executor_correspondence": "open",
-        "rounding_propagation": "open"
+        "rounding_propagation": "open",
+        "checked_primitive": {
+          "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
+          "correct_rounding_on_acceptance": true,
+          "complete_finite_admission": true,
+          "limitation": "Nonfinite inputs/results and invalid real domains are outside the certificate."
+        }
       }
     },
     {
@@ -81,22 +97,30 @@
     {
       "operation": "reciprocal",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise.",
+      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API.",
       "research_cases": [
         "round32-native-unary-reference",
         "round32-native-unary-admission"
       ],
       "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
-      "remaining": "Ordered reciprocal value/slope/curvature extracted; nonzero word guard previously proved. Concrete quotient/multiplication rounding and full executor correspondence remain open. Actual native numerical provider and domain/refinement proof, including exceptional values",
+      "remaining": "Ordered reciprocal value/slope/curvature extracted; nonzero word guard previously proved. Concrete quotient/multiplication rounding and full executor correspondence remain open. Actual native numerical provider and domain/refinement proof, including exceptional values Round 68 establishes primitive soundness on acceptance; compose checked instance, exact-real derivative/error propagation, V4 caller/dispatch/arena execution. Nonfinite outcomes remain excluded.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
         "evidence": [
-          "NativeV4ScalarFormula.reciprocal_parts_spec"
+          "NativeV4ScalarFormula.reciprocal_parts_spec",
+          "NativeBinary64Dispatch.certify_scalar_word_spec",
+          "NativeBinary64OperationRounding.certify_scalar_word_nearest"
         ],
-        "primitive_correspondence": "conditional",
+        "primitive_correspondence": "Universal exact nearest-even certificate on accepted finite raw words; ordinary shaped V4 hardware instance is not certified.",
         "caller_and_executor_correspondence": "open",
-        "rounding_propagation": "open"
+        "rounding_propagation": "open",
+        "checked_primitive": {
+          "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
+          "correct_rounding_on_acceptance": true,
+          "complete_finite_admission": true,
+          "limitation": "Nonfinite inputs/results and invalid real domains are outside the certificate."
+        }
       }
     },
     {
@@ -186,7 +210,7 @@
     {
       "operation": "add",
       "verified_reference_level": 3,
-      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise.",
+      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API.",
       "research_cases": [
         "round46-certified-jet-arithmetic",
         "round46-typed-graph-derivatives",
@@ -195,23 +219,31 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Scalar reference mixed jets and reported-word error certificates; whole typed scalar exact reverse transpose now proven; round48 exact-real local pullback contract",
-      "remaining": "Scalar lane/jet contracts conditional on primitive methods; concrete addition rounding and full executor correspondence remain open. Production trace/input binding and machine correspondence; Rust lowering and floating-point schedule correspondence; native bulk schedule and floating-point refinement",
+      "remaining": "Scalar lane/jet contracts conditional on primitive methods; concrete addition rounding and full executor correspondence remain open. Production trace/input binding and machine correspondence; Rust lowering and floating-point schedule correspondence; native bulk schedule and floating-point refinement Round 68 establishes primitive soundness on acceptance; compose checked instance, exact-real derivative/error propagation, V4 caller/dispatch/arena execution. Nonfinite outcomes remain excluded.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
         "evidence": [
           "NativeV4ScalarFormula.lane_value_spec",
-          "NativeV4ScalarFormula.jet_add_spec"
+          "NativeV4ScalarFormula.jet_add_spec",
+          "NativeBinary64Dispatch.certify_scalar_word_spec",
+          "NativeBinary64OperationRounding.certify_scalar_word_nearest"
         ],
-        "primitive_correspondence": "conditional",
+        "primitive_correspondence": "Universal exact nearest-even certificate on accepted finite raw words; ordinary shaped V4 hardware instance is not certified.",
         "caller_and_executor_correspondence": "open",
-        "rounding_propagation": "open"
+        "rounding_propagation": "open",
+        "checked_primitive": {
+          "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
+          "correct_rounding_on_acceptance": true,
+          "complete_finite_admission": false,
+          "limitation": "Bounded u128 alignment may conservatively reject correct finite results."
+        }
       }
     },
     {
       "operation": "mul",
       "verified_reference_level": 3,
-      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise.",
+      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API.",
       "research_cases": [
         "round46-certified-jet-arithmetic",
         "round46-typed-graph-derivatives",
@@ -220,102 +252,142 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Scalar reference mixed jets and reported-word error certificates; whole typed scalar exact reverse transpose now proven; round48 exact-real local pullback contract",
-      "remaining": "Scalar lane/jet contracts conditional on primitive methods; concrete multiplication and addition rounding and full executor correspondence remain open. Production trace/input binding and machine correspondence; Rust lowering and floating-point schedule correspondence; native bulk schedule and floating-point refinement",
+      "remaining": "Scalar lane/jet contracts conditional on primitive methods; concrete multiplication and addition rounding and full executor correspondence remain open. Production trace/input binding and machine correspondence; Rust lowering and floating-point schedule correspondence; native bulk schedule and floating-point refinement Round 68 establishes primitive soundness on acceptance; compose checked instance, exact-real derivative/error propagation, V4 caller/dispatch/arena execution. Nonfinite outcomes remain excluded.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
         "evidence": [
           "NativeV4ScalarFormula.lane_value_spec",
-          "NativeV4ScalarFormula.jet_mul_spec"
+          "NativeV4ScalarFormula.jet_mul_spec",
+          "NativeBinary64Dispatch.certify_scalar_word_spec",
+          "NativeBinary64OperationRounding.certify_scalar_word_nearest"
         ],
-        "primitive_correspondence": "conditional",
+        "primitive_correspondence": "Universal exact nearest-even certificate on accepted finite raw words; ordinary shaped V4 hardware instance is not certified.",
         "caller_and_executor_correspondence": "open",
-        "rounding_propagation": "open"
+        "rounding_propagation": "open",
+        "checked_primitive": {
+          "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
+          "correct_rounding_on_acceptance": true,
+          "complete_finite_admission": true,
+          "limitation": "Nonfinite inputs/results and invalid real domains are outside the certificate."
+        }
       }
     },
     {
       "operation": "sub",
       "verified_reference_level": 2,
-      "native_status": "Composed V3 operations; isolated native probe; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise.",
+      "native_status": "Composed V3 operations; isolated native probe; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API.",
       "research_cases": [
         "round46-float-format-certificate",
         "round48-bulk-vector-contracts"
       ],
       "scope": "Finite rational certificate for the reported scalar operation; round48 exact-real local pullback contract",
-      "remaining": "Scalar lane/jet contracts conditional on primitive methods; concrete subtraction rounding and full executor correspondence remain open. Full composed derivative and native numerical refinement; native bulk schedule and floating-point refinement",
+      "remaining": "Scalar lane/jet contracts conditional on primitive methods; concrete subtraction rounding and full executor correspondence remain open. Full composed derivative and native numerical refinement; native bulk schedule and floating-point refinement Round 68 establishes primitive soundness on acceptance; compose checked instance, exact-real derivative/error propagation, V4 caller/dispatch/arena execution. Nonfinite outcomes remain excluded.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
         "evidence": [
           "NativeV4ScalarFormula.lane_value_spec",
-          "NativeV4ScalarFormula.jet_sub_spec"
+          "NativeV4ScalarFormula.jet_sub_spec",
+          "NativeBinary64Dispatch.certify_scalar_word_spec",
+          "NativeBinary64OperationRounding.certify_scalar_word_nearest"
         ],
-        "primitive_correspondence": "conditional",
+        "primitive_correspondence": "Universal exact nearest-even certificate on accepted finite raw words; ordinary shaped V4 hardware instance is not certified.",
         "caller_and_executor_correspondence": "open",
-        "rounding_propagation": "open"
+        "rounding_propagation": "open",
+        "checked_primitive": {
+          "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
+          "correct_rounding_on_acceptance": true,
+          "complete_finite_admission": false,
+          "limitation": "Bounded u128 alignment may conservatively reject correct finite results."
+        }
       }
     },
     {
       "operation": "div",
       "verified_reference_level": 2,
-      "native_status": "Composed V3 operations; isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise.",
+      "native_status": "Composed V3 operations; isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API.",
       "research_cases": [
         "round46-float-format-certificate"
       ],
       "scope": "Finite rational certificate for the reported scalar operation",
-      "remaining": "V4 binary64 two-coordinate division and directional formula; nonzero denominator guard previously proved. Concrete arithmetic, joint score/HVP construction and full executor correspondence remain open. Full composed derivative and native numerical refinement",
+      "remaining": "V4 binary64 two-coordinate division and directional formula; nonzero denominator guard previously proved. Concrete arithmetic, joint score/HVP construction and full executor correspondence remain open. Full composed derivative and native numerical refinement Round 68 establishes primitive soundness on acceptance; compose checked instance, exact-real derivative/error propagation, V4 caller/dispatch/arena execution. Nonfinite outcomes remain excluded.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
         "evidence": [
           "NativeV4ScalarFormula.jet_div_spec",
-          "NativeV4ScalarFormula.div_parts_spec"
+          "NativeV4ScalarFormula.div_parts_spec",
+          "NativeBinary64Dispatch.certify_scalar_word_spec",
+          "NativeBinary64OperationRounding.certify_scalar_word_nearest"
         ],
-        "primitive_correspondence": "conditional",
+        "primitive_correspondence": "Universal exact nearest-even certificate on accepted finite raw words; ordinary shaped V4 hardware instance is not certified.",
         "caller_and_executor_correspondence": "open",
-        "rounding_propagation": "open"
+        "rounding_propagation": "open",
+        "checked_primitive": {
+          "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
+          "correct_rounding_on_acceptance": true,
+          "complete_finite_admission": true,
+          "limitation": "Nonfinite inputs/results and invalid real domains are outside the certificate."
+        }
       }
     },
     {
       "operation": "fma",
       "verified_reference_level": 3,
-      "native_status": "Experimental reduction and isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise.",
+      "native_status": "Experimental reduction and isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API.",
       "research_cases": [
         "round38-ordered-dot-certificate",
         "round46-float-format-certificate"
       ],
       "scope": "Finite reported-word and ordered reduction certificates",
-      "remaining": "V4 binary64 three-coordinate true fused value and analytic local gradient/Hessian. Concrete single-rounding proof, derivative construction and full executor correspondence remain open. Native instruction selection and rounding schedule binding",
+      "remaining": "V4 binary64 three-coordinate true fused value and analytic local gradient/Hessian. Concrete single-rounding proof, derivative construction and full executor correspondence remain open. Native instruction selection and rounding schedule binding Round 68 establishes primitive soundness on acceptance; compose checked instance, exact-real derivative/error propagation, V4 caller/dispatch/arena execution. Nonfinite outcomes remain excluded.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
         "evidence": [
-          "NativeV4ScalarFormula.fma_value_spec"
+          "NativeV4ScalarFormula.fma_value_spec",
+          "NativeBinary64Dispatch.certify_scalar_word_spec",
+          "NativeBinary64OperationRounding.certify_scalar_word_nearest"
         ],
-        "primitive_correspondence": "conditional",
+        "primitive_correspondence": "Universal exact nearest-even certificate on accepted finite raw words; ordinary shaped V4 hardware instance is not certified.",
         "caller_and_executor_correspondence": "open",
-        "rounding_propagation": "open"
+        "rounding_propagation": "open",
+        "checked_primitive": {
+          "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
+          "correct_rounding_on_acceptance": true,
+          "complete_finite_admission": false,
+          "limitation": "Bounded u128 alignment may conservatively reject correct finite results."
+        }
       }
     },
     {
       "operation": "sqrt",
       "verified_reference_level": 2,
-      "native_status": "Isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise.",
+      "native_status": "Isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API.",
       "research_cases": [
         "sqrt-jvp",
         "round30-adaptive-sqrt-intervals"
       ],
       "scope": "Exact derivative and adaptive reference bounds; not native trace certificate",
-      "remaining": "V4 positive binary64 scalar sqrt value/slope/curvature; positive word guard previously proved. Concrete correctly rounded sqrt/arithmetic and full executor correspondence remain open. Native square-root result checker in Lean and graph integration",
+      "remaining": "V4 positive binary64 scalar sqrt value/slope/curvature; positive word guard previously proved. Concrete correctly rounded sqrt/arithmetic and full executor correspondence remain open. Native square-root result checker in Lean and graph integration Round 68 establishes primitive soundness on acceptance; compose checked instance, exact-real derivative/error propagation, V4 caller/dispatch/arena execution. Nonfinite outcomes remain excluded.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
         "evidence": [
-          "NativeV4ScalarFormula.sqrt_parts_spec"
+          "NativeV4ScalarFormula.sqrt_parts_spec",
+          "NativeBinary64Dispatch.certify_scalar_word_spec",
+          "NativeBinary64OperationRounding.certify_scalar_word_nearest"
         ],
-        "primitive_correspondence": "conditional",
+        "primitive_correspondence": "Universal exact nearest-even certificate on accepted finite raw words; ordinary shaped V4 hardware instance is not certified.",
         "caller_and_executor_correspondence": "open",
-        "rounding_propagation": "open"
+        "rounding_propagation": "open",
+        "checked_primitive": {
+          "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
+          "correct_rounding_on_acceptance": true,
+          "complete_finite_admission": true,
+          "limitation": "Nonfinite inputs/results and invalid real domains are outside the certificate."
+        }
       }
     },
     {

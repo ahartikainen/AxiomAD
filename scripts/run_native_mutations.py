@@ -72,8 +72,16 @@ MUTANTS = [
      "slope.quotient(x).quotient(two)", "sqrt_parts_spec", False),
     ("fma-unfused", "a.fused(b, c)",
      "a.times(b).plus(c)", "fma_value_spec", False),
+    ("binary64-odd-ties", "(lower, center + 2, coefficient % 2 == 0)",
+     "(lower, center + 2, coefficient % 2 != 0)", "rounding_cell_spec", False),
+    ("binary64-root-midpoint-scale", "check_scaled_interval(n, p, lo * lo, hi * hi, 2 * power, even)",
+     "check_scaled_interval(n, p, lo * lo, hi * hi, power, even)", "check_root_cell_spec", False),
+    ("binary64-fma-addend-scale", "power: c.power + 1074", "power: c.power + 1073", "certify_fused_spec", False),
 ]
 THEOREM_MODULES = {
+    "rounding_cell_spec": "NativeBinary64Cells.lean",
+    "check_root_cell_spec": "NativeBinary64Cells.lean",
+    "certify_fused_spec": "NativeBinary64Arithmetic.lean",
     "lane_value_spec": "NativeV4ScalarFormula.lean",
     "jet_mul_spec": "NativeV4ScalarFormula.lean",
     "reciprocal_parts_spec": "NativeV4ScalarFormula.lean",
