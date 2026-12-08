@@ -340,11 +340,12 @@
     {
       "operation": "bernoulli_logit_lpmf",
       "verified_reference_level": 1,
-      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests",
+      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; signed-margin and analytic curvature kernel tested",
       "research_cases": [
-        "round49-bulk-glm-contracts"
+        "round49-bulk-glm-contracts",
+        "round51-bulk-optimization-contracts"
       ],
-      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted",
+      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; round51 exact signed-margin identities and score derivative",
       "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer"
     },
     {
@@ -356,6 +357,26 @@
       ],
       "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted",
       "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer"
+    },
+    {
+      "operation": "fixed_data_folding",
+      "verified_reference_level": 1,
+      "native_status": "Opt-in V4 optimizer evaluates finite immutable constant-origin subgraphs; tested for gradients and HVPs",
+      "research_cases": [
+        "round51-bulk-optimization-contracts"
+      ],
+      "scope": "Scalar expression value and derivative preservation; native shaped optimizer tested separately",
+      "remaining": "Universal shaped rewrite, eager failure semantics and native floating-point refinement"
+    },
+    {
+      "operation": "simd_lanes",
+      "verified_reference_level": 0,
+      "native_status": "V4 binary64 AVX2 and optional AVX-512 pointwise kernels and finite masks tested",
+      "research_cases": [
+        "round51-bulk-optimization-contracts"
+      ],
+      "scope": "Lane-list split and chunk bounds, no horizontal reassociation",
+      "remaining": "ISA-level correspondence, compiler and pointer refinement, mixed-mode SIMD"
     }
   ]
 }

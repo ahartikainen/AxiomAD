@@ -41,6 +41,14 @@ jobs:
         run: python3 scripts/test_qr_certificate.py
       - name: Rust unit tests
         run: cargo test --locked --offline --manifest-path research/runtime/rust/Cargo.toml
+      - name: Optional AVX-512 tests
+        shell: bash
+        run: |
+          if python3 -c 'import subprocess,sys; v=subprocess.check_output(["rustc","--version"],text=True).split()[1].split("."); sys.exit(0 if tuple(map(int,v[:2])) >= (1,89) else 1)'; then
+            cargo test --locked --offline --release --features avx512 --manifest-path research/runtime/rust/Cargo.toml
+          else
+            echo "AVX-512 feature requires Rust 1.89 or newer"
+          fi
       - name: Rust release build
         run: cargo build --locked --offline --release --lib --bins --manifest-path research/runtime/rust/Cargo.toml
       - name: Differential tests
@@ -65,6 +73,10 @@ jobs:
           cargo run --locked --offline --release --example structured_next_bench --manifest-path research/runtime/rust/Cargo.toml | tee structured-next-benchmark.csv
           cargo run --locked --offline --release --example v4_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-scalar-benchmark.csv
           cargo run --locked --offline --release --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-glm-benchmark.csv
+          cargo run --locked --offline --release --example v4_simd_fold_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-simd-fold-benchmark.csv
+          if python3 -c 'import subprocess,sys; v=subprocess.check_output(["rustc","--version"],text=True).split()[1].split("."); sys.exit(0 if tuple(map(int,v[:2])) >= (1,89) else 1)'; then
+            cargo run --locked --offline --release --features avx512 --example v4_simd_fold_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-simd-fold-avx512-benchmark.csv
+          fi
           cargo run --locked --offline --quiet --example v4_bulk_layout_fixture --manifest-path research/runtime/rust/Cargo.toml > v4-bulk-layout.lean
           cargo run --locked --offline --quiet --release --example v4_qr_certificate --manifest-path research/runtime/rust/Cargo.toml > v4-qr-certificates.jsonl
           python3 scripts/check_qr_certificate.py v4-qr-certificates.jsonl > v4-qr-certificate-report.json
@@ -79,5 +91,7 @@ jobs:
             v4-scalar-benchmark.csv
             v4-bulk-layout.lean
             v4-glm-benchmark.csv
+            v4-simd-fold-benchmark.csv
+            v4-simd-fold-avx512-benchmark.csv
             v4-qr-certificates.jsonl
             v4-qr-certificate-report.json

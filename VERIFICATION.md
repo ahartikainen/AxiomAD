@@ -369,3 +369,22 @@ compression points and 768 original-data Stan points passed, as did
 the 384 same-factor Stan comparisons. The full historical proof corpus
 was not rebuilt. The Portable runtime workflow was updated and its
 new commands tested locally, not rerun on GitHub in this round.
+
+## Round 51: signed-margin, lane and folding contracts
+
+See [round 51](research/verification/round51-v4-simd-fold.md). The 18 new
+registered mathematical theorems compiled strictly. Targeted kernel audit
+passed with 106 local declarations and 57 local theorem declarations; a
+separate imported-module audit passed four modules (170 declarations and
+103 theorem declarations), no unexpected axioms. The sole unsafe Lean
+constant is the generated `Expr.ctorIdx._impl`. The fresh closure audit
+stopped after its first successful dependency within the local execution
+budget. The targeted proof audit uses the Round 49 dependency artifacts;
+full fresh closure and historical rebuild remain pending. The registries
+contain 2248 ordinary and 41 optional FloatSpec named theorems (2289 total).
+61 Rust tests pass in default debug/release and AVX-512 release; strict
+Clippy passed both builds. AVX2 and AVX-512 actual execution was tested on
+the available x86-64 CPU. 35 Python runtime tests, 11 proof-harness tests
+and 6 QR checker tests passed. Matched Stan comparisons passed. Formal
+machine/ISA correspondence, universal native rewrite and libm contracts
+remain open; CI still needs its remote rerun.

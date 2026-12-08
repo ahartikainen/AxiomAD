@@ -1014,3 +1014,171 @@ fn qr_rewrite_preserves_multiple_regions_and_downstream_seeds() {
         }
     }
 }
+
+#[test]
+fn simd_graph_matches_scalar_and_recovers_without_allocation() {
+    use axiomad_v2::v4_bulk::SimdBackend;
+    for n in [1, 15, 16, 17, 31, 32, 33, 63, 65, 1025] {
+        let ins = [
+            active(Shape::Vector(n)),
+            active(Shape::Vector(n)),
+            active(Shape::Scalar),
+        ];
+        let ops = [
+            Op::Add(0, 1),
+            Op::Sub(3, 0),
+            Op::Mul(3, 4),
+            Op::Scale(2, 5),
+            Op::NegHalfSquaredNorm(6),
+            Op::Sum(3),
+            Op::Add(7, 8),
+        ];
+        let plan = Plan::prepare(&ins, &ops, 9, true).unwrap();
+        let mut scalar = plan.workspace_with_backend(SimdBackend::Scalar).unwrap();
+        let mut params = (0..2 * n + 1)
+            .map(|i| (i % 83) as f64 / 31. - 1.)
+            .collect::<Vec<_>>();
+        params[0] = -0.;
+        params[n] = f64::from_bits(1);
+        let (f, g) = scalar.gradient(&params).unwrap();
+        let g = g.to_vec();
+        for backend in [SimdBackend::Avx2, SimdBackend::Avx512] {
+            if !backend.available() {
+                assert!(plan.workspace_with_backend(backend).is_err());
+                continue;
+            }
+            let mut w = plan.workspace_with_backend(backend).unwrap();
+            CALLS.with(|c| c.set(0));
+            TRACK.with(|t| t.set(true));
+            for _ in 0..4 {
+                assert!(w.gradient(&[]).is_err());
+                let (v, h) = w.gradient(&params).unwrap();
+                assert_eq!(v.to_bits(), f.to_bits());
+                assert!(h.iter().zip(&g).all(|(a, b)| a.to_bits() == b.to_bits()));
+            }
+            TRACK.with(|t| t.set(false));
+            assert_eq!(CALLS.with(Cell::get), 0);
+        }
+    }
+}
+
+#[test]
+fn fixed_data_folding_keeps_dynamic_inactive_inputs_and_preserves_jets() {
+    use axiomad_v2::v4_bulk::OptimizationOptions;
+    let ins = [active(Shape::Vector(3)), inactive(Shape::Scalar)];
+    let ops = [
+        Op::Constant(Shape::Vector(2), &[1., 2.]), // 2
+        Op::MatVec {
+            input: 2,
+            rows: 3,
+            matrix: &[1., 2., 3., 4., 5., 6.],
+        }, // 3
+        Op::Constant(Shape::Vector(3), &[1., 2., 3.]), // 4
+        Op::Sub(3, 4),                             // 5 fixed
+        Op::Mul(5, 5),                             // 6 fixed
+        Op::Sum(6),                                // 7 fixed
+        Op::NegHalfSquaredNorm(5),                 // 8 fixed
+        Op::Add(7, 8),                             // 9 fixed
+        Op::Scale(9, 0),                           // 10 active
+        Op::Scale(1, 10),                          // 11 inactive input is dynamic
+        Op::Sum(11),                               // 12
+    ];
+    let baseline = Plan::prepare(&ins, &ops, 12, true).unwrap();
+    let (folded, report) =
+        Plan::prepare_optimized(&ins, &ops, 12, true, OptimizationOptions::default()).unwrap();
+    assert_eq!(report.folded_fixed_ops, 6);
+    assert_eq!(report.fixed_data_removed_registers, 7);
+    assert!(!report.fixed_data_fell_back);
+    assert_eq!(folded.stats().forward_ops, 4);
+    let (mut a, mut b) = (baseline.mixed_workspace(), folded.mixed_workspace());
+    let (mut c, mut d) = (baseline.workspace(), folded.workspace());
+    for i in -10..10 {
+        let x = [1.25, -2., f64::from(i), f64::from(i) / 3.];
+        let dir = [1., -2., 0.25];
+        let (v, g, h) = a.hvp(&x, &dir).unwrap();
+        let (vv, gg, hh) = b.hvp(&x, &dir).unwrap();
+        assert_eq!(v.to_bits(), vv.to_bits());
+        assert_eq!(g, gg);
+        assert_eq!(h, hh);
+        let (v, g) = c.gradient(&x).unwrap();
+        let (vv, gg) = d.gradient(&x).unwrap();
+        assert_eq!(v.to_bits(), vv.to_bits());
+        assert_eq!(g, gg);
+    }
+}
+
+#[test]
+fn fixed_data_folding_does_not_hide_eager_rejections() {
+    use axiomad_v2::v4_bulk::OptimizationOptions;
+    let ins = [active(Shape::Scalar)];
+    // Valid dead constant computation can be dropped, but an overflowing
+    // dead constant expression and a disconnected dynamic overflow cannot.
+    let ops = [
+        Op::Constant(Shape::Scalar, &[2.]),
+        Op::Add(1, 1),
+        Op::Constant(Shape::Scalar, &[f64::MAX]),
+        Op::Mul(3, 3),
+    ];
+    let (p, r) =
+        Plan::prepare_optimized(&ins, &ops, 0, true, OptimizationOptions::default()).unwrap();
+    assert_eq!(r.folded_fixed_ops, 1);
+    assert_eq!(r.fixed_data_removed_registers, 2);
+    assert!(p.workspace().gradient(&[1.]).is_err());
+    assert!(p.mixed_workspace().hvp(&[1.], &[1.]).is_err());
+    let ops = [
+        Op::Constant(Shape::Scalar, &[2.]),
+        Op::Add(1, 1),
+        Op::Mul(0, 0),
+    ];
+    let (p, r) =
+        Plan::prepare_optimized(&ins, &ops, 0, true, OptimizationOptions::default()).unwrap();
+    assert_eq!(r.folded_fixed_ops, 1);
+    assert_eq!(r.fixed_data_removed_registers, 2);
+    let mut w = p.workspace();
+    assert!(w.gradient(&[f64::MAX]).is_err());
+    assert_eq!(w.gradient(&[2.]).unwrap(), (2., &[1.][..]));
+}
+
+#[test]
+fn constant_likelihoods_fold_for_every_family() {
+    use axiomad_v2::v4_bulk::OptimizationOptions;
+    let ins = [active(Shape::Scalar)];
+    let matrix = [1., 2., -3., 4., 0.1, -0.2];
+    for family in [
+        Family::NormalLogScale,
+        Family::BernoulliLogit,
+        Family::PoissonLog,
+    ] {
+        let y = if family == Family::NormalLogScale {
+            [-0.1, 1.3, 2.]
+        } else {
+            [0., 1., 0.]
+        };
+        let ops = [
+            Op::Constant(Shape::Vector(2), &[0.4, -0.6]),
+            Op::Constant(Shape::Scalar, &[0.2]),
+            Op::Glm {
+                family,
+                input: 1,
+                log_scale: (family == Family::NormalLogScale).then_some(2),
+                rows: 3,
+                matrix: &matrix,
+                y: &y,
+            },
+            Op::Mul(0, 3),
+        ];
+        let p = Plan::prepare(&ins, &ops, 4, true).unwrap();
+        let (q, r) =
+            Plan::prepare_optimized(&ins, &ops, 4, true, OptimizationOptions::default()).unwrap();
+        assert_eq!(r.folded_fixed_ops, 1);
+        assert_eq!(q.stats().forward_ops, 2);
+        let (mut a, mut b) = (p.mixed_workspace(), q.mixed_workspace());
+        for x in [-2., 0., 1.] {
+            let (v, g, h) = a.hvp(&[x], &[0.7]).unwrap();
+            let (vv, gg, hh) = b.hvp(&[x], &[0.7]).unwrap();
+            assert_eq!(v.to_bits(), vv.to_bits());
+            assert_eq!(g, gg);
+            assert_eq!(h, hh);
+        }
+    }
+}

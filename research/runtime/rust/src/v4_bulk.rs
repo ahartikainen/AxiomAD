@@ -1,8 +1,12 @@
 //! Experimental shaped real-valued V4 executor. V3 and typed scalar V4
 //! remain independent references. No JIT, FFI, mixed precision or native proof
 //! is implied by the exact-real local pullback theorems.
+mod fold;
 mod optimize;
+mod simd;
 pub use optimize::{CompressionAttempt, FactorData, OptimizationOptions, OptimizationReport};
+use simd::AdmittedBackend;
+pub use simd::SimdBackend;
 
 use crate::native_guards::{bounded_add, bounded_mul, LIMIT};
 use std::{
@@ -28,8 +32,24 @@ trait Jet:
     fn input(v: f64, d: f64) -> Self;
     fn value(self) -> f64;
     fn finite(self) -> bool;
+    #[inline]
+    fn finite_slice(backend: AdmittedBackend, xs: &[Self]) -> bool {
+        let _ = backend;
+        xs.iter().all(|x| x.finite())
+    }
     fn exp(self) -> Self;
-    fn ln_1p(self) -> Self;
+    fn bernoulli(self, y: f64) -> (Self, Self);
+    #[inline]
+    fn lanes<const OP: u8>(
+        backend: AdmittedBackend,
+        out: &mut [Self],
+        a: &[Self],
+        b: &[Self],
+        w: Self,
+    ) {
+        let _ = backend;
+        simd::scalar::<OP, _>(out, a, b, w);
+    }
 }
 impl Jet for f64 {
     #[inline]
@@ -53,8 +73,23 @@ impl Jet for f64 {
         f64::exp(self)
     }
     #[inline]
-    fn ln_1p(self) -> Self {
-        f64::ln_1p(self)
+    fn finite_slice(backend: AdmittedBackend, xs: &[Self]) -> bool {
+        simd::finite(backend, xs)
+    }
+    #[inline]
+    fn bernoulli(self, y: f64) -> (Self, Self) {
+        let (v, s, _) = bernoulli_parts(self, y);
+        (v, s)
+    }
+    #[inline]
+    fn lanes<const OP: u8>(
+        backend: AdmittedBackend,
+        out: &mut [Self],
+        a: &[Self],
+        b: &[Self],
+        w: Self,
+    ) {
+        simd::apply::<OP>(backend, out, a, b, w);
     }
 }
 #[derive(Clone, Copy)]
@@ -85,11 +120,18 @@ impl Jet for Dual {
         Self { v, d: v * self.d }
     }
     #[inline]
-    fn ln_1p(self) -> Self {
-        Self {
-            v: self.v.ln_1p(),
-            d: self.d / (1. + self.v),
-        }
+    fn bernoulli(self, y: f64) -> (Self, Self) {
+        let (v, score, curvature) = bernoulli_parts(self.v, y);
+        (
+            Self {
+                v,
+                d: score * self.d,
+            },
+            Self {
+                v: score,
+                d: curvature * self.d,
+            },
+        )
     }
 }
 impl Add for Dual {
@@ -770,9 +812,10 @@ impl Plan {
     pub fn constant_bytes(&self) -> usize {
         self.data.capacity() * size_of::<f64>()
     }
-    fn evaluation<T: Jet>(&self) -> Evaluation<'_, T> {
+    fn evaluation<T: Jet>(&self, backend: AdmittedBackend) -> Evaluation<'_, T> {
         Evaluation {
             plan: self,
+            backend,
             primal: vec![T::c(0.); self.stats.primal_slots],
             adjoint: vec![T::c(0.); self.stats.adjoint_slots],
             scores: vec![T::c(0.); self.stats.score_slots],
@@ -780,11 +823,16 @@ impl Plan {
         }
     }
     pub fn workspace(&self) -> Workspace<'_> {
-        Workspace(self.evaluation())
+        Workspace(self.evaluation(AdmittedBackend::best()))
+    }
+    /// Select a supported first-order backend explicitly for reproducibility.
+    pub fn workspace_with_backend(&self, backend: SimdBackend) -> Result<Workspace<'_>> {
+        let backend = AdmittedBackend::new(backend).ok_or("SIMD backend unavailable")?;
+        Ok(Workspace(self.evaluation(backend)))
     }
     pub fn mixed_workspace(&self) -> MixedWorkspace<'_> {
         MixedWorkspace {
-            engine: self.evaluation(),
+            engine: self.evaluation(AdmittedBackend::SCALAR),
             gradient: vec![0.; self.stats.gradient_elements],
             product: vec![0.; self.stats.gradient_elements],
         }
@@ -798,12 +846,16 @@ pub struct MixedWorkspace<'a> {
 }
 struct Evaluation<'a, T: Jet> {
     plan: &'a Plan,
+    backend: AdmittedBackend,
     primal: Vec<T>,
     adjoint: Vec<T>,
     scores: Vec<T>,
     gradient: Vec<T>,
 }
 impl Workspace<'_> {
+    pub fn backend(&self) -> SimdBackend {
+        self.0.backend.get()
+    }
     pub fn buffer_bytes(&self) -> usize {
         self.0.buffer_bytes()
     }
@@ -831,7 +883,11 @@ fn all_finite(xs: &[f64]) -> bool {
     xs.iter().all(|v| v.is_finite())
 }
 fn check<T: Jet>(xs: &[T]) -> Result<()> {
-    if xs.iter().all(|x| x.finite()) {
+    check_backend(AdmittedBackend::SCALAR, xs)
+}
+#[inline]
+fn check_backend<T: Jet>(backend: AdmittedBackend, xs: &[T]) -> Result<()> {
+    if T::finite_slice(backend, xs) {
         Ok(())
     } else {
         Err("nonfinite arithmetic")
@@ -914,6 +970,51 @@ fn fixed_normal<const N: usize, T: Jet>(matrix: &[f64], y: &[f64], x: &[T], scor
     score.copy_from_slice(&g);
     sum
 }
+/// Signed margin: one exponential, one log1p and one reciprocal per row.
+/// The score uses the small tail directly, never 1 - sigmoid in that tail.
+/// Curvature is the analytic score derivative, not differentiated rounding.
+#[inline]
+fn bernoulli_parts(eta: f64, y: f64) -> (f64, f64, f64) {
+    let sign = if y == 1. { 1. } else { -1. };
+    let margin = sign * eta;
+    let q = (-margin.abs()).exp();
+    let inv = 1. / (1. + q);
+    let small = q * inv;
+    let l = q.ln_1p();
+    let (value, score) = if margin >= 0. {
+        (-l, small)
+    } else {
+        (margin - l, inv)
+    };
+    (value, sign * score, -small * inv)
+}
+#[inline]
+fn bernoulli_lane<T: Jet>(eta: T, y: f64) -> (T, T) {
+    if !eta.finite() {
+        return (T::c(f64::NAN), T::c(f64::NAN));
+    }
+    eta.bernoulli(y)
+}
+fn fixed_bernoulli<const N: usize, T: Jet>(
+    matrix: &[f64],
+    y: &[f64],
+    x: &[T],
+    score: &mut [T],
+) -> T {
+    let x: &[T; N] = x.try_into().unwrap();
+    let mut g = [T::c(0.); N];
+    let mut total = T::c(0.);
+    for (row, &yi) in matrix.chunks_exact(N).zip(y) {
+        let row: &[f64; N] = row.try_into().unwrap();
+        let (v, w) = bernoulli_lane(fixed_dot(row, x), yi);
+        total += v;
+        for j in 0..N {
+            g[j] += w * T::c(row[j]);
+        }
+    }
+    score.copy_from_slice(&g);
+    total
+}
 /// The local predictor and scale scores are themselves evaluated as jets
 /// for HVPs. Stable Bernoulli branches retain the small score in the tails.
 #[inline]
@@ -931,21 +1032,8 @@ fn glm_lane<T: Jet>(family: Family, eta: T, y: f64, scale: T, inv: T) -> (T, T, 
             (T::c(-0.5) * square - scale, -z * inv, square - one)
         }
         Family::BernoulliLogit => {
-            let positive = eta.value() >= 0.;
-            let q = (if positive { -eta } else { eta }).exp();
-            let l = q.ln_1p();
-            let den = one + q;
-            if y == 1. {
-                if positive {
-                    (-l, q / den, zero)
-                } else {
-                    (eta - l, one / den, zero)
-                }
-            } else if positive {
-                (-eta - l, -one / den, zero)
-            } else {
-                (-l, -q / den, zero)
-            }
+            let (v, w) = bernoulli_lane(eta, y);
+            (v, w, zero)
         }
         Family::PoissonLog => {
             let rate = eta.exp();
@@ -1039,7 +1127,7 @@ impl<T: Jet> Evaluation<'_, T> {
         if inputs.len() != p.stats.input_elements {
             return Err("input count mismatch");
         }
-        check(inputs)?;
+        check_backend(self.backend, inputs)?;
         if let Some(d) = direction {
             if d.len() != p.stats.gradient_elements {
                 return Err("direction count mismatch");
@@ -1068,19 +1156,17 @@ impl<T: Jet> Evaluation<'_, T> {
                     }
                 }
                 Kind::Add | Kind::Sub | Kind::Mul => {
-                    for ((o, &x), &y) in out.iter_mut().zip(src(s.a)).zip(src(s.b)) {
-                        *o = match s.kind {
-                            Kind::Add => x + y,
-                            Kind::Sub => x - y,
-                            _ => x * y,
-                        };
+                    let (x, y) = (src(s.a), src(s.b));
+                    match s.kind {
+                        Kind::Add => T::lanes::<{ simd::ADD }>(self.backend, out, x, y, T::c(0.)),
+                        Kind::Sub => T::lanes::<{ simd::SUB }>(self.backend, out, x, y, T::c(0.)),
+                        _ => T::lanes::<{ simd::MUL }>(self.backend, out, x, y, T::c(0.)),
                     }
                 }
                 Kind::Scale => {
                     let w = src(s.a)[0];
-                    for (o, &x) in out.iter_mut().zip(src(s.b)) {
-                        *o = w * x;
-                    }
+                    let x = src(s.b);
+                    T::lanes::<{ simd::SCALE }>(self.backend, out, x, x, w);
                 }
                 Kind::Sum => out[0] = src(s.a).iter().copied().fold(T::c(-0.0), |a, b| a + b),
                 Kind::Norm => {
@@ -1113,7 +1199,7 @@ impl<T: Jet> Evaluation<'_, T> {
                             }
                             total
                         });
-                        check(g)?;
+                        check_backend(self.backend, g)?;
                     } else {
                         for (row, &yi) in matrix
                             .get(&p.data)
@@ -1146,18 +1232,24 @@ impl<T: Jet> Evaluation<'_, T> {
                     let y = y.get(&p.data);
                     if let Some(g) = score {
                         let g = g.get_mut(&mut self.scores);
-                        out[0] = width_dispatch!(
-                            x.len(),
-                            fixed_glm(family, matrix, y, x, scale, inv, g),
-                            { glm(family, matrix, y, x, scale, inv, Some(g))? }
-                        );
-                        check(g)?;
+                        out[0] = if family == Family::BernoulliLogit {
+                            width_dispatch!(x.len(), fixed_bernoulli(matrix, y, x, g), {
+                                glm(family, matrix, y, x, scale, inv, Some(g))?
+                            })
+                        } else {
+                            width_dispatch!(
+                                x.len(),
+                                fixed_glm(family, matrix, y, x, scale, inv, g),
+                                { glm(family, matrix, y, x, scale, inv, Some(g))? }
+                            )
+                        };
+                        check_backend(self.backend, g)?;
                     } else {
                         out[0] = glm(family, matrix, y, x, scale, inv, None)?;
                     }
                 }
             }
-            check(out)?;
+            check_backend(self.backend, out)?;
         }
         let value = p.output.get(&self.primal)[0];
         let mut next = 0;
@@ -1181,19 +1273,23 @@ impl<T: Jet> Evaluation<'_, T> {
                         } else {
                             1.
                         };
-                        axpy(out, w, T::c(sign));
+                        T::lanes::<{ simd::AXPY }>(self.backend, out, w, w, T::c(sign));
                     }
                     Kind::Mul => {
                         let v = if arg == 0 { s.b } else { s.a }.get(&self.primal);
-                        for ((d, &wi), &x) in out.iter_mut().zip(w).zip(v) {
-                            *d += wi * x;
-                        }
+                        T::lanes::<{ simd::ACC_MUL }>(self.backend, out, w, v, T::c(0.));
                     }
                     Kind::Scale => {
                         if arg == 0 {
                             out[0] += dot(w, s.b.get(&self.primal));
                         } else {
-                            axpy(out, w, s.a.get(&self.primal)[0]);
+                            T::lanes::<{ simd::AXPY }>(
+                                self.backend,
+                                out,
+                                w,
+                                w,
+                                s.a.get(&self.primal)[0],
+                            );
                         }
                     }
                     Kind::Sum => {
@@ -1201,7 +1297,10 @@ impl<T: Jet> Evaluation<'_, T> {
                             *d += w[0];
                         }
                     }
-                    Kind::Norm => axpy(out, s.a.get(&self.primal), -w[0]),
+                    Kind::Norm => {
+                        let x = s.a.get(&self.primal);
+                        T::lanes::<{ simd::AXPY }>(self.backend, out, x, x, -w[0]);
+                    }
                     Kind::MatVec(m) => {
                         let matrix = m.get(&p.data);
                         width_dispatch!(out.len(), fixed_pull(out, matrix, w), {
@@ -1221,7 +1320,7 @@ impl<T: Jet> Evaluation<'_, T> {
                     }
                     _ => return Err("invalid reverse operation"),
                 }
-                check(out)?;
+                check_backend(self.backend, out)?;
             }
         }
         let mut cursor = 0;

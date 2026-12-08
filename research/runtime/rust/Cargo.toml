@@ -15,3 +15,7 @@ crate-type = ["rlib", "cdylib"]
 [[bin]]
 name = "axiomad-v2"
 path = "src/main.rs"
+
+[features]
+# Optional AVX-512 backend (Rust >= 1.89); default remains Rust 1.85.
+avx512 = []

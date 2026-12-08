@@ -200,3 +200,14 @@ V4 QR 0.2415 vs Stan QR 2.1472. QR preparation and data certificates are
 separately timed; performance against original-data Stan is mostly the
 algorithmic compression benefit. The same-factor control applies the
 original log-scale count correction and includes it in timing.
+
+## Round 51: SIMD and immutable-data folding
+
+See [round 51](research/verification/round51-v4-simd-fold.md). The same
+seven-op shaped graph at 65536 elements takes 1110.61 us portable scalar,
+623.54 us AVX2, and 601.49 us AVX-512 (final recheck). Explicit finite-value
+checks account for much of the gain. Fixed N-by-16 data folded once at
+N=32768: 412.02 -> 175.25 us warmed, 4194432 -> 262144 retained data bytes.
+Bernoulli-logit at N=5000: Round 50 131.97 us -> Round 51 119.17 us gradient;
+Stan O3 73.73 us. Combined value/gradient/HVP 190.34 -> 156.79 us.
+Measurements are matched workload-specific, not universal speedups.

@@ -1,0 +1,314 @@
+//! Explicit, ordered lane kernels. No FMA or horizontal reassociation.
+//! All pointer operations are confined to checked, disjoint slices supplied
+//! by the arena evaluator. Feature detection occurs when a workspace is made.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SimdBackend {
+    Scalar,
+    Avx2,
+    Avx512,
+}
+impl SimdBackend {
+    pub fn available(self) -> bool {
+        match self {
+            Self::Scalar => true,
+            Self::Avx2 => {
+                #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+                {
+                    std::is_x86_feature_detected!("avx2")
+                }
+                #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+                {
+                    false
+                }
+            }
+            Self::Avx512 => {
+                #[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
+                {
+                    std::is_x86_feature_detected!("avx512f")
+                }
+                #[cfg(not(all(
+                    feature = "avx512",
+                    any(target_arch = "x86", target_arch = "x86_64")
+                )))]
+                {
+                    false
+                }
+            }
+        }
+    }
+    pub fn best() -> Self {
+        [Self::Avx512, Self::Avx2, Self::Scalar]
+            .into_iter()
+            .find(|b| b.available())
+            .unwrap()
+    }
+}
+/// A private capability token: only successful runtime feature detection
+/// can construct a non-scalar backend. Safe lane functions cannot receive an
+/// unchecked public enum, including through other native modules.
+#[derive(Clone, Copy)]
+pub(super) struct AdmittedBackend(SimdBackend);
+impl AdmittedBackend {
+    pub(super) const SCALAR: Self = Self(SimdBackend::Scalar);
+    pub(super) fn new(backend: SimdBackend) -> Option<Self> {
+        backend.available().then_some(Self(backend))
+    }
+    pub(super) fn best() -> Self {
+        Self(SimdBackend::best())
+    }
+    pub(super) fn get(self) -> SimdBackend {
+        self.0
+    }
+}
+// Operations: add, subtract, multiply, scale, scaled accumulation,
+// elementwise product accumulation. Preserve scalar operand order.
+pub(super) const ADD: u8 = 0;
+pub(super) const SUB: u8 = 1;
+pub(super) const MUL: u8 = 2;
+pub(super) const SCALE: u8 = 3;
+pub(super) const AXPY: u8 = 4;
+pub(super) const ACC_MUL: u8 = 5;
+#[inline]
+pub(super) fn scalar<const OP: u8, T>(out: &mut [T], a: &[T], b: &[T], w: T)
+where
+    T: Copy + std::ops::Add<Output = T> + std::ops::Sub<Output = T> + std::ops::Mul<Output = T>,
+{
+    for ((o, &x), &y) in out.iter_mut().zip(a).zip(b) {
+        *o = match OP {
+            ADD => x + y,
+            SUB => x - y,
+            MUL => x * y,
+            SCALE => w * x,
+            AXPY => *o + w * x,
+            ACC_MUL => *o + x * y,
+            _ => unreachable!(),
+        };
+    }
+}
+#[inline]
+pub(super) fn apply<const OP: u8>(
+    backend: AdmittedBackend,
+    out: &mut [f64],
+    a: &[f64],
+    b: &[f64],
+    w: f64,
+) {
+    assert_eq!(out.len(), a.len());
+    assert_eq!(out.len(), b.len());
+    // Backend is admitted by Plan::workspace_with_backend or chosen by best().
+    // Safety: the caller holds exclusive destination and shared source slices,
+    // length checks precede vector loads, and only complete chunks are accessed.
+    let n = match backend.get() {
+        #[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
+        SimdBackend::Avx512 if out.len() >= 32 => unsafe { avx512::<OP>(out, a, b, w) },
+        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        SimdBackend::Avx2 if out.len() >= 16 => unsafe { avx2::<OP>(out, a, b, w) },
+        _ => 0,
+    };
+    scalar::<OP, _>(&mut out[n..], &a[n..], &b[n..], w);
+}
+#[cfg(target_arch = "x86")]
+use std::arch::x86::*;
+#[cfg(target_arch = "x86_64")]
+use std::arch::x86_64::*;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[target_feature(enable = "avx2")]
+unsafe fn avx2<const OP: u8>(out: &mut [f64], a: &[f64], b: &[f64], w: f64) -> usize {
+    let n = out.len() / 4 * 4;
+    let w = _mm256_set1_pd(w);
+    for i in (0..n).step_by(4) {
+        // All four lanes are within the checked slices, no alignment required.
+        unsafe {
+            let x = _mm256_loadu_pd(a.as_ptr().add(i));
+            let y = _mm256_loadu_pd(b.as_ptr().add(i));
+            let dst = out.as_mut_ptr().add(i);
+            let z = match OP {
+                ADD => _mm256_add_pd(x, y),
+                SUB => _mm256_sub_pd(x, y),
+                MUL => _mm256_mul_pd(x, y),
+                SCALE => _mm256_mul_pd(w, x),
+                AXPY => _mm256_add_pd(_mm256_loadu_pd(dst), _mm256_mul_pd(w, x)),
+                ACC_MUL => _mm256_add_pd(_mm256_loadu_pd(dst), _mm256_mul_pd(x, y)),
+                _ => unreachable!(),
+            };
+            _mm256_storeu_pd(dst, z);
+        }
+    }
+    n
+}
+// AVX-512 intrinsics are stable starting in Rust 1.89. Keep the default
+// build's 1.85 MSRV; this optional feature requires the newer compiler.
+#[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
+#[clippy::msrv = "1.89"]
+#[target_feature(enable = "avx512f")]
+unsafe fn avx512<const OP: u8>(out: &mut [f64], a: &[f64], b: &[f64], w: f64) -> usize {
+    let n = out.len() / 8 * 8;
+    let w = _mm512_set1_pd(w);
+    for i in (0..n).step_by(8) {
+        unsafe {
+            let x = _mm512_loadu_pd(a.as_ptr().add(i));
+            let y = _mm512_loadu_pd(b.as_ptr().add(i));
+            let dst = out.as_mut_ptr().add(i);
+            let z = match OP {
+                ADD => _mm512_add_pd(x, y),
+                SUB => _mm512_sub_pd(x, y),
+                MUL => _mm512_mul_pd(x, y),
+                SCALE => _mm512_mul_pd(w, x),
+                AXPY => _mm512_add_pd(_mm512_loadu_pd(dst), _mm512_mul_pd(w, x)),
+                ACC_MUL => _mm512_add_pd(_mm512_loadu_pd(dst), _mm512_mul_pd(x, y)),
+                _ => unreachable!(),
+            };
+            _mm512_storeu_pd(dst, z);
+        }
+    }
+    n
+}
+
+/// Classification uses the binary64 exponent, including all NaN payloads.
+/// No floating comparison, arithmetic, or reduction-order change is involved.
+#[inline]
+pub(super) fn finite(backend: AdmittedBackend, xs: &[f64]) -> bool {
+    let (ok, n) = match backend.get() {
+        #[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
+        SimdBackend::Avx512 if xs.len() >= 32 => unsafe { finite512(xs) },
+        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        SimdBackend::Avx2 if xs.len() >= 16 => unsafe { finite256(xs) },
+        _ => (true, 0),
+    };
+    ok && xs[n..].iter().all(|x| x.is_finite())
+}
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[target_feature(enable = "avx2")]
+unsafe fn finite256(xs: &[f64]) -> (bool, usize) {
+    let n = xs.len() / 4 * 4;
+    let exponent = _mm256_set1_epi64x(0x7ff0000000000000);
+    for i in (0..n).step_by(4) {
+        let x = unsafe { _mm256_loadu_pd(xs.as_ptr().add(i)) };
+        let masked = _mm256_and_si256(_mm256_castpd_si256(x), exponent);
+        let bad = _mm256_cmpeq_epi64(masked, exponent);
+        if _mm256_movemask_pd(_mm256_castsi256_pd(bad)) != 0 {
+            return (false, n);
+        }
+    }
+    (true, n)
+}
+#[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
+#[clippy::msrv = "1.89"]
+#[target_feature(enable = "avx512f")]
+unsafe fn finite512(xs: &[f64]) -> (bool, usize) {
+    let n = xs.len() / 8 * 8;
+    let exponent = _mm512_set1_epi64(0x7ff0000000000000);
+    for i in (0..n).step_by(8) {
+        let x = unsafe { _mm512_loadu_pd(xs.as_ptr().add(i)) };
+        let masked = _mm512_and_si512(_mm512_castpd_si512(x), exponent);
+        if _mm512_cmpeq_epi64_mask(masked, exponent) != 0 {
+            return (false, n);
+        }
+    }
+    (true, n)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn compare<const OP: u8>(backend: SimdBackend, n: usize) {
+        let values = [
+            0.,
+            -0.,
+            f64::from_bits(1),
+            -f64::from_bits(1),
+            f64::MIN_POSITIVE,
+            -f64::MIN_POSITIVE,
+            1.,
+            -1.,
+            2.,
+            -3.,
+            f64::MAX,
+            -f64::MAX,
+            0.125,
+            -0.75,
+        ];
+        let mut a = vec![0.; n + 2];
+        let mut b = a.clone();
+        let mut init = a.clone();
+        let mut seed = 12345678u64;
+        for (i, ((a, b), d)) in a
+            .iter_mut()
+            .zip(b.iter_mut())
+            .zip(init.iter_mut())
+            .enumerate()
+        {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+            let rnd = ((seed >> 32) as i32) as f64 / 2147483648.;
+            *a = if i % 3 == 0 {
+                rnd
+            } else {
+                values[i % values.len()]
+            };
+            *b = if i % 4 == 0 {
+                -rnd
+            } else {
+                values[(i * 3 + 4) % values.len()]
+            };
+            *d = values[(i * 7 + 1) % values.len()];
+        }
+        for w in [0., -0., -0.125, f64::MAX] {
+            let mut reference = init.clone();
+            let mut actual = init.clone();
+            scalar::<OP, _>(&mut reference[1..n + 1], &a[1..n + 1], &b[1..n + 1], w);
+            apply::<OP>(
+                AdmittedBackend::new(backend).unwrap(),
+                &mut actual[1..n + 1],
+                &a[1..n + 1],
+                &b[1..n + 1],
+                w,
+            );
+            for (i, (v, w)) in reference.iter().zip(actual).enumerate() {
+                assert!(
+                    v.to_bits() == w.to_bits() || (v.is_nan() && w.is_nan()),
+                    "{backend:?} op {OP} n {n} i {i}: {v} != {w}"
+                );
+            }
+        }
+    }
+    #[test]
+    fn all_available_lanes_match_scalar_including_tails_and_unaligned_slices() {
+        for backend in [SimdBackend::Scalar, SimdBackend::Avx2, SimdBackend::Avx512] {
+            if !backend.available() {
+                continue;
+            }
+            for n in [0, 1, 3, 7, 8, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 1025] {
+                compare::<ADD>(backend, n);
+                compare::<SUB>(backend, n);
+                compare::<MUL>(backend, n);
+                compare::<SCALE>(backend, n);
+                compare::<AXPY>(backend, n);
+                compare::<ACC_MUL>(backend, n);
+            }
+        }
+    }
+    #[test]
+    fn finite_lanes_and_tail_reject_every_exceptional_exponent() {
+        let mut x = vec![f64::from_bits(1); 69];
+        for backend in [SimdBackend::Scalar, SimdBackend::Avx2, SimdBackend::Avx512] {
+            if !backend.available() {
+                continue;
+            }
+            assert!(finite(AdmittedBackend::new(backend).unwrap(), &x[1..68]));
+            for i in 1..68 {
+                for word in [
+                    0x7ff0000000000000,
+                    0xfff0000000000000,
+                    0x7ff0000000000001,
+                    0x7fffffffffffffff,
+                    0xfff8000000000000,
+                ] {
+                    x[i] = f64::from_bits(word);
+                    assert!(!finite(AdmittedBackend::new(backend).unwrap(), &x[1..68]));
+                }
+                x[i] = f64::MAX;
+                assert!(finite(AdmittedBackend::new(backend).unwrap(), &x[1..68]));
+            }
+        }
+    }
+}

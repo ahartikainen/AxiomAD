@@ -40,6 +40,11 @@ pub struct CompressionAttempt {
 pub struct OptimizationReport {
     pub fused_normals: usize,
     pub removed_registers: usize,
+    /// Immutable constant-origin operations evaluated during preparation.
+    pub folded_fixed_ops: usize,
+    pub fixed_data_removed_registers: usize,
+    /// Folding could not be admitted; the pre-fold schedule is retained.
+    pub fixed_data_fell_back: bool,
     pub compression: Vec<CompressionAttempt>,
     /// True if the rewritten graph could not be admitted and the original
     /// plan was returned. No attempted optimization is active in that case.
@@ -186,7 +191,7 @@ fn factor(matrix: &[f64], y: &[f64], rows: usize) -> Result<Factor> {
     })
 }
 
-fn remap<'a>(op: Op<'a>, map: &[Option<usize>]) -> Result<Op<'a>> {
+pub(super) fn remap<'a>(op: Op<'a>, map: &[Option<usize>]) -> Result<Op<'a>> {
     let m = |i: usize| map[i].ok_or("invalid rewrite reference");
     Ok(match op {
         Op::Constant(..) => op,
@@ -233,11 +238,33 @@ fn remap<'a>(op: Op<'a>, map: &[Option<usize>]) -> Result<Op<'a>> {
         },
     })
 }
+fn fold_admitted(
+    inputs: &[Input],
+    ops: &[Op<'_>],
+    output: usize,
+    reuse: bool,
+    baseline: Plan,
+    report: &mut OptimizationReport,
+) -> Plan {
+    match super::fold::fold(inputs, ops, output, reuse) {
+        Ok(Some((plan, folded, removed))) => {
+            report.folded_fixed_ops = folded;
+            report.fixed_data_removed_registers = removed;
+            plan
+        }
+        Ok(None) => baseline,
+        Err(_) => {
+            report.fixed_data_fell_back = true;
+            baseline
+        }
+    }
+}
 impl Plan {
     /// Opt-in rewrites of an already valid source DAG. Only single-use
     /// MatVec/constant/Sub/Norm regions are fused; shared or exported
     /// intermediates are not removed. Compression compares fixed data only.
-    /// Calling `prepare` instead retains the original numerical schedule.
+    /// Immutable finite constant-origin subgraphs are folded after fusion
+    /// and compression. Calling `prepare` retains the original schedule.
     pub fn prepare_optimized(
         inputs: &[Input],
         ops: &[Op<'_>],
@@ -357,9 +384,10 @@ impl Plan {
             }
         }
         if report.fused_normals == 0 && !report.compression.iter().any(|c| c.accepted) {
-            return Ok((baseline, report));
+            let plan = fold_admitted(inputs, ops, output, reuse, baseline, &mut report);
+            return Ok((plan, report));
         }
-        let rewrite = || -> Result<Self> {
+        let mut rewrite = || -> Result<Self> {
             let mut map: Vec<_> = (0..n).map(Some).collect();
             let mut rewritten = Vec::new();
             for (i, &op) in replacement.iter().enumerate() {
@@ -408,12 +436,16 @@ impl Plan {
                     map.push(Some(r));
                 }
             }
-            Self::prepare(
+            let output = map[output].ok_or("removed output")?;
+            let plan = Self::prepare(inputs, &rewritten, output, reuse)?;
+            Ok(fold_admitted(
                 inputs,
                 &rewritten,
-                map[output].ok_or("removed output")?,
+                output,
                 reuse,
-            )
+                plan,
+                &mut report,
+            ))
         };
         match rewrite() {
             Ok(plan) => Ok((plan, report)),

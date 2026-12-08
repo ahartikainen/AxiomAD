@@ -7753,6 +7753,40 @@
         "normal_id_glm_lpdf"
       ],
       "scope": "Exact augmented Gram residual, score and HVP discrepancy bounds, Givens identities, residual sign and original observation count compensation. Fixed-data compression only; machine interval arithmetic, graph rewrite and full evaluation rounding remain separate obligations."
+    },
+    {
+      "id": "round51-bulk-optimization-contracts",
+      "file": "cases/BulkOptimizationContracts.lean",
+      "dependencies": [
+        "cases/StableBoundedTransform.lean",
+        "cases/BulkVectorContracts.lean",
+        "cases/BulkGlmContracts.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.BulkOptimizationContracts.signed_margin_abs",
+        "AxiomADResearch.BulkOptimizationContracts.q_positive",
+        "AxiomADResearch.BulkOptimizationContracts.q_le_one",
+        "AxiomADResearch.BulkOptimizationContracts.inv_positive",
+        "AxiomADResearch.BulkOptimizationContracts.margin_value",
+        "AxiomADResearch.BulkOptimizationContracts.margin_score",
+        "AxiomADResearch.BulkOptimizationContracts.margin_curvature",
+        "AxiomADResearch.BulkOptimizationContracts.signed_margin_deriv",
+        "AxiomADResearch.BulkOptimizationContracts.signed_margin_score_deriv",
+        "AxiomADResearch.BulkOptimizationContracts.fixed_independent",
+        "AxiomADResearch.BulkOptimizationContracts.collapse_value",
+        "AxiomADResearch.BulkOptimizationContracts.fold_value",
+        "AxiomADResearch.BulkOptimizationContracts.fixed_deriv_zero",
+        "AxiomADResearch.BulkOptimizationContracts.fold_derivative",
+        "AxiomADResearch.BulkOptimizationContracts.lane_map_split",
+        "AxiomADResearch.BulkOptimizationContracts.lane_all_split",
+        "AxiomADResearch.BulkOptimizationContracts.complete_chunk_bound",
+        "AxiomADResearch.BulkOptimizationContracts.scalar_tail_disjoint"
+      ],
+      "operations": [
+        "bernoulli_logit_lpmf",
+        "bernoulli_logit_glm_lpmf"
+      ],
+      "scope": "Exact-real signed-margin value, score and curvature; scalar fixed-origin expression folding and classical derivative preservation; pointwise lane splitting, finite-check splitting and complete-chunk bounds. Native libm, pointer, shaped graph and FP refinement remain open."
     }
   ]
 }
