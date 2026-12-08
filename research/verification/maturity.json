@@ -283,23 +283,23 @@
     {
       "operation": "integer-arithmetic",
       "verified_reference_level": 3,
-      "native_status": "Reference only; separate native resource guards exist; V4 checked i64 addition / explicit f64 cast / categorical domain tests as applicable",
+      "native_status": "Round 59: actual extracted V4 checked i64 addition has an exact success/overflow specification; shared resource guards and tested casts; other integer operations remain reference-only",
       "research_cases": [
         "round45-integer-discrete-contracts"
       ],
       "scope": "Checked/wrapping/saturating arithmetic reference",
-      "remaining": "Typed integer native execution; general native refinement"
+      "remaining": "Whole typed integer executor and int-to-real cast refinement; remaining integer operations"
     },
     {
       "operation": "categorical-index",
       "verified_reference_level": 3,
-      "native_status": "Reference only; V4 checked i64 addition / explicit f64 cast / categorical domain tests as applicable",
+      "native_status": "Round 59: extracted V4 category validity and membership guards verified; categorical storage tested",
       "research_cases": [
         "round45-integer-discrete-contracts",
         "round46-typed-graph-admission"
       ],
       "scope": "Finite category index/type admission",
-      "remaining": "Native category storage and marginalization; general native refinement"
+      "remaining": "Whole typed category storage/lookup and marginalization refinement"
     },
     {
       "operation": "boolean-select",
@@ -316,7 +316,7 @@
     {
       "operation": "typed-ssa",
       "verified_reference_level": 3,
-      "native_status": "Reference only; V4 typed scalar reverse prototype with differential tests; separate shaped real-only V4 bulk prototype",
+      "native_status": "Round 59: V4 scalar and bulk admission, reference bounds, real-only input activity and reverse-event helper refinement; differential tests",
       "research_cases": [
         "round46-typed-scalar-graph",
         "round46-typed-graph-admission",
@@ -329,7 +329,7 @@
     {
       "operation": "memory-arena",
       "verified_reference_level": 3,
-      "native_status": "V4 scalar flat typed primals; separate V4 bulk f64 variable-size primal/adjoint reuse, tested zero initialization and native layout fixture",
+      "native_status": "Round 59: extracted V4 scalar/bulk lifetime, span and cell-transition contracts; conditional global arena trace safety and model value preservation; tested variable-size primal/adjoint reuse",
       "research_cases": [
         "round45-typed-arena-contracts",
         "round46-typed-graph-liveness",
@@ -337,7 +337,7 @@
         "round48-bulk-arena-contracts"
       ],
       "scope": "Linear reference admission and whole sequence of admitted writes preserves live values; native layout fixture and access checks; whole-block writes and zero/ordered accumulation contracts",
-      "remaining": "Universal correspondence of native allocator, liveness, event execution and floating-point schedule; checkpointing and mixed-type bulk"
+      "remaining": "Bind complete native allocator/validator, span expansion, state updates and actual event/value trace to verified transition model; checkpointing and mixed-type bulk"
     },
     {
       "operation": "bernoulli_logit_lpmf",

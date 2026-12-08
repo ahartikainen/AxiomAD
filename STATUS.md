@@ -147,3 +147,17 @@ research API results, not a production or end-to-end formal guarantee.
 - Rust 93 tests, Python runtime 35 tests, checker/harness 58 tests passed.
   See [round 58](research/verification/round58-special-reductions.md) for
   numerical domains, oracle checks, exact-rational decisions, and limitations.
+
+## Round 59: actual Rust V4 admission and arena refinement
+
+- Fourteen shared native helper contracts and 25 consequences/trace theorems
+  passed fresh Charon/Aeneas extraction, Lean builds and kernel audits.
+  The 39 new registered native theorems are separate from the ordinary and
+  optional research registries. No whole-operation refinement level is promoted.
+- Both V4 executors use the extracted helpers for the indicated paths. The
+  existing chronological arena proof now applies to admitted extracted
+  transition traces; binding the complete Rust validator and evaluator to
+  these traces is still open.
+- 95 Rust tests passed debug and AVX-512 release; strict Clippy passed.
+  See [round 59](research/verification/round59-native-v4-refinement.md) for
+  exact scope, reproducibility, and outstanding validation.

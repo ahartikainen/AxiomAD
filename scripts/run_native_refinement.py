@@ -40,6 +40,8 @@ def main():
     parser.add_argument("--nightly", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timeout", type=int, default=240)
+    parser.add_argument("--v4-only", action="store_true",
+                        help="Audit the integer/arena V4 refinement and its dependency closure only")
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error("timeout must be positive")
@@ -92,19 +94,51 @@ def main():
             build, charon_env, "charon.log")
         run([str(aeneas / "aeneas"), "-backend", "lean", "-abort-on-error", "-warnings-as-errors",
              "-dest", str(build), str(build / "native_guards.llbc")], build, env, "aeneas.log")
-        binary64 = next(c for c in load_cases(RESEARCH) if c["file"] == "cases/Binary64Certificate.lean")
+        registered = {Path(c["file"]).name: c for c in load_cases(RESEARCH)}
         cases = [module("NativeGuards.lean", "", []),
                  module("NativeGuardsProof.lean", "AxiomADResearch.NativeGuards",
                         ["bounded_mul_spec", "bounded_add_spec", "reverse_index_spec", "finite_word_spec",
-                         "positive_word_spec", "nonzero_word_spec"], ["NativeGuards.lean"]),
-                 {**binary64, "file": "Binary64Certificate.lean"},
-                 module("NativeBinary64Refinement.lean", "AxiomADResearch.NativeBinary64Refinement",
-                        ["finite_decode", "positive_decode", "nonzero_decode"],
-                        ["NativeGuards.lean", "NativeGuardsProof.lean", "Binary64Certificate.lean"])]
-        snapshots = {"NativeGuards.lean": (build / "NativeGuards.lean").read_bytes(),
-                     "Binary64Certificate.lean": (RESEARCH / binary64["file"]).read_bytes()}
-        for name in ("NativeGuardsProof.lean", "NativeBinary64Refinement.lean"):
-            snapshots[name] = (PROOFS / name).read_bytes()
+                         "positive_word_spec", "nonzero_word_spec"], ["NativeGuards.lean"])]
+        snapshots = {"NativeGuards.lean": (build / "NativeGuards.lean").read_bytes()}
+
+        def add_reference(name):
+            case = registered[name]
+            cases.append({**case, "file": name,
+                          "dependencies": [Path(d).name for d in case.get("dependencies", [])]})
+            snapshots[name] = (RESEARCH / case["file"]).read_bytes()
+
+        if not args.v4_only:
+            add_reference("Binary64Certificate.lean")
+            cases.append(module("NativeBinary64Refinement.lean", "AxiomADResearch.NativeBinary64Refinement",
+                                ["finite_decode", "positive_decode", "nonzero_decode"],
+                                ["NativeGuards.lean", "NativeGuardsProof.lean", "Binary64Certificate.lean"]))
+        add_reference("TypedArenaContracts.lean")
+        add_reference("BulkArenaContracts.lean")
+        add_reference("ChronologicalArena.lean")
+        cases.append(module("NativeV4Admission.lean", "AxiomADResearch.NativeV4Admission",
+                                ["prior_reference_spec", "register_count_spec", "vector_width_spec",
+                                 "category_valid_spec", "category_member_spec", "activity_spec",
+                                 "lifetime_spec", "reusable_spec", "cell_advance_spec",
+                                 "layout_end_spec", "matrix_extent_spec", "reverse_event_spec",
+                                 "export_event_spec", "signed_add_spec"],
+                                ["NativeGuardsProof.lean"]))
+        cases.append(module("NativeV4Consequences.lean", "AxiomADResearch.NativeV4Consequences",
+                                ["bounded_register_count", "output_nonempty", "category_member_nonempty",
+                                 "activity_discrete", "layout_index", "layout_nonempty",
+                                 "layout_complete", "layout_reject", "span_model",
+                                 "reuse_model", "cell_expiration_monotone", "cell_same_event_rejected",
+                                 "cell_previous_dead", "matrix_complete", "matrix_index",
+                                 "reverse_event_bounds", "reverse_event_order", "export_after_reverse"],
+                                ["NativeV4Admission.lean", "BulkArenaContracts.lean", "ChronologicalArena.lean"]))
+        cases.append(module("NativeV4ArenaTrace.lean", "AxiomADResearch.NativeV4ArenaTrace",
+                                ["cell_bridge", "project_update", "fits_bridge",
+                                 "trace_sound", "trace_pairwise", "trace_no_alias",
+                                 "trace_represents_run"],
+                                ["NativeV4Consequences.lean"]))
+        for case in cases:
+            name = case["file"]
+            if name not in snapshots:
+                snapshots[name] = (PROOFS / name).read_bytes()
         for name, source in snapshots.items():
             (source_dir / name).write_bytes(source)
         auditor = (ROOT / "scripts/ResearchAudit.lean").read_bytes()
@@ -116,6 +150,7 @@ def main():
     report = {"schema_version": 1, "versions": versions, "charon_distribution_date": NIGHTLY_DATE,
               "mathlib_revision": MATHLIB_REV, "mathlib_manifest_sha256": digest(manifest_bytes),
               "rust_source_sha256": digest(rust_source), "auditor_sha256": digest(auditor),
+              "v4_only": args.v4_only,
               "allowed_axioms": sorted(ALLOW), "cases": results}
     (output / "results.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return 0 if all(r["status"] == "passed" for r in results) else 1

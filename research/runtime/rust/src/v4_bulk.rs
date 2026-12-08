@@ -22,7 +22,10 @@ pub use optimize::{CompressionAttempt, FactorData, OptimizationOptions, Optimiza
 use simd::AdmittedBackend;
 pub use simd::SimdBackend;
 
-use crate::native_guards::{bounded_add, bounded_mul, LIMIT};
+use crate::native_guards::{
+    bounded_add, cell_advance, export_event, layout_end, lifetime_reusable, lifetime_valid,
+    matrix_extent, prior_reference, reverse_event, vector_width_valid, LIMIT,
+};
 use crate::v4_probability::{Coordinates, PreparedDensity};
 use crate::v4_special::{
     active_cdf, log_diff_exp, log_mix, owens_t, point_density, JointJet, SpecialFunction,
@@ -300,7 +303,7 @@ impl Shape {
     fn width(self) -> Result<usize> {
         match self {
             Self::Scalar => Ok(1),
-            Self::Vector(n) if (1..=LIMIT).contains(&n) => Ok(n),
+            Self::Vector(n) if vector_width_valid(n) => Ok(n),
             _ => Err("invalid vector width"),
         }
     }
@@ -380,7 +383,12 @@ impl Op<'_> {
         }
     }
     fn infer(self, shapes: &[Shape]) -> Result<Shape> {
-        if self.args().into_iter().flatten().any(|a| a >= shapes.len()) {
+        if self
+            .args()
+            .into_iter()
+            .flatten()
+            .any(|a| !prior_reference(shapes.len(), a))
+        {
             return Err("invalid SSA reference");
         }
         let t = match self {
@@ -405,8 +413,7 @@ impl Op<'_> {
                 let Shape::Vector(cols) = shapes[input] else {
                     return Err("matrix input must be a vector");
                 };
-                if rows == 0 || bounded_mul(rows, cols) != Some(matrix.len()) || !all_finite(matrix)
-                {
+                if matrix_extent(rows, cols) != Some(matrix.len()) || !all_finite(matrix) {
                     return Err("invalid matrix");
                 }
                 if let Self::FixedNormal { y, .. } = self {
@@ -446,8 +453,7 @@ impl Op<'_> {
                 let Shape::Vector(cols) = shapes[input] else {
                     return Err("GLM input must be a vector");
                 };
-                if rows == 0
-                    || bounded_mul(rows, cols) != Some(matrix.len())
+                if matrix_extent(rows, cols) != Some(matrix.len())
                     || !all_finite(matrix)
                     || y.len() != rows
                     || !all_finite(y)
@@ -528,7 +534,7 @@ fn pack(mut life: Vec<Life>, n: usize, reuse: bool) -> Result<Packed> {
     let mut capacity = 0;
     for l in life {
         while let Some(&Reverse((last, start, len))) = busy.peek() {
-            if last >= l.first {
+            if !lifetime_reusable(last, l.first) {
                 break;
             }
             busy.pop();
@@ -585,16 +591,13 @@ fn validate(xs: &[LayoutEntry], capacity: usize) -> Result<()> {
     let mut last = vec![None; capacity];
     let mut prev = 0;
     for a in xs {
-        let end = a.offset.checked_add(a.len).ok_or("invalid layout")?;
-        if a.first < prev || a.first > a.last || a.len == 0 || end > capacity {
+        let end = layout_end(capacity, a.offset, a.len).ok_or("invalid layout")?;
+        if !lifetime_valid(prev, a.first, a.last) {
             return Err("invalid layout");
         }
         prev = a.first;
         for cell in &mut last[a.offset..end] {
-            if cell.is_some_and(|end| end >= a.first) {
-                return Err("live overlap");
-            }
-            *cell = Some(a.last);
+            *cell = Some(cell_advance(*cell, a.first, a.last).ok_or("live overlap")?);
         }
     }
     Ok(())
@@ -768,7 +771,7 @@ impl Plan {
         mut grouping: Option<&mut Vec<GroupAttempt>>,
     ) -> Result<(Self, LayoutCertificate)> {
         let n = bounded_add(inputs.len(), ops.len()).ok_or("register resource limit")?;
-        if output >= n {
+        if !prior_reference(n, output) {
             return Err("invalid output");
         }
         let mut shapes = Vec::with_capacity(n);
@@ -814,7 +817,7 @@ impl Plan {
             if first_adj[r].is_none() {
                 continue;
             }
-            let event = 2 * n - r;
+            let event = reverse_event(n, r).ok_or("invalid reverse event")?;
             last_adj[r] = event;
             for a in op.args().into_iter().flatten().filter(|&a| active[a]) {
                 first_adj[a] = Some(first_adj[a].map_or(event, |old: usize| old.min(event)));
@@ -833,8 +836,9 @@ impl Plan {
                 _ => {}
             }
         }
+        let export = export_event(n).ok_or("invalid export event")?;
         for slot in last_adj.iter_mut().take(inputs.len()) {
-            *slot = 2 * n + 1;
+            *slot = export;
         }
         let widths = shapes
             .iter()
@@ -1025,7 +1029,7 @@ impl Plan {
                     w,
                     a: x.and_then(|r| a[r]),
                     b: y.and_then(|r| a[r]),
-                    event: 2 * n - r,
+                    event: reverse_event(n, r).ok_or("invalid reverse event")?,
                 });
             }
         }

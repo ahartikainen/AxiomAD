@@ -1,6 +1,10 @@
 //! Experimental typed scalar SSA executor. Separate from V3 and its wire ABI.
 //! Exact-real reverse proof: TypedGraphReverse. Native allocation, scheduling
 //! and floating-point correspondence remain separate verification obligations.
+use crate::native_guards::{
+    activity_valid, category_member, category_valid, cell_advance, lifetime_reusable, lifetime_valid,
+    prior_reference, register_count_valid, reverse_event, signed_add,
+};
 use std::{cmp::Reverse, collections::BinaryHeap, mem::size_of};
 
 pub type Result<T> = std::result::Result<T, &'static str>;
@@ -22,7 +26,10 @@ impl Ty {
         }
     }
     fn valid(self) -> bool {
-        self != Self::Category(0)
+        match self {
+            Self::Category(n) => category_valid(n),
+            _ => true,
+        }
     }
 }
 
@@ -38,7 +45,7 @@ impl Value {
         match (self, ty) {
             (Self::Real(x), Ty::Real) => x.is_finite(),
             (Self::Integer(_), Ty::Integer) | (Self::Boolean(_), Ty::Boolean) => true,
-            (Self::Category(x), Ty::Category(n)) => x < n,
+            (Self::Category(x), Ty::Category(n)) => category_member(x, n),
             _ => false,
         }
     }
@@ -75,7 +82,12 @@ impl Op {
     }
     fn infer(self, ts: &[Ty], active: &[bool]) -> Result<(Ty, bool)> {
         use Op::*;
-        if self.operands().into_iter().flatten().any(|r| r >= ts.len()) {
+        if self
+            .operands()
+            .into_iter()
+            .flatten()
+            .any(|r| !prior_reference(ts.len(), r))
+        {
             return Err("invalid SSA reference");
         }
         let t = match self {
@@ -142,7 +154,11 @@ struct ArenaPlanner {
 }
 impl ArenaPlanner {
     fn assign(&mut self, first: usize, last: usize, reuse: bool) -> usize {
-        while self.busy.peek().is_some_and(|x| x.0 .0 < first) {
+        while self
+            .busy
+            .peek()
+            .is_some_and(|x| lifetime_reusable(x.0 .0, first))
+        {
             self.free.push(self.busy.pop().unwrap().0 .1);
         }
         let slot = if reuse && !self.free.is_empty() {
@@ -166,15 +182,12 @@ pub fn validate_layout(layout: &[RegisterLayout], capacities: [usize; 4]) -> Res
     let mut last: [Vec<Option<usize>>; 4] = capacities.map(|n| vec![None; n]);
     let mut prev = 0;
     for r in layout {
-        if !r.ty.valid() || r.first < prev || r.first > r.last {
+        if !r.ty.valid() || !lifetime_valid(prev, r.first, r.last) {
             return Err("invalid lifetime");
         }
         prev = r.first;
         let cell = last[r.ty.arena()].get_mut(r.offset).ok_or("arena bounds")?;
-        if cell.is_some_and(|end| end >= r.first) {
-            return Err("live arena alias");
-        }
-        *cell = Some(r.last);
+        *cell = Some(cell_advance(*cell, r.first, r.last).ok_or("live arena alias")?);
     }
     Ok(())
 }
@@ -209,13 +222,13 @@ impl Plan {
             .len()
             .checked_add(ops.len())
             .ok_or("register count overflow")?;
-        if n > crate::native_guards::LIMIT || output >= n {
+        if !register_count_valid(n, output) {
             return Err("invalid register count or output");
         }
         let mut ts = Vec::with_capacity(n);
         let mut active = Vec::with_capacity(n);
         for i in inputs {
-            if !i.ty.valid() || (i.active && i.ty != Ty::Real) {
+            if !i.ty.valid() || !activity_valid(i.ty == Ty::Real, i.active) {
                 return Err("invalid input type or activity");
             }
             ts.push(i.ty);
@@ -239,7 +252,7 @@ impl Plan {
                 last[a] = last[a].max(r);
             }
             if active[r] {
-                let event = 2 * n - r;
+                let event = reverse_event(n, r).ok_or("invalid reverse event")?;
                 match op {
                     Op::Mul(a, b) => {
                         if active[a] {
@@ -432,9 +445,7 @@ impl Workspace<'_> {
                 Forward::Mul(a, b) => Value::Real(finite(self.real[a] * self.real[b])?),
                 Forward::Neg(a) => Value::Real(-self.real[a]),
                 Forward::IntAdd(a, b) => Value::Integer(
-                    self.integer[a]
-                        .checked_add(self.integer[b])
-                        .ok_or("integer overflow")?,
+                    signed_add(self.integer[a], self.integer[b]).ok_or("integer overflow")?,
                 ),
                 Forward::IntReal(a) => Value::Real(self.integer[a] as f64),
                 Forward::CatEq(a, b) => Value::Boolean(self.category[a] == self.category[b]),

@@ -514,3 +514,20 @@ admitted 126 records and rejected four negative controls; executable
 Python checker/Lean correspondence is not formally established and the
 Lean evaluation fixtures exceeded local resource limits. Full native
 rounding, historical proof closure and remote CI remain open.
+
+## Round 59: native V4 admission and arena refinement
+
+See [round 59](research/verification/round59-native-v4-refinement.md).
+Fresh Charon extraction and Aeneas translation of the actual shared Rust
+module, followed by strict Lean builds and kernel auditing of eight modules,
+passed all 39 new registered native contracts (14 direct helper contracts,
+18 consequences and seven trace/model bridges). There are now 48 named
+native-refinement registrations including the nine older guard/decoder
+contracts; the ordinary/FloatSpec counts remain 2327 + 77. New module
+local declarations: 162, including 121 theorem declarations, zero
+unexpected axioms or unsafe declarations. The global trace safety and
+logical/physical simulation results are conditional on an admitted native
+transition trace and the existing valid-event contract. Whole Rust
+validator/allocator/SSA lowering, actual event/value binding, floating-point
+arithmetic, FFI and machine-code refinement remain open. No full native
+operation maturity promotion, historical rebuild or remote CI is claimed.
