@@ -216,3 +216,11 @@ full Prop umbrella and does not depend on Pff. All 12 harness tests and
 fresh vendor patch checks pass. The new IEEE repair and Pff resource
 changes still need confirmation in CI; no native arithmetic proof or full
 FloatSpec verification is claimed.
+
+## Round 42: FloatSpec compatibility candidates
+
+[Local build notes](research/verification/round42-floatspec-local.md) record
+the remaining Bits and Pff source errors and a candidate proof-script
+repair. The prior CI audits passed 5,298 (targeted) and 5,300 (full)
+theorems. The new vendor patch is source- and application-checked only;
+strict Lean compilation and downstream audit are still required.

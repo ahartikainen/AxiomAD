@@ -1,0 +1,37 @@
+diff --git a/FloatSpec/src/IEEE754/Bits.lean b/FloatSpec/src/IEEE754/Bits.lean
+index ab3e725..b8e248b 100644
+--- a/FloatSpec/src/IEEE754/Bits.lean
++++ b/FloatSpec/src/IEEE754/Bits.lean
+@@ -1952,7 +1952,8 @@ theorem validStandardFloatOfModel64 (x : Float.Model) :
+                 simp [h])
+             omega) (by omega)
+         simp only [specFloat_bounded, Bool.and_eq_true, decide_eq_true_eq] at hspec
+-        exact ⟨lt_of_lt_of_le (by norm_num) hmLow, hspec.1, hspec.2⟩
++        have hmPos : 0 < (1#1 ++ mantissaVec).toNat := by omega
++        exact ⟨hmPos, hspec.1, hspec.2⟩
+ 
+ /-- Decoding a canonical Lean binary32 model yields a valid FLoCq binary32 value. -/
+ theorem validStandardFloatOfModel32 (x : Float32.Model) :
+@@ -2007,7 +2008,8 @@ theorem validStandardFloatOfModel32 (x : Float32.Model) :
+                 simp [h])
+             omega) (by omega)
+         simp only [specFloat_bounded, Bool.and_eq_true, decide_eq_true_eq] at hspec
+-        exact ⟨lt_of_lt_of_le (by norm_num) hmLow, hspec.1, hspec.2⟩
++        have hmPos : 0 < (1#1 ++ mantissaVec).toNat := by omega
++        exact ⟨hmPos, hspec.1, hspec.2⟩
+ 
+ theorem standardFloatOfModel64_model64OfStandardFloat
+     (x : StandardFloat)
+diff --git a/FloatSpec/src/Pff/Pff.lean b/FloatSpec/src/Pff/Pff.lean
+index 084baf2..9226e1c 100644
+--- a/FloatSpec/src/Pff/Pff.lean
++++ b/FloatSpec/src/Pff/Pff.lean
+@@ -6495,7 +6495,7 @@ theorem FinductNegAux {beta : Int} [ValidRadix beta]
+           P q := by
+     intro n
+     induction n using Nat.strong_induction_on with
+-    | h n ih =>
++    | ind n ih =>
+       intro q hdist hq_can hq_nonneg hq_le_p
+       rcases lt_or_eq_of_le hq_le_p with hq_lt_p | hq_eq_p
+       · let s : FloatSpec.Core.Defs.FlocqFloat beta :=
