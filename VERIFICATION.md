@@ -238,3 +238,14 @@ precision witnesses for 24 and 53. The source files match the failing
 CI hashes before applying the repair. No linter is disabled. See
 `research/verification/round43-floatspec-ci.md` for local resume instructions.
 The repair is source- and application-checked, not yet Lean-compiled.
+
+## Round 44: scoped decoder recursion budget
+
+The Round 43 local full-production build reached 63 of 67 modules,
+with one failing decoder and three blocked umbrella modules. The user
+reported a maximum recursion depth exception in `ofBits_one_val`.
+The sixth vendor compatibility patch increases only that theorem's
+recursion limit to 8192, leaving its statement, `decide` proof, and
+strict axiom policy unchanged. See
+`research/verification/round44-floatspec-decoder.md`.
+Application checked; strict compilation remains pending.

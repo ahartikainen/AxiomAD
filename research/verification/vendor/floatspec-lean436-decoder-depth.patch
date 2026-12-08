@@ -1,0 +1,11 @@
+diff --git a/FloatSpec/src/IEEE754/Decoder.lean b/FloatSpec/src/IEEE754/Decoder.lean
+--- a/FloatSpec/src/IEEE754/Decoder.lean
++++ b/FloatSpec/src/IEEE754/Decoder.lean
+@@ -64,6 +64,7 @@
+ 
+ /-! ### One decoding -/
+ 
++set_option maxRecDepth 8192 in
+ /-- The `0x3FF0000000000000` pattern decodes to a finite float with
+ mantissa `2^52` and exponent `-52`, representing `1.0`. -/
+ theorem ofBits_one_val :
