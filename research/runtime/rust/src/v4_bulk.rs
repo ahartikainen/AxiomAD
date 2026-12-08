@@ -23,9 +23,9 @@ use simd::AdmittedBackend;
 pub use simd::SimdBackend;
 
 use crate::native_guards::{
-    bounded_add, cell_advance, coalesce_spans, export_event, layout_end, lifetime_reusable,
-    lifetime_valid, matrix_extent, prior_reference, retain_until, reverse_event, split_span,
-    vector_width_valid, LIMIT,
+    admit_layout, bounded_add, coalesce_spans, export_event, lifetime_reusable, matrix_extent,
+    prior_reference, retain_until, reverse_event, split_span, vector_width_valid, ArenaValidation,
+    Span, LIMIT,
 };
 use crate::v4_probability::{Coordinates, PreparedDensity};
 use crate::v4_special::{
@@ -481,11 +481,6 @@ impl Op<'_> {
         Ok(t)
     }
 }
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-struct Span {
-    start: usize,
-    len: usize,
-}
 impl Span {
     fn end(self) -> usize {
         self.start + self.len
@@ -504,15 +499,7 @@ struct Life {
     last: usize,
     len: usize,
 }
-#[derive(Clone, Copy, Debug)]
-pub struct LayoutEntry {
-    pub register: usize,
-    pub first: usize,
-    /// Inclusive last event.
-    pub last: usize,
-    pub offset: usize,
-    pub len: usize,
-}
+pub use crate::native_guards::LayoutEntry;
 /// Diagnostic snapshot of the exact native planner's admitted allocations.
 /// Not retained in the execution plan.
 pub struct LayoutCertificate {
@@ -574,7 +561,6 @@ fn pack(mut life: Vec<Life>, n: usize, reuse: bool) -> Result<Packed> {
             start
         };
         let span = Span { start, len: l.len };
-        slots[l.reg] = Some(span);
         allocations.push(LayoutEntry {
             register: l.reg,
             first: l.first,
@@ -586,27 +572,21 @@ fn pack(mut life: Vec<Life>, n: usize, reuse: bool) -> Result<Packed> {
     }
     // Independent per-cell chronological admission, not the allocator's
     // free-list bookkeeping. Total checked cells are resource bounded.
-    validate(&allocations, capacity)?;
+    validate(&allocations, capacity, &mut slots)?;
     Ok(Packed {
         slots,
         capacity,
         entries: allocations,
     })
 }
-fn validate(xs: &[LayoutEntry], capacity: usize) -> Result<()> {
+fn validate(xs: &[LayoutEntry], capacity: usize, slots: &mut [Option<Span>]) -> Result<()> {
     let mut last = vec![None; capacity];
-    let mut prev = 0;
-    for a in xs {
-        let end = layout_end(capacity, a.offset, a.len).ok_or("invalid layout")?;
-        if !lifetime_valid(prev, a.first, a.last) {
-            return Err("invalid layout");
-        }
-        prev = a.first;
-        for cell in &mut last[a.offset..end] {
-            *cell = Some(cell_advance(*cell, a.first, a.last).ok_or("live overlap")?);
-        }
+    match admit_layout(&mut last, slots, xs) {
+        ArenaValidation::Valid => Ok(()),
+        ArenaValidation::InvalidLayout => Err("invalid layout"),
+        ArenaValidation::LiveOverlap => Err("live overlap"),
+        ArenaValidation::InvalidRegisterMapping => Err("invalid allocation register mapping"),
     }
-    Ok(())
 }
 #[derive(Clone, Copy, Debug)]
 enum Kind {

@@ -329,7 +329,7 @@
     {
       "operation": "memory-arena",
       "verified_reference_level": 3,
-      "native_status": "Round 59: extracted V4 scalar/bulk lifetime, span and cell-transition contracts; conditional global arena trace safety and model value preservation; tested variable-size primal/adjoint reuse",
+      "native_status": "Round 61: extracted whole bulk span and chronological validator loops, exact register table binding and combined admission; actual admitted live slots disjoint; local allocator and scalar guards; conditional executor trace preservation",
       "research_cases": [
         "round45-typed-arena-contracts",
         "round46-typed-graph-liveness",
@@ -337,7 +337,7 @@
         "round48-bulk-arena-contracts"
       ],
       "scope": "Linear reference admission and whole sequence of admitted writes preserves live values; native layout fixture and access checks; whole-block writes and zero/ordered accumulation contracts",
-      "remaining": "Bind complete native allocator/validator, span expansion, state updates and actual event/value trace to verified transition model; checkpointing and mixed-type bulk"
+      "remaining": "Prove heap/free-list allocator and input lifetime-to-certificate completeness, scratch initialization and full caller correspondence; scalar multi-arena validator; actual graph event/value trace, checkpointing and mixed-type bulk"
     },
     {
       "operation": "bernoulli_logit_lpmf",

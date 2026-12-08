@@ -6,6 +6,8 @@ import tempfile
 import unittest
 
 import native_integrity as gate
+import run_native_mutations as mutations
+from types import SimpleNamespace
 
 
 def row(name, module, kind, refs=(), body=None, typ=None):
@@ -139,6 +141,32 @@ class Evidence(unittest.TestCase):
             import subprocess
             subprocess.run(["git", "init", "-q", str(root)], check=True)
             self.assertIn(p.relative_to(root).as_posix(), gate.source_scope(root))
+
+
+class MutationClassification(unittest.TestCase):
+    def fixture(self, output, line, generated="passed"):
+        (output / "sources").mkdir(exist_ok=True)
+        module = "NativeV4SlotBinding.lean"
+        (output / "sources" / module).write_text(
+            "import NativeV4ArenaLoop\n\nprivate theorem bind_loop_spec : True := by\n  trivial\n\ntheorem other : True := by\n  trivial\n")
+        gate.write(output / "results.json", {"cases": [
+            {"file": "NativeGuards.lean", "status": generated},
+            {"file": module, "status": "proof_failed", "log": "proof.log"},
+        ]})
+        (output / "proof.log").write_text(f"{module}:{line}:2: error: test failure\n")
+        return mutations.classify(SimpleNamespace(returncode=1), output, "bind_loop_spec", False)
+
+    def test_error_in_private_loop_is_detected(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(self.fixture(Path(d), 6))
+
+    def test_unrelated_theorem_error_is_not_a_kill(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(self.fixture(Path(d), 9))
+
+    def test_failed_generated_module_is_not_a_kill(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(self.fixture(Path(d), 6, "proof_failed"))
 
 
 if __name__ == "__main__":

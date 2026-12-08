@@ -551,3 +551,21 @@ implementations in the reference closure are unsafe; the new native module
 has zero unsafe declarations. The existing 48 contract fingerprints
 are unchanged. No promotion of whole-operation maturity or claim of full
 historical proof audit. See `research/verification/round60-native-allocation.md`.
+
+### Round 61: complete extracted bulk arena validation and binding
+
+`NativeV4SpanLoop.lean`, `NativeV4ArenaLoop.lean` and
+`NativeV4SlotBinding.lean` prove the actual extracted span update, outer
+chronological validator, register table construction and combined admission.
+In particular `admitted_runtime_slots_disjoint` concerns the actual returned
+register table rather than a separately modeled layout. Both admission and
+rejection are characterized against independent global specifications.
+All 34 new public contracts were appended without modifying any of the 67
+existing fingerprints. Three internal loop proofs are checked but not
+permanent lock roots. The complete native audit covers 101 registrations,
+29 algorithm bindings, 14 modules and 939 local declarations. No unexpected
+axioms; three Lean-generated unsafe constructor indices (one newly generated
+for the extracted `ArenaValidation` enum), no unsafe definitions in the new
+proof modules. The heap/free-list planner itself, graph-to-certificate and
+caller/execution correspondence are not claimed verified. See
+`research/verification/round61-native-arena-validation.md`.

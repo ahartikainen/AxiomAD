@@ -182,3 +182,15 @@ preserved. Rust debug 97 tests and strict Clippy passed. See
 `research/verification/round60-native-allocation.md` for exact scope and the
 remaining-work backlog. Full allocator/validator loops and floating-point
 execution remain open.
+
+### Round 61: complete native bulk admission and table binding
+
+Four additional actual Rust functions, including three entire loops and their
+combined entry point, now have exact Lean contracts. The bulk planner builds
+its actual execution slot table from the admitted allocation certificate.
+101 native contracts (34 new), 29 algorithm bindings, 14 fresh audited
+modules and 939 local declarations; all 67 earlier contracts preserved.
+Rust debug 100/100, strict Clippy passed. No whole-operation L4 promotion.
+Full allocator heap/free-list, input lifetime correspondence, scalar validator,
+graph scheduling and numerical execution proofs remain open. See
+`research/verification/round61-native-arena-validation.md`.

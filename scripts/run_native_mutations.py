@@ -24,7 +24,18 @@ MUTANTS = [
     ("ssa-off-by-one", "    reference < count\n", "    reference <= count\n", "prior_reference_spec", False),
     ("same-event-reuse", "    last < first\n", "    last <= first\n", "reusable_spec", False),
     ("signed-add-substitution", "pub(crate) fn signed_add(a: i64, b: i64) -> Option<i64> {\n    a.checked_add(b)\n}", "pub(crate) fn signed_add(a: i64, b: i64) -> Option<i64> {\n    a.checked_sub(b)\n}", "signed_add_spec", False),
+    ("span-expiration-store", "Some(expiration) => cells[i] = Some(expiration),",
+     "Some(_expiration) => cells[i] = Some(first),", "span_loop_spec", False),
+    ("arena-overlap-polarity", "if !advance_span(cells, a.offset, end, a.first, a.last) {",
+     "if advance_span(cells, a.offset, end, a.first, a.last) {", "validator_loop_spec", False),
+    ("slot-width-substitution", "slots[a.register] = Some(Span {\n            start: a.offset,\n            len: a.len,\n        });",
+     "slots[a.register] = Some(Span {\n            start: a.offset,\n            len: a.offset,\n        });", "bind_loop_spec", False),
 ]
+THEOREM_MODULES = {
+    "span_loop_spec": "NativeV4SpanLoop.lean",
+    "validator_loop_spec": "NativeV4ArenaLoop.lean",
+    "bind_loop_spec": "NativeV4SlotBinding.lean",
+}
 
 
 def copy_checkout(destination):
@@ -49,16 +60,19 @@ def classify(run, output, theorem, should_pass):
         return False
     report = json.loads(report_file.read_text())
     cases = {c["file"]: c for c in report["cases"]}
-    target = cases.get("NativeV4Admission.lean", {})
+    module = THEOREM_MODULES.get(theorem, "NativeV4Admission.lean")
+    target = cases.get(module, {})
     if cases.get("NativeGuards.lean", {}).get("status") != "passed" or target.get("status") != "proof_failed":
         return False
     # Require a proof error in the actual expected theorem, rather than a
     # generic compile error elsewhere. The runner prepends two imports.
-    source = (output / "sources/NativeV4Admission.lean").read_text().splitlines()
-    start = next(i for i, line in enumerate(source, 1) if line.startswith("theorem " + theorem + " "))
-    stop = next((i for i, line in enumerate(source, 1) if i > start and line.startswith("theorem ")), len(source) + 1)
+    source = (output / "sources" / module).read_text().splitlines()
+    header = re.compile(r"^(?:private )?theorem (\w+)\b")
+    start = next(i for i, line in enumerate(source, 1)
+                 if (match := header.match(line)) and match.group(1) == theorem)
+    stop = next((i for i, line in enumerate(source, 1) if i > start and header.match(line)), len(source) + 1)
     log = (output / target["log"]).read_text()
-    errors = [int(n) for n in re.findall(r"NativeV4Admission\.lean:(\d+):\d+: error:", log)]
+    errors = [int(n) for n in re.findall(re.escape(module) + r":(\d+):\d+: error:", log)]
     return any(start + 2 <= n < stop + 2 for n in errors)
 
 
@@ -67,11 +81,15 @@ def main():
     for key in ("mathlib", "aeneas", "nightly", "output"):
         parser.add_argument("--" + key, type=Path, required=True)
     parser.add_argument("--timeout", type=int, default=240)
+    parser.add_argument("--mutation", action="append", choices=[m[0] for m in MUTANTS],
+                        help="Run only the named challenge(s); default: run all")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     results = []
     for name, old, new, theorem, should_pass in MUTANTS:
+        if args.mutation and name not in args.mutation:
+            continue
         out = output / name
         out.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="axiomad-mutant-") as tmp:

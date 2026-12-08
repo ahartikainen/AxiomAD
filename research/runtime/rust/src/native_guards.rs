@@ -381,3 +381,287 @@ mod tests {
         }
     }
 }
+
+/// Advance every cell in an admitted half-open arena span. On rejection the
+/// caller discards the scratch arena; the prefix already written may remain.
+/// Bounds are checked here as well as by the layout admission code.
+pub(crate) fn advance_span(
+    cells: &mut [Option<usize>],
+    start: usize,
+    end: usize,
+    first: usize,
+    last: usize,
+) -> bool {
+    if start > end || end > cells.len() {
+        return false;
+    }
+    let mut i = start;
+    while i < end {
+        match cell_advance(cells[i], first, last) {
+            Some(expiration) => cells[i] = Some(expiration),
+            None => return false,
+        }
+        i += 1;
+    }
+    true
+}
+
+/// The exact native bulk allocation record. The register identifies the
+/// logical value; the validator checks its physical span and lifetime.
+#[derive(Clone, Copy, Debug)]
+pub struct LayoutEntry {
+    pub register: usize,
+    pub first: usize,
+    /// Inclusive last event.
+    pub last: usize,
+    pub offset: usize,
+    pub len: usize,
+}
+
+pub(crate) enum ArenaValidation {
+    Valid,
+    InvalidLayout,
+    LiveOverlap,
+    InvalidRegisterMapping,
+}
+
+/// Independently admit the actual planner's allocation sequence. The scratch
+/// arena is discarded by the caller if admission fails. No heap/free-list
+/// invariant is assumed by this validator.
+pub(crate) fn validate_spans(cells: &mut [Option<usize>], xs: &[LayoutEntry]) -> ArenaValidation {
+    let mut prev = 0;
+    let mut i = 0;
+    while i < xs.len() {
+        let a = xs[i];
+        let end = match layout_end(cells.len(), a.offset, a.len) {
+            Some(e) => e,
+            None => return ArenaValidation::InvalidLayout,
+        };
+        if !lifetime_valid(prev, a.first, a.last) {
+            return ArenaValidation::InvalidLayout;
+        }
+        if !advance_span(cells, a.offset, end, a.first, a.last) {
+            return ArenaValidation::LiveOverlap;
+        }
+        prev = a.first;
+        i += 1;
+    }
+    ArenaValidation::Valid
+}
+
+/// The physical span consumed by the bulk executor, not a duplicate model.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Span {
+    pub(crate) start: usize,
+    pub(crate) len: usize,
+}
+
+/// Build the actual register-to-span table from admitted entries. Reject
+/// duplicate and out-of-range register IDs rather than overwriting a slot.
+/// The caller discards the table on rejection.
+pub(crate) fn bind_layout_slots(slots: &mut [Option<Span>], xs: &[LayoutEntry]) -> bool {
+    let mut i = 0;
+    while i < xs.len() {
+        let a = xs[i];
+        if a.register >= slots.len() {
+            return false;
+        }
+        if slots[a.register].is_some() {
+            return false;
+        }
+        slots[a.register] = Some(Span {
+            start: a.offset,
+            len: a.len,
+        });
+        i += 1;
+    }
+    true
+}
+
+/// Combined certificate admission and construction of the actual execution
+/// table. The scratch buffers are consumed only on success by the caller.
+pub(crate) fn admit_layout(
+    cells: &mut [Option<usize>],
+    slots: &mut [Option<Span>],
+    xs: &[LayoutEntry],
+) -> ArenaValidation {
+    match validate_spans(cells, xs) {
+        ArenaValidation::Valid => {
+            if bind_layout_slots(slots, xs) {
+                ArenaValidation::Valid
+            } else {
+                ArenaValidation::InvalidRegisterMapping
+            }
+        }
+        status => status,
+    }
+}
+
+#[cfg(test)]
+mod arena_loop_tests {
+    use super::*;
+
+    #[test]
+    fn span_loop_matches_independent_cell_oracle() {
+        let values = [None, Some(0), Some(1), Some(usize::MAX)];
+        for a in values {
+            for b in values {
+                for start in [0, 1, 2, 3, usize::MAX] {
+                    for end in [0, 1, 2, 3, usize::MAX] {
+                        for first in [0, 1, 2, usize::MAX] {
+                            let original = [a, b];
+                            let mut actual = original;
+                            let mut expected = original;
+                            let accepted = if start <= end && end <= expected.len() {
+                                let mut success = true;
+                                for old in &mut expected[start..end] {
+                                    if old.is_some_and(|e| e >= first) {
+                                        success = false;
+                                        break;
+                                    }
+                                    *old = Some(usize::MAX);
+                                }
+                                success
+                            } else {
+                                false
+                            };
+                            assert_eq!(
+                                advance_span(&mut actual, start, end, first, usize::MAX),
+                                accepted
+                            );
+                            assert_eq!(actual, expected);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Independent pairwise oracle, not the chronological expiration algorithm.
+    fn global_admission(xs: &[LayoutEntry], capacity: usize, n: usize) -> bool {
+        xs.iter().enumerate().all(|(k, a)| {
+            a.register < n
+                && a.first <= a.last
+                && a.len != 0
+                && a.offset as u128 + a.len as u128 <= capacity as u128
+                && xs[..k].iter().all(|p| {
+                    p.register != a.register
+                        && p.first <= a.first
+                        && (p.last < a.first
+                            || p.offset as u128 + p.len as u128 <= a.offset as u128
+                            || a.offset as u128 + a.len as u128 <= p.offset as u128)
+                })
+        })
+    }
+
+    fn check_certificate(xs: &[LayoutEntry]) {
+        let mut cells = [None; 2];
+        let mut slots = [None; 3];
+        let actual = matches!(
+            admit_layout(&mut cells, &mut slots, xs),
+            ArenaValidation::Valid
+        );
+        assert_eq!(
+            actual,
+            global_admission(xs, cells.len(), slots.len()),
+            "{xs:?}"
+        );
+        if actual {
+            // Check the actual execution table and every physical cell using
+            // the independent list of certificate entries.
+            for (r, slot) in slots.iter().enumerate() {
+                let expected = xs.iter().find(|a| a.register == r).map(|a| Span {
+                    start: a.offset,
+                    len: a.len,
+                });
+                assert_eq!(*slot, expected);
+            }
+            for (j, cell) in cells.iter().enumerate() {
+                let expected = xs
+                    .iter()
+                    .filter(|a| a.offset <= j && j < a.offset + a.len)
+                    .map(|a| a.last)
+                    .max();
+                assert_eq!(*cell, expected);
+            }
+        }
+    }
+
+    #[test]
+    fn bulk_admission_and_mapping_match_global_pairwise_oracle() {
+        let mut entries = Vec::new();
+        for register in 0..=3 {
+            for first in 0..=2 {
+                for last in 0..=2 {
+                    for offset in 0..=2 {
+                        for len in 0..=2 {
+                            entries.push(LayoutEntry {
+                                register,
+                                first,
+                                last,
+                                offset,
+                                len,
+                            });
+                        }
+                    }
+                }
+            }
+        }
+        check_certificate(&[]);
+        for &a in &entries {
+            check_certificate(&[a]);
+            for &b in &entries {
+                check_certificate(&[a, b]);
+            }
+        }
+        let valid: Vec<_> = entries
+            .into_iter()
+            .filter(|a| global_admission(&[*a], 2, 3))
+            .collect();
+        for &a in &valid {
+            for &b in &valid {
+                for &c in &valid {
+                    check_certificate(&[a, b, c]);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn combined_validator_rejects_bad_registers_and_honors_initial_state() {
+        let a = LayoutEntry {
+            register: 0,
+            first: 1,
+            last: 1,
+            offset: 0,
+            len: 1,
+        };
+        let b = LayoutEntry {
+            register: 0,
+            first: 2,
+            last: 2,
+            offset: 0,
+            len: 1,
+        };
+        assert!(matches!(
+            admit_layout(&mut [None], &mut [None], &[a, b]),
+            ArenaValidation::InvalidRegisterMapping
+        ));
+        assert!(matches!(
+            admit_layout(&mut [Some(1)], &mut [None], &[a]),
+            ArenaValidation::LiveOverlap
+        ));
+        assert!(matches!(
+            admit_layout(&mut [Some(0)], &mut [Some(Span { start: 0, len: 1 })], &[a]),
+            ArenaValidation::InvalidRegisterMapping
+        ));
+        assert!(matches!(
+            admit_layout(&mut [Some(0)], &mut [None], &[a]),
+            ArenaValidation::Valid
+        ));
+        assert!(matches!(
+            admit_layout(&mut [None], &mut [], &[a]),
+            ArenaValidation::InvalidRegisterMapping
+        ));
+    }
+}

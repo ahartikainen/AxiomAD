@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Actual extracted shared guards; callers listed for review, not proved.",
+  "scope": "Actual extracted shared guards and bulk admission/table-binding loops; external callers listed for review, not proved.",
   "modules": [
     {
       "file": "NativeGuards.lean",
@@ -157,6 +157,70 @@
         "NativeV4Admission.lean"
       ],
       "kind": "native"
+    },
+    {
+      "file": "NativeV4SpanLoop.lean",
+      "namespace": "AxiomADResearch.NativeV4SpanLoop",
+      "theorems": [
+        "reusable_some",
+        "reusable_none",
+        "cell_ready",
+        "cell_blocked",
+        "prefix_empty",
+        "prefix_next",
+        "advance_span_spec"
+      ],
+      "dependencies": [
+        "NativeV4Admission.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4ArenaLoop.lean",
+      "namespace": "AxiomADResearch.NativeV4ArenaLoop",
+      "theorems": [
+        "admitted_empty",
+        "summary_empty",
+        "previous_empty",
+        "reusable_mono",
+        "admitted_next",
+        "previous_iff",
+        "previous_next",
+        "local_ready_iff",
+        "summary_next",
+        "validate_spans_spec"
+      ],
+      "dependencies": [
+        "NativeV4SpanLoop.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4SlotBinding.lean",
+      "namespace": "AxiomADResearch.NativeV4SlotBinding",
+      "theorems": [
+        "registers_empty",
+        "table_empty",
+        "slot_unassigned_iff",
+        "registers_next",
+        "table_next",
+        "bind_layout_slots_spec",
+        "admit_layout_spec",
+        "admitted_slot_bounds",
+        "admitted_unique_registers",
+        "admitted_unmentioned_unchanged",
+        "admitted_live_disjoint",
+        "admitted_runtime_slots_disjoint",
+        "reject_live_overlap",
+        "reject_duplicate_register",
+        "reject_out_of_bounds_register",
+        "reject_empty_span",
+        "empty_certificate"
+      ],
+      "dependencies": [
+        "NativeV4ArenaLoop.lean"
+      ],
+      "kind": "native"
     }
   ],
   "algorithms": [
@@ -304,8 +368,7 @@
       "generated_symbol": "native_guards.lifetime_valid",
       "theorem": "AxiomADResearch.NativeV4Admission.lifetime_spec",
       "callers": [
-        "research/runtime/rust/src/v4.rs",
-        "research/runtime/rust/src/v4_bulk.rs"
+        "research/runtime/rust/src/v4.rs"
       ],
       "caller_status": "unproved"
     },
@@ -328,8 +391,7 @@
       "generated_symbol": "native_guards.cell_advance",
       "theorem": "AxiomADResearch.NativeV4Admission.cell_advance_spec",
       "callers": [
-        "research/runtime/rust/src/v4.rs",
-        "research/runtime/rust/src/v4_bulk.rs"
+        "research/runtime/rust/src/v4.rs"
       ],
       "caller_status": "unproved"
     },
@@ -339,9 +401,7 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "generated_symbol": "native_guards.layout_end",
       "theorem": "AxiomADResearch.NativeV4Admission.layout_end_spec",
-      "callers": [
-        "research/runtime/rust/src/v4_bulk.rs"
-      ],
+      "callers": [],
       "caller_status": "unproved"
     },
     {
@@ -444,13 +504,56 @@
         "research/runtime/rust/src/v4.rs"
       ],
       "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.advance_span",
+      "rust_symbol": "advance_span",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.advance_span",
+      "theorem": "AxiomADResearch.NativeV4SpanLoop.advance_span_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.validate_spans",
+      "rust_symbol": "validate_spans",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.validate_spans",
+      "theorem": "AxiomADResearch.NativeV4ArenaLoop.validate_spans_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.bind_layout_slots",
+      "rust_symbol": "bind_layout_slots",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.bind_layout_slots",
+      "theorem": "AxiomADResearch.NativeV4SlotBinding.bind_layout_slots_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.admit_layout",
+      "rust_symbol": "admit_layout",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.admit_layout",
+      "theorem": "AxiomADResearch.NativeV4SlotBinding.admit_layout_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
     }
   ],
   "conditional": [
     {
       "id": "v4.arena.trace",
       "module": "NativeV4ArenaTrace.lean",
-      "remaining": "Actual Vec/slice loop and complete event trace producer correspondence"
+      "remaining": "Scalar validator loop and complete executor event trace producer correspondence; bulk physical admission and slot binding now have independent full loop contracts."
+    },
+    {
+      "id": "v4.bulk.allocator",
+      "module": "NativeV4SlotBinding.lean",
+      "remaining": "Heap/free-list search, liveness generation, complete allocation record coverage, scratch initialization and caller refinement; admitted certificate/table nonaliasing is proved."
     }
   ]
 }
