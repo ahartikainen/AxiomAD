@@ -201,3 +201,18 @@ A second vendor patch removes those binders without weakening the linter
 or modifying proof bodies. Full verification of the repaired library is
 pending a new workflow run. The empty `ErrorBound` scaffold modules do
 not provide numerical error-bound proofs.
+
+## Round 41: FloatSpec IEEE and resource repair
+
+See [the round 41 CI diagnosis](research/verification/round41-floatspec-ci.md).
+The second all-production run compiled 50 of 67 resolved modules and
+passed a kernel audit of 3,173 theorem declarations with zero unexpected
+axioms. All seven substantive property modules and the repaired Calc.Round
+passed. Three redundant FIX exponent-instance binders in IEEE754.Binary
+are removed by a third vendor patch. Pff.Pff hit Lean's 6,000 MiB memory
+threshold; the workflow now estimates a runner-specific threshold and uses
+one thread for full-library builds. The targeted IEEE scope includes the
+full Prop umbrella and does not depend on Pff. All 12 harness tests and
+fresh vendor patch checks pass. The new IEEE repair and Pff resource
+changes still need confirmation in CI; no native arithmetic proof or full
+FloatSpec verification is claimed.

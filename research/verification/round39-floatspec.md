@@ -20,7 +20,7 @@ python3 scripts/build_floatspec_offline.py \
   --build /path/to/floatspec-436-build --threads 2 --memory-mib 3000 \
   --timeout 3600 --audit --audit-timeout 1800 \
   --module FloatSpec.src.IEEE754 --module FloatSpec.src.ErrorBound \
-  --module FloatSpec.src.Prop.Relative
+  --module FloatSpec.src.Prop
 ```
 
 Omit the three `--module` arguments to check all production modules. Use
@@ -47,7 +47,7 @@ that the mathematical definitions correctly model hardware behavior.
 
 The manually dispatched **FloatSpec verification** workflow provides an
 independent clean build on a GitHub runner. Select `ieee-and-error-bounds` for
-IEEE arithmetic and relative error theorems, or `all-production` for every
+IEEE arithmetic and the full Prop error-theorem umbrella (as of round 41), or `all-production` for every
 production module. It fetches the exact upstream revisions, applies the
 Round 37 import patch, uses strict upstream build options, and uploads an
 audit report even on failure. A reusable FloatSpec-only compiled archive is

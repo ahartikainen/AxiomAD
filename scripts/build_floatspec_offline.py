@@ -22,6 +22,53 @@ ROOT = Path(__file__).resolve().parents[1]
 OPTIONS = re.compile(r"⟨`([\w.]+),\s*(true|false)⟩")
 
 
+def auto_memory_mib(meminfo=Path('/proc/meminfo'),
+                    cgroup=Path('/proc/self/cgroup'),
+                    cgroup_root=Path('/sys/fs/cgroup')):
+    """Estimate a Linux runner limit using host and cgroup v2 headroom.
+
+    Leave at least 1 GiB and 20% of available memory outside Lean's limit.
+    Lean's internal threshold is not a hard RSS cap; this cannot guarantee
+    that a very large source file will fit.
+    """
+    match = re.search(r'^MemAvailable:\s+(\d+)\s+kB$', meminfo.read_text(), re.M)
+    if match is None:
+        raise ValueError('MemAvailable missing; specify --memory-mib explicitly')
+    available = int(match.group(1)) * 1024
+    if cgroup.is_file():
+        for line in cgroup.read_text().splitlines():
+            if line.startswith('0::'):
+                group = cgroup_root / line[3:].lstrip('/')
+                # Ancestors can impose a tighter limit than the current group.
+                for path in [group, *group.parents]:
+                    if path != cgroup_root and not path.is_relative_to(cgroup_root):
+                        break
+                    limit_file, current_file = path/'memory.max', path/'memory.current'
+                    if limit_file.is_file() and current_file.is_file():
+                        limit = limit_file.read_text().strip()
+                        if limit != 'max':
+                            current = int(current_file.read_text())
+                            # Read-only Mathlib pages can fill a cgroup after cache
+                            # extraction. Estimate reclaimable file cache without
+                            # treating shmem or dirty/writeback pages as headroom.
+                            stat_file = path/'memory.stat'
+                            if stat_file.is_file():
+                                stat = {key: int(value) for key, value in
+                                        (line.split() for line in stat_file.read_text().splitlines())}
+                                reclaimable = max(0, stat.get('active_file', 0) +
+                                                  stat.get('inactive_file', 0) -
+                                                  stat.get('file_dirty', 0) -
+                                                  stat.get('file_writeback', 0))
+                                current = max(0, current - reclaimable)
+                            available = min(available, max(0, int(limit) - current))
+                break
+    mib = available // (1024 * 1024)
+    limit = min(mib * 4 // 5, mib - 1024)
+    if limit < 1024:
+        raise ValueError(f'Only {mib} MiB available; insufficient headroom for automatic Lean limit')
+    return limit
+
+
 def audit_modules(modules, build, env, args):
     """Audit loaded declarations of validated modules; fail closed on missing coverage."""
     if not modules:
@@ -77,8 +124,13 @@ def main():
     p.add_argument('--audit', action='store_true', help='Audit all successfully built modules, even after a partial build')
     p.add_argument('--audit-timeout', type=int, default=900, help='Seconds allowed for the kernel audit')
     p.add_argument('--threads', type=int, default=2)
-    p.add_argument('--memory-mib', type=int, default=3000)
+    p.add_argument('--memory-mib', default='3000', help='Lean memory threshold in MiB, or auto on Linux')
     args = p.parse_args()
+    try:
+        args.memory_mib = auto_memory_mib() if args.memory_mib == 'auto' else int(args.memory_mib)
+    except (OSError, ValueError) as exc:
+        p.error(str(exc))
+    print(f'RESOURCES threads={args.threads} memory_mib={args.memory_mib}', flush=True)
     if min(args.timeout, args.threads, args.memory_mib, args.audit_timeout,
            args.budget if args.budget is not None else 1) < 1:
         p.error('Positive resource limits required')
@@ -196,7 +248,9 @@ def main():
                 f.unlink()
             failures.append(module)
             completed[module] = None
-            outcomes[module] = "timeout" if rc == 124 else "failed"
+            outcomes[module] = ("timeout" if rc == 124 else
+                                "memory_limit" if "lean::memory_exception" in log and
+                                "excessive memory consumption" in log else "failed")
         else:
             outcomes[module] = "built"
             entries[module] = dict(signature=signature, artifacts=artifact_hashes(dst), elapsed_seconds=elapsed)
@@ -208,6 +262,7 @@ def main():
         targets = [src.joinpath(*name.split('.')).with_suffix('.lean') for name in args.module]
     else:
         targets = [src/'FloatSpec.lean', src/'FloatSpecRoles.lean', src/'FloatSpec/VersoExt.lean',
+                   src/'FloatSpec/Linter.lean',
                    *sorted((src/'FloatSpec/Linter').rglob('*.lean')),
                    *sorted((src/'FloatSpec/src').rglob('*.lean')), src/'FloatSpec/src.lean']
     for path in targets:
@@ -219,7 +274,11 @@ def main():
     if args.audit:
         audit = audit_modules(successful, build, env, args)
     report = dict(successful=len(successful), failed_or_blocked=failures,
-                  requested=len(targets), outcomes=outcomes, audit=audit,
+                  requested=len(targets), resolved_modules=len(completed),
+                  target_successful=sum(completed.get('.'.join(path.relative_to(src).with_suffix('').parts))
+                                        is not None for path in targets),
+                  resources=dict(threads=args.threads, memory_mib=args.memory_mib),
+                  outcomes=outcomes, audit=audit,
                   source_sha256={k: digest(src.joinpath(*k.split('.')).with_suffix('.lean').read_bytes())
                                  for k in completed})
     (build/'verification-report.json').write_text(json.dumps(report, indent=2)+'\n')

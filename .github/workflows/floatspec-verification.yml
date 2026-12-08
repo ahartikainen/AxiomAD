@@ -52,20 +52,23 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/FloatSpec" rev-parse HEAD)" = "$FLOATSPEC_REV"
           git -C "$RUNNER_TEMP/FloatSpec" apply "$GITHUB_WORKSPACE/research/verification/vendor/floatspec-lean436-imports.patch"
           git -C "$RUNNER_TEMP/FloatSpec" apply "$GITHUB_WORKSPACE/research/verification/vendor/floatspec-lean436-round-instances.patch"
+          git -C "$RUNNER_TEMP/FloatSpec" apply "$GITHUB_WORKSPACE/research/verification/vendor/floatspec-lean436-binary-instances.patch"
       - name: Strict build and kernel axiom audit
         shell: bash
         run: |
           set -euo pipefail
           modules=()
+          threads=2
           case "$AUDIT_SCOPE" in
-            ieee-and-error-bounds) modules=(--module FloatSpec.src.IEEE754 --module FloatSpec.src.ErrorBound --module FloatSpec.src.Prop.Relative) ;;
-            all-production) ;;
+            ieee-and-error-bounds) modules=(--module FloatSpec.src.IEEE754 --module FloatSpec.src.ErrorBound --module FloatSpec.src.Prop) ;;
+            all-production) threads=1 ;;
             *) exit 2 ;;
           esac
+          free -m
           mkdir -p "$RUNNER_TEMP/floatspec-build"
           python3 scripts/build_floatspec_offline.py \
             --source "$RUNNER_TEMP/FloatSpec" --mathlib "$RUNNER_TEMP/mathlib4" \
-            --build "$RUNNER_TEMP/floatspec-build" --threads 2 --memory-mib 6000 \
+            --build "$RUNNER_TEMP/floatspec-build" --threads "$threads" --memory-mib auto \
             --timeout 3600 --budget 16000 --audit --audit-timeout 1800 \
             "${modules[@]}" 2>&1 | tee "$RUNNER_TEMP/floatspec-build/run.log"
       - name: Upload verification report even on failure

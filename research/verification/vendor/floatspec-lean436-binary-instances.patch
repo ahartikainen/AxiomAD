@@ -1,0 +1,32 @@
+--- a/FloatSpec/src/IEEE754/Binary.lean
++++ b/FloatSpec/src/IEEE754/Binary.lean
+@@ -1419,8 +1419,7 @@
+           (FF2B (prec:=prec) (emax:=emax) (real_to_FullFloat rounded fexp))
+ 
+ -- Coq: BinarySingleNaN.Bnearbyint
+-noncomputable def Bnearbyint (mode : RoundingMode) (x : BinaryFloat)
+-    [FloatSpec.Core.Generic_fmt.Valid_exp (FloatSpec.Core.FIX.FIX_exp (emin := 0))] :
++noncomputable def Bnearbyint (mode : RoundingMode) (x : BinaryFloat) :
+     BinaryFloat :=
+   match x with
+   | BinaryFloat.nan => BinaryFloat.nan
+@@ -1579,8 +1578,7 @@
+ -- Upstream Flocq defines:
+ -- `Bnearbyint nearbyint_nan m x := BSN2B (nearbyint_nan x) (Bnearbyint m (B2BSN x))`.
+ noncomputable def Bnearbyint (nearbyint_nan : BnearbyintNaNHandler prec emax)
+-    (mode : RoundingMode) (x : Binary754 prec emax)
+-    [FloatSpec.Core.Generic_fmt.Valid_exp (FloatSpec.Core.FIX.FIX_exp (emin := 0))] :
++    (mode : RoundingMode) (x : Binary754 prec emax) :
+     Binary754 prec emax :=
+   BinarySingleNaNBridge.BSN2B (prec:=prec) (emax:=emax) (nearbyint_nan x)
+     (BinarySingleNaNBridge.Bnearbyint (prec:=prec) (emax:=emax) mode
+@@ -2780,8 +2778,7 @@
+ -/
+ 
+ -- Round to nearest integer-like operation (Coq: Bnearbyint)
+-noncomputable def binary_nearbyint (mode : RoundingMode) (x : Binary754 prec emax)
+-    [FloatSpec.Core.Generic_fmt.Valid_exp (FloatSpec.Core.FIX.FIX_exp (emin := 0))] : Binary754 prec emax :=
++noncomputable def binary_nearbyint (mode : RoundingMode) (x : Binary754 prec emax) : Binary754 prec emax :=
+   match x.val with
+   | FullFloat.F754_nan _ _ => FF2B x.val
+   | FullFloat.F754_infinity _ => FF2B x.val

@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
-from build_floatspec_offline import audit_modules
+from build_floatspec_offline import audit_modules, auto_memory_mib
 from run_research_audit import pinned_lean_env
 
 
@@ -66,6 +66,58 @@ class TestFloatSpecAudit(unittest.TestCase):
         report = audit_modules(['FloatSpec.Missing'], self.root, self.env, self.args)
         self.assertEqual(report['status'], 'failed', report)
         self.assertEqual(report['missing'], ['FloatSpec.Missing'])
+
+
+class TestRunnerMemory(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.meminfo = self.root/'meminfo'
+        self.meminfo.write_text('MemAvailable: 15360000 kB\n')
+        self.membership = self.root/'membership'
+        self.membership.write_text('0::/job\n')
+        self.cgroup = self.root/'cgroup'
+        (self.cgroup/'job').mkdir(parents=True)
+
+    def limit(self, path, maximum, current):
+        (path/'memory.max').write_text(str(maximum))
+        (path/'memory.current').write_text(str(current))
+
+    def calculate(self):
+        return auto_memory_mib(self.meminfo, self.membership, self.cgroup)
+
+    def test_available_host_memory(self):
+        self.assertEqual(self.calculate(), 12000)
+
+    def test_cgroup_and_ancestor_headroom(self):
+        mib = 1024 * 1024
+        self.limit(self.cgroup/'job', 10000*mib, 2000*mib)
+        self.limit(self.cgroup, 12000*mib, 5000*mib)
+        self.assertEqual(self.calculate(), 5600)
+
+    def test_reclaimable_file_cache(self):
+        mib = 1024 * 1024
+        group = self.cgroup/'job'
+        self.limit(group, 10000*mib, 9500*mib)
+        stats = dict(active_file=4000*mib, inactive_file=3000*mib,
+                     file_dirty=500*mib, file_writeback=500*mib)
+        (group/'memory.stat').write_text(''.join(f'{k} {v}\n' for k,v in stats.items()))
+        self.assertEqual(self.calculate(), 5200)
+
+    def test_unlimited_cgroup(self):
+        self.limit(self.cgroup/'job', 'max', 0)
+        self.assertEqual(self.calculate(), 12000)
+
+    def test_insufficient_headroom_rejected(self):
+        self.meminfo.write_text('MemAvailable: 1536000 kB\n')
+        with self.assertRaises(ValueError):
+            self.calculate()
+
+    def test_missing_memavailable_rejected(self):
+        self.meminfo.write_text('MemFree: 15360000 kB\n')
+        with self.assertRaises(ValueError):
+            self.calculate()
 
 
 if __name__ == '__main__':
