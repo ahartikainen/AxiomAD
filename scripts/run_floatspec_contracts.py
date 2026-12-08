@@ -89,12 +89,15 @@ def main():
             libs.append(lib)
     research = ROOT / 'research/mathlib'
     cases = [c for c in load_cases(research) if c['id'] in {
-        'round17-binary64-certificate', 'round45-integer-discrete-contracts', 'round45-typed-arena-contracts'}]
-    require(len(cases) == 3, 'Required research cases missing')
+        'round17-binary64-certificate', 'round45-integer-discrete-contracts',
+        'round45-typed-arena-contracts', 'round46-certified-jet-arithmetic',
+        'round46-float-format-certificate'}]
+    require(len(cases) == 5, 'Required research cases missing')
     snapshots = {c['file']: (research / c['file']).read_bytes() for c in cases}
-    bridge = json.loads((directory / 'floatspec-contracts.json').read_text())
-    cases.append(bridge)
-    snapshots[bridge['file']] = (directory / bridge['file']).read_bytes()
+    for manifest_name in ('floatspec-contracts.json', 'floatspec-execution-contracts.json'):
+        bridge = json.loads((directory / manifest_name).read_text())
+        cases.append(bridge)
+        snapshots[bridge['file']] = (directory / bridge['file']).read_bytes()
     auditor = (ROOT / 'scripts/ResearchAudit.lean').read_bytes()
     print(f'Validated {len(pin["source_sha256"])} FloatSpec modules and {len(hashes)} artifacts', flush=True)
     with tempfile.TemporaryDirectory(prefix='axiomad-floatspec-contracts-') as tmp:

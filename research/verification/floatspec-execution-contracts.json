@@ -1,0 +1,31 @@
+{
+  "id": "round46-floatspec-execution-contracts",
+  "file": "FloatSpecExecutionContracts.lean",
+  "dependencies": [
+    "FloatSpecContracts.lean",
+    "cases/CertifiedJetArithmetic.lean",
+    "cases/FloatFormatCertificate.lean"
+  ],
+  "theorems": [
+    "AxiomADResearch.FloatSpecExecutionContracts.model_mixed_sound",
+    "AxiomADResearch.FloatSpecExecutionContracts.budget_cast",
+    "AxiomADResearch.FloatSpecExecutionContracts.sqrt_error",
+    "AxiomADResearch.FloatSpecExecutionContracts.carrier_roundtrip",
+    "AxiomADResearch.FloatSpecExecutionContracts.carrier_inj",
+    "AxiomADResearch.FloatSpecExecutionContracts.to_from64",
+    "AxiomADResearch.FloatSpecExecutionContracts.from_to64",
+    "AxiomADResearch.FloatSpecExecutionContracts.add64_correspondence",
+    "AxiomADResearch.FloatSpecExecutionContracts.sub64_correspondence",
+    "AxiomADResearch.FloatSpecExecutionContracts.mul64_correspondence",
+    "AxiomADResearch.FloatSpecExecutionContracts.div64_correspondence",
+    "AxiomADResearch.FloatSpecExecutionContracts.sqrt64_correspondence",
+    "AxiomADResearch.FloatSpecExecutionContracts.to_from32",
+    "AxiomADResearch.FloatSpecExecutionContracts.from_to32",
+    "AxiomADResearch.FloatSpecExecutionContracts.add32_correspondence",
+    "AxiomADResearch.FloatSpecExecutionContracts.sub32_correspondence",
+    "AxiomADResearch.FloatSpecExecutionContracts.mul32_correspondence",
+    "AxiomADResearch.FloatSpecExecutionContracts.div32_correspondence",
+    "AxiomADResearch.FloatSpecExecutionContracts.sqrt32_correspondence"
+  ],
+  "scope": "Logical Float.Model and Float32.Model round-trip and arithmetic correspondence with FloatSpec, generic mixed-jet model rounding, finite nonnegative sqrt and four format budgets. Not native Rust/LLVM correspondence."
+}

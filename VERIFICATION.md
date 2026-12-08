@@ -271,3 +271,32 @@ unexpected axioms. The binary64 proof-carrying bridge and generic
 round-to-nearest error bounds cover four formats; arithmetic bounds are
 for the FloatSpec model with explicit hypotheses, not Rust operations.
 All 13 auditor and seven cache admission tests passed.
+
+## Round 46: typed reference graph and execution contracts
+
+Six new ordinary research modules add 67 named theorems; the optional
+FloatSpec execution bridge adds 19. The typed scalar tape, raw admission,
+classical/mixed derivatives, local error certificates, four-format rational
+checker, and conservative access lifetimes are specified independently
+of the V3 native executor. The optional bridge relates the logical Lean
+floating-point models to FloatSpec, and relates the rational checker budget
+to the generic model. See [round 46 execution contracts](research/verification/round46-execution-contracts.md)
+for the precise proof scope and reproduction commands.
+
+The fresh ordinary audit passed seven cases (82 named theorems including
+15 existing arena theorems), auditing 984 local declarations without
+unexpected axioms. The standalone Rust probes produced 17,080 exact-word
+rows with no mismatch against the independent rational oracle. The Lean
+local checker accepted 13,211 finite rows and rejected 1,429 exceptional
+rows; 2,440 sqrt rows were independently checked in Python only. These
+checks do not prove Rust/LLVM or bind the production V3 schedule to a
+reference trace. No native executor changes or new Stan timings are made.
+
+The fresh optional FloatSpec audit also passed all seven cases, including
+all 19 new execution-bridge theorems. All audited source hashes match.
+The ordinary and optional registries now contain 2,148 and 41 named
+research theorems respectively. The core Lean build and 32 Rust tests
+passed, as did eight oracle/registry tests, four research-audit tests,
+seven Mathlib harness tests and seven external-cache admission tests.
+The new Rust example passes rustfmt; the crate-wide format check reports
+pre-existing formatting issues in unchanged files.

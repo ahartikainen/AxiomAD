@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "policy": "Levels describe only the explicitly scoped reference evidence, not the whole operation or native correctness. Historical associations are not a fresh audit. Native status is separate. This registry is an initial inventory, not a full Stan census.",
+  "levels": {
+    "0": "Specification",
+    "1": "Derivative mathematics",
+    "2": "Numerical contract",
+    "3": "Executable reference or certificate",
+    "4": "Native refinement",
+    "5": "Verified optimized implementation",
+    "6": "Integrated and benchmarked"
+  },
+  "operations": [
+    {
+      "operation": "neg",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; reference and admission contracts",
+      "research_cases": [
+        "round32-native-unary-reference",
+        "round32-native-unary-admission"
+      ],
+      "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+    },
+    {
+      "operation": "square",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; reference and admission contracts",
+      "research_cases": [
+        "round32-native-unary-reference",
+        "round32-native-unary-admission"
+      ],
+      "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+    },
+    {
+      "operation": "exp",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; reference and admission contracts",
+      "research_cases": [
+        "round32-native-unary-reference",
+        "round32-native-unary-admission"
+      ],
+      "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+    },
+    {
+      "operation": "log",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; reference and admission contracts",
+      "research_cases": [
+        "round32-native-unary-reference",
+        "round32-native-unary-admission"
+      ],
+      "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+    },
+    {
+      "operation": "reciprocal",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; reference and admission contracts",
+      "research_cases": [
+        "round32-native-unary-reference",
+        "round32-native-unary-admission"
+      ],
+      "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+    },
+    {
+      "operation": "softplus",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; reference and admission contracts",
+      "research_cases": [
+        "round32-native-unary-reference",
+        "round32-native-unary-admission"
+      ],
+      "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+    },
+    {
+      "operation": "sigmoid",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; reference and admission contracts",
+      "research_cases": [
+        "round32-native-unary-reference",
+        "round32-native-unary-admission"
+      ],
+      "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+    },
+    {
+      "operation": "linear",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; structured reference",
+      "research_cases": [
+        "round33-native-graph-jets",
+        "round33-structured-graph-reference",
+        "round34-native-tape-reference"
+      ],
+      "scope": "Reference structured operations and tape admission, not full production lowering",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence"
+    },
+    {
+      "operation": "sum",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; structured reference",
+      "research_cases": [
+        "round33-native-graph-jets",
+        "round33-structured-graph-reference",
+        "round34-native-tape-reference"
+      ],
+      "scope": "Reference structured operations and tape admission, not full production lowering",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence"
+    },
+    {
+      "operation": "gather",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; structured reference",
+      "research_cases": [
+        "round33-native-graph-jets",
+        "round33-structured-graph-reference",
+        "round34-native-tape-reference"
+      ],
+      "scope": "Reference structured operations and tape admission, not full production lowering",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence"
+    },
+    {
+      "operation": "scatter",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; structured reference",
+      "research_cases": [
+        "round33-native-graph-jets",
+        "round33-structured-graph-reference",
+        "round34-native-tape-reference"
+      ],
+      "scope": "Reference structured operations and tape admission, not full production lowering",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence"
+    },
+    {
+      "operation": "triangular-solve",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor; structured reference",
+      "research_cases": [
+        "round33-native-graph-jets",
+        "round33-structured-graph-reference",
+        "round34-native-tape-reference"
+      ],
+      "scope": "Reference structured operations and tape admission, not full production lowering",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence"
+    },
+    {
+      "operation": "add",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor and isolated f32/f64 probe",
+      "research_cases": [
+        "round46-certified-jet-arithmetic",
+        "round46-typed-graph-derivatives",
+        "round46-float-format-certificate"
+      ],
+      "scope": "Scalar reference mixed jets and reported-word error certificates",
+      "remaining": "Production trace/input binding and machine correspondence"
+    },
+    {
+      "operation": "mul",
+      "verified_reference_level": 3,
+      "native_status": "V3 executor and isolated f32/f64 probe",
+      "research_cases": [
+        "round46-certified-jet-arithmetic",
+        "round46-typed-graph-derivatives",
+        "round46-float-format-certificate"
+      ],
+      "scope": "Scalar reference mixed jets and reported-word error certificates",
+      "remaining": "Production trace/input binding and machine correspondence"
+    },
+    {
+      "operation": "sub",
+      "verified_reference_level": 2,
+      "native_status": "Composed V3 operations; isolated native probe",
+      "research_cases": [
+        "round46-float-format-certificate"
+      ],
+      "scope": "Finite rational certificate for the reported scalar operation",
+      "remaining": "Full composed derivative and native numerical refinement"
+    },
+    {
+      "operation": "div",
+      "verified_reference_level": 2,
+      "native_status": "Composed V3 operations; isolated native probe",
+      "research_cases": [
+        "round46-float-format-certificate"
+      ],
+      "scope": "Finite rational certificate for the reported scalar operation",
+      "remaining": "Full composed derivative and native numerical refinement"
+    },
+    {
+      "operation": "fma",
+      "verified_reference_level": 3,
+      "native_status": "Experimental reduction and isolated native probe",
+      "research_cases": [
+        "round38-ordered-dot-certificate",
+        "round46-float-format-certificate"
+      ],
+      "scope": "Finite reported-word and ordered reduction certificates",
+      "remaining": "Native instruction selection and rounding schedule binding"
+    },
+    {
+      "operation": "sqrt",
+      "verified_reference_level": 2,
+      "native_status": "Isolated native probe",
+      "research_cases": [
+        "sqrt-jvp",
+        "round30-adaptive-sqrt-intervals"
+      ],
+      "scope": "Exact derivative and adaptive reference bounds; not native trace certificate",
+      "remaining": "Native square-root result checker in Lean and graph integration"
+    },
+    {
+      "operation": "normal_lpdf",
+      "verified_reference_level": 3,
+      "native_status": "Composed V3; experimental fused kernel",
+      "research_cases": [
+        "round15-fused-normal",
+        "round16-fused-normal-ad",
+        "round16-fused-normal-schedule",
+        "round38-fused-normal-numerical"
+      ],
+      "scope": "Reference fusion and schedule-dependent numerical contracts",
+      "remaining": "Actual native fused lowering and transcendental error provider"
+    },
+    {
+      "operation": "cauchy_lpdf",
+      "verified_reference_level": 0,
+      "native_status": "Composed importer support",
+      "research_cases": [
+        "cauchy-kernel"
+      ],
+      "scope": "Selected mathematical identity; not comprehensive coverage",
+      "remaining": "Native derivative, error and domain contracts"
+    },
+    {
+      "operation": "lognormal_lpdf",
+      "verified_reference_level": 0,
+      "native_status": "Composed importer support",
+      "research_cases": [
+        "lognormal-transform"
+      ],
+      "scope": "Selected mathematical identity; not comprehensive coverage",
+      "remaining": "Native derivative, error and domain contracts"
+    },
+    {
+      "operation": "logistic_lpdf",
+      "verified_reference_level": 0,
+      "native_status": "Composed importer support",
+      "research_cases": [
+        "logistic-stable-kernel"
+      ],
+      "scope": "Selected mathematical identity; not comprehensive coverage",
+      "remaining": "Native derivative, error and domain contracts"
+    },
+    {
+      "operation": "float-cast",
+      "verified_reference_level": 3,
+      "native_status": "Isolated f32/f64 probe",
+      "research_cases": [
+        "round46-float-format-certificate"
+      ],
+      "scope": "Finite four-format rational cast certificate",
+      "remaining": "Universal rounding correspondence and native half-precision support"
+    },
+    {
+      "operation": "integer-arithmetic",
+      "verified_reference_level": 3,
+      "native_status": "Reference only; separate native resource guards exist",
+      "research_cases": [
+        "round45-integer-discrete-contracts"
+      ],
+      "scope": "Checked/wrapping/saturating arithmetic reference",
+      "remaining": "Typed integer native execution"
+    },
+    {
+      "operation": "categorical-index",
+      "verified_reference_level": 3,
+      "native_status": "Reference only",
+      "research_cases": [
+        "round45-integer-discrete-contracts",
+        "round46-typed-graph-admission"
+      ],
+      "scope": "Finite category index/type admission",
+      "remaining": "Native category storage and marginalization"
+    },
+    {
+      "operation": "boolean-select",
+      "verified_reference_level": 3,
+      "native_status": "Reference only",
+      "research_cases": [
+        "round46-typed-graph-admission",
+        "round46-typed-graph-derivatives"
+      ],
+      "scope": "Fixed discrete control; admitted scalar tape derivatives",
+      "remaining": "Native conditional and parameter-dependent control semantics"
+    },
+    {
+      "operation": "typed-ssa",
+      "verified_reference_level": 3,
+      "native_status": "Reference only",
+      "research_cases": [
+        "round46-typed-scalar-graph",
+        "round46-typed-graph-admission",
+        "round46-typed-graph-derivatives"
+      ],
+      "scope": "Typed scalar execution and fixed-discrete derivative semantics",
+      "remaining": "Production lowering, complete reverse executor, vector shapes"
+    },
+    {
+      "operation": "memory-arena",
+      "verified_reference_level": 3,
+      "native_status": "Reference only",
+      "research_cases": [
+        "round45-typed-arena-contracts",
+        "round46-typed-graph-liveness"
+      ],
+      "scope": "Conservative reference access lifetimes and admitted nonaliasing layout",
+      "remaining": "Native schedule including adjoints/replay, alignment, allocator verification"
+    }
+  ]
+}

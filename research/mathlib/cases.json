@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -7443,6 +7443,154 @@
       ],
       "operations": [],
       "scope": "Half-open allocation lifetimes, bounds, pairwise nonaliasing, executable admission checker, safe baseline packing and real-only adjoints. No schedule extraction, alignment or production memory reuse claim."
+    },
+    {
+      "id": "round46-typed-scalar-graph",
+      "file": "cases/TypedScalarGraph.lean",
+      "dependencies": [],
+      "theorems": [
+        "AxiomADResearch.TypedScalarGraph.primal_const",
+        "AxiomADResearch.TypedScalarGraph.project_extend",
+        "AxiomADResearch.TypedScalarGraph.evalJ_primal",
+        "AxiomADResearch.TypedScalarGraph.runJ_primal",
+        "AxiomADResearch.TypedScalarGraph.constant_quiet",
+        "AxiomADResearch.TypedScalarGraph.add_quiet",
+        "AxiomADResearch.TypedScalarGraph.mul_quiet",
+        "AxiomADResearch.TypedScalarGraph.inactive_quiet",
+        "AxiomADResearch.TypedScalarGraph.extend_sound",
+        "AxiomADResearch.TypedScalarGraph.runA_sound",
+        "AxiomADResearch.TypedScalarGraph.mul_pullback",
+        "AxiomADResearch.TypedScalarGraph.mul_alias_pullback",
+        "AxiomADResearch.TypedScalarGraph.add_pullback",
+        "AxiomADResearch.TypedScalarGraph.mul_mixed_pullback"
+      ],
+      "operations": [
+        "Plus__",
+        "Times__",
+        "Minus__"
+      ],
+      "scope": "Type-indexed exact scalar SSA, primal and jet projection, activity preservation, local reverse and mixed-pullback algebra. Not native typed graph."
+    },
+    {
+      "id": "round46-typed-graph-admission",
+      "file": "cases/TypedGraphAdmission.lean",
+      "dependencies": [
+        "cases/TypedScalarGraph.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.TypedGraphAdmission.index_bound",
+        "AxiomADResearch.TypedGraphAdmission.lookup_index",
+        "AxiomADResearch.TypedGraphAdmission.lookup_roundtrip",
+        "AxiomADResearch.TypedGraphAdmission.readAs_roundtrip",
+        "AxiomADResearch.TypedGraphAdmission.readAs_index",
+        "AxiomADResearch.TypedGraphAdmission.readAs_bound",
+        "AxiomADResearch.TypedGraphAdmission.compile_length",
+        "AxiomADResearch.TypedGraphAdmission.reject_wrong_category",
+        "AxiomADResearch.TypedGraphAdmission.reject_missing_register"
+      ],
+      "operations": [],
+      "scope": "Executable type and index admission for the new scalar reference wire; no production V3 parser correspondence."
+    },
+    {
+      "id": "round46-typed-graph-derivatives",
+      "file": "cases/TypedGraphDerivatives.lean",
+      "dependencies": [
+        "cases/TypedScalarGraph.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.TypedGraphDerivatives.matches_value",
+        "AxiomADResearch.TypedGraphDerivatives.const_matches",
+        "AxiomADResearch.TypedGraphDerivatives.eval_matches",
+        "AxiomADResearch.TypedGraphDerivatives.extend_matches",
+        "AxiomADResearch.TypedGraphDerivatives.run_matches",
+        "AxiomADResearch.TypedGraphDerivatives.run_real_derivative",
+        "AxiomADResearch.TypedGraphDerivatives.run_discrete_fixed",
+        "AxiomADResearch.TypedGraphDerivatives.along_const",
+        "AxiomADResearch.TypedGraphDerivatives.along_add",
+        "AxiomADResearch.TypedGraphDerivatives.along_mul",
+        "AxiomADResearch.TypedGraphDerivatives.eval_along",
+        "AxiomADResearch.TypedGraphDerivatives.extend_along",
+        "AxiomADResearch.TypedGraphDerivatives.run_along",
+        "AxiomADResearch.TypedGraphDerivatives.run_mixed_derivative"
+      ],
+      "operations": [
+        "Plus__",
+        "Times__",
+        "Minus__"
+      ],
+      "scope": "Classical first and mixed derivatives of all admitted typed scalar tape registers with fixed discrete inputs. No native arithmetic or reverse execution claim."
+    },
+    {
+      "id": "round46-certified-jet-arithmetic",
+      "file": "cases/CertifiedJetArithmetic.lean",
+      "dependencies": [],
+      "theorems": [
+        "AxiomADResearch.CertifiedJetArithmetic.radius_nonneg",
+        "AxiomADResearch.CertifiedJetArithmetic.magnitude_bound",
+        "AxiomADResearch.CertifiedJetArithmetic.add_bound",
+        "AxiomADResearch.CertifiedJetArithmetic.mul_bound",
+        "AxiomADResearch.CertifiedJetArithmetic.fma_bound",
+        "AxiomADResearch.CertifiedJetArithmetic.jet_enclosed",
+        "AxiomADResearch.CertifiedJetArithmetic.evaluation_sound",
+        "AxiomADResearch.CertifiedJetArithmetic.reverse_update_sound",
+        "AxiomADResearch.CertifiedJetArithmetic.reverse_tangent_sound"
+      ],
+      "operations": [
+        "Plus__",
+        "Times__",
+        "Minus__",
+        "fma"
+      ],
+      "scope": "Composable local error certificates for approximate primal, first and mixed jets and reverse updates. Local providers must establish their own error contracts; not finite Rust execution."
+    },
+    {
+      "id": "round46-float-format-certificate",
+      "file": "cases/FloatFormatCertificate.lean",
+      "dependencies": [],
+      "theorems": [
+        "AxiomADResearch.FloatFormatCertificate.fraction_pos",
+        "AxiomADResearch.FloatFormatCertificate.exponent_pos",
+        "AxiomADResearch.FloatFormatCertificate.bits_roundtrip",
+        "AxiomADResearch.FloatFormatCertificate.finite_iff",
+        "AxiomADResearch.FloatFormatCertificate.magnitude_nonneg",
+        "AxiomADResearch.FloatFormatCertificate.signed_zero",
+        "AxiomADResearch.FloatFormatCertificate.decodeWord_width",
+        "AxiomADResearch.FloatFormatCertificate.budget_nonneg",
+        "AxiomADResearch.FloatFormatCertificate.check_sound",
+        "AxiomADResearch.FloatFormatCertificate.check_real",
+        "AxiomADResearch.FloatFormatCertificate.cast_sound"
+      ],
+      "operations": [
+        "Plus__",
+        "Minus__",
+        "Times__",
+        "Divide__",
+        "fma"
+      ],
+      "scope": "Exact rational bit decoder and local arithmetic/cast admission for four IEEE-like formats. Accepted finite results meet the budget, not necessarily unique RNE words."
+    },
+    {
+      "id": "round46-typed-graph-liveness",
+      "file": "cases/TypedGraphLiveness.lean",
+      "dependencies": [
+        "cases/TypedScalarGraph.lean",
+        "cases/TypedGraphAdmission.lean",
+        "cases/TypedArenaContracts.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.TypedGraphLiveness.absolute_bound",
+        "AxiomADResearch.TypedGraphLiveness.uses_bound",
+        "AxiomADResearch.TypedGraphLiveness.forward_length",
+        "AxiomADResearch.TypedGraphLiveness.forward_operands",
+        "AxiomADResearch.TypedGraphLiveness.forward_output_bound",
+        "AxiomADResearch.TypedGraphLiveness.first_access_le",
+        "AxiomADResearch.TypedGraphLiveness.last_access_gt",
+        "AxiomADResearch.TypedGraphLiveness.allocation_valid",
+        "AxiomADResearch.TypedGraphLiveness.allocation_live",
+        "AxiomADResearch.TypedGraphLiveness.accessed_no_alias"
+      ],
+      "operations": [],
+      "scope": "Conservative forward/reverse scalar reference events, extracted access lifetimes, checked layout nonaliasing. Not native scheduling, adjoint allocation or checkpoint replay."
     }
   ]
 }
