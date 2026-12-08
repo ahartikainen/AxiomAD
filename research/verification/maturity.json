@@ -225,7 +225,7 @@
     {
       "operation": "normal_lpdf",
       "verified_reference_level": 3,
-      "native_status": "V3 composed; V4 fixed-scale and active log-scale fused kernels with gradient/HVP and matched Stan tests; opt-in automatic fixed-normal graph fusion and augmented QR with independent data certificate tests",
+      "native_status": "V3 composed; V4 fixed-scale and active log-scale fused kernels with gradient/HVP and matched Stan tests; opt-in automatic fixed-normal graph fusion and augmented QR with independent data certificate tests; opt-in blocked binary64 SIMD prediction and derivative accumulation, sampled composed graph and Stan tests",
       "research_cases": [
         "round15-fused-normal",
         "round16-fused-normal-ad",
@@ -271,12 +271,12 @@
     {
       "operation": "float-cast",
       "verified_reference_level": 3,
-      "native_status": "Isolated f32/f64 probe",
+      "native_status": "Opt-in compact V4 binary32 fixed data with binary32 or binary64 computation, gradient and HVP; exact discrete-count admission and finite conversion tests",
       "research_cases": [
         "round46-float-format-certificate"
       ],
       "scope": "Finite four-format rational cast certificate",
-      "remaining": "Universal rounding correspondence and native half-precision support"
+      "remaining": "Universal native conversion and arithmetic correspondence; whole-graph error certification; packed compact and native half-precision support; optional FloatSpec dyadic exactness model"
     },
     {
       "operation": "integer-arithmetic",
@@ -345,15 +345,16 @@
         "round49-bulk-glm-contracts",
         "round51-bulk-optimization-contracts",
         "round52-logit-polynomial-contracts",
-        "round53-blocked-reduction-contracts"
+        "round53-blocked-reduction-contracts",
+        "round54-logit-range-contracts"
       ],
       "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; round51 exact signed-margin identities and score derivative; exact-real exp/log polynomial truncation, score/curvature sensitivity, grouped likelihood derivative contracts",
-      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; optional FloatSpec rounded Horner contract (explicit argument/coefficient radii); discharge universal native coefficient/range reduction/overflow/ISA and full grouping/blocked-schedule refinement"
+      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; optional FloatSpec Horner and range-reduction contracts; complete native conversion, overflow, log-argument and final kernel error proof"
     },
     {
       "operation": "poisson_log_lpmf",
       "verified_reference_level": 1,
-      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; opt-in exact data row aggregation",
+      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; opt-in exact data row aggregation; opt-in blocked binary64 SIMD prediction and derivative accumulation, sampled composed graph and Stan tests",
       "research_cases": [
         "round49-bulk-glm-contracts",
         "round52-logit-polynomial-contracts"

@@ -425,3 +425,22 @@ bitwise and mixed-mode tests passed; the approximation and reassociated
 reduction remain opt-in. The portable workflow has been updated and
 syntax-checked, but not rerun remotely. See the validation archive for
 actual logs, source hashes and benchmarks.
+
+## Round 54: compact precision and concrete range contracts
+
+See [round 54](research/verification/round54-v4-precision-range.md).
+Twelve ordinary and seven optional FloatSpec named theorems passed strict
+fresh source compilation and kernel auditing against existing compiled
+dependencies: 66 local declarations, 48 local theorem declarations,
+zero unexpected axioms or unsafe declarations. Registered totals are
+2286 ordinary + 54 optional = 2340. Concrete polynomial words and
+rounded range-selection/reduction contracts are now available; universal
+native instruction and integer conversion correspondence, full polynomial
+error instantiation and finite overflow admission remain open.
+Opt-in compact binary32 storage and computation, including scalar HVPs,
+and separate blocked binary64 normal/Poisson gradient/HVP kernels are
+implemented. 73 Rust tests passed default debug/release and optional
+AVX-512 release; strict Clippy passed both configurations. No full fresh
+historical/dependency audit or remote CI rerun. Rounding storage and
+SIMD reassociation are explicit numerical choices, not exact compiler
+refinement or posterior correctness guarantees.

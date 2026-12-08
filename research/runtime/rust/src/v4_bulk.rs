@@ -1,6 +1,7 @@
 //! Experimental shaped real-valued V4 executor. V3 and typed scalar V4
-//! remain independent references. No JIT, FFI, mixed precision or native proof
-//! is implied by the exact-real local pullback theorems.
+//! remain independent references. Native precision modes are opt-in. No JIT,
+//! FFI or universal native proof is implied by the exact-real theorems.
+mod blocked_glm;
 mod blocked_logit;
 mod fold;
 mod group;
@@ -8,6 +9,11 @@ mod logit_simd;
 pub use group::GroupAttempt;
 pub use logit_simd::LogitKernel;
 mod optimize;
+mod precision;
+pub use precision::{
+    CompactMixed64, CompactPlan, CompactWorkspace64, Float32MixedWorkspace, Float32Workspace,
+    StoragePolicy, StorageReport,
+};
 mod simd;
 pub use optimize::{CompressionAttempt, FactorData, OptimizationOptions, OptimizationReport};
 use simd::AdmittedBackend;
@@ -35,6 +41,7 @@ trait Jet:
 {
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     const DIRECTIONAL: bool = false;
+    const NARROW_INPUT: bool = false;
     fn c(v: f64) -> Self;
     fn input(v: f64, d: f64) -> Self;
     fn value(self) -> f64;
@@ -221,6 +228,20 @@ impl Neg for Dual {
             v: -self.v,
             d: -self.d,
         }
+    }
+}
+
+/// Widening binary32 storage to binary64 is exact. Only binary64 storage
+/// can enter the existing packed binary64 transcendental kernels.
+trait FixedData: Copy + Into<f64> {
+    fn as_f64_slice(_: &[Self]) -> Option<&[f64]> {
+        None
+    }
+}
+impl FixedData for f32 {}
+impl FixedData for f64 {
+    fn as_f64_slice(xs: &[Self]) -> Option<&[f64]> {
+        Some(xs)
     }
 }
 
@@ -582,6 +603,7 @@ pub struct Plan {
     output_adj: Option<Span>,
     stats: Stats,
     blocked_logit: bool,
+    blocked_glm: bool,
 }
 fn store(data: &mut Vec<f64>, values: &[f64]) -> Result<Span> {
     bounded_add(data.len(), values.len()).ok_or("constant resource limit")?;
@@ -892,6 +914,7 @@ impl Plan {
                 output_adj: a[output],
                 stats,
                 blocked_logit: false,
+                blocked_glm: false,
             },
             LayoutCertificate {
                 primal: primal_entries,
@@ -923,6 +946,34 @@ impl Plan {
         }
         self
     }
+    /// Opt-in reassociated SIMD normal and Poisson likelihood kernels.
+    /// Pack only active supported-width matrices, and retain a scalar tail.
+    /// Uses scalar exp for Poisson; no polynomial approximation is enabled.
+    pub fn with_blocked_glm(mut self) -> Self {
+        if !self.blocked_glm {
+            for step in &self.forward {
+                let matrix = match step.kind {
+                    Kind::Normal {
+                        matrix,
+                        score: Some(_),
+                        ..
+                    }
+                    | Kind::Glm {
+                        family: Family::NormalLogScale | Family::PoissonLog,
+                        matrix,
+                        score: Some(_),
+                        ..
+                    } => matrix,
+                    _ => continue,
+                };
+                if blocked_logit::supported(step.a.len) {
+                    blocked_logit::pack(matrix.get_mut(&mut self.data), step.a.len);
+                }
+            }
+            self.blocked_glm = true;
+        }
+        self
+    }
     pub fn stats(&self) -> Stats {
         self.stats
     }
@@ -939,6 +990,7 @@ impl Plan {
     fn evaluation<T: Jet>(&self, backend: AdmittedBackend) -> Evaluation<'_, T> {
         Evaluation {
             plan: self,
+            data: &self.data,
             backend,
             logit_kernel: LogitKernel::Reference,
             primal: vec![T::c(0.); self.stats.primal_slots],
@@ -993,8 +1045,9 @@ pub struct MixedWorkspace<'a> {
     gradient: Vec<f64>,
     product: Vec<f64>,
 }
-struct Evaluation<'a, T: Jet> {
+struct Evaluation<'a, T: Jet, D = f64> {
     plan: &'a Plan,
+    data: &'a [D],
     backend: AdmittedBackend,
     logit_kernel: LogitKernel,
     primal: Vec<T>,
@@ -1062,15 +1115,15 @@ fn dot<T: Jet>(a: &[T], b: &[T]) -> T {
     a.iter().zip(b).fold(T::c(0.), |s, (&x, &y)| s + x * y)
 }
 #[inline]
-fn row_dot<T: Jet>(a: &[f64], b: &[T]) -> T {
+fn row_dot<T: Jet, D: FixedData>(a: &[D], b: &[T]) -> T {
     a.iter()
         .zip(b)
-        .fold(T::c(0.), |s, (&x, &y)| s + T::c(x) * y)
+        .fold(T::c(0.), |s, (&x, &y)| s + T::c(x.into()) * y)
 }
 #[inline]
-fn row_axpy<T: Jet>(dst: &mut [T], row: &[f64], w: T) {
+fn row_axpy<T: Jet, D: FixedData>(dst: &mut [T], row: &[D], w: T) {
     for (d, &v) in dst.iter_mut().zip(row) {
-        *d += w * T::c(v);
+        *d += w * T::c(v.into());
     }
 }
 #[inline]
@@ -1082,39 +1135,60 @@ fn axpy<T: Jet>(dst: &mut [T], x: &[T], w: T) {
 /// Fixed-width loops are selected once per bulk instruction, not per row.
 /// The order of the scalar sum and per-column accumulation is unchanged.
 #[inline]
-fn fixed_dot<const N: usize, T: Jet>(row: &[f64; N], x: &[T; N]) -> T {
+fn fixed_dot<const N: usize, T: Jet, D: FixedData>(row: &[D; N], x: &[T; N]) -> T {
     let mut v = T::c(0.);
     for j in 0..N {
-        v += T::c(row[j]) * x[j];
+        v += T::c(row[j].into()) * x[j];
     }
     v
 }
-fn fixed_matvec<const N: usize, T: Jet>(out: &mut [T], matrix: &[f64], x: &[T]) {
+fn fixed_matvec<const N: usize, T: Jet, D: FixedData>(out: &mut [T], matrix: &[D], x: &[T]) {
     let x: &[T; N] = x.try_into().unwrap();
     for (o, row) in out.iter_mut().zip(matrix.chunks_exact(N)) {
         *o = fixed_dot(row.try_into().unwrap(), x);
     }
 }
-fn fixed_pull<const N: usize, T: Jet>(out: &mut [T], matrix: &[f64], w: &[T]) {
+fn fixed_pull<const N: usize, T: Jet, D: FixedData>(out: &mut [T], matrix: &[D], w: &[T]) {
     let mut g: [T; N] = (&*out).try_into().unwrap();
     for (&wi, row) in w.iter().zip(matrix.chunks_exact(N)) {
-        let row: &[f64; N] = row.try_into().unwrap();
+        let row: &[D; N] = row.try_into().unwrap();
         for j in 0..N {
-            g[j] += wi * T::c(row[j]);
+            g[j] += wi * T::c(row[j].into());
         }
     }
     out.copy_from_slice(&g);
 }
-fn fixed_normal<const N: usize, T: Jet>(matrix: &[f64], y: &[f64], x: &[T], score: &mut [T]) -> T {
+fn fixed_normal<const N: usize, T: Jet, D: FixedData>(
+    backend: AdmittedBackend,
+    blocked: bool,
+    matrix: &[D],
+    y: &[D],
+    x: &[T],
+    score: &mut [T],
+) -> T {
+    if blocked {
+        if let (Some(m), Some(y)) = (D::as_f64_slice(matrix), D::as_f64_slice(y)) {
+            return blocked_glm::evaluate::<N, T>(
+                backend,
+                blocked_glm::Model::FixedNormal,
+                m,
+                y,
+                x,
+                T::c(0.),
+                T::c(1.),
+                score,
+            );
+        }
+    }
     let x: &[T; N] = x.try_into().unwrap();
     let mut g = [T::c(0.); N];
     let mut sum = T::c(0.);
     for (row, &yi) in matrix.chunks_exact(N).zip(y) {
-        let row: &[f64; N] = row.try_into().unwrap();
-        let r = fixed_dot(row, x) - T::c(yi);
+        let row: &[D; N] = row.try_into().unwrap();
+        let r = fixed_dot(row, x) - T::c(yi.into());
         sum += r * r;
         for j in 0..N {
-            g[j] += -r * T::c(row[j]);
+            g[j] += -r * T::c(row[j].into());
         }
     }
     score.copy_from_slice(&g);
@@ -1154,11 +1228,11 @@ fn grouped_bernoulli_parts(eta: f64, n: f64, k: f64) -> (f64, f64, f64) {
     };
     (value, score, -n * small * inv)
 }
-fn grouped_glm<T: Jet>(
+fn grouped_glm<T: Jet, D: FixedData>(
     family: Family,
-    matrix: &[f64],
-    counts: &[f64],
-    sums: &[f64],
+    matrix: &[D],
+    counts: &[D],
+    sums: &[D],
     x: &[T],
     mut score: Option<&mut [T]>,
 ) -> Result<T> {
@@ -1172,10 +1246,10 @@ fn grouped_glm<T: Jet>(
             return Err("nonfinite arithmetic");
         }
         let (v, w) = if family == Family::BernoulliLogit {
-            eta.grouped_bernoulli(n, k)
+            eta.grouped_bernoulli(n.into(), k.into())
         } else {
-            let rate = eta.exp() * T::c(n);
-            (T::c(k) * eta - rate, T::c(k) - rate)
+            let rate = eta.exp() * T::c(n.into());
+            (T::c(k.into()) * eta - rate, T::c(k.into()) - rate)
         };
         total += v;
         if let Some(g) = score.as_deref_mut() {
@@ -1191,32 +1265,34 @@ fn bernoulli_lane<T: Jet>(eta: T, y: f64) -> (T, T) {
     }
     eta.bernoulli(y)
 }
-fn fixed_bernoulli<const N: usize, T: Jet>(
+fn fixed_bernoulli<const N: usize, T: Jet, D: FixedData>(
     backend: AdmittedBackend,
     kernel: LogitKernel,
     blocked: bool,
-    matrix: &[f64],
-    y: &[f64],
+    matrix: &[D],
+    y: &[D],
     x: &[T],
     score: &mut [T],
 ) -> T {
-    if blocked {
-        return blocked_logit::evaluate::<N, T>(backend, kernel, matrix, y, x, score);
-    }
-    if kernel == LogitKernel::ExperimentalPolynomial {
-        if let Some(value) = logit_simd::evaluate::<N, T>(backend, matrix, y, x, score) {
-            return value;
+    if let (Some(m), Some(labels)) = (D::as_f64_slice(matrix), D::as_f64_slice(y)) {
+        if blocked {
+            return blocked_logit::evaluate::<N, T>(backend, kernel, m, labels, x, score);
+        }
+        if kernel == LogitKernel::ExperimentalPolynomial {
+            if let Some(value) = logit_simd::evaluate::<N, T>(backend, m, labels, x, score) {
+                return value;
+            }
         }
     }
     let x: &[T; N] = x.try_into().unwrap();
     let mut g = [T::c(0.); N];
     let mut total = T::c(0.);
     for (row, &yi) in matrix.chunks_exact(N).zip(y) {
-        let row: &[f64; N] = row.try_into().unwrap();
-        let (v, w) = bernoulli_lane(fixed_dot(row, x), yi);
+        let row: &[D; N] = row.try_into().unwrap();
+        let (v, w) = bernoulli_lane(fixed_dot(row, x), yi.into());
         total += v;
         for j in 0..N {
-            g[j] += w * T::c(row[j]);
+            g[j] += w * T::c(row[j].into());
         }
     }
     score.copy_from_slice(&g);
@@ -1248,26 +1324,39 @@ fn glm_lane<T: Jet>(family: Family, eta: T, y: f64, scale: T, inv: T) -> (T, T, 
         }
     }
 }
-fn fixed_glm<const N: usize, T: Jet>(
+#[allow(clippy::too_many_arguments)]
+fn fixed_glm<const N: usize, T: Jet, D: FixedData>(
+    backend: AdmittedBackend,
+    blocked: bool,
     family: Family,
-    matrix: &[f64],
-    y: &[f64],
+    matrix: &[D],
+    y: &[D],
     x: &[T],
     scale: T,
     inv: T,
     score: &mut [T],
 ) -> T {
+    if blocked {
+        if let (Some(m), Some(y)) = (D::as_f64_slice(matrix), D::as_f64_slice(y)) {
+            let model = match family {
+                Family::NormalLogScale => blocked_glm::Model::LogScaleNormal,
+                Family::PoissonLog => blocked_glm::Model::Poisson,
+                Family::BernoulliLogit => unreachable!(),
+            };
+            return blocked_glm::evaluate::<N, T>(backend, model, m, y, x, scale, inv, score);
+        }
+    }
     let x: &[T; N] = x.try_into().unwrap();
     let mut g = [T::c(0.); N];
     let mut gs = T::c(0.);
     let mut total = T::c(0.);
     for (row, &yi) in matrix.chunks_exact(N).zip(y) {
-        let row: &[f64; N] = row.try_into().unwrap();
-        let (v, w, s) = glm_lane(family, fixed_dot(row, x), yi, scale, inv);
+        let row: &[D; N] = row.try_into().unwrap();
+        let (v, w, s) = glm_lane(family, fixed_dot(row, x), yi.into(), scale, inv);
         total += v;
         gs += s;
         for j in 0..N {
-            g[j] += w * T::c(row[j]);
+            g[j] += w * T::c(row[j].into());
         }
     }
     score[..N].copy_from_slice(&g);
@@ -1276,10 +1365,10 @@ fn fixed_glm<const N: usize, T: Jet>(
     }
     total
 }
-fn glm<T: Jet>(
+fn glm<T: Jet, D: FixedData>(
     family: Family,
-    matrix: &[f64],
-    y: &[f64],
+    matrix: &[D],
+    y: &[D],
     x: &[T],
     scale: T,
     inv: T,
@@ -1290,7 +1379,7 @@ fn glm<T: Jet>(
         g.fill(T::c(0.));
     }
     for (row, &yi) in matrix.chunks_exact(x.len()).zip(y) {
-        let (v, w, s) = glm_lane(family, row_dot(row, x), yi, scale, inv);
+        let (v, w, s) = glm_lane(family, row_dot(row, x), yi.into(), scale, inv);
         total += v;
         if let Some(g) = score.as_deref_mut() {
             row_axpy(&mut g[..x.len()], row, w);
@@ -1304,11 +1393,11 @@ fn glm<T: Jet>(
 macro_rules! width_dispatch {
     ($width:expr, $f:ident($($arg:expr),*), $fallback:expr) => {
         match $width {
-            1 => $f::<1,_>($($arg),*),
-            2 => $f::<2,_>($($arg),*),
-            3 => $f::<3,_>($($arg),*),
-            4 => $f::<4,_>($($arg),*),
-            8 => $f::<8,_>($($arg),*),
+            1 => $f::<1,_,_>($($arg),*),
+            2 => $f::<2,_,_>($($arg),*),
+            3 => $f::<3,_,_>($($arg),*),
+            4 => $f::<4,_,_>($($arg),*),
+            8 => $f::<8,_,_>($($arg),*),
             _ => $fallback,
         }
     };
@@ -1319,7 +1408,7 @@ fn init_until<T: Jet>(adj: &mut [T], init: &[Init], cursor: &mut usize, event: u
         *cursor += 1;
     }
 }
-impl<T: Jet> Evaluation<'_, T> {
+impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
     fn buffer_bytes(&self) -> usize {
         (self.primal.capacity()
             + self.adjoint.capacity()
@@ -1347,6 +1436,9 @@ impl<T: Jet> Evaluation<'_, T> {
             let d = direction.filter(|_| i.active);
             for (j, o) in i.primal.get_mut(&mut self.primal).iter_mut().enumerate() {
                 *o = T::input(inputs[cursor + j], d.map_or(0., |d| d[tangent_cursor + j]));
+                if T::NARROW_INPUT && !o.finite() {
+                    return Err("input outside binary32 finite domain");
+                }
             }
             cursor += i.primal.len;
             if i.active {
@@ -1358,8 +1450,8 @@ impl<T: Jet> Evaluation<'_, T> {
             let src = |r| source(left, right, s.dst, r);
             match s.kind {
                 Kind::Constant(r) => {
-                    for (o, &x) in out.iter_mut().zip(r.get(&p.data)) {
-                        *o = T::c(x);
+                    for (o, &x) in out.iter_mut().zip(r.get(self.data)) {
+                        *o = T::c(x.into());
                     }
                 }
                 Kind::Add | Kind::Sub | Kind::Mul => {
@@ -1382,7 +1474,7 @@ impl<T: Jet> Evaluation<'_, T> {
                 }
                 Kind::MatVec(m) => {
                     let x = src(s.a);
-                    let matrix = m.get(&p.data);
+                    let matrix = m.get(self.data);
                     width_dispatch!(x.len(), fixed_matvec(out, matrix, x), {
                         for (o, row) in out.iter_mut().zip(matrix.chunks_exact(x.len())) {
                             *o = row_dot(row, x);
@@ -1394,26 +1486,30 @@ impl<T: Jet> Evaluation<'_, T> {
                     let mut sum = T::c(0.);
                     if let Some(g) = score {
                         let g = g.get_mut(&mut self.scores);
-                        let matrix = matrix.get(&p.data);
-                        let y = y.get(&p.data);
-                        sum = width_dispatch!(x.len(), fixed_normal(matrix, y, x, g), {
-                            g.fill(T::c(0.));
-                            let mut total = T::c(0.);
-                            for (row, &yi) in matrix.chunks_exact(x.len()).zip(y) {
-                                let r = row_dot(row, x) - T::c(yi);
-                                total += r * r;
-                                row_axpy(g, row, -r);
+                        let matrix = matrix.get(self.data);
+                        let y = y.get(self.data);
+                        sum = width_dispatch!(
+                            x.len(),
+                            fixed_normal(self.backend, p.blocked_glm, matrix, y, x, g),
+                            {
+                                g.fill(T::c(0.));
+                                let mut total = T::c(0.);
+                                for (row, &yi) in matrix.chunks_exact(x.len()).zip(y) {
+                                    let r = row_dot(row, x) - T::c(yi.into());
+                                    total += r * r;
+                                    row_axpy(g, row, -r);
+                                }
+                                total
                             }
-                            total
-                        });
+                        );
                         check_backend(self.backend, g)?;
                     } else {
                         for (row, &yi) in matrix
-                            .get(&p.data)
+                            .get(self.data)
                             .chunks_exact(x.len())
-                            .zip(y.get(&p.data))
+                            .zip(y.get(self.data))
                         {
-                            let r = row_dot(row, x) - T::c(yi);
+                            let r = row_dot(row, x) - T::c(yi.into());
                             sum += r * r;
                         }
                     }
@@ -1429,9 +1525,9 @@ impl<T: Jet> Evaluation<'_, T> {
                     let g = score.map(|g| g.get_mut(&mut self.scores));
                     out[0] = grouped_glm(
                         family,
-                        matrix.get(&p.data),
-                        counts.get(&p.data),
-                        sums.get(&p.data),
+                        matrix.get(self.data),
+                        counts.get(self.data),
+                        sums.get(self.data),
                         src(s.a),
                         g,
                     )?;
@@ -1455,8 +1551,8 @@ impl<T: Jet> Evaluation<'_, T> {
                     if !inv.finite() || inv.value() <= 0. {
                         return Err("GLM scale outside finite domain");
                     }
-                    let matrix = matrix.get(&p.data);
-                    let y = y.get(&p.data);
+                    let matrix = matrix.get(self.data);
+                    let y = y.get(self.data);
                     if let Some(g) = score {
                         let g = g.get_mut(&mut self.scores);
                         out[0] = if family == Family::BernoulliLogit {
@@ -1476,7 +1572,17 @@ impl<T: Jet> Evaluation<'_, T> {
                         } else {
                             width_dispatch!(
                                 x.len(),
-                                fixed_glm(family, matrix, y, x, scale, inv, g),
+                                fixed_glm(
+                                    self.backend,
+                                    p.blocked_glm,
+                                    family,
+                                    matrix,
+                                    y,
+                                    x,
+                                    scale,
+                                    inv,
+                                    g
+                                ),
                                 { glm(family, matrix, y, x, scale, inv, Some(g))? }
                             )
                         };
@@ -1539,7 +1645,7 @@ impl<T: Jet> Evaluation<'_, T> {
                         T::lanes::<{ simd::AXPY }>(self.backend, out, x, x, -w[0]);
                     }
                     Kind::MatVec(m) => {
-                        let matrix = m.get(&p.data);
+                        let matrix = m.get(self.data);
                         width_dispatch!(out.len(), fixed_pull(out, matrix, w), {
                             for (&wi, row) in w.iter().zip(matrix.chunks_exact(out.len())) {
                                 row_axpy(out, row, wi);

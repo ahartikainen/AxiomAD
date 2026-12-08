@@ -290,7 +290,15 @@ fn main() {
         _ => panic!("AXIOMAD_LOGIT_BACKEND must be avx2 or avx512"),
     };
     let blocked = std::env::var("AXIOMAD_BLOCKED_LOGIT").as_deref() == Ok("1");
-    eprintln!("experimental logit backend: {logit:?}, blocked: {blocked}");
+    let blocked_glm = std::env::var("AXIOMAD_BLOCKED_GLM").as_deref() == Ok("1");
+    let glm_backend = match std::env::var("AXIOMAD_GLM_BACKEND").as_deref() {
+        Ok("scalar") => Some(SimdBackend::Scalar),
+        Ok("avx2") => Some(SimdBackend::Avx2),
+        Ok("avx512") => Some(SimdBackend::Avx512),
+        Err(std::env::VarError::NotPresent) => None,
+        _ => panic!("AXIOMAD_GLM_BACKEND must be scalar, avx2 or avx512"),
+    };
+    eprintln!("experimental logit backend: {logit:?}, blocked: {blocked}, GLM backend: {glm_backend:?}, blocked GLM: {blocked_glm}");
     let only = std::env::var("AXIOMAD_GLM_FAMILY").ok();
     if let Some(name) = &only {
         assert!(
@@ -376,8 +384,9 @@ fn main() {
             };
             let (p, tp) = elapsed(|| {
                 let p = Plan::prepare(&inputs, &[op], inputs.len(), true).unwrap();
-                if blocked {
-                    p.with_blocked_logit()
+                let p = if blocked { p.with_blocked_logit() } else { p };
+                if blocked_glm {
+                    p.with_blocked_glm()
                 } else {
                     p
                 }
@@ -422,6 +431,12 @@ fn main() {
                         p.workspace_with_logit_kernel(b, LogitKernel::ExperimentalPolynomial)
                             .unwrap(),
                         p.mixed_workspace_with_logit_kernel(b, LogitKernel::ExperimentalPolynomial)
+                            .unwrap(),
+                    )
+                } else if let Some(b) = glm_backend {
+                    (
+                        p.workspace_with_backend(b).unwrap(),
+                        p.mixed_workspace_with_logit_kernel(b, LogitKernel::Reference)
                             .unwrap(),
                     )
                 } else {

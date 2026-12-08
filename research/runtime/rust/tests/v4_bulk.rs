@@ -1552,3 +1552,325 @@ fn blocked_logit_inactive_and_grouped_unchanged() {
         q.workspace().gradient(&[0.3, -0.2]).unwrap()
     );
 }
+
+#[test]
+fn compact_storage_admission() {
+    use axiomad_v2::v4_bulk::StoragePolicy;
+    let input = [active(Shape::Scalar)];
+    let make = |c: f64| {
+        Plan::prepare(
+            &input,
+            &[Op::Constant(Shape::Scalar, &[c]), Op::Add(0, 1)],
+            2,
+            true,
+        )
+        .unwrap()
+    };
+    assert!(make(0.1).into_float32(StoragePolicy::Exact).is_err());
+    assert!(make(f64::MAX).into_float32(StoragePolicy::Round).is_err());
+    let plan = make(f64::from_bits(1))
+        .into_float32(StoragePolicy::Round)
+        .unwrap();
+    let r = plan.storage_report();
+    assert_eq!(
+        (r.elements, r.changed_elements, r.nonzero_to_zero),
+        (1, 1, 1)
+    );
+    assert_eq!(r.max_absolute_change.to_bits(), 1);
+    let plan = make(-0.).into_float32(StoragePolicy::Exact).unwrap();
+    assert_eq!(plan.storage_report().changed_elements, 0);
+    assert!(make(1.)
+        .with_blocked_logit()
+        .into_float32(StoragePolicy::Exact)
+        .is_err());
+    // Counts cannot silently be rounded, even in the opt-in approximate mode.
+    let input = [active(Shape::Vector(1))];
+    let make = |y: &[f64]| {
+        let matrix = vec![1.; y.len()];
+        Plan::prepare(
+            &input,
+            &[Op::Glm {
+                family: Family::PoissonLog,
+                input: 0,
+                log_scale: None,
+                rows: y.len(),
+                matrix: &matrix,
+                y,
+            }],
+            1,
+            true,
+        )
+        .unwrap()
+    };
+    assert!(make(&[16_777_217.])
+        .into_float32(StoragePolicy::Round)
+        .is_err());
+    assert!(make(&[16_777_216.])
+        .into_float32(StoragePolicy::Exact)
+        .is_ok());
+    let y = [16_777_216., 1.];
+    let (plan, r) = Plan::prepare_grouped(
+        &input,
+        &[Op::Glm {
+            family: Family::PoissonLog,
+            input: 0,
+            log_scale: None,
+            rows: 2,
+            matrix: &[1., 1.],
+            y: &y,
+        }],
+        1,
+        true,
+    )
+    .unwrap();
+    assert!(r[0].applied);
+    assert!(plan.into_float32(StoragePolicy::Round).is_err());
+}
+
+#[test]
+fn compact_precision_glm_composition_and_mixed() {
+    use axiomad_v2::v4_bulk::{SimdBackend, StoragePolicy};
+    // Reference uses precisely the same quantized data as both compact modes.
+    for family in [
+        Family::NormalLogScale,
+        Family::BernoulliLogit,
+        Family::PoissonLog,
+    ] {
+        for cols in [1, 2, 3, 4, 5, 8, 9] {
+            let rows = 37;
+            let x = (0..cols * rows)
+                .map(|i| (i % 37) as f64 / 31. - 0.5)
+                .collect::<Vec<_>>();
+            let y = (0..rows)
+                .map(|i| match family {
+                    Family::NormalLogScale => (i % 7) as f64 / 5.,
+                    Family::BernoulliLogit => (i % 2) as f64,
+                    Family::PoissonLog => (i % 5) as f64,
+                })
+                .collect::<Vec<_>>();
+            let xq = x.iter().map(|&v| f64::from(v as f32)).collect::<Vec<_>>();
+            let yq = y.iter().map(|&v| f64::from(v as f32)).collect::<Vec<_>>();
+            let ins = [
+                active(Shape::Vector(cols)),
+                active(Shape::Scalar),
+                inactive(Shape::Scalar),
+            ];
+            let make = |x: &[f64], y: &[f64]| {
+                Plan::prepare(
+                    &ins,
+                    &[
+                        Op::Glm {
+                            family,
+                            input: 0,
+                            log_scale: (family == Family::NormalLogScale).then_some(1),
+                            rows,
+                            matrix: x,
+                            y,
+                        },
+                        Op::Scale(2, 3),
+                        Op::Mul(3, 3),
+                        Op::Add(4, 5),
+                    ],
+                    6,
+                    true,
+                )
+                .unwrap()
+            };
+            let reference = make(&xq, &yq);
+            let compact = make(&x, &y).into_float32(StoragePolicy::Round).unwrap();
+            assert_eq!(compact.constant_bytes() * 2, reference.constant_bytes());
+            let mut r = reference.mixed_workspace();
+            let mut c = compact.mixed64();
+            let mut f = compact.mixed32();
+            let mut g = compact.workspace32(SimdBackend::Scalar).unwrap();
+            assert_eq!(c.buffer_bytes(), 2 * f.buffer_bytes());
+            for i in 0..24 {
+                let mut v = (0..cols)
+                    .map(|j| f64::from(((i * 7 + j * 3) % 23) as f32 / 32. - 0.3))
+                    .collect::<Vec<_>>();
+                v.extend([0.125, -0.25]);
+                let d = (0..=cols)
+                    .map(|j| f64::from(j as f32 / 32. - 0.25))
+                    .collect::<Vec<_>>();
+                let (rv, rg, rh) = r.hvp(&v, &d).unwrap();
+                let (cv, cg, ch) = c.hvp(&v, &d).unwrap();
+                assert_eq!(rv.to_bits(), cv.to_bits());
+                for (&a, &b) in rg.iter().chain(rh).zip(cg.iter().chain(ch)) {
+                    assert_eq!(a.to_bits(), b.to_bits());
+                }
+                let (fv, fg, fh) = f.hvp(&v, &d).unwrap();
+                let (gv, gg) = g.gradient(&v).unwrap();
+                assert_eq!(fv.to_bits(), gv.to_bits());
+                assert!(fg.iter().zip(gg).all(|(a, b)| a.to_bits() == b.to_bits()));
+                for (a, b) in [(rv, fv)].into_iter().chain(
+                    rg.iter()
+                        .chain(rh)
+                        .copied()
+                        .zip(fg.iter().chain(fh).copied()),
+                ) {
+                    assert!(
+                        (a - f64::from(b)).abs() <= 2e-5 * (1. + a.abs()),
+                        "{family:?} {cols} {a} {b}"
+                    );
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn compact_vector_simd_reuse_and_rejection() {
+    use axiomad_v2::v4_bulk::{SimdBackend, StoragePolicy};
+    for n in [1, 17, 31, 32, 63, 64, 65, 257] {
+        let c = vec![0.125; n];
+        let p = Plan::prepare(
+            &[
+                active(Shape::Vector(n)),
+                active(Shape::Scalar),
+                inactive(Shape::Scalar),
+            ],
+            &[
+                Op::Constant(Shape::Vector(n), &c),
+                Op::Add(0, 3),
+                Op::Sub(4, 0),
+                Op::Mul(4, 5),
+                Op::Scale(1, 6),
+                Op::NegHalfSquaredNorm(7),
+                Op::Sum(4),
+                Op::Add(8, 9),
+            ],
+            10,
+            true,
+        )
+        .unwrap()
+        .into_float32(StoragePolicy::Exact)
+        .unwrap();
+        let mut r = p.workspace32(SimdBackend::Scalar).unwrap();
+        let mut x = (0..n)
+            .map(|i| (i % 17) as f64 / 16. - 0.5)
+            .collect::<Vec<_>>();
+        x.extend([0.25, 1.]);
+        let (rv, rg) = r.gradient(&x).unwrap();
+        let mut mix = p.mixed32();
+        let d = vec![0.125; n + 1];
+        assert!(mix.hvp(&x, &d).is_ok());
+        for b in [SimdBackend::Scalar, SimdBackend::Avx2, SimdBackend::Avx512]
+            .into_iter()
+            .filter(|b| b.available())
+        {
+            let mut w = p.workspace32(b).unwrap();
+            let mut w64 = p.workspace64(b).unwrap();
+            let (v, g) = w.gradient(&x).unwrap();
+            assert_eq!(rv.to_bits(), v.to_bits());
+            assert!(rg.iter().zip(g).all(|(a, b)| a.to_bits() == b.to_bits()));
+            let bad = x.len() - 1; // Even an unused inactive input must survive conversion.
+            let old = x[bad];
+            x[bad] = f64::MAX;
+            assert!(w.gradient(&x).is_err());
+            assert!(mix.hvp(&x, &d).is_err());
+            x[bad] = old;
+            CALLS.with(|c| c.set(0));
+            TRACK.with(|t| t.set(true));
+            for _ in 0..10 {
+                std::hint::black_box(w.gradient(&x).unwrap());
+                std::hint::black_box(w64.gradient(&x).unwrap());
+                std::hint::black_box(mix.hvp(&x, &d).unwrap());
+            }
+            TRACK.with(|t| t.set(false));
+            assert_eq!(CALLS.with(Cell::get), 0);
+        }
+    }
+}
+
+#[test]
+fn blocked_normal_poisson_layout_and_mixed() {
+    use axiomad_v2::v4_bulk::{LogitKernel, SimdBackend, StoragePolicy};
+    for family in [None, Some(Family::NormalLogScale), Some(Family::PoissonLog)] {
+        for cols in [1, 2, 3, 4, 5, 8, 9] {
+            for rows in [1, 7, 8, 9, 15, 16, 17, 33, 101] {
+                let matrix = (0..rows * cols)
+                    .map(|i| ((i * 13 + i / cols * 7) % 101) as f64 / 51. - 1.)
+                    .collect::<Vec<_>>();
+                let y = (0..rows)
+                    .map(|i| {
+                        if family == Some(Family::PoissonLog) {
+                            (i % 7) as f64
+                        } else {
+                            (i % 13) as f64 / 7. - 1.
+                        }
+                    })
+                    .collect::<Vec<_>>();
+                let op = if let Some(family) = family {
+                    Op::Glm {
+                        family,
+                        input: 0,
+                        log_scale: (family == Family::NormalLogScale).then_some(1),
+                        rows,
+                        matrix: &matrix,
+                        y: &y,
+                    }
+                } else {
+                    Op::FixedNormal {
+                        input: 0,
+                        rows,
+                        matrix: &matrix,
+                        y: &y,
+                    }
+                };
+                let ins = [active(Shape::Vector(cols)), active(Shape::Scalar)];
+                let ops = [op, Op::Scale(1, 2), Op::Add(2, 3)];
+                let a = Plan::prepare(&ins, &ops, 4, true).unwrap();
+                let make = || {
+                    Plan::prepare(&ins, &ops, 4, true)
+                        .unwrap()
+                        .with_blocked_glm()
+                        .with_blocked_glm()
+                };
+                let b = make();
+                assert_eq!(a.constant_bytes(), b.constant_bytes());
+                assert!(make().into_float32(StoragePolicy::Round).is_err());
+                let mut reference = a.mixed_workspace();
+                for backend in [SimdBackend::Scalar, SimdBackend::Avx2, SimdBackend::Avx512]
+                    .into_iter()
+                    .filter(|b| b.available())
+                {
+                    let mut w = b.workspace_with_backend(backend).unwrap();
+                    let mut m = b
+                        .mixed_workspace_with_logit_kernel(backend, LogitKernel::Reference)
+                        .unwrap();
+                    for k in 0..12 {
+                        let mut x = (0..cols)
+                            .map(|j| ((k * 31 + j * 19) % 37) as f64 / 36. - 0.5)
+                            .collect::<Vec<_>>();
+                        x.push(-0.2);
+                        let d = (0..=cols).map(|j| (j as f64 - 2.) / 3.).collect::<Vec<_>>();
+                        let (v, g, h) = reference.hvp(&x, &d).unwrap();
+                        let (bv, bg, bh) = m.hvp(&x, &d).unwrap();
+                        let (wv, wg) = w.gradient(&x).unwrap();
+                        close(v, bv);
+                        close(bv, wv);
+                        for ((&a, &b), &c) in g.iter().zip(bg).zip(wg) {
+                            close(a, b);
+                            close(b, c);
+                        }
+                        for (&a, &b) in h.iter().zip(bh) {
+                            close(a, b);
+                        }
+                    }
+                    let mut bad = vec![f64::INFINITY; cols + 1];
+                    assert!(w.gradient(&bad).is_err());
+                    bad.fill(0.125);
+                    let mut d = vec![f64::NAN; cols + 1];
+                    assert!(m.hvp(&bad, &d).is_err());
+                    d.fill(0.125);
+                    CALLS.with(|c| c.set(0));
+                    TRACK.with(|t| t.set(true));
+                    std::hint::black_box(w.gradient(&bad).unwrap());
+                    std::hint::black_box(m.hvp(&bad, &d).unwrap());
+                    TRACK.with(|t| t.set(false));
+                    assert_eq!(CALLS.with(Cell::get), 0);
+                }
+            }
+        }
+    }
+}

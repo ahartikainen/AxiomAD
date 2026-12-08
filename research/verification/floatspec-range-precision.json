@@ -1,0 +1,18 @@
+{
+  "id": "round54-floatspec-range-precision",
+  "file": "FloatSpecRangePrecision.lean",
+  "dependencies": [
+    "FloatSpecContracts.lean",
+    "cases/LogitRangeContracts.lean"
+  ],
+  "theorems": [
+    "AxiomADResearch.FloatSpecRangePrecision.dyadic_exact64",
+    "AxiomADResearch.FloatSpecRangePrecision.binary32_widening_exact",
+    "AxiomADResearch.FloatSpecRangePrecision.hi_product_exact",
+    "AxiomADResearch.FloatSpecRangePrecision.round_abs",
+    "AxiomADResearch.FloatSpecRangePrecision.select_rounded",
+    "AxiomADResearch.FloatSpecRangePrecision.rounded_reduction",
+    "AxiomADResearch.FloatSpecRangePrecision.scale_exponent"
+  ],
+  "scope": "FloatSpec exact dyadic rounding, binary32 widening, high-part product exactness, selection and split range reduction in the unbounded FLT RNE model with integer truncation contract; scale exponent admission. Native machine correspondence remains separate."
+}

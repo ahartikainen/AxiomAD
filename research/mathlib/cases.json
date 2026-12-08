@@ -7843,6 +7843,31 @@
         "bernoulli_logit_glm_lpmf"
       ],
       "scope": "Eight-row packed column offsets, injectivity, AVX2 lane bounds and exact reassociated packet sums. Not machine arithmetic or native packing refinement."
+    },
+    {
+      "id": "round54-logit-range-contracts",
+      "file": "cases/LogitRangeContracts.lean",
+      "dependencies": [
+        "cases/FloatFormatCertificate.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.LogitRangeContracts.normal_decode",
+        "AxiomADResearch.LogitRangeContracts.coeff_sound",
+        "AxiomADResearch.LogitRangeContracts.exp_coefficients",
+        "AxiomADResearch.LogitRangeContracts.log_coefficients",
+        "AxiomADResearch.LogitRangeContracts.range_constants_decoded",
+        "AxiomADResearch.LogitRangeContracts.ln2_enclosure",
+        "AxiomADResearch.LogitRangeContracts.ln2_bounds",
+        "AxiomADResearch.LogitRangeContracts.reciprocal_constant",
+        "AxiomADResearch.LogitRangeContracts.split_constant",
+        "AxiomADResearch.LogitRangeContracts.high_product_significand",
+        "AxiomADResearch.LogitRangeContracts.select_range",
+        "AxiomADResearch.LogitRangeContracts.split_reduction"
+      ],
+      "operations": [
+        "bernoulli_logit_glm_lpmf"
+      ],
+      "scope": "Exact positive-normal coefficient-word decoding, 30 coefficient checks, log(2) enclosure and split constants, conditional integer selection and rounded reduction bounds. Native words tested; not a universal ISA proof."
     }
   ]
 }

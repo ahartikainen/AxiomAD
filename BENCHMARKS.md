@@ -235,3 +235,19 @@ CPU-native Stan gradient 23.59 us; close to blocked AVX-512, not a robust
 winner. No CPU-native Stan HVP measurement. The layout is opt-in and
 reassociates observation reductions. Fixed data and workspace sizes
 are unchanged; zero warmed Rust allocations in the benchmark.
+
+## Round 54: compact precision and blocked normal/Poisson
+
+See [round 54](research/verification/round54-v4-precision-range.md).
+Row-major f32 storage and arithmetic vs f64 on exactly representable data,
+AVX2: 65536-element vector gradient 593.07 -> 457.04 us, 50000-row
+normal 134.47 -> 116.08 us, Bernoulli 996.31 -> 670.37 us, Poisson
+359.51 -> 249.65 us. This initial precision benchmark uses stable
+reference likelihoods and predates the separate blocked GLM addition.
+Numerical storage/workspace halves when both use f32. On-load widening
+is not always faster. Maximum sampled scaled HVP error 4.0263e-4.
+At 5000 rows AVX-512 row-major -> packed gradient/HVP in us: fixed
+normal 8.77/21.49 -> 2.60/4.70, active-scale normal 13.35/46.07 ->
+3.30/6.18, Poisson 36.32/63.48 -> 34.64/37.60. Matched Stan O3 gradient
+13.06, 7.50, 68.34 us respectively (ordinary O3 fixed normal, CPU-native
+O3 GLM). Single-host sampled timings; no universal speedup claim.
