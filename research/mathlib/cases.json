@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -7718,6 +7718,41 @@
         "poisson_log_glm_lpmf"
       ],
       "scope": "Exact-real stable Bernoulli branches, Poisson scores, joint normal log-scale gradients and HVPs, matrix transpose score accumulation and seeded local pullbacks. No machine transcendental error or native schedule refinement."
+    },
+    {
+      "id": "round50-augmented-qr-contracts",
+      "file": "cases/AugmentedQrContracts.lean",
+      "dependencies": [],
+      "theorems": [
+        "AxiomADResearch.AugmentedQrContracts.givens_inner",
+        "AxiomADResearch.AugmentedQrContracts.givens_norm",
+        "AxiomADResearch.AugmentedQrContracts.gram_symmetric",
+        "AxiomADResearch.AugmentedQrContracts.gram_action",
+        "AxiomADResearch.AugmentedQrContracts.gram_bilinear",
+        "AxiomADResearch.AugmentedQrContracts.gram_rss",
+        "AxiomADResearch.AugmentedQrContracts.l1_nonnegative",
+        "AxiomADResearch.AugmentedQrContracts.action_error",
+        "AxiomADResearch.AugmentedQrContracts.bilinear_error",
+        "AxiomADResearch.AugmentedQrContracts.rss_error",
+        "AxiomADResearch.AugmentedQrContracts.count_compensation",
+        "AxiomADResearch.AugmentedQrContracts.count_score_compensation",
+        "AxiomADResearch.AugmentedQrContracts.count_compensation_deriv",
+        "AxiomADResearch.AugmentedQrContracts.fixed_hvp_error",
+        "AxiomADResearch.AugmentedQrContracts.target_error",
+        "AxiomADResearch.AugmentedQrContracts.beta_hvp_error",
+        "AxiomADResearch.AugmentedQrContracts.scale_hvp_error",
+        "AxiomADResearch.AugmentedQrContracts.interval_sum_sound",
+        "AxiomADResearch.AugmentedQrContracts.interval_difference_sound",
+        "AxiomADResearch.AugmentedQrContracts.interval_abs_bound",
+        "AxiomADResearch.AugmentedQrContracts.beta_score_error",
+        "AxiomADResearch.AugmentedQrContracts.scale_score_error",
+        "AxiomADResearch.AugmentedQrContracts.residual_sign"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "normal_id_glm_lpdf"
+      ],
+      "scope": "Exact augmented Gram residual, score and HVP discrepancy bounds, Givens identities, residual sign and original observation count compensation. Fixed-data compression only; machine interval arithmetic, graph rewrite and full evaluation rounding remain separate obligations."
     }
   ]
 }

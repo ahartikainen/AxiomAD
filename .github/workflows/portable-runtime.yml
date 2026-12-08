@@ -37,6 +37,8 @@ jobs:
           cargo --version
       - name: Reference tests
         run: python3 -m unittest discover -s research/runtime -v
+      - name: QR certificate checker tests
+        run: python3 scripts/test_qr_certificate.py
       - name: Rust unit tests
         run: cargo test --locked --offline --manifest-path research/runtime/rust/Cargo.toml
       - name: Rust release build
@@ -64,6 +66,8 @@ jobs:
           cargo run --locked --offline --release --example v4_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-scalar-benchmark.csv
           cargo run --locked --offline --release --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-glm-benchmark.csv
           cargo run --locked --offline --quiet --example v4_bulk_layout_fixture --manifest-path research/runtime/rust/Cargo.toml > v4-bulk-layout.lean
+          cargo run --locked --offline --quiet --release --example v4_qr_certificate --manifest-path research/runtime/rust/Cargo.toml > v4-qr-certificates.jsonl
+          python3 scripts/check_qr_certificate.py v4-qr-certificates.jsonl > v4-qr-certificate-report.json
       - name: Upload benchmark report
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -75,3 +79,5 @@ jobs:
             v4-scalar-benchmark.csv
             v4-bulk-layout.lean
             v4-glm-benchmark.csv
+            v4-qr-certificates.jsonl
+            v4-qr-certificate-report.json

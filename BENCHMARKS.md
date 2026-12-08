@@ -187,3 +187,16 @@ at larger sizes. The matched value/gradient/HVP comparison requires a
 separate Stan gradient call plus its nested-AD HVP API. These are explicit
 fixed-design kernels, not a general Stan speedup claim. See validation
 archive for both timing runs, compilation commands and source hashes.
+
+## Round 50: automatic fusion and augmented QR
+
+See [round 50](research/verification/round50-v4-optimization.md). For four
+coefficients and 5000 observations the optional QR plan retains five rows.
+Final same-factor benchmark gradient medians (microseconds): fixed normal
+V4 QR 0.0646, Stan O3 QR 0.2588, Stan O3 original 12.7384; normal log scale
+V4 QR 0.1509, Stan O3 QR 0.3464, Stan O3 original 12.2646. Matched
+value/gradient/HVP medians: fixed V4 QR 0.0935 vs Stan QR 1.1116; active
+V4 QR 0.2415 vs Stan QR 2.1472. QR preparation and data certificates are
+separately timed; performance against original-data Stan is mostly the
+algorithmic compression benefit. The same-factor control applies the
+original log-scale count correction and includes it in timing.

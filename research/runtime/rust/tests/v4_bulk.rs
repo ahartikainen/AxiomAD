@@ -749,3 +749,268 @@ fn composed_glm_and_inactive_inputs_no_heap_calls() {
     TRACK.with(|t| t.set(false));
     assert_eq!(CALLS.with(Cell::get), 0);
 }
+
+#[test]
+fn automatic_fusion_preserves_composed_gradient_and_hvp() {
+    use axiomad_v2::v4_bulk::OptimizationOptions;
+    let x = [1., 2., -1., 3., 0.5, 0.];
+    let y = [0.2, 1., -2.];
+    let ins = [active(Shape::Vector(2)), active(Shape::Scalar)];
+    for reverse in [false, true] {
+        let ops = [
+            Op::MatVec {
+                input: 0,
+                rows: 3,
+                matrix: &x,
+            },
+            Op::Constant(Shape::Vector(3), &y),
+            if reverse {
+                Op::Sub(3, 2)
+            } else {
+                Op::Sub(2, 3)
+            },
+            Op::NegHalfSquaredNorm(4),
+            Op::Scale(1, 5),
+            Op::Mul(6, 6),
+        ];
+        let baseline = Plan::prepare(&ins, &ops, 7, true).unwrap();
+        let (p, report) =
+            Plan::prepare_optimized(&ins, &ops, 7, true, OptimizationOptions::default()).unwrap();
+        assert_eq!(report.fused_normals, 1);
+        assert_eq!(report.removed_registers, 3);
+        assert_eq!(p.stats().forward_ops, 3);
+        let mut a = baseline.mixed_workspace();
+        let mut b = p.mixed_workspace();
+        for k in -10..=10 {
+            let q = [f64::from(k) * 0.1, 0.8, 1.2];
+            let d = [0.1, -0.3, 0.2];
+            let (v, g, h) = a.hvp(&q, &d).unwrap();
+            let (vv, gg, hh) = b.hvp(&q, &d).unwrap();
+            close(v, vv);
+            for i in 0..3 {
+                close(g[i], gg[i]);
+                close(h[i], hh[i]);
+            }
+        }
+        // Additional consumer after the declared scalar output: still shared.
+        let shared = [ops[0], ops[1], ops[2], ops[3], Op::Sum(2)];
+        let (p, r) =
+            Plan::prepare_optimized(&ins, &shared, 5, true, OptimizationOptions::default())
+                .unwrap();
+        assert_eq!(r.fused_normals, 0);
+        assert_eq!(p.stats().forward_ops, 5);
+        // Exported residual via an additional reduction is also shared.
+        let shared = [ops[0], ops[1], ops[2], ops[3], Op::Sum(4), Op::Add(5, 6)];
+        let (_, r) =
+            Plan::prepare_optimized(&ins, &shared, 7, true, OptimizationOptions::default())
+                .unwrap();
+        assert_eq!(r.fused_normals, 0);
+    }
+    let malformed = [Op::NegHalfSquaredNorm(100)];
+    assert!(
+        Plan::prepare_optimized(&ins, &malformed, 2, true, OptimizationOptions::default()).is_err()
+    );
+}
+
+#[test]
+fn augmented_qr_matches_direct_including_original_scale_count() {
+    use axiomad_v2::v4_bulk::OptimizationOptions;
+    // Include rank deficiency, a zero column and a wide (non-specialized)
+    // case. Directional scale derivatives must keep the original N term.
+    for p in [1, 2, 4, 7, 8] {
+        for rank_deficient in [false, true] {
+            let rows = 97;
+            let mut state = 579u64;
+            let mut draw = || {
+                state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
+                ((state >> 32) % 2001) as f64 / 1000. - 1.
+            };
+            let mut x = (0..rows * p).map(|_| draw()).collect::<Vec<_>>();
+            if rank_deficient {
+                for r in x.chunks_exact_mut(p) {
+                    r[p - 1] = if p > 2 { r[0] } else { 0. };
+                }
+            }
+            let y = (0..rows).map(|_| draw()).collect::<Vec<_>>();
+            for active_scale in [false, true] {
+                let mut ins = vec![active(Shape::Vector(p))];
+                if active_scale {
+                    ins.push(active(Shape::Scalar));
+                }
+                let op = if active_scale {
+                    Op::Glm {
+                        family: Family::NormalLogScale,
+                        input: 0,
+                        log_scale: Some(1),
+                        rows,
+                        matrix: &x,
+                        y: &y,
+                    }
+                } else {
+                    Op::FixedNormal {
+                        input: 0,
+                        rows,
+                        matrix: &x,
+                        y: &y,
+                    }
+                };
+                let base = Plan::prepare(&ins, &[op], ins.len(), true).unwrap();
+                let (opt, report) = Plan::prepare_optimized(
+                    &ins,
+                    &[op],
+                    ins.len(),
+                    true,
+                    OptimizationOptions {
+                        normal_gram_tolerance: Some(1e-8),
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+                assert!(!report.fell_back);
+                let c = &report.compression[0];
+                assert!(c.accepted, "{c:?}");
+                assert_eq!(c.factor_rows, p + 1);
+                assert!(c.max_gram_error.unwrap() <= 1e-8);
+                assert!(opt.constant_bytes() < base.constant_bytes());
+                let mut a = base.mixed_workspace();
+                let mut b = opt.mixed_workspace();
+                let mut grad = opt.workspace();
+                let dim = p + usize::from(active_scale);
+                for _ in 0..16 {
+                    let q = (0..dim).map(|_| draw()).collect::<Vec<_>>();
+                    let d = (0..dim).map(|_| draw()).collect::<Vec<_>>();
+                    let (v, g, h) = a.hvp(&q, &d).unwrap();
+                    let (vv, gg, hh) = b.hvp(&q, &d).unwrap();
+                    let (vg, g1) = grad.gradient(&q).unwrap();
+                    close(v, vv);
+                    close(vg, vv);
+                    for i in 0..dim {
+                        close(g[i], gg[i]);
+                        close(h[i], hh[i]);
+                        close(g1[i], gg[i]);
+                    }
+                }
+                let q = vec![0.1; dim];
+                let d = vec![0.2; dim];
+                CALLS.with(|c| c.set(0));
+                TRACK.with(|t| t.set(true));
+                for _ in 0..5 {
+                    assert!(b.hvp(&q, &[]).is_err());
+                    assert!(b.hvp(&q, &d).is_ok());
+                    assert!(grad.gradient(&q).is_ok());
+                }
+                TRACK.with(|t| t.set(false));
+                assert_eq!(CALLS.with(Cell::get), 0);
+            }
+        }
+    }
+}
+
+#[test]
+fn qr_admission_and_rejection_are_explicit() {
+    use axiomad_v2::v4_bulk::OptimizationOptions;
+    let ins = [active(Shape::Vector(1))];
+    let x = [1., 2., 3., 4.];
+    let y = [1., 1., 1., 1.];
+    let op = Op::FixedNormal {
+        input: 0,
+        rows: 4,
+        matrix: &x,
+        y: &y,
+    };
+    let option = |tol| OptimizationOptions {
+        normal_gram_tolerance: Some(tol),
+        ..Default::default()
+    };
+    let (p, r) = Plan::prepare_optimized(&ins, &[op], 1, true, option(0.)).unwrap();
+    assert!(!r.compression[0].accepted);
+    assert!(r.compression[0].max_gram_error.unwrap() > 0.);
+    assert!(r.compression[0].factor.is_none());
+    assert_eq!(p.stats().constant_elements, 8);
+    for tol in [-1., f64::NAN, f64::INFINITY] {
+        assert!(Plan::prepare_optimized(&ins, &[op], 1, true, option(tol)).is_err());
+    }
+    let short = Op::FixedNormal {
+        input: 0,
+        rows: 2,
+        matrix: &x[..2],
+        y: &y[..2],
+    };
+    let (_, r) = Plan::prepare_optimized(&ins, &[short], 1, true, option(1e-8)).unwrap();
+    assert!(!r.compression[0].accepted);
+    assert!(r.compression[0].reason.is_some());
+    let bad = Op::FixedNormal {
+        input: 0,
+        rows: 4,
+        matrix: &[f64::MAX; 4],
+        y: &y,
+    };
+    let (_, r) = Plan::prepare_optimized(&ins, &[bad], 1, true, option(1e-8)).unwrap();
+    assert!(!r.compression[0].accepted);
+    let (_, r) =
+        Plan::prepare_optimized(&ins, &[op], 1, true, OptimizationOptions::default()).unwrap();
+    assert!(r.compression.is_empty());
+}
+
+#[test]
+fn qr_rewrite_preserves_multiple_regions_and_downstream_seeds() {
+    use axiomad_v2::v4_bulk::OptimizationOptions;
+    let x = [1., 2., 2., 0., 3., -1., 4., 2., 5., 1., 6., 0.];
+    let y = [2., 3., 5., 4., 6., 8.];
+    // Inactive scalar data mixed with active input. Two compressed regions
+    // feed the same downstream nonlinear node and the scale is shared.
+    let ins = [
+        active(Shape::Vector(2)),
+        active(Shape::Scalar),
+        inactive(Shape::Scalar),
+    ];
+    let ops = [
+        Op::MatVec {
+            input: 0,
+            rows: 6,
+            matrix: &x,
+        },
+        Op::Constant(Shape::Vector(6), &y),
+        Op::Sub(3, 4),
+        Op::NegHalfSquaredNorm(5),
+        Op::Glm {
+            family: Family::NormalLogScale,
+            input: 0,
+            log_scale: Some(1),
+            rows: 6,
+            matrix: &x,
+            y: &y,
+        },
+        Op::Scale(2, 7),
+        Op::Add(6, 8),
+        Op::Mul(9, 9),
+    ];
+    let base = Plan::prepare(&ins, &ops, 10, true).unwrap();
+    let (opt, r) = Plan::prepare_optimized(
+        &ins,
+        &ops,
+        10,
+        true,
+        OptimizationOptions {
+            normal_gram_tolerance: Some(1e-8),
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    assert_eq!(r.fused_normals, 1);
+    assert_eq!(r.compression.len(), 2);
+    assert!(r.compression.iter().all(|c| c.accepted));
+    let mut a = base.mixed_workspace();
+    let mut b = opt.mixed_workspace();
+    for i in -5..=5 {
+        let q = [f64::from(i) * 0.1, 0.2, 0.3, 1.2];
+        let d = [0.1, 0.2, 0.3];
+        let (v, g, h) = a.hvp(&q, &d).unwrap();
+        let (vv, gg, hh) = b.hvp(&q, &d).unwrap();
+        close(v, vv);
+        for j in 0..3 {
+            close(g[j], gg[j]);
+            close(h[j], hh[j]);
+        }
+    }
+}

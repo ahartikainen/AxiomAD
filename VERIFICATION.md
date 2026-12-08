@@ -342,3 +342,30 @@ Rust tests pass in debug/release with strict Clippy. Exact-real stable
 branch and seeded mixed pullback contracts are proved; machine libm
 error bounds, automatic lowering and universal native schedule refinement
 remain open. Full historical proof audit is still pending.
+
+## Round 50: automatic fixed normal and augmented QR
+
+See [round 50](research/verification/round50-v4-optimization.md). The new
+23 named mathematical contracts cover augmented Gram identities and
+compression-only error bounds for values, scores and HVPs, Givens
+rotations, observation count correction and real interval enclosure
+requirements. The ordinary and optional registries contain 2230 and 41
+named research theorems respectively. The opt-in native optimizer
+admits the source before rewriting, rejects shared-intermediate fusion,
+checks data compression against independent Gram entry enclosures and
+falls back to the original schedule when necessary. Concrete factors are
+checked separately using exact rational arithmetic. Full machine rounding,
+whole-graph rewrite and native scheduling refinement remain open, as does
+the full historical proof audit. No automatic output tolerance or
+posterior correctness guarantee is made.
+
+Fresh Round 50 audit: 23/23 registered theorems, 36 local declarations,
+29 local theorem declarations, zero unexpected axioms and zero unsafe
+declarations. All 55 Rust tests pass in debug and release; strict Clippy
+passes. The six QR checker tests, 19 existing proof/registry tests and
+35 Python runtime tests pass. Exact independent audit accepted 16
+native factors (276 unique augmented Gram entries). All 384 matched
+compression points and 768 original-data Stan points passed, as did
+the 384 same-factor Stan comparisons. The full historical proof corpus
+was not rebuilt. The Portable runtime workflow was updated and its
+new commands tested locally, not rerun on GitHub in this round.

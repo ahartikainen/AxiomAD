@@ -1,6 +1,6 @@
 //! Matched fixed normal / GLM benchmarks; optional Linux BridgeStan builds.
 //! The AD-Hessian build is distinct from the ordinary O2/O3 gradient builds.
-use axiomad_v2::v4_bulk::{Family, Input, Op, Plan, Shape};
+use axiomad_v2::v4_bulk::{Family, Input, Op, OptimizationOptions, Plan, Shape};
 use std::{
     alloc::{GlobalAlloc, Layout, System},
     cell::Cell,
@@ -280,7 +280,7 @@ mod stan {
 fn main() {
     // Optional argument: directory with six separately compiled models.
     let root = std::env::args_os().nth(1).map(std::path::PathBuf::from);
-    println!("family,n,dim,points,repeats,batch_passes,prepare_us,v4_gradient_us,v4_mixed_us,stan_o2_gradient_us,stan_o3_gradient_us,stan_ad_o3_gradient_us,stan_ad_o3_value_grad_hvp_us,v4_gradient_bytes,v4_mixed_bytes,metadata_bytes,fixed_data_bytes,gradient_allocs,mixed_allocs,max_value_error,max_gradient_error,max_hvp_error");
+    println!("family,n,dim,points,repeats,batch_passes,prepare_us,v4_gradient_us,v4_mixed_us,stan_o2_gradient_us,stan_o3_gradient_us,stan_ad_o3_gradient_us,stan_ad_o3_value_grad_hvp_us,v4_gradient_bytes,v4_mixed_bytes,metadata_bytes,fixed_data_bytes,gradient_allocs,mixed_allocs,max_value_error,max_gradient_error,max_hvp_error,qr_prepare_us,qr_gradient_us,qr_mixed_us,qr_gradient_bytes,qr_mixed_bytes,qr_metadata_bytes,qr_fixed_data_bytes,qr_gradient_allocs,qr_mixed_allocs,qr_factor_rows,qr_gram_bound,qr_fused_normals,qr_max_value_error,qr_max_gradient_error,qr_max_hvp_error,qr_batch_passes,qr_stan_o3_gradient_us,qr_stan_ad_o3_value_grad_hvp_us");
     for (name, family) in [
         ("fixed_normal", None),
         ("normal_log_scale", Some(Family::NormalLogScale)),
@@ -348,6 +348,40 @@ fn main() {
                 }
             };
             let (p, tp) = elapsed(|| Plan::prepare(&inputs, &[op], inputs.len(), true).unwrap());
+            // The fixed-normal QR benchmark starts from a genuinely
+            // unfused graph, not a manually selected compressed kernel.
+            let (qp, qtp, report) = if family.is_none() || normal {
+                let (result, elapsed) = elapsed(|| {
+                    let options = OptimizationOptions {
+                        normal_gram_tolerance: Some(1e-8),
+                        ..Default::default()
+                    };
+                    if normal {
+                        Plan::prepare_optimized(&inputs, &[op], inputs.len(), true, options)
+                    } else {
+                        let expanded = [
+                            Op::MatVec {
+                                input: 0,
+                                rows: n,
+                                matrix: &matrix,
+                            },
+                            Op::Constant(Shape::Vector(n), &y),
+                            Op::Sub(1, 2),
+                            Op::NegHalfSquaredNorm(3),
+                        ];
+                        Plan::prepare_optimized(&inputs, &expanded, 4, true, options)
+                    }
+                });
+                let (qp, report) = result.unwrap();
+                assert!(report.compression[0].accepted, "{report:?}");
+                assert_eq!(report.fused_normals, usize::from(!normal));
+                (Some(qp), elapsed, Some(report))
+            } else {
+                (None, f64::NAN, None)
+            };
+            let mut qw = qp.as_ref().map(Plan::workspace);
+            let mut qm = qp.as_ref().map(Plan::mixed_workspace);
+            let mut qerr = [0f64; 3];
             let mut w = p.workspace();
             let mut mixed = p.mixed_workspace();
             let json = if let Some(family) = family {
@@ -374,6 +408,39 @@ fn main() {
             let o2 = model("o2", false);
             let o3 = model("o3", false);
             let ad = model("ad_o3", true);
+            // Same-factor Stan control. The original observation count
+            // correction is evaluated outside BridgeStan and included in timing.
+            let qjson = report.as_ref().map(|r| {
+                let c = &r.compression[0];
+                let f = c.factor.as_ref().unwrap();
+                let m = c.factor_rows;
+                let x = f.matrix.chunks_exact(K).map(|row| <[f64;K]>::try_from(row).unwrap()).collect::<Vec<_>>();
+                let y = &f.y;
+                if normal {
+                    let counts = vec![0; m];
+                    format!("{{\"N\":{m},\"K\":{K},\"family\":0,\"X\":{x:?},\"y\":{y:?},\"counts\":{counts:?}}}")
+                } else { format!("{{\"N\":{m},\"K\":{K},\"X\":{x:?},\"y\":{y:?}}}") }
+            });
+            let qmodel = |suffix: &str, ad| {
+                root.as_ref().zip(qjson.as_ref()).map(|(r, json)| {
+                    stan::Model::new(
+                        &r.join(format!("{prefix}_{suffix}_model.so")),
+                        json,
+                        dim,
+                        ad,
+                    )
+                })
+            };
+            let qo3 = qmodel("o3", false);
+            let qad = qmodel("ad_o3", true);
+            let missing = (n - (K + 1)) as f64;
+            let correct = |q: &[f64], (mut v, mut g): (f64, [f64; 5])| {
+                if normal {
+                    v -= missing * q[K];
+                    g[K] -= missing;
+                }
+                (v, g)
+            };
             let mut ev = 0f64;
             let mut eg = 0f64;
             let mut eh = 0f64;
@@ -383,6 +450,33 @@ fn main() {
                 assert_eq!(v.to_bits(), vv.to_bits());
                 for (&a, &b) in g.iter().zip(gg) {
                     assert_eq!(a.to_bits(), b.to_bits());
+                }
+                if let (Some(qw), Some(qm)) = (&mut qw, &mut qm) {
+                    let (qv, qg) = qw.gradient(q).unwrap();
+                    let (qvv, qgg, qh) = qm.hvp(q, d).unwrap();
+                    qerr[0] = qerr[0].max(compare(qv, v)).max(compare(qvv, vv));
+                    for j in 0..dim {
+                        qerr[1] = qerr[1]
+                            .max(compare(qg[j], g[j]))
+                            .max(compare(qgg[j], gg[j]));
+                        qerr[2] = qerr[2].max(compare(qh[j], h[j]));
+                    }
+                    if let Some(s) = &qo3 {
+                        let (sv, sg) = correct(q, s.eval(q));
+                        compare(qv, sv);
+                        for j in 0..dim {
+                            compare(qg[j], sg[j]);
+                        }
+                    }
+                    if let Some(s) = &qad {
+                        let (sv, sg, sh) = s.mixed(q, d);
+                        let (sv, sg) = correct(q, (sv, sg));
+                        compare(qvv, sv);
+                        for j in 0..dim {
+                            compare(qgg[j], sg[j]);
+                            compare(qh[j], sh[j]);
+                        }
+                    }
                 }
                 for s in [&o2, &o3, &ad].into_iter().flatten() {
                     let (v2, g2) = s.eval(q);
@@ -401,6 +495,10 @@ fn main() {
                 }
             }
             let bytes = [w.buffer_bytes(), mixed.buffer_bytes()];
+            let qbytes = [
+                qw.as_ref().map_or(0, |w| w.buffer_bytes()),
+                qm.as_ref().map_or(0, |w| w.buffer_bytes()),
+            ];
             let passes = if n == 100 {
                 8
             } else if n == 1000 {
@@ -458,23 +556,100 @@ fn main() {
                     }
                 }
             };
+            let qr_passes = passes.max(64);
+            let mut qg = || {
+                if let Some(qw) = &mut qw {
+                    for _ in 0..qr_passes {
+                        for q in &pts {
+                            black_box(qw.gradient(black_box(q)).unwrap());
+                        }
+                    }
+                }
+            };
+            let mut qh = || {
+                if let Some(qm) = &mut qm {
+                    for _ in 0..qr_passes {
+                        for (q, d) in pts.iter().zip(&dirs) {
+                            black_box(qm.hvp(black_box(q), black_box(d)).unwrap());
+                        }
+                    }
+                }
+            };
+            let mut qs3 = || {
+                if let Some(s) = &qo3 {
+                    for _ in 0..qr_passes {
+                        for q in &pts {
+                            black_box(correct(q, s.eval(black_box(q))));
+                        }
+                    }
+                }
+            };
+            let mut qsh = || {
+                if let Some(s) = &qad {
+                    for _ in 0..qr_passes {
+                        for (q, d) in pts.iter().zip(&dirs) {
+                            let (v, g, h) = s.mixed(black_box(q), black_box(d));
+                            black_box((correct(q, (v, g)), h));
+                        }
+                    }
+                }
+            };
+            let qa = [allocs(&mut qg), allocs(&mut qh)];
+            assert_eq!(qa, [0, 0]);
             let alloc = [allocs(&mut g), allocs(&mut h)];
             assert_eq!(alloc, [0, 0]);
-            let modes = if root.is_some() { 6 } else { 2 };
-            let fs: [&mut dyn FnMut(); 6] = [&mut g, &mut h, &mut s2, &mut s3, &mut sa, &mut sh];
-            let mut times: [Vec<f64>; 6] = std::array::from_fn(|_| Vec::with_capacity(REPEATS));
+            let mut modes = vec![0, 1];
+            if root.is_some() {
+                modes.extend(2..6);
+            }
+            if qp.is_some() {
+                modes.extend(6..8);
+            }
+            if qo3.is_some() {
+                modes.extend(8..10);
+            }
+            let fs: [&mut dyn FnMut(); 10] = [
+                &mut g, &mut h, &mut s2, &mut s3, &mut sa, &mut sh, &mut qg, &mut qh, &mut qs3,
+                &mut qsh,
+            ];
+            let mut times: [Vec<f64>; 10] = std::array::from_fn(|_| Vec::with_capacity(REPEATS));
             for rep in 0..REPEATS {
-                for j in 0..modes {
-                    let k = (j + rep) % modes;
+                for j in 0..modes.len() {
+                    let k = modes[(j + rep) % modes.len()];
                     let t = Instant::now();
                     fs[k]();
-                    times[k].push(t.elapsed().as_secs_f64() * 1e6 / (POINTS * passes) as f64);
+                    let batch_passes = if k >= 6 { qr_passes } else { passes };
+                    times[k].push(t.elapsed().as_secs_f64() * 1e6 / (POINTS * batch_passes) as f64);
                 }
             }
             let t = times
                 .each_mut()
                 .map(|v| if v.is_empty() { f64::NAN } else { median(v) });
-            println!("{name},{n},{dim},{POINTS},{REPEATS},{passes},{tp:.4},{:.4},{:.4},{:.4},{:.4},{:.4},{:.4},{},{},{},{},{},{},{:.9e},{:.9e},{:.9e}",t[0],t[1],t[2],t[3],t[4],t[5],bytes[0],bytes[1],p.metadata_bytes(),p.constant_bytes(),alloc[0],alloc[1],if root.is_some(){ev}else{f64::NAN},if root.is_some(){eg}else{f64::NAN},if root.is_some(){eh}else{f64::NAN});
+            print!("{name},{n},{dim},{POINTS},{REPEATS},{passes},{tp:.4},{:.4},{:.4},{:.4},{:.4},{:.4},{:.4},{},{},{},{},{},{},{:.9e},{:.9e},{:.9e}",t[0],t[1],t[2],t[3],t[4],t[5],bytes[0],bytes[1],p.metadata_bytes(),p.constant_bytes(),alloc[0],alloc[1],if root.is_some(){ev}else{f64::NAN},if root.is_some(){eg}else{f64::NAN},if root.is_some(){eh}else{f64::NAN});
+            if let (Some(qp), Some(r)) = (&qp, &report) {
+                let c = &r.compression[0];
+                println!(
+                    ",{qtp:.4},{:.4},{:.4},{},{},{},{},{},{},{},{:.9e},{},{:.9e},{:.9e},{:.9e},{},{:.4},{:.4}",
+                    t[6],
+                    t[7],
+                    qbytes[0],
+                    qbytes[1],
+                    qp.metadata_bytes(),
+                    qp.constant_bytes(),
+                    qa[0],
+                    qa[1],
+                    c.factor_rows,
+                    c.max_gram_error.unwrap(),
+                    r.fused_normals,
+                    qerr[0],
+                    qerr[1],
+                    qerr[2],
+                    qr_passes,
+                    t[8], t[9]
+                );
+            } else {
+                println!("{}", ",".repeat(18));
+            }
         }
     }
 }

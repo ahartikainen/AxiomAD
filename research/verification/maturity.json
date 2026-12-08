@@ -225,17 +225,18 @@
     {
       "operation": "normal_lpdf",
       "verified_reference_level": 3,
-      "native_status": "V3 composed; V4 fixed-scale and active log-scale fused kernels with gradient/HVP and matched Stan tests",
+      "native_status": "V3 composed; V4 fixed-scale and active log-scale fused kernels with gradient/HVP and matched Stan tests; opt-in automatic fixed-normal graph fusion and augmented QR with independent data certificate tests",
       "research_cases": [
         "round15-fused-normal",
         "round16-fused-normal-ad",
         "round16-fused-normal-schedule",
         "round38-fused-normal-numerical",
         "round48-bulk-vector-contracts",
-        "round49-bulk-glm-contracts"
+        "round49-bulk-glm-contracts",
+        "round50-augmented-qr-contracts"
       ],
-      "scope": "Exact local fused scores and mixed derivatives; prior numerical contracts; explicit native V4 gradient/HVP with tests, not automatic fusion",
-      "remaining": "Actual native fused lowering and transcendental error provider; native bulk schedule and floating-point refinement"
+      "scope": "Exact local fused scores and mixed derivatives; augmented Gram residual, gradient and HVP bounds and observation-count compensation. Tested opt-in graph rewriting and QR factor preparation, not universal native verification.",
+      "remaining": "Native graph rewrite and outward rounding refinement; complete rounded value/gradient/HVP budget; native bulk schedule and transcendental error provider; Stan importer"
     },
     {
       "operation": "cauchy_lpdf",

@@ -1,6 +1,9 @@
 //! Experimental shaped real-valued V4 executor. V3 and typed scalar V4
 //! remain independent references. No JIT, FFI, mixed precision or native proof
 //! is implied by the exact-real local pullback theorems.
+mod optimize;
+pub use optimize::{CompressionAttempt, FactorData, OptimizationOptions, OptimizationReport};
+
 use crate::native_guards::{bounded_add, bounded_mul, LIMIT};
 use std::{
     cmp::Reverse,
