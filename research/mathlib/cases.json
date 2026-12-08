@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -7682,6 +7682,42 @@
       ],
       "operations": [],
       "scope": "Half-open representation of inclusive native block lifetimes; nonaliasing, whole-span writes, adjoint initialization and ordered accumulation. Local reference contract; not a universal proof of emitted native events."
+    },
+    {
+      "id": "round49-bulk-glm-contracts",
+      "file": "cases/BulkGlmContracts.lean",
+      "dependencies": [
+        "cases/StableBoundedTransform.lean",
+        "cases/BulkVectorContracts.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.BulkGlmContracts.softplus_positive_branch",
+        "AxiomADResearch.BulkGlmContracts.bern_stable_value",
+        "AxiomADResearch.BulkGlmContracts.bern_stable_score",
+        "AxiomADResearch.BulkGlmContracts.bern_deriv",
+        "AxiomADResearch.BulkGlmContracts.bern_score_deriv",
+        "AxiomADResearch.BulkGlmContracts.bern_curvature",
+        "AxiomADResearch.BulkGlmContracts.poisson_deriv",
+        "AxiomADResearch.BulkGlmContracts.poisson_score_deriv",
+        "AxiomADResearch.BulkGlmContracts.standardize_deriv",
+        "AxiomADResearch.BulkGlmContracts.normal_lane_deriv",
+        "AxiomADResearch.BulkGlmContracts.normal_eta_score_deriv",
+        "AxiomADResearch.BulkGlmContracts.normal_scale_score_deriv",
+        "AxiomADResearch.BulkGlmContracts.seeded_score_deriv",
+        "AxiomADResearch.BulkGlmContracts.glm_matrix_deriv",
+        "AxiomADResearch.BulkGlmContracts.glm_score_deriv",
+        "AxiomADResearch.BulkGlmContracts.normal_matrix_deriv",
+        "AxiomADResearch.BulkGlmContracts.normal_scale_sum_deriv"
+      ],
+      "operations": [
+        "normal_lpdf",
+        "normal_id_glm_lpdf",
+        "bernoulli_logit_lpmf",
+        "bernoulli_logit_glm_lpmf",
+        "poisson_log_lpmf",
+        "poisson_log_glm_lpmf"
+      ],
+      "scope": "Exact-real stable Bernoulli branches, Poisson scores, joint normal log-scale gradients and HVPs, matrix transpose score accumulation and seeded local pullbacks. No machine transcendental error or native schedule refinement."
     }
   ]
 }

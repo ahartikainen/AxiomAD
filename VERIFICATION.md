@@ -329,3 +329,16 @@ adjoint accumulation are proved. The independent native layout fixture
 passes, and all 46 Rust tests pass in debug/release with strict Clippy.
 Native bulk schedule correspondence, floating-point refinement, full
 historical audit and V4 HVP implementation remain open.
+
+## Round 49: shaped mixed execution and GLM contracts
+
+See [round 49](research/verification/round49-v4-glm.md). The fresh audit
+passed three cases (17 new and 19 dependency theorems), 64 local
+declarations and 46 local theorem declarations with no unexpected axioms.
+The ordinary and optional registries contain 2,207 and 41 named research
+theorems respectively. V4 bulk supports directional HVPs and explicit
+normal log-scale, Bernoulli-logit and Poisson-log fused kernels. All 49
+Rust tests pass in debug/release with strict Clippy. Exact-real stable
+branch and seeded mixed pullback contracts are proved; machine libm
+error bounds, automatic lowering and universal native schedule refinement
+remain open. Full historical proof audit is still pending.

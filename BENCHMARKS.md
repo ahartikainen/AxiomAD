@@ -174,3 +174,16 @@ All 192 comparisons meet the tolerance. The fused workspace is 144 bytes
 plus 376 bytes plan vector metadata and 200000 bytes fixed data (excluding
 headers/allocator overhead). This is an explicitly selected kernel, not
 an automatic Stan importer or general performance superiority claim.
+
+## Round 49: four GLMs, C++ -O2/-O3 and nested AD
+
+See [Round 49 benchmark protocol and results](research/verification/round49-v4-glm.md).
+The ordinary BridgeStan gradient builds use stanc --O1 and distinct C++
+-O2/-O3 model and bridge objects. A third -O3 build enables nested AD for
+HVPs. All 768 matched points passed numerical checks. The fixed normal
+and Poisson fused kernels were faster than the ordinary optimized Stan
+builds at all tested sizes; active-scale normal and Bernoulli-logit lag
+at larger sizes. The matched value/gradient/HVP comparison requires a
+separate Stan gradient call plus its nested-AD HVP API. These are explicit
+fixed-design kernels, not a general Stan speedup claim. See validation
+archive for both timing runs, compilation commands and source hashes.

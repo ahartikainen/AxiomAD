@@ -225,15 +225,16 @@
     {
       "operation": "normal_lpdf",
       "verified_reference_level": 3,
-      "native_status": "Composed V3; experimental fused kernel; V4 explicit fused fixed unit-scale normal regression kernel and matched Stan benchmark",
+      "native_status": "V3 composed; V4 fixed-scale and active log-scale fused kernels with gradient/HVP and matched Stan tests",
       "research_cases": [
         "round15-fused-normal",
         "round16-fused-normal-ad",
         "round16-fused-normal-schedule",
         "round38-fused-normal-numerical",
-        "round48-bulk-vector-contracts"
+        "round48-bulk-vector-contracts",
+        "round49-bulk-glm-contracts"
       ],
-      "scope": "Reference fusion and schedule-dependent numerical contracts; fixed unit-scale regression exact score and HVP (HVP not native in V4)",
+      "scope": "Exact local fused scores and mixed derivatives; prior numerical contracts; explicit native V4 gradient/HVP with tests, not automatic fusion",
       "remaining": "Actual native fused lowering and transcendental error provider; native bulk schedule and floating-point refinement"
     },
     {
@@ -334,6 +335,26 @@
       ],
       "scope": "Linear reference admission and whole sequence of admitted writes preserves live values; native layout fixture and access checks; whole-block writes and zero/ordered accumulation contracts",
       "remaining": "Universal correspondence of native allocator, liveness, event execution and floating-point schedule; checkpointing and mixed-type bulk"
+    },
+    {
+      "operation": "bernoulli_logit_lpmf",
+      "verified_reference_level": 1,
+      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests",
+      "research_cases": [
+        "round49-bulk-glm-contracts"
+      ],
+      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted",
+      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer"
+    },
+    {
+      "operation": "poisson_log_lpmf",
+      "verified_reference_level": 1,
+      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests",
+      "research_cases": [
+        "round49-bulk-glm-contracts"
+      ],
+      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted",
+      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer"
     }
   ]
 }

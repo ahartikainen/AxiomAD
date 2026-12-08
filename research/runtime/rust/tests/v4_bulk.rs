@@ -1,4 +1,4 @@
-use axiomad_v2::v4_bulk::{Input, Op, Plan, Shape};
+use axiomad_v2::v4_bulk::{Family, Input, Op, Plan, Shape};
 use std::{
     alloc::{GlobalAlloc, Layout, System},
     cell::Cell,
@@ -278,27 +278,42 @@ fn reverse_overflow_recovery() {
 struct Dual {
     v: f64,
     d: [f64; 4],
+    h: [[f64; 4]; 4],
 }
 impl Dual {
     fn c(v: f64) -> Self {
-        Self { v, d: [0.; 4] }
+        Self {
+            v,
+            d: [0.; 4],
+            h: [[0.; 4]; 4],
+        }
     }
     fn add(self, b: Self) -> Self {
         Self {
             v: self.v + b.v,
             d: std::array::from_fn(|j| self.d[j] + b.d[j]),
+            h: std::array::from_fn(|j| std::array::from_fn(|k| self.h[j][k] + b.h[j][k])),
         }
     }
     fn sub(self, b: Self) -> Self {
         Self {
             v: self.v - b.v,
             d: std::array::from_fn(|j| self.d[j] - b.d[j]),
+            h: std::array::from_fn(|j| std::array::from_fn(|k| self.h[j][k] - b.h[j][k])),
         }
     }
     fn mul(self, b: Self) -> Self {
         Self {
             v: self.v * b.v,
             d: std::array::from_fn(|j| self.d[j] * b.v + self.v * b.d[j]),
+            h: std::array::from_fn(|j| {
+                std::array::from_fn(|k| {
+                    self.h[j][k] * b.v
+                        + self.v * b.h[j][k]
+                        + self.d[j] * b.d[k]
+                        + self.d[k] * b.d[j]
+                })
+            }),
         }
     }
 }
@@ -316,6 +331,7 @@ fn reference(ops: &[Op<'_>], x: &[f64], output: usize) -> Dual {
         vec![Dual {
             v: x[3],
             d: [0., 0., 0., 1.],
+            h: [[0.; 4]; 4],
         }],
         x[4..].iter().copied().map(Dual::c).collect(),
     ];
@@ -350,6 +366,7 @@ fn reference(ops: &[Op<'_>], x: &[f64], output: usize) -> Dual {
                         .fold(Dual::c(0.), |s, (&m, &x)| s.add(Dual::c(m).mul(x)))
                 })
                 .collect(),
+            Op::Glm { .. } => panic!("GLM checked by separate oracle"),
             Op::FixedNormal {
                 input, matrix, y, ..
             } => vec![
@@ -429,6 +446,7 @@ fn randomized_shaped_dags_match_dense_forward_ad() {
         let p = Plan::prepare(&ins, &ops, output, true).unwrap();
         let q = Plan::prepare(&ins, &ops, output, false).unwrap();
         let (mut w, mut v) = (p.workspace(), q.workspace());
+        let (mut mw, mut mv) = (p.mixed_workspace(), q.mixed_workspace());
         for _ in 0..16 {
             let x: [f64; 7] = std::array::from_fn(|_| (draw() % 201) as f64 / 1000. - 0.1);
             let (a, g) = w.gradient(&x).unwrap();
@@ -440,6 +458,294 @@ fn randomized_shaped_dags_match_dense_forward_ad() {
             for (&g, &d) in g.iter().zip(&r.d) {
                 close(g, d);
             }
+            let direction: [f64; 4] = std::array::from_fn(|_| (draw() % 201) as f64 / 100. - 1.);
+            let (c, mg, mh) = mw.hvp(&x, &direction).unwrap();
+            let (e, ng, nh) = mv.hvp(&x, &direction).unwrap();
+            assert_eq!(a.to_bits(), c.to_bits());
+            assert_eq!(c.to_bits(), e.to_bits());
+            for j in 0..4 {
+                assert_eq!(mg[j].to_bits(), g[j].to_bits());
+                assert_eq!(mg[j].to_bits(), ng[j].to_bits());
+                assert_eq!(mh[j].to_bits(), nh[j].to_bits());
+                close(
+                    mh[j],
+                    r.h[j].iter().zip(direction).map(|(&v, d)| v * d).sum(),
+                );
+            }
         }
     }
+}
+
+/// Independent analytic likelihood/HVP oracle for ordinary ranges. No dual
+/// numbers, no reverse schedule, no reuse of the native stable branches.
+fn glm_reference(
+    family: Family,
+    m: &[f64],
+    y: &[f64],
+    x: &[f64],
+    d: &[f64],
+    cols: usize,
+) -> (f64, Vec<f64>, Vec<f64>) {
+    let mut value = 0.;
+    let mut g = vec![0.; x.len()];
+    let mut h = vec![0.; x.len()];
+    for (row, &yi) in m.chunks_exact(cols).zip(y) {
+        let eta = row.iter().zip(x).map(|(&a, &b)| a * b).sum::<f64>();
+        let de = row.iter().zip(d).map(|(&a, &b)| a * b).sum::<f64>();
+        let (l, s, ds) = match family {
+            Family::NormalLogScale => {
+                let a = (-2. * x[cols]).exp();
+                let r = eta - yi;
+                let v = a * r * r;
+                g[cols] += v - 1.;
+                h[cols] += 2. * a * r * (de - r * d[cols]);
+                (-0.5 * v - x[cols], -a * r, -a * (de - 2. * r * d[cols]))
+            }
+            Family::BernoulliLogit => {
+                let p = 1. / (1. + (-eta).exp());
+                (yi * eta - eta.exp().ln_1p(), yi - p, -p * (1. - p) * de)
+            }
+            Family::PoissonLog => {
+                let e = eta.exp();
+                (yi * eta - e, yi - e, -e * de)
+            }
+        };
+        value += l;
+        for j in 0..cols {
+            g[j] += s * row[j];
+            h[j] += ds * row[j];
+        }
+    }
+    (value, g, h)
+}
+#[test]
+fn glm_scores_and_hvps_match_independent_formulas() {
+    let mut seed = 43521u64;
+    let mut draw = || {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+        ((seed >> 32) % 2001) as f64 / 1000. - 1.
+    };
+    for family in [
+        Family::NormalLogScale,
+        Family::BernoulliLogit,
+        Family::PoissonLog,
+    ] {
+        for cols in [1, 2, 3, 4, 7, 8] {
+            for rows in [1, 13] {
+                let m = (0..cols * rows).map(|_| draw()).collect::<Vec<_>>();
+                let y = (0..rows)
+                    .map(|i| match family {
+                        Family::NormalLogScale => draw(),
+                        Family::BernoulliLogit => (i % 2) as f64,
+                        Family::PoissonLog => (i % 7) as f64,
+                    })
+                    .collect::<Vec<_>>();
+                let normal = family == Family::NormalLogScale;
+                let mut ins = vec![active(Shape::Vector(cols))];
+                if normal {
+                    ins.push(active(Shape::Scalar));
+                }
+                let op = Op::Glm {
+                    family,
+                    input: 0,
+                    log_scale: normal.then_some(1),
+                    rows,
+                    matrix: &m,
+                    y: &y,
+                };
+                let p = Plan::prepare(&ins, &[op], ins.len(), true).unwrap();
+                let mut w = p.workspace();
+                let mut mixed = p.mixed_workspace();
+                for _ in 0..16 {
+                    let x = (0..cols + usize::from(normal))
+                        .map(|_| draw())
+                        .collect::<Vec<_>>();
+                    let d = (0..x.len()).map(|_| draw()).collect::<Vec<_>>();
+                    let (v, g) = w.gradient(&x).unwrap();
+                    let (vv, gg, hh) = mixed.hvp(&x, &d).unwrap();
+                    let (a, b, c) = glm_reference(family, &m, &y, &x, &d, cols);
+                    close(v, a);
+                    assert_eq!(v.to_bits(), vv.to_bits());
+                    for j in 0..x.len() {
+                        close(g[j], b[j]);
+                        assert_eq!(g[j].to_bits(), gg[j].to_bits());
+                        close(hh[j], c[j]);
+                    }
+                }
+            }
+        }
+    }
+}
+#[test]
+fn glm_domains_tails_and_recovery() {
+    let input = [active(Shape::Vector(1))];
+    for (family, y) in [
+        (Family::BernoulliLogit, 2.),
+        (Family::PoissonLog, -1.),
+        (Family::PoissonLog, 0.5),
+        (Family::PoissonLog, 2147483648.),
+    ] {
+        assert!(Plan::prepare(
+            &input,
+            &[Op::Glm {
+                family,
+                input: 0,
+                log_scale: None,
+                rows: 1,
+                matrix: &[1.],
+                y: &[y]
+            }],
+            1,
+            true
+        )
+        .is_err());
+    }
+    assert!(Plan::prepare(
+        &input,
+        &[Op::Glm {
+            family: Family::NormalLogScale,
+            input: 0,
+            log_scale: None,
+            rows: 1,
+            matrix: &[1.],
+            y: &[0.]
+        }],
+        1,
+        true
+    )
+    .is_err());
+    assert!(Plan::prepare(
+        &input,
+        &[Op::Glm {
+            family: Family::NormalLogScale,
+            input: 0,
+            log_scale: Some(0),
+            rows: 1,
+            matrix: &[1.],
+            y: &[0.]
+        }],
+        1,
+        true
+    )
+    .is_err());
+    for y in [0., 1.] {
+        let p = Plan::prepare(
+            &input,
+            &[Op::Glm {
+                family: Family::BernoulliLogit,
+                input: 0,
+                log_scale: None,
+                rows: 1,
+                matrix: &[1.],
+                y: &[y],
+            }],
+            1,
+            true,
+        )
+        .unwrap();
+        let mut w = p.mixed_workspace();
+        let (v, g, h) = w.hvp(&[if y == 1. { 50. } else { -50. }], &[1.]).unwrap();
+        assert!(v < 0. && v.abs() < 1e-20 && h[0] < 0. && h[0].abs() < 1e-20);
+        assert!(g[0].abs() > 0. && g[0].abs() < 1e-20);
+        let (v, g, h) = w.hvp(&[0.], &[1.]).unwrap();
+        close(v, -2f64.ln());
+        close(g[0], y - 0.5);
+        close(h[0], -0.25);
+        for eta in [-1000., 1000.] {
+            assert!(w.hvp(&[eta], &[1.]).is_ok());
+        }
+    }
+    let p = Plan::prepare(
+        &input,
+        &[Op::Glm {
+            family: Family::PoissonLog,
+            input: 0,
+            log_scale: None,
+            rows: 1,
+            matrix: &[1.],
+            y: &[2.],
+        }],
+        1,
+        true,
+    )
+    .unwrap();
+    let mut w = p.mixed_workspace();
+    assert!(w.hvp(&[1000.], &[1.]).is_err());
+    assert!(w.hvp(&[0.], &[f64::NAN]).is_err());
+    assert!(w.hvp(&[0.], &[]).is_err());
+    assert_eq!(w.hvp(&[0.], &[1.]).unwrap(), (-1., &[1.][..], &[-1.][..]));
+    let n = Plan::prepare(
+        &[input[0], active(Shape::Scalar)],
+        &[Op::Glm {
+            family: Family::NormalLogScale,
+            input: 0,
+            log_scale: Some(1),
+            rows: 1,
+            matrix: &[1.],
+            y: &[0.],
+        }],
+        2,
+        true,
+    )
+    .unwrap();
+    let mut mw = n.mixed_workspace();
+    for scale in [-1000., 1000.] {
+        assert!(mw.hvp(&[1., scale], &[1., 1.]).is_err());
+    }
+    assert_eq!(
+        mw.hvp(&[1., 0.], &[1., 0.]).unwrap(),
+        (-0.5, &[-1., 0.][..], &[-1., 2.][..])
+    );
+}
+#[test]
+fn composed_glm_and_inactive_inputs_no_heap_calls() {
+    // l=(normal(beta, log_scale) + logistic(beta))^2. Seed tangent must
+    // propagate through both fused scores; beta inactive, scale active.
+    let ins = [
+        inactive(Shape::Vector(1)),
+        active(Shape::Scalar),
+        active(Shape::Scalar),
+    ];
+    let ops = [
+        Op::Glm {
+            family: Family::NormalLogScale,
+            input: 0,
+            log_scale: Some(1),
+            rows: 1,
+            matrix: &[1.],
+            y: &[0.],
+        },
+        Op::Glm {
+            family: Family::BernoulliLogit,
+            input: 0,
+            log_scale: None,
+            rows: 1,
+            matrix: &[1.],
+            y: &[1.],
+        },
+        Op::Add(3, 4),
+        Op::Mul(5, 5),
+    ];
+    let p = Plan::prepare(&ins, &ops, 6, true).unwrap();
+    let mut w = p.mixed_workspace();
+    let x: [f64; 3] = [0.5, 0.2, 17.];
+    let d = [0.7, 99.];
+    let a = (-2. * x[1]).exp() * x[0] * x[0];
+    let l = -0.5 * a - x[1] - (-x[0]).exp().ln_1p();
+    let g = a - 1.;
+    let h = -2. * a * d[0];
+    let expected = (l * l, 2. * l * g, 2. * (g * g * d[0] + l * h));
+    CALLS.with(|c| c.set(0));
+    TRACK.with(|t| t.set(true));
+    for _ in 0..50 {
+        assert!(w.hvp(&[0.5, -1000., 17.], &d).is_err());
+        let (v, g, h) = w.hvp(&x, &d).unwrap();
+        close(v, expected.0);
+        close(g[0], expected.1);
+        close(h[0], expected.2);
+        assert_eq!(g[1], 0.);
+        assert_eq!(h[1], 0.);
+    }
+    TRACK.with(|t| t.set(false));
+    assert_eq!(CALLS.with(Cell::get), 0);
 }
