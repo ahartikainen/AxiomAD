@@ -62,7 +62,7 @@ struct Factor {
 
 // Rust 1.85-compatible adjacent-float functions. Nonfinite interval bounds
 // are rejected; signed zero and subnormal neighbors are explicit.
-fn next_up(x: f64) -> f64 {
+pub(super) fn next_up(x: f64) -> f64 {
     if x == 0.0 {
         f64::from_bits(1)
     } else if x > 0.0 {
@@ -71,7 +71,7 @@ fn next_up(x: f64) -> f64 {
         f64::from_bits(x.to_bits() - 1)
     }
 }
-fn next_down(x: f64) -> f64 {
+pub(super) fn next_down(x: f64) -> f64 {
     -next_up(-x)
 }
 #[derive(Clone, Copy)]
@@ -220,6 +220,15 @@ pub(super) fn remap<'a>(op: Op<'a>, map: &[Option<usize>]) -> Result<Op<'a>> {
             rows,
             matrix,
             y,
+        },
+        Op::FixedDensity {
+            input,
+            density,
+            coordinates,
+        } => Op::FixedDensity {
+            input: m(input)?,
+            density,
+            coordinates,
         },
         Op::Glm {
             family,

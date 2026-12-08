@@ -27,13 +27,55 @@ pub struct CompactPlan<D = f32> {
     data: Vec<D>,
     report: StorageReport,
 }
-/// Automatic *lossless storage* selection only. This does not select a
-/// narrower arithmetic or adjoint precision, nor certify approximate AD.
-pub enum ExactStoragePlan {
+/// Automatically selected fixed-data storage. Computation precision is
+/// chosen separately; selection does not certify end-to-end AD errors.
+pub enum StoragePlan {
     Binary16(CompactPlan<Binary16>),
     BFloat16(CompactPlan<BFloat16>),
     Float32(CompactPlan),
     Float64(Plan),
+}
+/// Backward-compatible name for the lossless selection result.
+pub type ExactStoragePlan = StoragePlan;
+
+/// Per-element fixed-data perturbation tolerance, not a target, gradient,
+/// HVP or posterior tolerance. Both numbers must be finite and nonnegative.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct StorageTolerance {
+    pub absolute: f64,
+    pub relative: f64,
+}
+impl StorageTolerance {
+    fn valid(self) -> bool {
+        [self.absolute, self.relative]
+            .iter()
+            .all(|v| v.is_finite() && *v >= 0.)
+    }
+    /// Conservative word-wise admission under IEEE binary64 RNE and gradual
+    /// underflow. Enclose subtraction outward and the nonnegative budget
+    /// downward; never accept an uncertain rounded equality. Exact words
+    /// (including the sign of zero) need no interval calculation.
+    pub fn admits(self, original: f64, candidate: f64) -> bool {
+        use super::optimize::{next_down, next_up};
+        if !self.valid() || !original.is_finite() || !candidate.is_finite() {
+            return false;
+        }
+        if original.to_bits() == candidate.to_bits() {
+            return true;
+        }
+        if original == 0. {
+            return false;
+        }
+        let error = (original - candidate).abs();
+        let rel = self.relative * original.abs();
+        if !error.is_finite() || !rel.is_finite() {
+            return false;
+        }
+        let upper = next_up(error);
+        let lower_rel = next_down(rel).max(0.);
+        let lower = self.absolute + lower_rel;
+        lower.is_finite() && upper.is_finite() && upper <= next_down(lower).max(0.)
+    }
 }
 fn narrow32(x: f64) -> Option<f32> {
     let v = x as f32;
@@ -43,14 +85,7 @@ fn exact<D: FixedData>(x: f64, narrow: fn(f64) -> Option<D>) -> bool {
     narrow(x).is_some_and(|v| v.into().to_bits() == x.to_bits())
 }
 impl Plan {
-    fn into_compact<D: FixedData>(
-        self,
-        policy: StoragePolicy,
-        narrow: fn(f64) -> Option<D>,
-    ) -> Result<CompactPlan<D>> {
-        if self.blocked_logit || self.blocked_glm {
-            return Err("compact precision requires row-major plan");
-        }
+    fn check_compact_counts<D: FixedData>(&self, narrow: fn(f64) -> Option<D>) -> Result<()> {
         // Counts are part of the mathematical discrete data, not an
         // approximate storage quantity. Check both raw and grouped GLMs.
         for step in &self.forward {
@@ -71,6 +106,17 @@ impl Plan {
                 _ => {}
             }
         }
+        Ok(())
+    }
+    fn into_compact<D: FixedData>(
+        self,
+        policy: StoragePolicy,
+        narrow: fn(f64) -> Option<D>,
+    ) -> Result<CompactPlan<D>> {
+        if self.blocked_logit || self.blocked_glm {
+            return Err("compact precision requires row-major plan");
+        }
+        self.check_compact_counts(narrow)?;
         let mut plan = self;
         let original = std::mem::take(&mut plan.data);
         let mut data = Vec::with_capacity(original.len());
@@ -131,6 +177,45 @@ impl Plan {
             ))
         } else {
             Ok(ExactStoragePlan::Float64(self))
+        }
+    }
+    /// Try the smallest storage format satisfying a conservative fixed-word
+    /// absolute/relative tolerance. Counts remain exact. The original f64
+    /// data are the fallback, so a failed candidate is never destructive.
+    /// Prepared density statistics stay binary64 in metadata and are not
+    /// quantized. No accuracy claim about evaluation outputs is implied.
+    pub fn into_smallest_within(self, tolerance: StorageTolerance) -> Result<StoragePlan> {
+        if !tolerance.valid() {
+            return Err("invalid storage tolerance");
+        }
+        if self.blocked_logit || self.blocked_glm {
+            return Err("storage selection requires row-major plan");
+        }
+        fn eligible<D: FixedData>(
+            plan: &Plan,
+            t: StorageTolerance,
+            narrow: fn(f64) -> Option<D>,
+        ) -> bool {
+            plan.check_compact_counts(narrow).is_ok()
+                && plan
+                    .data
+                    .iter()
+                    .all(|&x| narrow(x).is_some_and(|v| t.admits(x, v.into())))
+        }
+        if eligible(&self, tolerance, Binary16::from_f64) {
+            Ok(StoragePlan::Binary16(
+                self.into_float16(StoragePolicy::Round)?,
+            ))
+        } else if eligible(&self, tolerance, BFloat16::from_f64) {
+            Ok(StoragePlan::BFloat16(
+                self.into_bfloat16(StoragePolicy::Round)?,
+            ))
+        } else if eligible(&self, tolerance, narrow32) {
+            Ok(StoragePlan::Float32(
+                self.into_float32(StoragePolicy::Round)?,
+            ))
+        } else {
+            Ok(StoragePlan::Float64(self))
         }
     }
 }
@@ -350,7 +435,6 @@ struct Dual32 {
 impl Jet for Dual32 {
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     const DIRECTIONAL: bool = true;
-    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     fn tangent(self) -> f64 {
         self.d.into()
     }

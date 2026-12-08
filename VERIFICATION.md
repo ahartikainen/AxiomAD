@@ -464,3 +464,23 @@ checker passed 174148 native records; Python runtime tests passed 35/35.
 The new compact storage and packed likelihood paths remain explicit opt-ins.
 No sampling accuracy or native half arithmetic guarantee. Remote CI has not
 yet been rerun.
+
+## Round 56: density sufficient statistics and rounded logit packets
+
+See [round 56](research/verification/round56-v4-density-logit.md).
+Fifteen ordinary and eight optional FloatSpec named theorems passed fresh
+strict compilation and local kernel axiom audits (78 declarations,
+57 theorem declarations including helpers, zero unexpected axioms or
+unsafe declarations). Registered totals: 2308 ordinary + 77 optional = 2385.
+Exact gamma/beta sufficient statistics and derivative contracts, outward
+storage admission, dot-product data-error bounds and rounded log1p/score/
+curvature packet bounds are available. Score JVPs retain explicit digamma
+first-derivative premises. Native Stirling remainder, machine correspondence,
+complete likelihood rounding and posterior correctness are not certified.
+Native fixed-observation gamma/beta binary64 kernels are explicit experimental
+V4 operations. 85 Rust tests passed default and AVX-512 debug/release;
+35 Python runtime tests, 56 verification/checker harness tests and strict
+Clippy passed. Independent oracles passed 5488 special-function/density
+records and 59015 storage decisions with no false acceptances. No full
+historical or fresh optional closure audit, new Stan comparison or remote CI
+rerun is claimed.

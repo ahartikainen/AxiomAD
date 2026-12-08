@@ -7,6 +7,8 @@ on:
       - 'research/runtime/**'
       - 'scripts/check_half_storage.py'
       - 'scripts/test_half_storage.py'
+      - 'scripts/check_storage_tolerance.py'
+      - 'scripts/check_v4_density.py'
       - 'research/mathlib/cases/Compiler*.lean'
       - 'research/mathlib/cases/Structured*.lean'
       - 'research/mathlib/cases/PackedRowsWire.lean'
@@ -18,6 +20,8 @@ on:
       - 'research/runtime/**'
       - 'scripts/check_half_storage.py'
       - 'scripts/test_half_storage.py'
+      - 'scripts/check_storage_tolerance.py'
+      - 'scripts/check_v4_density.py'
       - 'research/mathlib/cases/Compiler*.lean'
       - 'research/mathlib/cases/Structured*.lean'
       - 'research/mathlib/cases/PackedRowsWire.lean'
@@ -86,6 +90,10 @@ jobs:
           cargo run --locked --offline --release --example v4_compact_blocked_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-compact-blocked-benchmark.csv
           cargo run --locked --offline --release --example half_storage_trace --manifest-path research/runtime/rust/Cargo.toml > v4-half-storage-trace.csv
           python3 scripts/check_half_storage.py v4-half-storage-trace.csv > v4-half-storage-report.json
+          cargo run --locked --offline --release --example v4_density_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-density-benchmark.csv
+          cargo run --locked --offline --release --example v4_density_trace --manifest-path research/runtime/rust/Cargo.toml > v4-density-trace.csv
+          cargo run --locked --offline --release --example v4_storage_tolerance_trace --manifest-path research/runtime/rust/Cargo.toml > v4-storage-tolerance-trace.csv
+          python3 scripts/check_storage_tolerance.py v4-storage-tolerance-trace.csv > v4-storage-tolerance-report.json
           AXIOMAD_BLOCKED_GLM=1 cargo run --locked --offline --release --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-blocked-glm-benchmark.csv
           cargo run --locked --offline --release --example v4_logit_trace --manifest-path research/runtime/rust/Cargo.toml > v4-logit-trace.csv
           if [ "$(wc -l < v4-logit-trace.csv)" -gt 1 ]; then
@@ -129,6 +137,10 @@ jobs:
             v4-compact-blocked-avx512-benchmark.csv
             v4-half-storage-trace.csv
             v4-half-storage-report.json
+            v4-density-benchmark.csv
+            v4-density-trace.csv
+            v4-storage-tolerance-trace.csv
+            v4-storage-tolerance-report.json
             v4-blocked-glm-benchmark.csv
             v4-logit-trace.csv
             v4-logit-accuracy.json

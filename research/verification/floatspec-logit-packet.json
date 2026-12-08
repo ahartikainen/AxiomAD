@@ -1,0 +1,18 @@
+{
+  "id": "round56-floatspec-logit-packet",
+  "file": "FloatSpecLogitPacket.lean",
+  "dependencies": [
+    "FloatSpecPacketBudget.lean"
+  ],
+  "theorems": [
+    "AxiomADResearch.FloatSpecLogitPacket.extended_argument",
+    "AxiomADResearch.FloatSpecLogitPacket.extended_log_tail",
+    "AxiomADResearch.FloatSpecLogitPacket.rounded_log_argument",
+    "AxiomADResearch.FloatSpecLogitPacket.log_horner_identity",
+    "AxiomADResearch.FloatSpecLogitPacket.rounded_log_bound",
+    "AxiomADResearch.FloatSpecLogitPacket.rounded_score_bounds",
+    "AxiomADResearch.FloatSpecLogitPacket.log1p_lipschitz",
+    "AxiomADResearch.FloatSpecLogitPacket.packet_errors"
+  ],
+  "scope": "Rounded binary64 model log1p, reciprocal, score and curvature bounds for admitted nonnegative qhat <= 1.01, and propagation from a supplied exponential error radius. Native range admission, ISA refinement and final margin/reduction errors remain separate."
+}

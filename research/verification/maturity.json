@@ -271,13 +271,14 @@
     {
       "operation": "float-cast",
       "verified_reference_level": 3,
-      "native_status": "Opt-in compact V4 binary32, binary16 and bfloat16 fixed data with binary32 or binary64 computation, gradient and HVP; exact discrete-count admission and finite conversion tests; exact-storage selection and native half-word trace checks",
+      "native_status": "Opt-in compact V4 binary32, binary16 and bfloat16 fixed data with binary32 or binary64 computation, gradient and HVP; exact discrete-count admission and finite conversion tests; exact-storage selection and native half-word trace checks; opt-in outward-guarded absolute/relative fixed-data tolerance selection with independent rational tests",
       "research_cases": [
         "round46-float-format-certificate",
-        "round55-compact-storage-contracts"
+        "round55-compact-storage-contracts",
+        "round56-storage-tolerance-contracts"
       ],
       "scope": "Finite four-format rational cast certificate; nearest-even quotient and exact candidate word selection; optional FloatSpec exact dyadic widening model",
-      "remaining": "Universal native bit conversion and widening correspondence; approximate precision selection and whole-graph error certification; native half arithmetic"
+      "remaining": "Universal native bit conversion/widening and outward-enclosure correspondence; whole-graph error certification; native half arithmetic"
     },
     {
       "operation": "integer-arithmetic",
@@ -350,7 +351,7 @@
         "round54-logit-range-contracts"
       ],
       "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; round51 exact signed-margin identities and score derivative; exact-real exp/log polynomial truncation, score/curvature sensitivity, grouped likelihood derivative contracts",
-      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; optional FloatSpec rounded exp packet bound, with native integer conversion, overflow, log-argument and final kernel error proof still open"
+      "remaining": "Optional FloatSpec rounded exp/log1p, reciprocal, score and curvature bounds; native range admission, integer conversion, overflow, schedule and final margin/reduction errors remain open; automatic importer integration."
     },
     {
       "operation": "poisson_log_lpmf",
@@ -382,6 +383,26 @@
       ],
       "scope": "Lane-list split and chunk bounds, no horizontal reassociation",
       "remaining": "ISA-level correspondence, compiler and pointer refinement, general mixed-mode SIMD; full AVX-512 binary32 likelihood kernel"
+    },
+    {
+      "operation": "gamma_lpdf",
+      "verified_reference_level": 1,
+      "native_status": "Experimental explicit V4 fixed-observation density operation, binary64 normalized value, analytic gradient and HVP; independent 100-digit comparisons",
+      "research_cases": [
+        "round56-density-sufficient-contracts"
+      ],
+      "scope": "Exact sufficient statistics and joint derivative formulas, score JVP with digamma derivative premises, recurrence and log-coordinate identities",
+      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; general varying parameters/data, importer and native scheduling refinement"
+    },
+    {
+      "operation": "beta_lpdf",
+      "verified_reference_level": 1,
+      "native_status": "Experimental explicit V4 fixed-observation density operation, binary64 normalized value, analytic gradient and HVP; independent 100-digit comparisons",
+      "research_cases": [
+        "round56-density-sufficient-contracts"
+      ],
+      "scope": "Exact sufficient statistics and joint derivative formulas, score JVP with digamma derivative premises, recurrence and log-coordinate identities",
+      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; general varying parameters/data, importer and native scheduling refinement"
     }
   ]
 }

@@ -366,7 +366,9 @@ fn reference(ops: &[Op<'_>], x: &[f64], output: usize) -> Dual {
                         .fold(Dual::c(0.), |s, (&m, &x)| s.add(Dual::c(m).mul(x)))
                 })
                 .collect(),
-            Op::Glm { .. } => panic!("GLM checked by separate oracle"),
+            Op::Glm { .. } | Op::FixedDensity { .. } => {
+                panic!("density checked by separate oracle")
+            }
             Op::FixedNormal {
                 input, matrix, y, ..
             } => vec![
@@ -2148,4 +2150,134 @@ fn compact_wide_accumulation_preserves_small_terms() {
         .0;
     assert_eq!(wide_value, exact as f32);
     assert!((exact - f64::from(wide_value)).abs() < (exact - f64::from(ordinary)).abs());
+}
+
+#[test]
+fn fixed_density_composes_with_reverse_seeds_and_precision_rejection() {
+    use axiomad_v2::v4_bulk::{SimdBackend, StoragePolicy};
+    use axiomad_v2::v4_probability::{Coordinates, Density, PreparedDensity};
+    let density = PreparedDensity::prepare(Density::BetaShapes, &[0.2, 0.5, 0.8]).unwrap();
+    let inputs = [active(Shape::Vector(2)), active(Shape::Scalar)];
+    let ops = [
+        Op::FixedDensity {
+            input: 0,
+            density,
+            coordinates: Coordinates::LogWithJacobian,
+        },
+        Op::Scale(1, 2),
+        Op::Mul(3, 3),
+    ];
+    let p = Plan::prepare(&inputs, &ops, 4, true).unwrap();
+    assert!(Plan::prepare(&[active(Shape::Scalar)], &ops[..1], 1, true).is_err());
+    let mut m = p.mixed_workspace();
+    let mut w = p.workspace();
+    let x = [0.2, -0.1, 0.8];
+    let d = [0.3, -0.4, 0.5];
+    let e = density
+        .evaluate([x[0], x[1]], Coordinates::LogWithJacobian)
+        .unwrap();
+    let z = e.value * x[2];
+    let dz = x[2] * (e.gradient[0] * d[0] + e.gradient[1] * d[1]) + d[2] * e.value;
+    let h = e.hvp([d[0], d[1]]).unwrap();
+    let gz = [x[2] * e.gradient[0], x[2] * e.gradient[1], e.value];
+    let hz = [
+        x[2] * h[0] + d[2] * e.gradient[0],
+        x[2] * h[1] + d[2] * e.gradient[1],
+        e.gradient[0] * d[0] + e.gradient[1] * d[1],
+    ];
+    let (v, g, hv) = m.hvp(&x, &d).unwrap();
+    close(v, z * z);
+    for i in 0..3 {
+        close(g[i], 2. * z * gz[i]);
+        close(hv[i], 2. * dz * gz[i] + 2. * z * hz[i]);
+    }
+    let expected = (v, g.to_vec(), hv.to_vec());
+    CALLS.with(|c| c.set(0));
+    TRACK.with(|t| t.set(true));
+    for _ in 0..16 {
+        assert!(m.hvp(&[1000., 0., 1.], &d).is_err());
+        let (v, g, h) = m.hvp(&x, &d).unwrap();
+        assert_eq!(
+            (v, g, h),
+            (expected.0, expected.1.as_slice(), expected.2.as_slice())
+        );
+        assert_eq!(w.gradient(&x).unwrap(), (expected.0, expected.1.as_slice()));
+    }
+    TRACK.with(|t| t.set(false));
+    assert_eq!(CALLS.with(Cell::get), 0);
+    let compact = p.into_float32(StoragePolicy::Exact).unwrap();
+    assert!(compact
+        .workspace32(SimdBackend::Scalar)
+        .unwrap()
+        .gradient(&x)
+        .is_err());
+    assert!(compact.mixed32().hvp(&x, &d).is_err());
+    let mut cm = compact.mixed64();
+    assert_eq!(
+        cm.hvp(&x, &d).unwrap(),
+        (expected.0, expected.1.as_slice(), expected.2.as_slice())
+    );
+}
+
+#[test]
+fn automatic_approximate_storage_selection_keeps_counts_exact() {
+    use axiomad_v2::v4_bulk::{StoragePlan, StorageTolerance};
+    let t = StorageTolerance {
+        absolute: 0.,
+        relative: 1e-3,
+    };
+    assert!(t.admits(0.1, f64::from(0.1f32)));
+    assert!(!t.admits(0., -0.));
+    assert!(!t.admits(1., f64::INFINITY));
+    assert!(!StorageTolerance::default().admits(1., 1. + f64::EPSILON));
+    assert!(StorageTolerance::default().admits(-0., -0.));
+    assert!(!StorageTolerance {
+        absolute: -1.,
+        relative: 0.
+    }
+    .admits(1., 1.));
+    let plan = || {
+        Plan::prepare(
+            &[active(Shape::Scalar)],
+            &[Op::Constant(Shape::Scalar, &[0.1]), Op::Mul(0, 1)],
+            2,
+            true,
+        )
+        .unwrap()
+    };
+    match plan().into_smallest_within(t).unwrap() {
+        StoragePlan::Binary16(p) => {
+            assert_eq!(p.storage_report().changed_elements, 1);
+        }
+        _ => panic!("expected half storage"),
+    }
+    assert!(matches!(
+        plan()
+            .into_smallest_within(StorageTolerance::default())
+            .unwrap(),
+        StoragePlan::Float64(_)
+    ));
+    // 2049 is inexact in both half formats but exactly representable in f32.
+    let p = Plan::prepare(
+        &[active(Shape::Vector(1))],
+        &[Op::Glm {
+            family: Family::PoissonLog,
+            input: 0,
+            log_scale: None,
+            rows: 1,
+            matrix: &[1.],
+            y: &[2049.],
+        }],
+        1,
+        true,
+    )
+    .unwrap();
+    assert!(matches!(
+        p.into_smallest_within(StorageTolerance {
+            absolute: 10.,
+            relative: 0.
+        })
+        .unwrap(),
+        StoragePlan::Float32(_)
+    ));
 }

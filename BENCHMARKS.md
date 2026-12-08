@@ -266,3 +266,25 @@ reference f64 path is row-major, not the faster experimental polynomial;
 no new Stan comparison. Data are exactly representable in all formats;
 errors versus f64 are sampled, not certified end-to-end bounds. The clean
 isolated run replaces incomplete earlier timing files.
+
+## Round 56: shared-parameter gamma and beta
+
+Portable binary64 `PreparedDensity` with two active parameters, 64 rotating
+parameter points, nine timing repetitions of 20000 warmed value/gradient/HVP
+calls, includes the normalized density and two-component HVP. Preparation
+reads the original fixed observations; evaluation retains only a 32-byte
+prepared density object on this 64-bit build. No Stan comparison.
+
+| Model | Observations | Preparation (us) | Value + gradient + HVP (us) |
+|---|---:|---:|---:|
+| Gamma | 100 | 1.193 | 0.150 |
+| Gamma | 1000 | 11.539 | 0.151 |
+| Gamma | 100000 | 1157.046 | 0.152 |
+| Beta | 100 | 1.822 | 0.489 |
+| Beta | 1000 | 16.787 | 0.470 |
+| Beta | 100000 | 1513.267 | 0.486 |
+
+These timings measure the direct prepared density API, not a whole V4 graph.
+They demonstrate the observation-count-independent cost after sufficient
+statistics preparation, not a general AD-engine speedup. See
+`research/verification/round56-v4-density-logit.md` for scope and checks.

@@ -15,7 +15,7 @@ mod optimize;
 mod precision;
 pub use precision::{
     CompactMixed64, CompactPlan, CompactWorkspace64, ExactStoragePlan, Float32MixedWorkspace,
-    Float32Workspace, StoragePolicy, StorageReport,
+    Float32Workspace, StoragePlan, StoragePolicy, StorageReport, StorageTolerance,
 };
 mod simd;
 pub use optimize::{CompressionAttempt, FactorData, OptimizationOptions, OptimizationReport};
@@ -23,6 +23,7 @@ use simd::AdmittedBackend;
 pub use simd::SimdBackend;
 
 use crate::native_guards::{bounded_add, bounded_mul, LIMIT};
+use crate::v4_probability::{Coordinates, PreparedDensity};
 use std::{
     cmp::Reverse,
     collections::BinaryHeap,
@@ -57,7 +58,6 @@ trait Jet:
     fn exp(self) -> Self;
     fn bernoulli(self, y: f64) -> (Self, Self);
     fn grouped_bernoulli(self, n: f64, k: f64) -> (Self, Self);
-    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     fn tangent(self) -> f64 {
         0.
     }
@@ -149,7 +149,6 @@ impl Jet for Dual {
         Self { v, d: v * self.d }
     }
     #[inline]
-    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     fn tangent(self) -> f64 {
         self.d
     }
@@ -331,6 +330,13 @@ pub enum Op<'a> {
         matrix: &'a [f64],
         y: &'a [f64],
     },
+    /// Experimental fixed-observation gamma/beta density with a two-element
+    /// parameter vector. The local density kernel requires binary64 arithmetic.
+    FixedDensity {
+        input: usize,
+        density: PreparedDensity,
+        coordinates: Coordinates,
+    },
     /// Fixed row-major design and observations; log_scale is a scalar SSA
     /// operand exactly when family is NormalLogScale. Count observations
     /// must be exact nonnegative i32 integers (binary for Bernoulli).
@@ -356,7 +362,8 @@ impl Op<'_> {
             Self::Sum(a)
             | Self::NegHalfSquaredNorm(a)
             | Self::MatVec { input: a, .. }
-            | Self::FixedNormal { input: a, .. } => [Some(a), None],
+            | Self::FixedNormal { input: a, .. }
+            | Self::FixedDensity { input: a, .. } => [Some(a), None],
         }
     }
     fn infer(self, shapes: &[Shape]) -> Result<Shape> {
@@ -397,6 +404,7 @@ impl Op<'_> {
                     Shape::Vector(rows)
                 }
             }
+            Self::FixedDensity { input, .. } if shapes[input] == Shape::Vector(2) => Shape::Scalar,
             Self::Glm {
                 family,
                 input,
@@ -580,6 +588,11 @@ enum Kind {
         family: Family,
         matrix: Span,
         y: Span,
+        score: Option<Span>,
+    },
+    FixedDensity {
+        density: PreparedDensity,
+        coordinates: Coordinates,
         score: Option<Span>,
     },
     GroupedGlm {
@@ -866,6 +879,27 @@ impl Plan {
                     Kind::Normal {
                         matrix: store(&mut data, matrix)?,
                         y: store(&mut data, y)?,
+                        score,
+                    }
+                }
+                Op::FixedDensity {
+                    input,
+                    density,
+                    coordinates,
+                } => {
+                    let score = if a[r].is_some() && active[input] {
+                        let span = Span {
+                            start: score_slots,
+                            len: 2,
+                        };
+                        score_slots = bounded_add(score_slots, 2).ok_or("score resource limit")?;
+                        Some(span)
+                    } else {
+                        None
+                    };
+                    Kind::FixedDensity {
+                        density,
+                        coordinates,
                         score,
                     }
                 }
@@ -1445,6 +1479,32 @@ macro_rules! width_dispatch {
         }
     };
 }
+/// Evaluate the same mathematical density in both ordinary and mixed mode.
+/// Cache local score jets for downstream reverse seeds. No native f32 special
+/// function implementation is implied by compact storage support.
+fn fixed_density<T: Jet>(
+    density: PreparedDensity,
+    coordinates: Coordinates,
+    x: &[T],
+    score: Option<&mut [T]>,
+) -> Result<T> {
+    if T::NARROW_INPUT {
+        return Err("fixed density requires binary64 computation");
+    }
+    let e = density.evaluate([x[0].value(), x[1].value()], coordinates)?;
+    let direction = [x[0].tangent(), x[1].tangent()];
+    let h = e.hvp(direction)?;
+    if let Some(g) = score {
+        for i in 0..2 {
+            g[i] = T::input(e.gradient[i], h[i]);
+        }
+        check(g)?;
+    }
+    Ok(T::input(
+        e.value,
+        e.gradient[0] * direction[0] + e.gradient[1] * direction[1],
+    ))
+}
 fn init_until<T: Jet>(adj: &mut [T], init: &[Init], cursor: &mut usize, event: usize) {
     while *cursor < init.len() && init[*cursor].event <= event {
         init[*cursor].span.get_mut(adj).fill(T::c(0.));
@@ -1557,6 +1617,14 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
                         }
                     }
                     out[0] = T::c(-0.5) * sum;
+                }
+                Kind::FixedDensity {
+                    density,
+                    coordinates,
+                    score,
+                } => {
+                    let g = score.map(|g| g.get_mut(&mut self.scores));
+                    out[0] = fixed_density(density, coordinates, src(s.a), g)?;
                 }
                 Kind::GroupedGlm {
                     family,
@@ -1695,7 +1763,10 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
                             }
                         });
                     }
-                    Kind::Normal { score: Some(g), .. } => axpy(out, g.get(&self.scores), w[0]),
+                    Kind::Normal { score: Some(g), .. }
+                    | Kind::FixedDensity { score: Some(g), .. } => {
+                        axpy(out, g.get(&self.scores), w[0])
+                    }
                     Kind::Glm { score: Some(g), .. } | Kind::GroupedGlm { score: Some(g), .. } => {
                         let g = g.get(&self.scores);
                         if arg == 0 {

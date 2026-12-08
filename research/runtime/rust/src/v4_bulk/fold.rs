@@ -2,7 +2,10 @@
 //! Inactive inputs are NOT constants. Keep all dynamic instructions, even
 //! disconnected ones, to preserve eager rejection. A nonfinite constant
 //! computation is retained rather than folded or discarded.
-use super::{check, dot, glm, row_dot, simd, Dual, Family, Input, Jet, Op, Plan, Result, Shape};
+use super::{
+    check, dot, fixed_density, glm, row_dot, simd, Dual, Family, Input, Jet, Op, Plan, Result,
+    Shape,
+};
 
 fn evaluate<T: Jet>(op: Op<'_>, a: &[T], b: &[T], shape: Shape) -> Result<Vec<T>> {
     let mut out = vec![T::c(0.); shape.width()?];
@@ -26,6 +29,13 @@ fn evaluate<T: Jet>(op: Op<'_>, a: &[T], b: &[T], shape: Shape) -> Result<Vec<T>
                 sum += r * r;
             }
             out[0] = T::c(-0.5) * sum;
+        }
+        Op::FixedDensity {
+            density,
+            coordinates,
+            ..
+        } => {
+            out[0] = fixed_density(density, coordinates, a, None)?;
         }
         Op::Glm {
             family, matrix, y, ..

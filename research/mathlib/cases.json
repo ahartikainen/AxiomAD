@@ -7887,6 +7887,47 @@
         "precision_selection"
       ],
       "scope": "Nearest-even integer quotient error and ties; exact candidate word selection and fallback. Native bit shifts, per-format range analysis, and machine correspondence are separately tested, not proved here."
+    },
+    {
+      "id": "round56-density-sufficient-contracts",
+      "file": "cases/DensitySufficientContracts.lean",
+      "dependencies": [
+        "cases/LogGammaNormalizer.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.DensitySufficientContracts.gamma_aggregate",
+        "AxiomADResearch.DensitySufficientContracts.beta_aggregate",
+        "AxiomADResearch.DensitySufficientContracts.gamma_jvp",
+        "AxiomADResearch.DensitySufficientContracts.beta_jvp",
+        "AxiomADResearch.DensitySufficientContracts.gamma_score_a_jvp",
+        "AxiomADResearch.DensitySufficientContracts.gamma_score_b_jvp",
+        "AxiomADResearch.DensitySufficientContracts.beta_score_a_jvp",
+        "AxiomADResearch.DensitySufficientContracts.beta_score_b_jvp",
+        "AxiomADResearch.DensitySufficientContracts.beta_shift_a",
+        "AxiomADResearch.DensitySufficientContracts.beta_shift_b",
+        "AxiomADResearch.DensitySufficientContracts.log_coordinate_score",
+        "AxiomADResearch.DensitySufficientContracts.gamma_log_rate_curvature",
+        "AxiomADResearch.DensitySufficientContracts.log_jacobian_jvp"
+      ],
+      "operations": [
+        "gamma_lpdf",
+        "beta_lpdf"
+      ],
+      "scope": "Exact-real normalized gamma/beta sufficient statistics, joint derivatives, score directional derivatives with digamma derivative premises, beta recurrence and log-coordinate/Jacobian identities. Native special functions and their rounding errors are not proved."
+    },
+    {
+      "id": "round56-storage-tolerance-contracts",
+      "file": "cases/StorageToleranceContracts.lean",
+      "dependencies": [],
+      "theorems": [
+        "AxiomADResearch.StorageToleranceContracts.outward_admission",
+        "AxiomADResearch.StorageToleranceContracts.prediction_error"
+      ],
+      "operations": [
+        "precision_selection",
+        "numeric_cast"
+      ],
+      "scope": "Exact-real outward admission and dot product perturbation bounds. Machine enclosure assumptions and complete native evaluation/posterior errors remain separate."
     }
   ]
 }
