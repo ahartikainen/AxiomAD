@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Actual extracted shared guards, bulk physical admission, table binding and exact required-lifetime certificate matching; external callers listed for review, not proved.",
+  "scope": "Actual extracted guards, bulk layout admission and graph schedules, initialization, relative addresses, generic accumulation and gradient export. External callers and concrete numerical instances remain unproved.",
   "modules": [
     {
       "file": "NativeGuards.lean",
@@ -558,6 +558,75 @@
         "NativeV4InitPlan.lean",
         "NativeV4ReverseLifetimes.lean",
         "NativeV4ReverseBridge.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4Accumulation.lean",
+      "namespace": "AxiomADResearch.NativeV4Accumulation",
+      "theorems": [
+        "broadcast_initial",
+        "broadcast_extend",
+        "accumulate_broadcast_spec",
+        "repeated_broadcast"
+      ],
+      "dependencies": [
+        "NativeV4Initialization.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4WeightedAccumulation.lean",
+      "namespace": "AxiomADResearch.NativeV4WeightedAccumulation",
+      "theorems": [
+        "weighted_initial",
+        "weighted_extend",
+        "accumulate_weighted_spec",
+        "weighted_lane",
+        "weighted_suffix",
+        "repeated_weighted"
+      ],
+      "dependencies": [
+        "NativeV4Accumulation.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4GradientCopy.lean",
+      "namespace": "AxiomADResearch.NativeV4GradientCopy",
+      "theorems": [
+        "copy_initial",
+        "copy_extend",
+        "copy_span_spec",
+        "copy_inside",
+        "copy_outside"
+      ],
+      "dependencies": [
+        "NativeV4Initialization.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4GradientExport.lean",
+      "namespace": "AxiomADResearch.NativeV4GradientExport",
+      "theorems": [
+        "export_input_spec",
+        "prefix_width_step",
+        "prefix_width_mono",
+        "export_initial",
+        "export_extend",
+        "export_gradient_spec",
+        "exported_input_exact",
+        "exported_disconnected_zero",
+        "exported_adjoint_exact",
+        "exported_no_overlap",
+        "prefix_covered",
+        "exported_every_cell",
+        "exported_no_stale",
+        "exported_source_in_bounds"
+      ],
+      "dependencies": [
+        "NativeV4GradientCopy.lean"
       ],
       "kind": "native"
     }
@@ -1224,6 +1293,57 @@
         "research/runtime/rust/src/v4_bulk.rs"
       ],
       "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.accumulate_broadcast",
+      "rust_symbol": "accumulate_broadcast",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.accumulate_broadcast",
+      "theorem": "AxiomADResearch.NativeV4Accumulation.accumulate_broadcast_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.accumulate_weighted",
+      "rust_symbol": "accumulate_weighted",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.accumulate_weighted",
+      "theorem": "AxiomADResearch.NativeV4WeightedAccumulation.accumulate_weighted_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.copy_span",
+      "rust_symbol": "copy_span",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.copy_span",
+      "theorem": "AxiomADResearch.NativeV4GradientCopy.copy_span_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.export_input",
+      "rust_symbol": "export_input",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.export_input",
+      "theorem": "AxiomADResearch.NativeV4GradientExport.export_input_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.export_gradient",
+      "rust_symbol": "export_gradient",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.export_gradient",
+      "theorem": "AxiomADResearch.NativeV4GradientExport.export_gradient_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
     }
   ],
   "conditional": [
@@ -1240,7 +1360,7 @@
     {
       "id": "v4.bulk.schedule",
       "module": "NativeV4ScheduleBridge.lean",
-      "remaining": "Full public Op/shape projection and birth/seed-table correspondence; normalized reverse primal-retention scan, exact initialization projection, generic zeroing and scalar seed, and relative source offsets now proved. Score-arena accesses, actual executor control flow and ordered numerical accumulation, slice operations and gradient export still require refinement."
+      "remaining": "Full public Op/shape projection and birth/seed-table correspondence; normalized reverse primal-retention, initialization, relative source indices, generic broadcast/weighted update traversal and active-input gradient export now proved. Concrete arithmetic, other pullbacks, score arena, full executor access/order and proof that caller descriptors are correct remain open."
     }
   ]
 }

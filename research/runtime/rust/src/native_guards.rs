@@ -1450,6 +1450,220 @@ pub(crate) fn source_range(dst: Span, src: Span) -> (bool, usize, usize) {
     }
 }
 
+/// Abstract accumulation arithmetic; its concrete floating-point instances
+/// need a separate numerical refinement. The traversal below is shared.
+pub(crate) trait AdjointValue: Copy {
+    fn add_contribution(self, contribution: Self) -> Self;
+    fn add_weighted(self, weight: Self, lane: Self) -> Self;
+}
+
+/// The sum pullback contributes the same cotangent to every input lane.
+/// Apply each contribution exactly once, in increasing lane order.
+#[inline]
+pub(crate) fn accumulate_broadcast<T: AdjointValue>(dst: &mut [T], contribution: T) {
+    let mut i = 0;
+    while i < dst.len() {
+        dst[i] = dst[i].add_contribution(contribution);
+        i += 1;
+    }
+}
+
+/// Ordered score accumulation with the original zip semantics. Every
+/// common lane is updated once; a longer destination suffix is unchanged.
+#[inline]
+pub(crate) fn accumulate_weighted<T: AdjointValue>(dst: &mut [T], src: &[T], weight: T) {
+    let mut i = 0;
+    while i < dst.len() && i < src.len() {
+        dst[i] = dst[i].add_weighted(weight, src[i]);
+        i += 1;
+    }
+}
+
+/// The actual input descriptor used by preparation, input loading and export.
+#[derive(Clone, Copy)]
+pub(crate) struct InputSlot {
+    pub(crate) primal: Span,
+    pub(crate) adj: Option<Span>,
+    pub(crate) active: bool,
+}
+
+/// Copy a nonempty source span to a checked destination span of equal width.
+/// Invalid bounds reject before any write.
+#[inline]
+pub(crate) fn copy_span<T: Copy>(dst: &mut [T], to: Span, src: &[T], from: Span) -> bool {
+    if to.len != from.len || layout_end(dst.len(), to.start, to.len).is_none()
+        || layout_end(src.len(), from.start, from.len).is_none() {
+        return false;
+    }
+    let mut i = 0;
+    while i < to.len {
+        dst[to.start + i] = src[from.start + i];
+        i += 1;
+    }
+    true
+}
+
+/// Export one active input, copying its live adjoint or filling its exact
+/// width with the supplied zero. Inactive inputs consume no output cells.
+#[inline]
+#[allow(clippy::question_mark)] // explicit Option match for Rust-to-Lean extraction
+pub(crate) fn export_input<T: Copy>(
+    dst: &mut [T], src: &[T], input: InputSlot, cursor: usize, zero: T,
+) -> Option<usize> {
+    if !input.active {
+        return Some(cursor);
+    }
+    let to = Span { start: cursor, len: input.primal.len };
+    let end = match layout_end(dst.len(), to.start, to.len) {
+        Some(end) => end,
+        None => return None,
+    };
+    match input.adj {
+        Some(from) => {
+            if copy_span(dst, to, src, from) { Some(end) } else { None }
+        }
+        None => {
+            if fill_span(dst, to, zero) { Some(end) } else { None }
+        }
+    }
+}
+
+/// Export the active input gradient in original input order. Reject a bad
+/// descriptor or a gradient length mismatch, publishing no result on failure.
+pub(crate) fn export_gradient<T: Copy>(
+    dst: &mut [T], src: &[T], inputs: &[InputSlot], zero: T,
+) -> bool {
+    let mut cursor = 0;
+    let mut i = 0;
+    while i < inputs.len() {
+        cursor = match export_input(dst, src, inputs[i], cursor, zero) {
+            Some(next) => next,
+            None => return false,
+        };
+        i += 1;
+    }
+    cursor == dst.len()
+}
+
+#[cfg(test)]
+mod export_tests {
+    use super::*;
+
+    // Noncommutative updates distinguish missed, duplicated, reordered or
+    // swapped arguments, without relying on real/float arithmetic identities.
+    impl AdjointValue for i64 {
+        fn add_contribution(self, contribution: Self) -> Self {
+            self * 31 + contribution
+        }
+        fn add_weighted(self, weight: Self, lane: Self) -> Self {
+            self * 31 + weight * 7 + lane
+        }
+    }
+
+    #[test]
+    fn ordered_accumulation_matches_independent_oracle() {
+        let mut cases = 0;
+        for n in 0..=8 {
+            for m in 0..=8 {
+                for w in -2..=2 {
+                    for v in -2..=2 {
+                        let initial: Vec<i64> = (0..n as i64).map(|i| i - 3).collect();
+                        let src: Vec<i64> = (0..m as i64).map(|i| 2 - i).collect();
+                        let mut actual = initial.clone();
+                        accumulate_broadcast(&mut actual, w);
+                        accumulate_broadcast(&mut actual, v);
+                        let expected: Vec<_> = initial.iter().map(|x| (31 * x + w) * 31 + v).collect();
+                        assert_eq!(actual, expected);
+                        actual.clone_from(&initial);
+                        accumulate_weighted(&mut actual, &src, w);
+                        accumulate_weighted(&mut actual, &src, v);
+                        let expected: Vec<_> = initial.iter().enumerate().map(|(i, x)| {
+                            src.get(i).map_or(*x, |y| (31 * x + 7 * w + y) * 31 + 7 * v + y)
+                        }).collect();
+                        assert_eq!(actual, expected);
+                        cases += 1;
+                    }
+                }
+            }
+        }
+        println!("ordered accumulation oracle cases: {cases}");
+    }
+
+    #[test]
+    fn checked_copy_and_gradient_export_against_oracle() {
+        let src = [17i64, 23, 31, 47];
+        let mut copy_cases = 0;
+        for n in 0..=5 {
+            for a in 0..=6 {
+                for b in 0..=6 {
+                    for w in 0..=6 {
+                        for v in 0..=6 {
+                            let mut dst = vec![-9; n];
+                            let mut expected = dst.clone();
+                            let valid = w > 0 && w == v && a + w <= n && b + v <= src.len();
+                            if valid {
+                                expected[a..a+w].copy_from_slice(&src[b..b+v]);
+                            }
+                            assert_eq!(copy_span(&mut dst, Span { start: a, len: w }, &src, Span { start: b, len: v }), valid);
+                            assert_eq!(dst, expected);
+                            copy_cases += 1;
+                        }
+                    }
+                }
+            }
+        }
+        // Independent concatenation oracle, including deliberately invalid
+        // inactive rows, disconnected inputs, invalid widths and aliasing
+        // sources (legal because the source arena is immutable).
+        let mut rows = Vec::new();
+        for active in [false, true] {
+            for width in 0..=3 {
+                rows.push(InputSlot { primal: Span { start: usize::MAX, len: width }, adj: None, active });
+                for start in [0, 1, 3, 5, usize::MAX] {
+                    for len in 0..=3 {
+                        rows.push(InputSlot { primal: Span { start: 9, len: width }, adj: Some(Span { start, len }), active });
+                    }
+                }
+            }
+        }
+        let mut export_cases = 0;
+        for first in &rows {
+            for second in &rows {
+                let inputs = [*first, *second];
+                let mut expected = Vec::new();
+                let mut valid = true;
+                for input in inputs.iter().filter(|x| x.active) {
+                    let width = input.primal.len;
+                    if width == 0 { valid = false; break; }
+                    match input.adj {
+                        None => expected.resize(expected.len()+width, 0),
+                        Some(span) => {
+                            let slice = span.start.checked_add(span.len).and_then(|end| src.get(span.start..end));
+                            if let Some(slice) = slice.filter(|s| s.len() == width) {
+                                expected.extend_from_slice(slice);
+                            } else { valid = false; break; }
+                        }
+                    }
+                }
+                for n in 0..=6 {
+                    let mut dst = vec![-9; n];
+                    let admitted = valid && expected.len() == n;
+                    assert_eq!(export_gradient(&mut dst, &src, &inputs, 0), admitted);
+                    if admitted { assert_eq!(dst, expected); }
+                    export_cases += 1;
+                }
+            }
+        }
+        let mut dst = [99i64; 1];
+        assert!(!copy_span(&mut dst, Span { start: usize::MAX, len: 1 }, &src, Span { start: 0, len: 1 }));
+        assert_eq!(dst, [99]);
+        assert!(export_gradient::<i64>(&mut [], &src, &[], 0));
+        assert!(!export_gradient(&mut dst, &src, &[], 0));
+        println!("checked copy oracle cases: {copy_cases}");
+        println!("gradient export oracle cases: {export_cases}");
+    }
+}
+
 #[cfg(test)]
 mod schedule_tests {
     use super::*;

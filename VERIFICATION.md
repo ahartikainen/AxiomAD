@@ -638,3 +638,22 @@ constructor-index definitions remain; no new handwritten unsafe definitions.
 The complete public descriptor producer, evaluator caller/order, slice splitting,
 score arena and floating/directional accumulation are still unproved. See
 `research/verification/round65-native-execution-schedule.md`.
+
+### Round 66: ordered accumulation and checked gradient export
+
+`NativeV4Accumulation.lean` and `NativeV4WeightedAccumulation.lean` prove the
+actual generic broadcast and weighted loops using explicit total primitive
+method correspondence premises. The contracts preserve operand order and
+repeated contributions without algebraic assumptions about rounding.
+`NativeV4GradientCopy.lean` proves exact checked span copying and unchanged
+cells outside the destination. `NativeV4GradientExport.lean` proves the actual
+active-input export loop, exact widths and ordering, disconnected zero values,
+complete successful output coverage and no stale cells. The complete audit
+passed 289 registrations, 70 bindings, 35 modules and 2,260 local declarations;
+all 260 earlier fingerprints and 65 bindings are preserved, with zero
+unexpected axioms. Four previously reported Lean-generated unsafe constructor
+indices remain; no new handwritten unsafe definitions. The initial audit
+rejected an unused generated Debug formatter; removing that derive restored
+verification without relaxing the axiom allowlist. The floating-point and
+directional primitive instances, full executor and descriptor correspondence
+are still open. See `research/verification/round66-native-accumulation-export.md`.

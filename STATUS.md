@@ -252,3 +252,17 @@ No whole-group L4 promotion. Full public descriptor projection, score arena,
 actual executor ordering/accesses, numeric accumulation and machine arithmetic
 remain open. No performance benchmark. See
 `research/verification/round65-native-execution-schedule.md`.
+
+### Round 66: ordered adjoint accumulation and gradient export
+
+The actual bulk sum pullback and weighted score/axpy updates now use extracted
+ordered accumulation loops. The evaluator's gradient export calls the verified
+checked export routine, including disconnected active inputs and exact output
+coverage. Four new proof modules register 29 public statements and five Rust
+bindings: 289 native registrations, 70 bindings, 35 fresh audited modules,
+2,260 local declarations, no unexpected axioms. All 260 previous fingerprints
+and 65 bindings are preserved. Rust debug 113/113 and strict all-features
+Clippy passed. Primitive arithmetic and zero correspondence, full caller/access
+ordering and public input descriptor projection remain open. No whole-group
+L4 promotion or performance benchmark. See
+`research/verification/round66-native-accumulation-export.md`.

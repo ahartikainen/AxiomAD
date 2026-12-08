@@ -27,6 +27,7 @@ use crate::native_guards::{
     forward_lifetimes, initialize_due, lifetime_reusable, mark_arrival, matrix_extent, prior_reference,
     propagate_activity, reverse_arrivals, reverse_event, reverse_lifetimes,
     seed_adjoint, source_range, split_span, vector_width_valid, ActivityRow, ArenaValidation, LifetimeRequirement,
+    accumulate_broadcast, accumulate_weighted, export_gradient, AdjointValue, InputSlot,
     InitEvent as Init, PrimalReadKind, Span, LIMIT,
 };
 use crate::v4_probability::{Coordinates, PreparedDensity};
@@ -80,6 +81,18 @@ trait Jet:
     ) {
         let _ = backend;
         simd::scalar::<OP, _>(out, a, b, w);
+    }
+}
+impl<T: Jet> AdjointValue for T {
+    #[inline]
+    fn add_contribution(mut self, contribution: Self) -> Self {
+        self += contribution;
+        self
+    }
+    #[inline]
+    fn add_weighted(mut self, weight: Self, lane: Self) -> Self {
+        self += weight * lane;
+        self
     }
 }
 impl Jet for f64 {
@@ -685,12 +698,6 @@ struct Back {
     event: usize,
 }
 #[derive(Clone, Copy, Debug)]
-struct InputSlot {
-    primal: Span,
-    adj: Option<Span>,
-    active: bool,
-}
-#[derive(Clone, Copy, Debug)]
 pub struct Stats {
     pub registers: usize,
     pub forward_ops: usize,
@@ -1246,9 +1253,7 @@ fn row_axpy<T: Jet, D: FixedData>(dst: &mut [T], row: &[D], w: T) {
 }
 #[inline]
 fn axpy<T: Jet>(dst: &mut [T], x: &[T], w: T) {
-    for (d, &v) in dst.iter_mut().zip(x) {
-        *d += w * v;
-    }
+    accumulate_weighted(dst, x, w);
 }
 /// Fixed-width loops are selected once per bulk instruction, not per row.
 /// The order of the scalar sum and per-column accumulation is unchanged.
@@ -1974,9 +1979,7 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
                         softmax_pull(s.dst.get(&self.primal), w, out)?;
                     }
                     Kind::Sum => {
-                        for d in out.iter_mut() {
-                            *d += w[0];
-                        }
+                        accumulate_broadcast(out, w[0]);
                     }
                     Kind::Norm => {
                         let x = s.a.get(&self.primal);
@@ -2006,17 +2009,8 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
                 check_backend(self.backend, out)?;
             }
         }
-        let mut cursor = 0;
-        for i in &p.inputs {
-            if i.active {
-                let dst = &mut self.gradient[cursor..cursor + i.primal.len];
-                if let Some(a) = i.adj {
-                    dst.copy_from_slice(a.get(&self.adjoint));
-                } else {
-                    dst.fill(T::c(0.));
-                }
-                cursor += i.primal.len;
-            }
+        if !export_gradient(&mut self.gradient, &self.adjoint, &p.inputs, T::c(0.)) {
+            return Err("invalid gradient export");
         }
         Ok((value, &self.gradient))
     }
