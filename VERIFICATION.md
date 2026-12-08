@@ -603,3 +603,20 @@ The complete fresh audit passed 181 registrations, 49 bindings, 23 modules
 and 1,491 local declarations, with zero unexpected axioms and the three
 previously reported generated unsafe constructor-index definitions. All 118
 prior specification fingerprints and 35 prior algorithm bindings are preserved.
+
+### Round 64: exact reverse arrivals, endpoints and read-policy refinement
+
+`NativeV4ReverseArrivals.lean` verifies the actual extracted descending loop
+against a candidate minimum specification over the supplied seeds and reached
+successors. `NativeV4AdjointEnds.lean` proves the complete endpoint scan;
+`NativeV4ReverseReads.lean` characterizes all four normalized read policies;
+`NativeV4ReverseBridge.lean` connects live source and destination adjoints to
+nonoverlapping admitted physical spans. The complete fresh native audit passed
+219 registrations, 56 bindings, 27 modules and 1,737 local declarations, with
+zero unexpected axioms. The 181 earlier contract fingerprints and 49 prior
+algorithm bindings are preserved. Four Lean-generated unsafe constructor-index
+definitions are reported (the new one for `PrimalReadKind`); none is a new
+handwritten proof definition. The source-to-descriptor dispatch, complete
+reverse primal-read caller, actual zero-fill, seeding, accumulation and
+execution are not yet fully refined. See
+`research/verification/round64-native-reverse.md` for scope and remaining work.

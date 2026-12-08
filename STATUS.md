@@ -223,3 +223,18 @@ bridge connects supplied logical reads to admitted physical slots. Rust debug
 reverse traversal/read selection, initialization and actual execution remain
 open; see `research/verification/round63-native-schedule.md` and the validation
 archive for proof-audit evidence and limits. No whole-operation L4 promotion.
+
+### Round 64: native reverse arrivals and adjoint endpoints
+
+The bulk planner now calls the extracted descending reverse traversal and
+adjoint endpoint scan. Exact candidate-minimum and reachability contracts,
+normalized reverse primal-read policies, and a bridge to admitted disjoint
+runtime adjoint slots are proved. Four new proof modules add 38 public
+statements and seven Rust bindings: 219 native registrations, 56 bindings,
+27 audited modules, 1,737 local declarations, zero unexpected axioms.
+All 181 prior specification fingerprints and 49 algorithm bindings are
+preserved. Rust debug 108/108 and strict all-features Clippy passed.
+Full public graph projection, reverse primal-read retention caller,
+adjoint initialization and actual numerical accumulation remain open.
+See `research/verification/round64-native-reverse.md`. No whole-group L4
+promotion, and preparation overhead is not benchmarked.

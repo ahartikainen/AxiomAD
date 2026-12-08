@@ -396,6 +396,86 @@
         "NativeV4RequiredAdmission.lean"
       ],
       "kind": "native"
+    },
+    {
+      "file": "NativeV4ReverseArrivals.lean",
+      "namespace": "AxiomADResearch.NativeV4ReverseArrivals",
+      "theorems": [
+        "mark_arrival_spec",
+        "reverse_arrival_step_spec",
+        "reverse_arrival_at_spec",
+        "minimum_insert",
+        "minimum_congr",
+        "minimum_unique",
+        "reached_value",
+        "edge_prior",
+        "suffix_initial",
+        "suffix_extend",
+        "reverse_arrivals_spec",
+        "reached_iff_candidate",
+        "reverse_reachable_iff",
+        "reverse_candidate_arrives",
+        "reverse_edge_arrives",
+        "reverse_seed_arrives",
+        "reverse_inactive_unseeded",
+        "arrival_before_reverse",
+        "active_seed_exact"
+      ],
+      "dependencies": [
+        "NativeV4ForwardLifetimes.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4AdjointEnds.lean",
+      "namespace": "AxiomADResearch.NativeV4AdjointEnds",
+      "theorems": [
+        "adjoint_end_at_spec",
+        "endpoint_initial",
+        "endpoint_extend",
+        "adjoint_ends_spec",
+        "input_end_export",
+        "reached_end_reverse",
+        "absent_end_zero",
+        "reverse_destination_live",
+        "reverse_source_live"
+      ],
+      "dependencies": [
+        "NativeV4ReverseArrivals.lean",
+        "NativeV4ExportEvents.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4ReverseReads.lean",
+      "namespace": "AxiomADResearch.NativeV4ReverseReads",
+      "theorems": [
+        "reverse_primal_reads_spec",
+        "cross_read_left",
+        "cross_read_right",
+        "cross_inactive_reads_none",
+        "norm_reads_operand",
+        "softmax_reads_output",
+        "cached_score_reads_no_primal",
+        "reverse_reads_bounded"
+      ],
+      "dependencies": [
+        "NativeV4ReverseArrivals.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4ReverseBridge.lean",
+      "namespace": "AxiomADResearch.NativeV4ReverseBridge",
+      "theorems": [
+        "reverse_pair_live",
+        "reverse_pair_slots_disjoint"
+      ],
+      "dependencies": [
+        "NativeV4AdjointEnds.lean",
+        "NativeV4ScheduleBridge.lean"
+      ],
+      "kind": "native"
     }
   ],
   "algorithms": [
@@ -608,9 +688,7 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "generated_symbol": "native_guards.export_event",
       "theorem": "AxiomADResearch.NativeV4Admission.export_event_spec",
-      "callers": [
-        "research/runtime/rust/src/v4_bulk.rs"
-      ],
+      "callers": [],
       "caller_status": "unproved"
     },
     {
@@ -796,9 +874,7 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "generated_symbol": "native_guards.first_arrival",
       "theorem": "AxiomADResearch.NativeV4ActivityEvents.first_arrival_spec",
-      "callers": [
-        "research/runtime/rust/src/v4_bulk.rs"
-      ],
+      "callers": [],
       "caller_status": "unproved"
     },
     {
@@ -854,9 +930,7 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "generated_symbol": "native_guards.export_prefix",
       "theorem": "AxiomADResearch.NativeV4ExportEvents.export_prefix_spec",
-      "callers": [
-        "research/runtime/rust/src/v4_bulk.rs"
-      ],
+      "callers": [],
       "caller_status": "unproved"
     },
     {
@@ -907,6 +981,77 @@
         "research/runtime/rust/src/v4_bulk.rs"
       ],
       "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.mark_arrival",
+      "rust_symbol": "mark_arrival",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.mark_arrival",
+      "theorem": "AxiomADResearch.NativeV4ReverseArrivals.mark_arrival_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.reverse_arrival_step",
+      "rust_symbol": "reverse_arrival_step",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.reverse_arrival_step",
+      "theorem": "AxiomADResearch.NativeV4ReverseArrivals.reverse_arrival_step_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.reverse_arrival_at",
+      "rust_symbol": "reverse_arrival_at",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.reverse_arrival_at",
+      "theorem": "AxiomADResearch.NativeV4ReverseArrivals.reverse_arrival_at_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.reverse_arrivals",
+      "rust_symbol": "reverse_arrivals",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.reverse_arrivals",
+      "theorem": "AxiomADResearch.NativeV4ReverseArrivals.reverse_arrivals_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.adjoint_end_at",
+      "rust_symbol": "adjoint_end_at",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.adjoint_end_at",
+      "theorem": "AxiomADResearch.NativeV4AdjointEnds.adjoint_end_at_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.adjoint_ends",
+      "rust_symbol": "adjoint_ends",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.adjoint_ends",
+      "theorem": "AxiomADResearch.NativeV4AdjointEnds.adjoint_ends_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.reverse_primal_reads",
+      "rust_symbol": "reverse_primal_reads",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.reverse_primal_reads",
+      "theorem": "AxiomADResearch.NativeV4ReverseReads.reverse_primal_reads_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
     }
   ],
   "conditional": [
@@ -923,7 +1068,7 @@
     {
       "id": "v4.bulk.schedule",
       "module": "NativeV4ScheduleBridge.lean",
-      "remaining": "Full public Op/shape projection and birth/seed initialization, reverse reachability and primal-read selection completeness, Rust caller control flow and actual executor access/initialization trace. Extracted forward/activity loops and exact batched retention, export prefix and requirement construction are proved over supplied descriptors/tables."
+      "remaining": "Full public Op/shape projection and birth/seed initialization, reverse primal read-policy dispatch and outer read-retention scan, init sorting/zeroing and actual executor access/accumulation trace. Descending reverse arrivals and endpoint loops, normalized primal-read selector and logical/physical reverse-edge disjointness now proved."
     }
   ]
 }

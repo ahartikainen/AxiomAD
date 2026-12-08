@@ -1130,9 +1130,267 @@ pub(crate) fn forward_lifetimes(
     )
 }
 
+/// Retain the earliest adjoint arrival of an active optional operand.
+/// Missing operands and inactive operands do not receive adjoints.
+pub(crate) fn mark_arrival(
+    first: &mut [Option<usize>],
+    active: &[bool],
+    operand: Option<usize>,
+    event: usize,
+) -> bool {
+    match operand {
+        None => true,
+        Some(a) => {
+            if a >= first.len() || a >= active.len() {
+                return false;
+            }
+            if active[a] {
+                first[a] = Some(first_arrival(first[a], event));
+            }
+            true
+        }
+    }
+}
+
+/// One descending reverse-graph step. Validate references even for unreachable rows.
+pub(crate) fn reverse_arrival_step(
+    first: &mut [Option<usize>],
+    active: &[bool],
+    row: ActivityRow,
+    register: usize,
+    event: usize,
+) -> bool {
+    if first.len() != active.len()
+        || register >= first.len()
+        || !prior_optional(register, row.a)
+        || !prior_optional(register, row.b)
+    {
+        return false;
+    }
+    match first[register] {
+        None => true,
+        Some(_) => {
+            mark_arrival(first, active, row.a, event)
+                && mark_arrival(first, active, row.b, event)
+        }
+    }
+}
+
+/// Checked reverse event and arrival update for an SSA row.
+pub(crate) fn reverse_arrival_at(
+    first: &mut [Option<usize>],
+    active: &[bool],
+    row: ActivityRow,
+    count: usize,
+    register: usize,
+) -> bool {
+    match reverse_event(count, register) {
+        None => false,
+        Some(event) => reverse_arrival_step(first, active, row, register, event),
+    }
+}
+
+/// Complete descending traversal of normalized SSA rows. The caller supplies
+/// the initial arrivals (normally only the active output seed). On rejection
+/// scratch state may contain a processed suffix; it must not be used.
+pub(crate) fn reverse_arrivals(
+    first: &mut [Option<usize>],
+    active: &[bool],
+    rows: &[ActivityRow],
+    inputs: usize,
+) -> bool {
+    let n = rows.len();
+    if first.len() != n || active.len() != n || inputs > n || n > LIMIT {
+        return false;
+    }
+    let mut i = n;
+    while inputs < i {
+        i -= 1;
+        if !reverse_arrival_at(first, active, rows[i], n, i) {
+            return false;
+        }
+    }
+    true
+}
+
+/// Last use of an adjoint: input export, reached reverse instruction, or
+/// zero for an absent noninput. The input prefix is assigned even if absent;
+/// build_requirements excludes cells with no first arrival.
+pub(crate) fn adjoint_end_at(
+    count: usize,
+    inputs: usize,
+    register: usize,
+    first: Option<usize>,
+) -> Option<usize> {
+    if inputs > count || !register_count_valid(count, register) {
+        return None;
+    }
+    if register < inputs {
+        export_event(count)
+    } else {
+        match first {
+            None => Some(0),
+            Some(_) => reverse_event(count, register),
+        }
+    }
+}
+
+/// Construct every adjoint endpoint from the admitted arrival table.
+pub(crate) fn adjoint_ends(last: &mut [usize], first: &[Option<usize>], inputs: usize) -> bool {
+    let n = first.len();
+    if last.len() != n || inputs > n || n > LIMIT {
+        return false;
+    }
+    let event = match export_event(n) {
+        None => return false,
+        Some(e) => e,
+    };
+    if !export_prefix(last, inputs, event) {
+        return false;
+    }
+    let mut i = inputs;
+    while i < n {
+        match adjoint_end_at(n, inputs, i, first[i]) {
+            Some(e) => last[i] = e,
+            None => return false,
+        }
+        i += 1;
+    }
+    true
+}
+
+/// Read policy of a normalized bulk reverse operation. Fixed-data score
+/// kernels read a separate score arena, not the primal operand arena.
+#[derive(Clone, Copy)]
+pub(crate) enum PrimalReadKind {
+    None,
+    Cross,
+    First,
+    Output,
+}
+
+/// Primal reads for one reached reverse row. For cross derivatives the
+/// opposite operand is retained only when the destination is active.
+pub(crate) fn reverse_primal_reads(
+    kind: PrimalReadKind,
+    row: ActivityRow,
+    register: usize,
+    active_a: bool,
+    active_b: bool,
+) -> ActivityRow {
+    match kind {
+        PrimalReadKind::None => ActivityRow { a: None, b: None },
+        PrimalReadKind::Cross => ActivityRow {
+            a: if active_b { row.a } else { None },
+            b: if active_a { row.b } else { None },
+        },
+        PrimalReadKind::First => ActivityRow { a: row.a, b: None },
+        PrimalReadKind::Output => ActivityRow { a: Some(register), b: None },
+    }
+}
+
 #[cfg(test)]
 mod schedule_tests {
     use super::*;
+
+    #[test]
+    fn reverse_graph_against_fixed_point_oracle() {
+        let mut cases = 0usize;
+        for n in 1usize..=4 {
+            for inputs in 0..=n {
+                let combinations = (inputs..n).map(|r| (r + 1).pow(2)).product::<usize>();
+                for mut encoding in 0..combinations {
+                    let mut rows = vec![ActivityRow { a: None, b: None }; n];
+                    for (r, row) in rows.iter_mut().enumerate().skip(inputs) {
+                        row.a = (encoding % (r + 1)).checked_sub(1);
+                        encoding /= r + 1;
+                        row.b = (encoding % (r + 1)).checked_sub(1);
+                        encoding /= r + 1;
+                    }
+                    for mask in 0..(1usize << n) {
+                        let active: Vec<_> = (0..n).map(|r| mask & (1 << r) != 0).collect();
+                        for output in 0..n {
+                            // Order-independent fixed point over the full graph;
+                            // unlike the implementation this scans oldest first.
+                            let mut reached = vec![false; n];
+                            reached[output] = active[output];
+                            loop {
+                                let before = reached.clone();
+                                for (r, row) in rows.iter().enumerate().skip(inputs) {
+                                    if before[r] {
+                                        for j in [row.a, row.b].into_iter().flatten() {
+                                            if active[j] { reached[j] = true; }
+                                        }
+                                    }
+                                }
+                                if before == reached { break; }
+                            }
+                            let mut expected = vec![None; n];
+                            for j in 0..n {
+                                if j == output && active[j] { expected[j] = Some(n); }
+                                for k in inputs..n {
+                                    if reached[k] && active[j] && [rows[k].a, rows[k].b].contains(&Some(j)) {
+                                        let event = 2 * n - k;
+                                        expected[j] = Some(expected[j].map_or(event, |old: usize| old.min(event)));
+                                    }
+                                }
+                            }
+                            let mut first = vec![None; n];
+                            assert!(mark_arrival(&mut first, &active, Some(output), n));
+                            assert!(reverse_arrivals(&mut first, &active, &rows, inputs));
+                            assert_eq!(first, expected);
+                            let mut last = vec![usize::MAX; n];
+                            assert!(adjoint_ends(&mut last, &first, inputs));
+                            for j in 0..n {
+                                let end = if j < inputs { 2 * n + 1 } else if reached[j] { 2 * n - j } else { 0 };
+                                assert_eq!(last[j], end);
+                            }
+                            cases += 1;
+                        }
+                    }
+                }
+            }
+        }
+        println!("reverse graph fixed-point cases: {cases}");
+        let rows = [ActivityRow { a: Some(0), b: None }];
+        assert!(!reverse_arrivals(&mut [None], &[false], &rows, 0));
+        assert!(!reverse_arrivals(&mut [None], &[], &rows, 1));
+        assert!(!reverse_arrivals(&mut [None], &[false], &rows, 2));
+        assert!(!adjoint_ends(&mut [], &[None], 0));
+        assert!(!adjoint_ends(&mut [0], &[None], 2));
+        assert!(!mark_arrival(&mut [None], &[true], Some(1), 2));
+        assert!(!mark_arrival(&mut [None], &[], Some(0), 2));
+    }
+
+    #[test]
+    fn reverse_primal_policy_oracle() {
+        let mut cases = 0;
+        for r in 0usize..=4 {
+            for a in 0..=r {
+                for b in 0..=r {
+                    let row = ActivityRow { a: a.checked_sub(1), b: b.checked_sub(1) };
+                    for aa in [false, true] {
+                        for ab in [false, true] {
+                            for kind in [PrimalReadKind::None, PrimalReadKind::Cross, PrimalReadKind::First, PrimalReadKind::Output] {
+                                let selected = reverse_primal_reads(kind, row, r, aa, ab);
+                                for j in 0..=r {
+                                    let expected = match kind {
+                                        PrimalReadKind::None => false,
+                                        PrimalReadKind::Cross => (aa && row.b == Some(j)) || (ab && row.a == Some(j)),
+                                        PrimalReadKind::First => row.a == Some(j),
+                                        PrimalReadKind::Output => r == j,
+                                    };
+                                    assert_eq!([selected.a, selected.b].contains(&Some(j)), expected);
+                                }
+                                cases += 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        println!("reverse read policy cases: {cases}");
+    }
 
     #[test]
     fn graph_activity_and_forward_schedule_against_oracle() {

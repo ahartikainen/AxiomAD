@@ -39,9 +39,18 @@ MUTANTS = [
     ("activity-inverted-store", "active[register] = value;", "active[register] = !value;", "activity_step_spec", False),
     ("forward-second-operand", "retain_optional(last, row.a, register) && retain_optional(last, row.b, register)",
      "retain_optional(last, row.a, register) && retain_optional(last, row.a, register)", "forward_step_spec", False),
+    ("reverse-arrival-skip-second", "&& mark_arrival(first, active, row.b, event)",
+     "&& mark_arrival(first, active, row.a, event)", "reverse_arrival_step_spec", False),
+    ("reverse-end-zero-reached", "Some(_) => reverse_event(count, register),",
+     "Some(_) => Some(0),", "adjoint_end_at_spec", False),
+    ("reverse-read-cross-flags", "a: if active_b { row.a } else { None },",
+     "a: if active_a { row.a } else { None },", "reverse_primal_reads_spec", False),
     ("requirement-width-substitution", "                len: width,", "                len: last,", "requirement_row_spec", False),
 ]
 THEOREM_MODULES = {
+    "reverse_arrival_step_spec": "NativeV4ReverseArrivals.lean",
+    "adjoint_end_at_spec": "NativeV4AdjointEnds.lean",
+    "reverse_primal_reads_spec": "NativeV4ReverseReads.lean",
     "activity_step_spec": "NativeV4GraphActivity.lean",
     "forward_step_spec": "NativeV4ForwardLifetimes.lean",
     "requirement_row_spec": "NativeV4BuildRequirements.lean",

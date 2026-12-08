@@ -23,10 +23,11 @@ use simd::AdmittedBackend;
 pub use simd::SimdBackend;
 
 use crate::native_guards::{
-    admit_required_layout, bounded_add, build_requirements, coalesce_spans, export_event,
-    export_prefix, first_arrival, forward_lifetimes, lifetime_reusable, matrix_extent,
-    prior_reference, propagate_activity, retain_reads, reverse_event, split_span, vector_width_valid,
-    ActivityRow, ArenaValidation, LifetimeRequirement, ReadEvent, Span, LIMIT,
+    adjoint_ends, admit_required_layout, bounded_add, build_requirements, coalesce_spans,
+    forward_lifetimes, lifetime_reusable, mark_arrival, matrix_extent, prior_reference,
+    propagate_activity, retain_reads, reverse_arrivals, reverse_event, reverse_primal_reads,
+    split_span, vector_width_valid, ActivityRow, ArenaValidation, LifetimeRequirement,
+    PrimalReadKind, ReadEvent, Span, LIMIT,
 };
 use crate::v4_probability::{Coordinates, PreparedDensity};
 use crate::v4_special::{
@@ -382,6 +383,24 @@ impl Op<'_> {
             | Self::FixedNormal { input: a, .. }
             | Self::FixedDensity { input: a, .. }
             | Self::Special { input: a, .. } => [Some(a), None],
+        }
+    }
+    // Exhaustive: adding an Op variant requires an explicit reverse read policy.
+    // These tags describe reads from the primal arena, not fixed-data or score reads.
+    fn primal_read_kind(self) -> PrimalReadKind {
+        match self {
+            Self::Mul(..) | Self::Scale(..) => PrimalReadKind::Cross,
+            Self::NegHalfSquaredNorm(_) => PrimalReadKind::First,
+            Self::Softmax(_) => PrimalReadKind::Output,
+            Self::Constant(..)
+            | Self::Add(..)
+            | Self::Sub(..)
+            | Self::Sum(_)
+            | Self::MatVec { .. }
+            | Self::FixedNormal { .. }
+            | Self::FixedDensity { .. }
+            | Self::Special { .. }
+            | Self::Glm { .. } => PrimalReadKind::None,
         }
     }
     fn infer(self, shapes: &[Shape]) -> Result<Shape> {
@@ -820,35 +839,34 @@ impl Plan {
         if !forward_lifetimes(&mut last, &activity_rows, inputs.len(), output) {
             return Err("invalid forward lifetime graph");
         }
-        drop(activity_rows);
-        let mut reads = Vec::with_capacity(2);
         let mut first_adj = vec![None; n];
-        let mut last_adj = vec![0; n];
-        if active[output] {
-            first_adj[output] = Some(n);
+        if !mark_arrival(&mut first_adj, &active, Some(output), n)
+            || !reverse_arrivals(&mut first_adj, &active, &activity_rows, inputs.len())
+        {
+            return Err("invalid reverse arrival graph");
         }
+        let mut last_adj = vec![0; n];
+        if !adjoint_ends(&mut last_adj, &first_adj, inputs.len()) {
+            return Err("invalid adjoint endpoints");
+        }
+        let mut reads = Vec::with_capacity(2);
         for (i, &op) in ops.iter().enumerate().rev() {
             let r = inputs.len() + i;
             if first_adj[r].is_none() {
                 continue;
             }
             let event = reverse_event(n, r).ok_or("invalid reverse event")?;
-            last_adj[r] = event;
-            for a in op.args().into_iter().flatten().filter(|&a| active[a]) {
-                first_adj[a] = Some(first_arrival(first_adj[a], event));
-            }
-            match op {
-                Op::Mul(a, b) | Op::Scale(a, b) => {
-                    if active[a] {
-                        reads.push(ReadEvent { register: b, event });
-                    }
-                    if active[b] {
-                        reads.push(ReadEvent { register: a, event });
-                    }
-                }
-                Op::NegHalfSquaredNorm(a) => reads.push(ReadEvent { register: a, event }),
-                Op::Softmax(_) => reads.push(ReadEvent { register: r, event }),
-                _ => {}
+            let kind = op.primal_read_kind();
+            let row = activity_rows[r];
+            let selected = reverse_primal_reads(
+                kind,
+                row,
+                r,
+                row.a.is_some_and(|a| active[a]),
+                row.b.is_some_and(|b| active[b]),
+            );
+            for register in [selected.a, selected.b].into_iter().flatten() {
+                reads.push(ReadEvent { register, event });
             }
             if !retain_reads(&mut last, &reads) {
                 return Err("invalid primal read event");
@@ -856,10 +874,7 @@ impl Plan {
             reads.clear();
         }
         drop(reads);
-        let export = export_event(n).ok_or("invalid export event")?;
-        if !export_prefix(&mut last_adj, inputs.len(), export) {
-            return Err("invalid gradient export prefix");
-        }
+        drop(activity_rows);
         let widths = shapes
             .iter()
             .map(|s| s.width().unwrap())
