@@ -171,3 +171,14 @@ a registry, proof dependency reports, CI and mutation checks are added. See
 `research/verification/round60-proof-integrity.md`. This is not a promotion of
 any full operation group to L4. Repository branch protection and first remote
 workflow execution remain owner-side work.
+
+### Round 60B: allocation, activity and dense adjoint contracts
+
+Five new directly extracted Rust helpers and fourteen consequences/compositions
+passed a fresh full 11-module audit with the integrity gate enabled. There are
+now 25 directly refined helpers and 67 registered native theorems (675 local
+declarations audited, zero unexpected axioms). All previous contracts were
+preserved. Rust debug 97 tests and strict Clippy passed. See
+`research/verification/round60-native-allocation.md` for exact scope and the
+remaining-work backlog. Full allocator/validator loops and floating-point
+execution remain open.

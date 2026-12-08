@@ -7,6 +7,13 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeV4Admission.activity_spec"
     },
+    "native_guards.binary_activity": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.binary_activity",
+      "rust_symbol": "binary_activity",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4Allocation.binary_activity_spec"
+    },
     "native_guards.bounded_add": {
       "caller_status": "unproved",
       "generated_symbol": "native_guards.bounded_add",
@@ -41,6 +48,13 @@
       "rust_symbol": "cell_advance",
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeV4Admission.cell_advance_spec"
+    },
+    "native_guards.coalesce_spans": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.coalesce_spans",
+      "rust_symbol": "coalesce_spans",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4Allocation.coalesce_spans_spec"
     },
     "native_guards.export_event": {
       "caller_status": "unproved",
@@ -84,6 +98,13 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeV4Admission.matrix_extent_spec"
     },
+    "native_guards.next_adjoint": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.next_adjoint",
+      "rust_symbol": "next_adjoint",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4Allocation.next_adjoint_spec"
+    },
     "native_guards.nonzero_finite_word": {
       "caller_status": "unproved",
       "generated_symbol": "native_guards.nonzero_finite_word",
@@ -112,6 +133,13 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeV4Admission.register_count_spec"
     },
+    "native_guards.retain_until": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.retain_until",
+      "rust_symbol": "retain_until",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4Allocation.retain_until_spec"
+    },
     "native_guards.reverse_event": {
       "caller_status": "unproved",
       "generated_symbol": "native_guards.reverse_event",
@@ -132,6 +160,13 @@
       "rust_symbol": "signed_add",
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeV4Admission.signed_add_spec"
+    },
+    "native_guards.split_span": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.split_span",
+      "rust_symbol": "split_span",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4Allocation.split_span_spec"
     },
     "native_guards.vector_width_valid": {
       "caller_status": "unproved",
@@ -933,6 +968,530 @@
         "native_guards.vector_width_valid": "616e08a2240c81d39f0383a2e5fbbcbe7dbbce6ea937124da28b5bb4a64bd5e5"
       },
       "sha256": "b1e02d231aced4f8c4a6cb7d130870ae463985307644724485d8c9811c5deda9"
+    },
+    "AxiomADResearch.NativeV4Allocation.adjoint_active_slot": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "And",
+        "Bool",
+        "Bool.true",
+        "Eq",
+        "Exists",
+        "HAdd.hAdd",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "OfNat.ofNat",
+        "Option",
+        "Option.some",
+        "Prod",
+        "Prod.mk",
+        "instAddNat",
+        "instHAdd",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.adjoint_active_slot": "3a0a1949244ab324530e207409f2fdc0bab527dd4406932c62dc9f2f6f6dcc81",
+        "native_guards.next_adjoint": "9b3ecc736bd362bb47d95d6baf02da61ab30c75a345f366a817a247aae1f8101"
+      },
+      "sha256": "bd0c54cdf662be3b7a1105a6782c6bedb7bd070956c560e30664ea25ee11942a"
+    },
+    "AxiomADResearch.NativeV4Allocation.adjoint_capacity_reject": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "Bool",
+        "Bool.true",
+        "Eq",
+        "LE.le",
+        "Nat",
+        "OfNat.ofNat",
+        "Option",
+        "Option.none",
+        "Prod",
+        "instLENat",
+        "instOfNatNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.adjoint_capacity_reject": "2cbd6816cb92a7dc033b77510489894ec170d85c0e559242e84b8e8c17a88007",
+        "native_guards.next_adjoint": "9b3ecc736bd362bb47d95d6baf02da61ab30c75a345f366a817a247aae1f8101"
+      },
+      "sha256": "6098dd06356d5841c028be274c54e57bc95e82da9a45613d7538c5755474dc19"
+    },
+    "AxiomADResearch.NativeV4Allocation.adjoint_consecutive_slots": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "Aeneas.Std.bind",
+        "And",
+        "Bool",
+        "Bool.true",
+        "Eq",
+        "Exists",
+        "HAdd.hAdd",
+        "LE.le",
+        "Nat",
+        "OfNat.ofNat",
+        "Option",
+        "Option.casesOn",
+        "Option.none",
+        "Option.some",
+        "Prod",
+        "Prod.casesOn",
+        "Prod.mk",
+        "Unit",
+        "Unit.unit",
+        "instAddNat",
+        "instHAdd",
+        "instLENat",
+        "instOfNatNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.adjoint_consecutive_slots": "be7dc4e69de2b86444512446f56788f32bb22a45065339d26e8e00e5fd6398d6",
+        "AxiomADResearch.NativeV4Allocation.adjoint_consecutive_slots.match_1": "c539d6e2514222749a49a165956f4cbf4d9c23fb02ad261de4a058546c4c4ac9",
+        "native_guards.next_adjoint": "9b3ecc736bd362bb47d95d6baf02da61ab30c75a345f366a817a247aae1f8101"
+      },
+      "sha256": "a3e34f9265f313647141a443b71259ab78491622edf63621cfc7798859da6223"
+    },
+    "AxiomADResearch.NativeV4Allocation.adjoint_inactive_slot": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "Bool",
+        "Bool.false",
+        "Eq",
+        "LE.le",
+        "Nat",
+        "OfNat.ofNat",
+        "Option",
+        "Option.none",
+        "Option.some",
+        "Prod",
+        "Prod.mk",
+        "instLENat",
+        "instOfNatNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.adjoint_inactive_slot": "08a05c6ae9f57722da2081400ceaae1c28ead59ef8e146f7178a8cb0975c02c0",
+        "native_guards.next_adjoint": "9b3ecc736bd362bb47d95d6baf02da61ab30c75a345f366a817a247aae1f8101"
+      },
+      "sha256": "4fdeb13f18776b6862f6ceb5d97e507b7259a6ed4f2fb7d199e44d0d24e37611"
+    },
+    "AxiomADResearch.NativeV4Allocation.binary_activity_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.WP.spec",
+        "Bool",
+        "Bool.or",
+        "Eq"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.binary_activity_spec": "8f9f480ede5b836a4b753a65677e2f2ed6cc3d945b05e1b1a646b0c1f1e80425",
+        "native_guards.binary_activity": "a1d5eb54e2c6c3f341bbd3cedbb3e2be0a51d01ddece9740b07a4fb6754b8624"
+      },
+      "sha256": "a7420dddf99ef11a2bd11baaf0dd013c79a3bf03977f5784b219126d77dab83c"
+    },
+    "AxiomADResearch.NativeV4Allocation.binary_inactive": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.WP.spec",
+        "And",
+        "Bool",
+        "Bool.false",
+        "Eq",
+        "Iff"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.binary_inactive": "171c2d202f3bcb5395976f247b66291079b1d97f103f3887bb1625456689fa1d",
+        "native_guards.binary_activity": "a1d5eb54e2c6c3f341bbd3cedbb3e2be0a51d01ddece9740b07a4fb6754b8624"
+      },
+      "sha256": "3e384121b01eb63e14145f7a18e200f679bd98b27c2c988d61e7377bb26c9d1c"
+    },
+    "AxiomADResearch.NativeV4Allocation.coalesce_bounded": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "Eq",
+        "HAdd.hAdd",
+        "LE.le",
+        "Nat",
+        "Option",
+        "Option.some",
+        "instAddNat",
+        "instHAdd",
+        "instLENat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.coalesce_bounded": "f0f5658bfeb1cf47dea8884c9e5d685673ada44381364bac1590315474c3f3eb",
+        "native_guards.coalesce_spans": "7d264cb8f84dbfe99db7a55da2b2ded873455065a4476aa33a34ed63c4772ec1"
+      },
+      "sha256": "10079bacc919c71f37f89f95cee05957718bfa8a4e3029cd9e2b8d6b39c8dc27"
+    },
+    "AxiomADResearch.NativeV4Allocation.coalesce_complete": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "And",
+        "Eq",
+        "Exists",
+        "HAdd.hAdd",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "OfNat.ofNat",
+        "Option",
+        "Option.some",
+        "instAddNat",
+        "instHAdd",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.coalesce_complete": "dd850f0ae5600ea0521ed2fac930e6557e4decb091e91765da90ad6c2fa912a5",
+        "native_guards.coalesce_spans": "7d264cb8f84dbfe99db7a55da2b2ded873455065a4476aa33a34ed63c4772ec1"
+      },
+      "sha256": "f8bf044d29049aebbec8798dbdb5cb9ae45619b5c62b7fab548eb3a1470ba365"
+    },
+    "AxiomADResearch.NativeV4Allocation.coalesce_partition": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "And",
+        "Eq",
+        "HAdd.hAdd",
+        "Iff",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "Option",
+        "Option.some",
+        "Or",
+        "instAddNat",
+        "instHAdd",
+        "instLENat",
+        "instLTNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.coalesce_partition": "69efccb22e448b9f24a11fb482a6abdd5ea3154a590f45e24202b7226628e9ea",
+        "native_guards.coalesce_spans": "7d264cb8f84dbfe99db7a55da2b2ded873455065a4476aa33a34ed63c4772ec1"
+      },
+      "sha256": "f7119f8a8f249d8f598c46214f06a5695b87f2fb3fcde7e54bb686db2c412863"
+    },
+    "AxiomADResearch.NativeV4Allocation.coalesce_spans_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "And",
+        "Eq",
+        "HAdd.hAdd",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Option",
+        "Option.casesOn",
+        "Option.none",
+        "Option.some",
+        "Or",
+        "Unit",
+        "Unit.unit",
+        "instAddNat",
+        "instHAdd",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.coalesce_spans_spec": "84999001d5500df983363ee12bfab1633523a09189a40bb373f9a1f04fcae7c1",
+        "_private.NativeV4Allocation.0.AxiomADResearch.NativeV4Allocation.layout_wp.match_1": "3b1e0cd26702b33d4b80388435b44208b46e5ee35337612becc2acdaeab3a4e7",
+        "native_guards.coalesce_spans": "7d264cb8f84dbfe99db7a55da2b2ded873455065a4476aa33a34ed63c4772ec1"
+      },
+      "sha256": "bc24e707dd9730274975b3ab316bbc76a0be49c8d63e8b4e86c3f0002bc3f58f"
+    },
+    "AxiomADResearch.NativeV4Allocation.next_adjoint_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "And",
+        "Bool",
+        "Bool.true",
+        "Eq",
+        "HAdd.hAdd",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "OfNat.ofNat",
+        "Option",
+        "Option.casesOn",
+        "Option.none",
+        "Option.some",
+        "Prod",
+        "Prod.casesOn",
+        "Prod.mk",
+        "Unit",
+        "Unit.unit",
+        "instAddNat",
+        "instDecidableEqBool",
+        "instHAdd",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.next_adjoint_spec": "a4f76769f642fe5b18c66e576d86e95a3797e293d3daf769dddad4786a8e3c9f",
+        "AxiomADResearch.NativeV4Allocation.next_adjoint_spec.match_1": "d73362bca36852db94421d51ee0d1ab573df86728ca190e813d855accaa0be84",
+        "native_guards.next_adjoint": "9b3ecc736bd362bb47d95d6baf02da61ab30c75a345f366a817a247aae1f8101"
+      },
+      "sha256": "0dd364cd905e264e7505ee1ab5e804a50f4403f2367e0055024c52f958fbac80"
+    },
+    "AxiomADResearch.NativeV4Allocation.retain_covers_reads": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "And",
+        "LE.le",
+        "Nat",
+        "instLENat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.retain_covers_reads": "f87f46e9d2535e194905e4ddfaf8853e346191504ba4641b6a17d2628e897cb1",
+        "native_guards.retain_until": "316a8b2132a356042faa71f9387655655f662f5069b8c177af2ead85d5af1bc4"
+      },
+      "sha256": "3a98d1839d9728b82a73ae6b3f4fa846defff77ab6b7df0d83b5806223aae928"
+    },
+    "AxiomADResearch.NativeV4Allocation.retain_two_events": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "Aeneas.Std.bind",
+        "Eq",
+        "Max.max",
+        "Nat",
+        "Nat.instMax"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.retain_two_events": "790db31472f7159dee8149c7ebbb4bb716d31e2e6a8a3237699f8cd8c929e2ce",
+        "native_guards.retain_until": "316a8b2132a356042faa71f9387655655f662f5069b8c177af2ead85d5af1bc4"
+      },
+      "sha256": "61f80571629ef56fedbefc8caf15972b10eeb44e91a4b9047f19a764ca9b657d"
+    },
+    "AxiomADResearch.NativeV4Allocation.retain_until_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "Eq",
+        "Max.max",
+        "Nat",
+        "Nat.instMax"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.retain_until_spec": "8de018293cf1aca76f9c576fe95de92b76e228d078577fd45010997514c5e0aa",
+        "native_guards.retain_until": "316a8b2132a356042faa71f9387655655f662f5069b8c177af2ead85d5af1bc4"
+      },
+      "sha256": "8a741156d695850ed9bd01d0d773b78c40317259fec297aa1c7193568a147106"
+    },
+    "AxiomADResearch.NativeV4Allocation.split_complete": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "Eq",
+        "Exists",
+        "HAdd.hAdd",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "OfNat.ofNat",
+        "Option",
+        "Option.some",
+        "Prod",
+        "Prod.mk",
+        "instAddNat",
+        "instHAdd",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.split_complete": "aa08e02f45e6dbe278b152d5f276fb229027417b10e762fd25584cee6fabf5d9",
+        "native_guards.split_span": "e5596b2414f5d28cc8381145fe098344c135097211d5d0bd08015ca4ecc880c7"
+      },
+      "sha256": "ec9c312de4aab2c2ee8535be45dcdb9353712c30164cb40141bb46a4881e2890"
+    },
+    "AxiomADResearch.NativeV4Allocation.split_disjoint": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "And",
+        "Eq",
+        "HAdd.hAdd",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "Not",
+        "Option",
+        "Option.some",
+        "Prod",
+        "Prod.mk",
+        "instAddNat",
+        "instHAdd",
+        "instLENat",
+        "instLTNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.split_disjoint": "a6a83e0c58d6c173372de9afc701f27627bff83e5fe0ca0c779868c834f36deb",
+        "native_guards.split_span": "e5596b2414f5d28cc8381145fe098344c135097211d5d0bd08015ca4ecc880c7"
+      },
+      "sha256": "6b8a5c4ef92e899be65d208f727ee9b38580d680ff38b7d45ebb185866a09add"
+    },
+    "AxiomADResearch.NativeV4Allocation.split_exact_fit": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "And",
+        "Eq",
+        "Exists",
+        "HAdd.hAdd",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "OfNat.ofNat",
+        "Option",
+        "Option.some",
+        "Prod",
+        "Prod.mk",
+        "instAddNat",
+        "instHAdd",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.split_exact_fit": "f4419c0dde5770c6fdcf693e205ee8f1e050d6b93249b84aa1f99295cb232530",
+        "native_guards.split_span": "e5596b2414f5d28cc8381145fe098344c135097211d5d0bd08015ca4ecc880c7"
+      },
+      "sha256": "85acd2ba199c690404a7774e4f253ce96fd753421cac3043ca85a34be16c052f"
+    },
+    "AxiomADResearch.NativeV4Allocation.split_partition": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "And",
+        "Eq",
+        "HAdd.hAdd",
+        "Iff",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "Option",
+        "Option.some",
+        "Or",
+        "Prod",
+        "Prod.mk",
+        "instAddNat",
+        "instHAdd",
+        "instLENat",
+        "instLTNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.split_partition": "edf1635f99ea7977fb44877bfa9ab0db8d4f5d0e428220e5f9df78fa2bd4e88e",
+        "native_guards.split_span": "e5596b2414f5d28cc8381145fe098344c135097211d5d0bd08015ca4ecc880c7"
+      },
+      "sha256": "de1003e1f432547664f5e72e5c5069dc5eb1ef09d4dfc92783379a4ccabe8a4d"
+    },
+    "AxiomADResearch.NativeV4Allocation.split_span_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.Usize",
+        "Aeneas.Std.Usize",
+        "Aeneas.Std.WP.spec",
+        "And",
+        "Eq",
+        "HAdd.hAdd",
+        "HSub.hSub",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "OfNat.ofNat",
+        "Option",
+        "Option.casesOn",
+        "Option.none",
+        "Option.some",
+        "Or",
+        "Prod",
+        "Prod.casesOn",
+        "Prod.mk",
+        "Unit",
+        "Unit.unit",
+        "instAddNat",
+        "instHAdd",
+        "instHSub",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4Allocation.split_span_spec": "ab4f5f66ea613c4b773465c9fe855f16ed1ba19c4c0e463eb01d6fa94ce38a80",
+        "AxiomADResearch.NativeV4Allocation.split_span_spec.match_1": "641ff6ae03707dec93468fa3ab59a5d25ce468f6c21c2d0f53571f0420b4680b",
+        "native_guards.split_span": "e5596b2414f5d28cc8381145fe098344c135097211d5d0bd08015ca4ecc880c7"
+      },
+      "sha256": "9a62a5868989692f5fbf968371da2e7f7199d681d60b4068f99c156bebcc5782"
     },
     "AxiomADResearch.NativeV4ArenaTrace.cell_bridge": {
       "external_dependencies": [

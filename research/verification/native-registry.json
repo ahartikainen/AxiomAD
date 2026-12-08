@@ -128,6 +128,35 @@
         "NativeV4Consequences.lean"
       ],
       "kind": "native"
+    },
+    {
+      "file": "NativeV4Allocation.lean",
+      "namespace": "AxiomADResearch.NativeV4Allocation",
+      "theorems": [
+        "split_span_spec",
+        "coalesce_spans_spec",
+        "binary_activity_spec",
+        "retain_until_spec",
+        "next_adjoint_spec",
+        "split_complete",
+        "split_partition",
+        "split_disjoint",
+        "split_exact_fit",
+        "coalesce_complete",
+        "coalesce_partition",
+        "coalesce_bounded",
+        "retain_covers_reads",
+        "retain_two_events",
+        "binary_inactive",
+        "adjoint_active_slot",
+        "adjoint_inactive_slot",
+        "adjoint_capacity_reject",
+        "adjoint_consecutive_slots"
+      ],
+      "dependencies": [
+        "NativeV4Admission.lean"
+      ],
+      "kind": "native"
     }
   ],
   "algorithms": [
@@ -355,6 +384,62 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "generated_symbol": "native_guards.signed_add",
       "theorem": "AxiomADResearch.NativeV4Admission.signed_add_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.split_span",
+      "rust_symbol": "split_span",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.split_span",
+      "theorem": "AxiomADResearch.NativeV4Allocation.split_span_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.coalesce_spans",
+      "rust_symbol": "coalesce_spans",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.coalesce_spans",
+      "theorem": "AxiomADResearch.NativeV4Allocation.coalesce_spans_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.binary_activity",
+      "rust_symbol": "binary_activity",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.binary_activity",
+      "theorem": "AxiomADResearch.NativeV4Allocation.binary_activity_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.retain_until",
+      "rust_symbol": "retain_until",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.retain_until",
+      "theorem": "AxiomADResearch.NativeV4Allocation.retain_until_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.next_adjoint",
+      "rust_symbol": "next_adjoint",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.next_adjoint",
+      "theorem": "AxiomADResearch.NativeV4Allocation.next_adjoint_spec",
       "callers": [
         "research/runtime/rust/src/v4.rs"
       ],

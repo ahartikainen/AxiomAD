@@ -130,9 +130,140 @@ pub(crate) fn signed_add(a: i64, b: i64) -> Option<i64> {
     a.checked_add(b)
 }
 
+/// Take a nonempty prefix of an admitted free span. Return the exact remainder
+/// (next offset, remaining length); an empty remainder is permitted.
+// Keep explicit matches in the Charon/Aeneas extraction fragment.
+#[allow(clippy::manual_map)]
+pub(crate) fn split_span(
+    capacity: usize,
+    offset: usize,
+    len: usize,
+    take: usize,
+) -> Option<(usize, usize)> {
+    match layout_end(capacity, offset, len) {
+        Some(_) if take <= len => match layout_end(capacity, offset, take) {
+            Some(next) => Some((next, len - take)),
+            None => None,
+        },
+        _ => None,
+    }
+}
+
+/// Coalesce two nonempty, adjacent admitted free spans, with no gaps or wrap.
+// Keep explicit matches in the Charon/Aeneas extraction fragment.
+#[allow(clippy::manual_map)]
+pub(crate) fn coalesce_spans(
+    capacity: usize,
+    left: usize,
+    left_len: usize,
+    right: usize,
+    right_len: usize,
+) -> Option<usize> {
+    match layout_end(capacity, left, left_len) {
+        Some(end) if end == right => match layout_end(capacity, right, right_len) {
+            Some(end) => Some(end - left),
+            None => None,
+        },
+        _ => None,
+    }
+}
+
+/// Activity propagation for an instruction with two differentiable inputs.
+pub(crate) fn binary_activity(left: bool, right: bool) -> bool {
+    left || right
+}
+
+/// Inclusive last-use event: retaining an operand never shortens its lifetime.
+pub(crate) fn retain_until(current: usize, event: usize) -> usize {
+    if current < event {
+        event
+    } else {
+        current
+    }
+}
+
+/// Dense adjoint storage: inactive registers use no slot. The next count is
+/// bounded independently of the caller's register-count invariant.
+// Keep explicit matches in the Charon/Aeneas extraction fragment.
+#[allow(clippy::manual_map)]
+pub(crate) fn next_adjoint(count: usize, active: bool) -> Option<(Option<usize>, usize)> {
+    if active {
+        match bounded_add(count, 1) {
+            Some(next) => Some((Some(count), next)),
+            None => None,
+        }
+    } else if count <= LIMIT {
+        Some((None, count))
+    } else {
+        None
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn allocator_span_contract_boundaries() {
+        let values = [0, 1, 2, LIMIT - 1, LIMIT, usize::MAX - 1, usize::MAX];
+        for capacity in values {
+            for offset in values {
+                for len in values {
+                    for take in values {
+                        let expected = if take > 0
+                            && take <= len
+                            && offset as u128 + len as u128 <= capacity as u128
+                        {
+                            Some((offset + take, len - take))
+                        } else {
+                            None
+                        };
+                        assert_eq!(split_span(capacity, offset, len, take), expected);
+                    }
+                    for right in values {
+                        for right_len in values {
+                            let expected = if len > 0
+                                && right_len > 0
+                                && offset as u128 + len as u128 == right as u128
+                                && right as u128 + right_len as u128 <= capacity as u128
+                            {
+                                Some(len + right_len)
+                            } else {
+                                None
+                            };
+                            assert_eq!(
+                                coalesce_spans(capacity, offset, len, right, right_len),
+                                expected
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn activity_retention_and_dense_adjoint_contracts() {
+        let values = [0, 1, LIMIT - 1, LIMIT, LIMIT + 1, usize::MAX];
+        for count in values {
+            for active in [false, true] {
+                let expected = if count > LIMIT || (active && count == LIMIT) {
+                    None
+                } else if active {
+                    Some((Some(count), count + 1))
+                } else {
+                    Some((None, count))
+                };
+                assert_eq!(next_adjoint(count, active), expected);
+                for right in [false, true] {
+                    assert_eq!(binary_activity(active, right), active || right);
+                }
+            }
+            for event in values {
+                assert_eq!(retain_until(count, event), count.max(event));
+            }
+        }
+    }
 
     #[test]
     fn bounds_match_original_checked_arithmetic() {

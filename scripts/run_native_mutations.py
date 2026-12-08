@@ -23,7 +23,7 @@ MUTANTS = [
     ("style-only", "/// Absolute SSA references", "// Style-only mutation.\n/// Absolute SSA references", None, True),
     ("ssa-off-by-one", "    reference < count\n", "    reference <= count\n", "prior_reference_spec", False),
     ("same-event-reuse", "    last < first\n", "    last <= first\n", "reusable_spec", False),
-    ("signed-add-substitution", "    a.checked_add(b)\n}\n\n#[cfg(test)]", "    a.checked_sub(b)\n}\n\n#[cfg(test)]", "signed_add_spec", False),
+    ("signed-add-substitution", "pub(crate) fn signed_add(a: i64, b: i64) -> Option<i64> {\n    a.checked_add(b)\n}", "pub(crate) fn signed_add(a: i64, b: i64) -> Option<i64> {\n    a.checked_sub(b)\n}", "signed_add_spec", False),
 ]
 
 

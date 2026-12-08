@@ -2,8 +2,9 @@
 //! Exact-real reverse proof: TypedGraphReverse. Native allocation, scheduling
 //! and floating-point correspondence remain separate verification obligations.
 use crate::native_guards::{
-    activity_valid, category_member, category_valid, cell_advance, lifetime_reusable, lifetime_valid,
-    prior_reference, register_count_valid, reverse_event, signed_add,
+    activity_valid, binary_activity, category_member, category_valid, cell_advance, lifetime_reusable,
+    lifetime_valid, next_adjoint, prior_reference, register_count_valid, retain_until, reverse_event,
+    signed_add,
 };
 use std::{cmp::Reverse, collections::BinaryHeap, mem::size_of};
 
@@ -94,7 +95,7 @@ impl Op {
             Literal(t, v) if t.valid() && v.matches(t) => (t, false),
             Copy(a) => (ts[a], active[a]),
             Add(a, b) | Mul(a, b) if ts[a] == Ty::Real && ts[b] == Ty::Real => {
-                (Ty::Real, active[a] || active[b])
+                (Ty::Real, binary_activity(active[a], active[b]))
             }
             Neg(a) if ts[a] == Ty::Real => (Ty::Real, active[a]),
             IntAdd(a, b) if ts[a] == Ty::Integer && ts[b] == Ty::Integer => (Ty::Integer, false),
@@ -104,7 +105,7 @@ impl Op {
             }
             Not(a) if ts[a] == Ty::Boolean => (Ty::Boolean, false),
             Select(c, a, b) if ts[c] == Ty::Boolean && ts[a] == ts[b] => {
-                (ts[a], active[a] || active[b])
+                (ts[a], binary_activity(active[a], active[b]))
             }
             _ => return Err("invalid operand types or literal"),
         };
@@ -249,35 +250,32 @@ impl Plan {
         for (i, &op) in ops.iter().enumerate() {
             let r = inputs.len() + i;
             for a in op.operands().into_iter().flatten() {
-                last[a] = last[a].max(r);
+                last[a] = retain_until(last[a], r);
             }
             if active[r] {
                 let event = reverse_event(n, r).ok_or("invalid reverse event")?;
                 match op {
                     Op::Mul(a, b) => {
                         if active[a] {
-                            last[b] = last[b].max(event);
+                            last[b] = retain_until(last[b], event);
                         }
                         if active[b] {
-                            last[a] = last[a].max(event);
+                            last[a] = retain_until(last[a], event);
                         }
                     }
-                    Op::Select(c, _, _) => last[c] = last[c].max(event),
+                    Op::Select(c, _, _) => last[c] = retain_until(last[c], event),
                     _ => {}
                 }
             }
         }
-        last[output] = last[output].max(n);
+        last[output] = retain_until(last[output], n);
         let mut planners: [ArenaPlanner; 4] = std::array::from_fn(|_| ArenaPlanner::default());
         let mut layout = Vec::with_capacity(n);
         let mut adjoints = 0;
         for (r, ty) in ts.into_iter().enumerate() {
             let offset = planners[ty.arena()].assign(r, last[r], reuse);
-            let adjoint = active[r].then(|| {
-                let a = adjoints;
-                adjoints += 1;
-                a
-            });
+            let (adjoint, next) = next_adjoint(adjoints, active[r]).ok_or("adjoint resource limit")?;
+            adjoints = next;
             layout.push(RegisterLayout {
                 ty,
                 offset,

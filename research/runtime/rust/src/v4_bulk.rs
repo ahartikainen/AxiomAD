@@ -23,8 +23,9 @@ use simd::AdmittedBackend;
 pub use simd::SimdBackend;
 
 use crate::native_guards::{
-    bounded_add, cell_advance, export_event, layout_end, lifetime_reusable, lifetime_valid,
-    matrix_extent, prior_reference, reverse_event, vector_width_valid, LIMIT,
+    bounded_add, cell_advance, coalesce_spans, export_event, layout_end, lifetime_reusable,
+    lifetime_valid, matrix_extent, prior_reference, retain_until, reverse_event, split_span,
+    vector_width_valid, LIMIT,
 };
 use crate::v4_probability::{Coordinates, PreparedDensity};
 use crate::v4_special::{
@@ -546,18 +547,23 @@ fn pack(mut life: Vec<Life>, n: usize, reuse: bool) -> Result<Packed> {
         let mut merged = 0;
         for i in 0..free.len() {
             let s = free[i];
-            if merged > 0 && free[merged - 1].end() == s.start {
-                free[merged - 1].len += s.len;
-            } else {
-                free[merged] = s;
-                merged += 1;
+            if merged > 0 {
+                let left = free[merged - 1];
+                if let Some(len) = coalesce_spans(capacity, left.start, left.len, s.start, s.len) {
+                    free[merged - 1].len = len;
+                    continue;
+                }
             }
+            free[merged] = s;
+            merged += 1;
         }
         free.truncate(merged);
         let start = if let Some(i) = free.iter().position(|s| s.len >= l.len) {
             let start = free[i].start;
-            free[i].start += l.len;
-            free[i].len -= l.len;
+            let (next, rest) = split_span(capacity, start, free[i].len, l.len)
+                .ok_or("invalid free span split")?;
+            free[i].start = next;
+            free[i].len = rest;
             if free[i].len == 0 {
                 free.remove(i);
             }
@@ -803,10 +809,10 @@ impl Plan {
         let mut last: Vec<_> = (0..n).collect();
         for (i, &op) in ops.iter().enumerate() {
             for a in op.args().into_iter().flatten() {
-                last[a] = last[a].max(inputs.len() + i);
+                last[a] = retain_until(last[a], inputs.len() + i);
             }
         }
-        last[output] = last[output].max(n);
+        last[output] = retain_until(last[output], n);
         let mut first_adj = vec![None; n];
         let mut last_adj = vec![0; n];
         if active[output] {
@@ -825,14 +831,14 @@ impl Plan {
             match op {
                 Op::Mul(a, b) | Op::Scale(a, b) => {
                     if active[a] {
-                        last[b] = last[b].max(event);
+                        last[b] = retain_until(last[b], event);
                     }
                     if active[b] {
-                        last[a] = last[a].max(event);
+                        last[a] = retain_until(last[a], event);
                     }
                 }
-                Op::NegHalfSquaredNorm(a) => last[a] = last[a].max(event),
-                Op::Softmax(_) => last[r] = last[r].max(event),
+                Op::NegHalfSquaredNorm(a) => last[a] = retain_until(last[a], event),
+                Op::Softmax(_) => last[r] = retain_until(last[r], event),
                 _ => {}
             }
         }

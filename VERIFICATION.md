@@ -540,3 +540,14 @@ fingerprints and a source-scope snapshot. New registrations require a full
 successful rebuild; old contract fingerprints are protected against PR changes.
 The required GitHub workflow, mutation challenges and clean-source build
 provenance are distinct from the still-open proof of entire runtime callers.
+
+### Round 60B: native allocation and activity
+
+The new `NativeV4Allocation.lean` registers 19 named theorems, including five
+contracts over the actual extracted Rust helpers. Complete fresh native audit:
+67 contracts, 25 helper bindings, 11 modules, 675 local declarations, zero
+unexpected axioms. Two existing compiler-generated constructor-index
+implementations in the reference closure are unsafe; the new native module
+has zero unsafe declarations. The existing 48 contract fingerprints
+are unchanged. No promotion of whole-operation maturity or claim of full
+historical proof audit. See `research/verification/round60-native-allocation.md`.
