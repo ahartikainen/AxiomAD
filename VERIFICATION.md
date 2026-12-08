@@ -620,3 +620,21 @@ handwritten proof definition. The source-to-descriptor dispatch, complete
 reverse primal-read caller, actual zero-fill, seeding, accumulation and
 execution are not yet fully refined. See
 `research/verification/round64-native-reverse.md` for scope and remaining work.
+
+### Round 65: native reverse lifetimes and adjoint initialization
+
+`NativeV4ReverseLifetimes.lean` verifies the complete extracted reverse read
+scan and its exact least-safe maximum-event table. `NativeV4Initialization.lean`
+proves the actual generic span fill and due-event initialization loop, including
+exact cursor and untouched-cell properties. `NativeV4InitPlan.lean` proves
+projection of the admitted chronological allocation certificate and the actual
+scalar seed routine. `NativeV4ExecutionSchedule.lean` proves relative source
+addressing for admitted disjoint spans and composes logical retention, slot
+admission and initialization to preserve previously initialized live cells.
+The full audit passed 260 registrations and 65 bindings across 31 modules and
+2,033 local declarations, zero unexpected axioms. All 219 previous fingerprints
+and 56 bindings are preserved. Four previously reported Lean-generated unsafe
+constructor-index definitions remain; no new handwritten unsafe definitions.
+The complete public descriptor producer, evaluator caller/order, slice splitting,
+score arena and floating/directional accumulation are still unproved. See
+`research/verification/round65-native-execution-schedule.md`.

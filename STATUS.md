@@ -238,3 +238,17 @@ Full public graph projection, reverse primal-read retention caller,
 adjoint initialization and actual numerical accumulation remain open.
 See `research/verification/round64-native-reverse.md`. No whole-group L4
 promotion, and preparation overhead is not benchmarked.
+
+### Round 65: native reverse lifetimes and execution initialization
+
+The actual bulk planner uses the extracted complete reverse lifetime scan and
+projects the admitted chronological adjoint entries directly to initialization
+events. The evaluator calls the extracted span fill, due-initialization and
+scalar seed routines, and uses the refined relative source index calculation.
+Four new modules add 41 statements and nine bindings: 260 native registrations,
+65 bindings, 31 fresh audited modules, 2,033 local declarations, no unexpected
+axioms. All 219 previous fingerprints and 56 algorithm bindings are preserved.
+No whole-group L4 promotion. Full public descriptor projection, score arena,
+actual executor ordering/accesses, numeric accumulation and machine arithmetic
+remain open. No performance benchmark. See
+`research/verification/round65-native-execution-schedule.md`.

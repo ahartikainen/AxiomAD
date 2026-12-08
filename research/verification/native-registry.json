@@ -476,6 +476,90 @@
         "NativeV4ScheduleBridge.lean"
       ],
       "kind": "native"
+    },
+    {
+      "file": "NativeV4ReverseLifetimes.lean",
+      "namespace": "AxiomADResearch.NativeV4ReverseLifetimes",
+      "theorems": [
+        "retain_pair_spec",
+        "reverse_read_step_spec",
+        "reverse_initial",
+        "reverse_extend",
+        "reverse_lifetimes_spec",
+        "reverse_operand_retained",
+        "reverse_no_shorten",
+        "reverse_least",
+        "reverse_unread_unchanged",
+        "reverse_unique"
+      ],
+      "dependencies": [
+        "NativeV4ReverseReads.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4Initialization.lean",
+      "namespace": "AxiomADResearch.NativeV4Initialization",
+      "theorems": [
+        "fill_initial",
+        "fill_extend",
+        "fill_span_spec",
+        "fill_inside",
+        "fill_outside",
+        "due_initial",
+        "covered_extend",
+        "due_extend",
+        "initialize_due_spec",
+        "initialized_exact_due",
+        "initialized_due_cell",
+        "untouched_if_not_due"
+      ],
+      "dependencies": [
+        "NativeV4Admission.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4InitPlan.lean",
+      "namespace": "AxiomADResearch.NativeV4InitPlan",
+      "theorems": [
+        "init_event_from_entry_spec",
+        "init_prefix_empty",
+        "init_prefix_extend",
+        "build_init_events_spec",
+        "admitted_init_sorted",
+        "admitted_init_valid",
+        "required_init_event",
+        "init_no_extra",
+        "seed_adjoint_spec"
+      ],
+      "dependencies": [
+        "NativeV4Initialization.lean",
+        "NativeV4RequiredAdmission.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4ExecutionSchedule.lean",
+      "namespace": "AxiomADResearch.NativeV4ExecutionSchedule",
+      "theorems": [
+        "source_range_spec",
+        "relative_range_width",
+        "left_address_exact",
+        "right_address_exact",
+        "forward_live_after_reverse_scan",
+        "output_live_after_reverse_scan",
+        "reverse_primal_live",
+        "admitted_initialization_success",
+        "future_after_cursor",
+        "live_cells_preserved"
+      ],
+      "dependencies": [
+        "NativeV4InitPlan.lean",
+        "NativeV4ReverseLifetimes.lean",
+        "NativeV4ReverseBridge.lean"
+      ],
+      "kind": "native"
     }
   ],
   "algorithms": [
@@ -863,8 +947,7 @@
       "generated_symbol": "native_guards.retain_reads",
       "theorem": "AxiomADResearch.NativeV4ReadEvents.retain_reads_spec",
       "callers": [
-        "research/runtime/rust/src/v4.rs",
-        "research/runtime/rust/src/v4_bulk.rs"
+        "research/runtime/rust/src/v4.rs"
       ],
       "caller_status": "unproved"
     },
@@ -1048,6 +1131,95 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "generated_symbol": "native_guards.reverse_primal_reads",
       "theorem": "AxiomADResearch.NativeV4ReverseReads.reverse_primal_reads_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.retain_pair",
+      "rust_symbol": "retain_pair",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.retain_pair",
+      "theorem": "AxiomADResearch.NativeV4ReverseLifetimes.retain_pair_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.reverse_read_step",
+      "rust_symbol": "reverse_read_step",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.reverse_read_step",
+      "theorem": "AxiomADResearch.NativeV4ReverseLifetimes.reverse_read_step_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.reverse_lifetimes",
+      "rust_symbol": "reverse_lifetimes",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.reverse_lifetimes",
+      "theorem": "AxiomADResearch.NativeV4ReverseLifetimes.reverse_lifetimes_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.fill_span",
+      "rust_symbol": "fill_span",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.fill_span",
+      "theorem": "AxiomADResearch.NativeV4Initialization.fill_span_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.initialize_due",
+      "rust_symbol": "initialize_due",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.initialize_due",
+      "theorem": "AxiomADResearch.NativeV4Initialization.initialize_due_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.init_event_from_entry",
+      "rust_symbol": "init_event_from_entry",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.init_event_from_entry",
+      "theorem": "AxiomADResearch.NativeV4InitPlan.init_event_from_entry_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.build_init_events",
+      "rust_symbol": "build_init_events",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.build_init_events",
+      "theorem": "AxiomADResearch.NativeV4InitPlan.build_init_events_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.seed_adjoint",
+      "rust_symbol": "seed_adjoint",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.seed_adjoint",
+      "theorem": "AxiomADResearch.NativeV4InitPlan.seed_adjoint_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.source_range",
+      "rust_symbol": "source_range",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.source_range",
+      "theorem": "AxiomADResearch.NativeV4ExecutionSchedule.source_range_spec",
       "callers": [
         "research/runtime/rust/src/v4_bulk.rs"
       ],
@@ -1068,7 +1240,7 @@
     {
       "id": "v4.bulk.schedule",
       "module": "NativeV4ScheduleBridge.lean",
-      "remaining": "Full public Op/shape projection and birth/seed initialization, reverse primal read-policy dispatch and outer read-retention scan, init sorting/zeroing and actual executor access/accumulation trace. Descending reverse arrivals and endpoint loops, normalized primal-read selector and logical/physical reverse-edge disjointness now proved."
+      "remaining": "Full public Op/shape projection and birth/seed-table correspondence; normalized reverse primal-retention scan, exact initialization projection, generic zeroing and scalar seed, and relative source offsets now proved. Score-arena accesses, actual executor control flow and ordered numerical accumulation, slice operations and gradient export still require refinement."
     }
   ]
 }

@@ -1289,9 +1289,323 @@ pub(crate) fn reverse_primal_reads(
     }
 }
 
+/// Apply two optional reads at the same inclusive event. On failure the
+/// first update may have happened; callers discard a rejected schedule.
+pub(crate) fn retain_pair(last: &mut [usize], selected: ActivityRow, event: usize) -> bool {
+    retain_optional(last, selected.a, event) && retain_optional(last, selected.b, event)
+}
+
+/// One reverse primal lifetime update. Validate the SSA operands even when
+/// unreachable; activity and arrival are read from the admitted graph tables.
+pub(crate) fn reverse_read_step(
+    last: &mut [usize],
+    first: &[Option<usize>],
+    active: &[bool],
+    row: ActivityRow,
+    kind: PrimalReadKind,
+    register: usize,
+) -> bool {
+    let n = last.len();
+    if first.len() != n || active.len() != n || register >= n
+        || !prior_optional(register, row.a) || !prior_optional(register, row.b)
+    {
+        return false;
+    }
+    let event = match reverse_event(n, register) {
+        Some(e) => e,
+        None => return false,
+    };
+    match first[register] {
+        None => true,
+        Some(_) => {
+            let aa = match operand_activity(active, row.a) {
+                Some(v) => v,
+                None => return false,
+            };
+            let ab = match operand_activity(active, row.b) {
+                Some(v) => v,
+                None => return false,
+            };
+            let selected = reverse_primal_reads(kind, row, register, aa, ab);
+            retain_pair(last, selected, event)
+        }
+    }
+}
+
+/// Complete reverse primal-read scan. Arrival and activity tables are fixed.
+/// Max retention is independent of traversal order, so scan oldest first.
+/// No per-edge buffer is allocated. Invalid normalized schedules are rejected.
+pub(crate) fn reverse_lifetimes(
+    last: &mut [usize],
+    first: &[Option<usize>],
+    active: &[bool],
+    rows: &[ActivityRow],
+    kinds: &[PrimalReadKind],
+    inputs: usize,
+) -> bool {
+    let n = rows.len();
+    if last.len() != n || first.len() != n || active.len() != n
+        || kinds.len() != n || inputs > n || n > LIMIT
+    {
+        return false;
+    }
+    let mut i = inputs;
+    while i < n {
+        if !reverse_read_step(last, first, active, rows[i], kinds[i], i) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+/// Fill a nonempty admitted span with the supplied value. This is the actual
+/// generic write loop used for floating and directional adjoint zeroing.
+pub(crate) fn fill_span<T: Copy>(cells: &mut [T], span: Span, value: T) -> bool {
+    let end = match layout_end(cells.len(), span.start, span.len) {
+        Some(end) => end,
+        None => return false,
+    };
+    let mut i = span.start;
+    while i < end {
+        cells[i] = value;
+        i += 1;
+    }
+    true
+}
+
+/// The execution plan's actual adjoint initialization entry.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct InitEvent {
+    pub(crate) event: usize,
+    pub(crate) span: Span,
+}
+
+/// Exact projection of an admitted chronological allocation entry.
+pub(crate) fn init_event_from_entry(entry: LayoutEntry) -> InitEvent {
+    InitEvent {
+        event: entry.first,
+        span: Span { start: entry.offset, len: entry.len },
+    }
+}
+
+/// The admitted allocation certificate is already chronological and complete.
+/// Preserve its order and spans rather than independently sorting a second list.
+pub(crate) fn build_init_events(out: &mut [InitEvent], entries: &[LayoutEntry]) -> bool {
+    if out.len() != entries.len() {
+        return false;
+    }
+    let mut i = 0;
+    while i < entries.len() {
+        out[i] = init_event_from_entry(entries[i]);
+        i += 1;
+    }
+    true
+}
+
+/// Seed the scalar output adjoint with the supplied unit value. An absent
+/// output adjoint needs no write; other widths and invalid spans are rejected.
+pub(crate) fn seed_adjoint<T: Copy>(cells: &mut [T], output: Option<Span>, one: T) -> bool {
+    match output {
+        None => true,
+        Some(span) if span.len == 1 => fill_span(cells, span, one),
+        _ => false,
+    }
+}
+
+/// Initialize every due span from the cursor, stopping at the first future
+/// event. Invalid cursors/spans are rejected. The workspace is not published
+/// on rejection; the already processed prefix may have been zeroed.
+pub(crate) fn initialize_due<T: Copy>(
+    cells: &mut [T], init: &[InitEvent], cursor: usize, event: usize, zero: T,
+) -> Option<usize> {
+    if cursor > init.len() {
+        return None;
+    }
+    let mut i = cursor;
+    while i < init.len() {
+        let entry = init[i];
+        if entry.event > event {
+            break;
+        }
+        if !fill_span(cells, entry.span, zero) {
+            return None;
+        }
+        i += 1;
+    }
+    Some(i)
+}
+
+/// Translate an admitted source span into coordinates of the left or right
+/// slice surrounding a distinct destination. The admission proof guarantees
+/// bounded, disjoint spans; no new run-time branch/check is required here.
+#[inline]
+pub(crate) fn source_range(dst: Span, src: Span) -> (bool, usize, usize) {
+    let end = src.start + src.len;
+    if end <= dst.start {
+        (true, src.start, end)
+    } else {
+        let dst_end = dst.start + dst.len;
+        (false, src.start - dst_end, end - dst_end)
+    }
+}
+
 #[cfg(test)]
 mod schedule_tests {
     use super::*;
+
+    #[test]
+    fn reverse_lifetimes_against_independent_oracle() {
+        let policies = [PrimalReadKind::None, PrimalReadKind::Cross,
+            PrimalReadKind::First, PrimalReadKind::Output];
+        let mut cases = 0usize;
+        for n in 0usize..=3 {
+            for inputs in 0..=n {
+                let combinations = (inputs..n).map(|r| (r+1).pow(2)).product::<usize>();
+                for mut encoding in 0..combinations {
+                    let mut rows = vec![ActivityRow { a: None, b: None }; n];
+                    for (r, row) in rows.iter_mut().enumerate().skip(inputs) {
+                        row.a = (encoding % (r+1)).checked_sub(1);
+                        encoding /= r+1;
+                        row.b = (encoding % (r+1)).checked_sub(1);
+                        encoding /= r+1;
+                    }
+                    for mut policy_code in 0..4usize.pow((n-inputs) as u32) {
+                        let mut kinds = vec![PrimalReadKind::None; n];
+                        for kind in &mut kinds[inputs..] {
+                            *kind = policies[policy_code % 4];
+                            policy_code /= 4;
+                        }
+                        for mask in 0..(1usize << n) {
+                            let active: Vec<_> = (0..n).map(|r| mask & (1<<r) != 0).collect();
+                            for reached in 0..(1usize << n) {
+                                let first: Vec<_> = (0..n).map(|r| (reached & (1<<r) != 0).then_some(n)).collect();
+                                let initial: Vec<_> = (0..n).map(|r| if r%2==0 { r } else { 3*n }).collect();
+                                let mut expected = initial.clone();
+                                // Independent per-register maximum over the global read set.
+                                for (j, e) in expected.iter_mut().enumerate() {
+                                    for r in inputs..n {
+                                        if first[r].is_none() { continue; }
+                                        let a = rows[r].a;
+                                        let b = rows[r].b;
+                                        let aa = a.is_some_and(|x| active[x]);
+                                        let ab = b.is_some_and(|x| active[x]);
+                                        let read = match kinds[r] {
+                                            PrimalReadKind::None => false,
+                                            PrimalReadKind::Cross => (a==Some(j) && ab) || (b==Some(j) && aa),
+                                            PrimalReadKind::First => a==Some(j),
+                                            PrimalReadKind::Output => r==j,
+                                        };
+                                        if read { *e = (*e).max(2*n-r); }
+                                    }
+                                }
+                                let mut actual = initial;
+                                assert!(reverse_lifetimes(&mut actual, &first, &active, &rows, &kinds, inputs));
+                                assert_eq!(actual, expected);
+                                cases += 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        println!("reverse lifetime oracle cases: {cases}");
+        let rows = [ActivityRow { a: Some(0), b: None }];
+        let kinds = [PrimalReadKind::None];
+        assert!(!reverse_lifetimes(&mut [0], &[None], &[false], &rows, &kinds, 0));
+        assert!(!reverse_lifetimes(&mut [0], &[None], &[false], &rows, &[], 1));
+        assert!(!reverse_lifetimes(&mut [0], &[None], &[], &rows, &kinds, 1));
+        assert!(!reverse_lifetimes(&mut [0], &[], &[false], &rows, &kinds, 1));
+        assert!(!reverse_lifetimes(&mut [], &[None], &[false], &rows, &kinds, 1));
+        assert!(!reverse_lifetimes(&mut [0], &[None], &[false], &rows, &kinds, 2));
+    }
+
+    #[test]
+    fn initialization_against_independent_oracle() {
+        let mut cases = 0usize;
+        for cap in 0usize..=4 {
+            let spans: Vec<_> = (0..=cap+1).flat_map(|start|
+                (0..=cap+1).map(move |len| Span { start, len })).collect();
+            for &a in &spans {
+                for &b in &spans {
+                    for ea in 0..=2 {
+                        for eb in 0..=2 {
+                            let init = [InitEvent { event: ea, span: a }, InitEvent { event: eb, span: b }];
+                            for cursor in 0..=3 {
+                                for event in 0..=3 {
+                                    let mut expected: Vec<_> = (1..=cap).collect();
+                                    let mut stop = cursor;
+                                    let mut ok = cursor <= init.len();
+                                    if ok {
+                                        for row in &init[cursor..] {
+                                            if row.event > event { break; }
+                                            let s = row.span;
+                                            if s.len == 0 || s.start+s.len > cap { ok=false; break; }
+                                            for (j, v) in expected.iter_mut().enumerate() {
+                                                if j>=s.start && j<s.start+s.len { *v=0; }
+                                            }
+                                            stop += 1;
+                                        }
+                                    }
+                                    let mut actual: Vec<_> = (1..=cap).collect();
+                                    assert_eq!(initialize_due(&mut actual, &init, cursor, event, 0), ok.then_some(stop));
+                                    assert_eq!(actual, expected);
+                                    cases += 1;
+                                }
+                            }
+                        }
+                    }
+                }
+                let mut actual: Vec<_> = (1..=cap).collect();
+                let mut expected = actual.clone();
+                let valid = a.len==1 && a.start<cap;
+                if valid { expected[a.start]=99; }
+                assert_eq!(seed_adjoint(&mut actual, Some(a), 99), valid);
+                assert_eq!(actual, expected);
+                assert!(seed_adjoint(&mut actual, None, 99));
+                assert_eq!(actual, expected);
+            }
+        }
+        println!("initialization oracle cases: {cases}");
+        let entries = [LayoutEntry { register: 2, first: 3, last: 5, offset: 1, len: 2 },
+            LayoutEntry { register: 0, first: 6, last: 7, offset: 1, len: 2 }];
+        let mut init = [InitEvent { event: 0, span: Span::default() }; 2];
+        assert!(!build_init_events(&mut init[..1], &entries));
+        assert_eq!(init[0].event, 0);
+        assert!(build_init_events(&mut init, &entries));
+        for (i,e) in entries.iter().enumerate() {
+            assert_eq!(init[i].event, e.first);
+            assert_eq!(init[i].span, Span { start: e.offset, len: e.len });
+        }
+        let mut cells = [5,6,7,8];
+        let cursor = initialize_due(&mut cells, &init, 0, 3, 0).unwrap();
+        assert_eq!(cells,[5,0,0,8]);
+        cells[1]=11; cells[2]=12;
+        assert_eq!(initialize_due(&mut cells, &init, cursor, 5, 0), Some(cursor));
+        assert_eq!(cells,[5,11,12,8]);
+        assert_eq!(initialize_due(&mut cells, &init, cursor, 6, 0), Some(2));
+        assert_eq!(cells,[5,0,0,8]);
+    }
+
+    #[test]
+    fn relative_source_ranges_against_absolute_slices() {
+        let mut cases = 0usize;
+        for cap in 1usize..=8 {
+            let arena: Vec<_> = (0..cap).collect();
+            let spans: Vec<_> = (0..cap).flat_map(|start|
+                (1..=cap-start).map(move |len| Span {start,len})).collect();
+            for &dst in &spans {
+                for &src in &spans {
+                    if src.start+src.len>dst.start && dst.start+dst.len>src.start { continue; }
+                    let (left,start,end)=source_range(dst,src);
+                    let part=if left { &arena[..dst.start] } else { &arena[dst.start+dst.len..] };
+                    assert_eq!(&part[start..end], &arena[src.start..src.start+src.len]);
+                    cases += 1;
+                }
+            }
+        }
+        println!("relative range oracle cases: {cases}");
+    }
 
     #[test]
     fn reverse_graph_against_fixed_point_oracle() {

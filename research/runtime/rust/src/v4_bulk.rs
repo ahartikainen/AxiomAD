@@ -23,11 +23,11 @@ use simd::AdmittedBackend;
 pub use simd::SimdBackend;
 
 use crate::native_guards::{
-    adjoint_ends, admit_required_layout, bounded_add, build_requirements, coalesce_spans,
-    forward_lifetimes, lifetime_reusable, mark_arrival, matrix_extent, prior_reference,
-    propagate_activity, retain_reads, reverse_arrivals, reverse_event, reverse_primal_reads,
-    split_span, vector_width_valid, ActivityRow, ArenaValidation, LifetimeRequirement,
-    PrimalReadKind, ReadEvent, Span, LIMIT,
+    adjoint_ends, admit_required_layout, bounded_add, build_init_events, build_requirements, coalesce_spans,
+    forward_lifetimes, initialize_due, lifetime_reusable, mark_arrival, matrix_extent, prior_reference,
+    propagate_activity, reverse_arrivals, reverse_event, reverse_lifetimes,
+    seed_adjoint, source_range, split_span, vector_width_valid, ActivityRow, ArenaValidation, LifetimeRequirement,
+    InitEvent as Init, PrimalReadKind, Span, LIMIT,
 };
 use crate::v4_probability::{Coordinates, PreparedDensity};
 use crate::v4_special::{
@@ -685,11 +685,6 @@ struct Back {
     event: usize,
 }
 #[derive(Clone, Copy, Debug)]
-struct Init {
-    event: usize,
-    span: Span,
-}
-#[derive(Clone, Copy, Debug)]
 struct InputSlot {
     primal: Span,
     adj: Option<Span>,
@@ -849,31 +844,13 @@ impl Plan {
         if !adjoint_ends(&mut last_adj, &first_adj, inputs.len()) {
             return Err("invalid adjoint endpoints");
         }
-        let mut reads = Vec::with_capacity(2);
-        for (i, &op) in ops.iter().enumerate().rev() {
-            let r = inputs.len() + i;
-            if first_adj[r].is_none() {
-                continue;
-            }
-            let event = reverse_event(n, r).ok_or("invalid reverse event")?;
-            let kind = op.primal_read_kind();
-            let row = activity_rows[r];
-            let selected = reverse_primal_reads(
-                kind,
-                row,
-                r,
-                row.a.is_some_and(|a| active[a]),
-                row.b.is_some_and(|b| active[b]),
-            );
-            for register in [selected.a, selected.b].into_iter().flatten() {
-                reads.push(ReadEvent { register, event });
-            }
-            if !retain_reads(&mut last, &reads) {
-                return Err("invalid primal read event");
-            }
-            reads.clear();
+        let mut read_kinds = vec![PrimalReadKind::None; inputs.len()];
+        read_kinds.reserve(ops.len());
+        read_kinds.extend(ops.iter().map(|op| op.primal_read_kind()));
+        if !reverse_lifetimes(&mut last, &first_adj, &active, &activity_rows, &read_kinds, inputs.len()) {
+            return Err("invalid reverse primal lifetimes");
         }
-        drop(reads);
+        drop(read_kinds);
         drop(activity_rows);
         let widths = shapes
             .iter()
@@ -900,15 +877,10 @@ impl Plan {
             entries: adjoint_entries,
         } = pack(&required, reuse)?;
         drop(required);
-        let mut init = (0..n)
-            .filter_map(|r| {
-                first_adj[r].map(|event| Init {
-                    event,
-                    span: a[r].unwrap(),
-                })
-            })
-            .collect::<Vec<_>>();
-        init.sort_unstable_by_key(|i| i.event);
+        let mut init = vec![Init { event: 0, span: Span::default() }; adjoint_entries.len()];
+        if !build_init_events(&mut init, &adjoint_entries) {
+            return Err("invalid adjoint initialization table");
+        }
         let mut data = Vec::new();
         let mut forward = Vec::with_capacity(ops.len());
         let mut backward = Vec::new();
@@ -1249,10 +1221,11 @@ fn regions<T>(buf: &mut [T], dst: Span) -> (&[T], &mut [T], &[T]) {
     (left, out, right)
 }
 fn source<'a, T>(left: &'a [T], right: &'a [T], dst: Span, s: Span) -> &'a [T] {
-    if s.end() <= dst.start {
-        s.get(left)
+    let (on_left, start, end) = source_range(dst, s);
+    if on_left {
+        &left[start..end]
     } else {
-        &right[s.start - dst.end()..s.end() - dst.end()]
+        &right[start..end]
     }
 }
 #[inline]
@@ -1753,12 +1726,6 @@ fn special<T: Jet>(function: SpecialFunction, x: &[T], score: Option<&mut [T]>) 
         Ok(T::input(e.value, e.first * d))
     }
 }
-fn init_until<T: Jet>(adj: &mut [T], init: &[Init], cursor: &mut usize, event: usize) {
-    while *cursor < init.len() && init[*cursor].event <= event {
-        init[*cursor].span.get_mut(adj).fill(T::c(0.));
-        *cursor += 1;
-    }
-}
 impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
     fn buffer_bytes(&self) -> usize {
         (self.primal.capacity()
@@ -1962,12 +1929,14 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
         }
         let value = p.output.get(&self.primal)[0];
         let mut next = 0;
-        init_until(&mut self.adjoint, &p.init, &mut next, p.stats.registers);
-        if let Some(w) = p.output_adj {
-            w.get_mut(&mut self.adjoint)[0] = T::c(1.);
+        next = initialize_due(&mut self.adjoint, &p.init, next, p.stats.registers, T::c(0.))
+            .ok_or("invalid adjoint initialization")?;
+        if !seed_adjoint(&mut self.adjoint, p.output_adj, T::c(1.)) {
+            return Err("invalid output adjoint seed");
         }
         for b in &p.backward {
-            init_until(&mut self.adjoint, &p.init, &mut next, b.event);
+            next = initialize_due(&mut self.adjoint, &p.init, next, b.event, T::c(0.))
+                .ok_or("invalid adjoint initialization")?;
             let s = b.step;
             // Output cotangent must be disjoint from destinations (inclusive
             // lifetimes). Process repeated operands twice, in argument order.

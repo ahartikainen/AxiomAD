@@ -46,8 +46,16 @@ MUTANTS = [
     ("reverse-read-cross-flags", "a: if active_b { row.a } else { None },",
      "a: if active_a { row.a } else { None },", "reverse_primal_reads_spec", False),
     ("requirement-width-substitution", "                len: width,", "                len: last,", "requirement_row_spec", False),
+    ('reverse-retain-skip-second', 'retain_optional(last, selected.a, event) && retain_optional(last, selected.b, event)', 'retain_optional(last, selected.a, event) && retain_optional(last, selected.a, event)', 'retain_pair_spec', False),
+    ('init-projection-last', 'event: entry.first,\n        span: Span { start: entry.offset, len: entry.len },', 'event: entry.last,\n        span: Span { start: entry.offset, len: entry.len },', 'init_event_from_entry_spec', False),
+    ('init-due-strict', '        if entry.event > event {\n            break;\n        }', '        if entry.event >= event {\n            break;\n        }', 'init_loop_spec', False),
+    ('relative-source-wrong-end', '        (false, src.start - dst_end, end - dst_end)', '        (false, src.start - dst_end, src.start - dst_end)', 'source_range_spec', False),
 ]
 THEOREM_MODULES = {
+    "retain_pair_spec": "NativeV4ReverseLifetimes.lean",
+    "init_event_from_entry_spec": "NativeV4InitPlan.lean",
+    "init_loop_spec": "NativeV4Initialization.lean",
+    "source_range_spec": "NativeV4ExecutionSchedule.lean",
     "reverse_arrival_step_spec": "NativeV4ReverseArrivals.lean",
     "adjoint_end_at_spec": "NativeV4AdjointEnds.lean",
     "reverse_primal_reads_spec": "NativeV4ReverseReads.lean",
