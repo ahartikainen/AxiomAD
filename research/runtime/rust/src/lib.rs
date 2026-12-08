@@ -493,3 +493,6 @@ pub mod fused_normal;
 
 // Versioned, dependency-free native binding.
 mod ffi;
+
+// Experimental typed scalar SSA executor.
+pub mod v4;

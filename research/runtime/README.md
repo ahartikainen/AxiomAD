@@ -267,3 +267,12 @@ may be built at O0, O1, or Oexperimental. Compare values without offsets before
 reporting timings. Phase timers measure full-six execution only; prepacked ABI
 measurements exclude Python input packing/result construction but include the
 ctypes call. `compare_bridgestan.py` also accepts target/optimization flags.
+
+### Experimental typed scalar V4
+
+The independent `axiomad_v2::v4` Rust API is a reference prototype for
+planned typed static execution. `Plan::prepare` admits scalar SSA
+instructions; `Plan::workspace` creates reusable, plan-bound buffers;
+`Workspace::gradient` returns a real value and active-real-input gradient.
+There is no V4 wire/Python importer yet. It does not replace V3's
+vector-register kernels. See [round 47 contracts and benchmark](../verification/round47-v4.md).

@@ -300,3 +300,19 @@ passed, as did eight oracle/registry tests, four research-audit tests,
 seven Mathlib harness tests and seven external-cache admission tests.
 The new Rust example passes rustfmt; the crate-wide format check reports
 pre-existing formatting issues in unchanged files.
+
+## Round 47: typed reverse and native scalar V4
+
+See [round 47 V4 contracts](research/verification/round47-v4.md). The
+new whole-tape exact reverse derivative and linear chronological arena
+admission/write simulation add 20 named theorems. All five cases in the
+fresh dependency closure passed, with 671 local declarations and 295
+local theorem declarations audited without unexpected axioms. The
+ordinary and optional registries now contain 2,168 and 41 named research
+theorems respectively. The native layout fixture passes the independent
+Lean checker; seven additional Rust integration tests pass in both debug
+and release. The V4 scalar prototype has checked discrete types,
+contiguous primal arenas and a reusable active-real adjoint workspace.
+The matched Stan/V3 benchmark establishes correctness on tested points
+and zero warmed Rust allocations, but V4 is slower due to scalarization.
+The native schedule and floating-point refinement remain open.

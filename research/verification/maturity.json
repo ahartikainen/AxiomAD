@@ -14,13 +14,14 @@
     {
       "operation": "neg",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; reference and admission contracts",
+      "native_status": "V3 executor; reference and admission contracts; V4 typed scalar reverse prototype with differential tests",
       "research_cases": [
         "round32-native-unary-reference",
-        "round32-native-unary-admission"
+        "round32-native-unary-admission",
+        "round47-typed-graph-reverse"
       ],
-      "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
-      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+      "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46; whole typed scalar exact reverse transpose now proven",
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values; Rust lowering and floating-point schedule correspondence"
     },
     {
       "operation": "square",
@@ -151,26 +152,28 @@
     {
       "operation": "add",
       "verified_reference_level": 3,
-      "native_status": "V3 executor and isolated f32/f64 probe",
+      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests",
       "research_cases": [
         "round46-certified-jet-arithmetic",
         "round46-typed-graph-derivatives",
-        "round46-float-format-certificate"
+        "round46-float-format-certificate",
+        "round47-typed-graph-reverse"
       ],
-      "scope": "Scalar reference mixed jets and reported-word error certificates",
-      "remaining": "Production trace/input binding and machine correspondence"
+      "scope": "Scalar reference mixed jets and reported-word error certificates; whole typed scalar exact reverse transpose now proven",
+      "remaining": "Production trace/input binding and machine correspondence; Rust lowering and floating-point schedule correspondence"
     },
     {
       "operation": "mul",
       "verified_reference_level": 3,
-      "native_status": "V3 executor and isolated f32/f64 probe",
+      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests",
       "research_cases": [
         "round46-certified-jet-arithmetic",
         "round46-typed-graph-derivatives",
-        "round46-float-format-certificate"
+        "round46-float-format-certificate",
+        "round47-typed-graph-reverse"
       ],
-      "scope": "Scalar reference mixed jets and reported-word error certificates",
-      "remaining": "Production trace/input binding and machine correspondence"
+      "scope": "Scalar reference mixed jets and reported-word error certificates; whole typed scalar exact reverse transpose now proven",
+      "remaining": "Production trace/input binding and machine correspondence; Rust lowering and floating-point schedule correspondence"
     },
     {
       "operation": "sub",
@@ -270,57 +273,60 @@
     {
       "operation": "integer-arithmetic",
       "verified_reference_level": 3,
-      "native_status": "Reference only; separate native resource guards exist",
+      "native_status": "Reference only; separate native resource guards exist; V4 checked i64 addition / explicit f64 cast / categorical domain tests as applicable",
       "research_cases": [
         "round45-integer-discrete-contracts"
       ],
       "scope": "Checked/wrapping/saturating arithmetic reference",
-      "remaining": "Typed integer native execution"
+      "remaining": "Typed integer native execution; general native refinement"
     },
     {
       "operation": "categorical-index",
       "verified_reference_level": 3,
-      "native_status": "Reference only",
+      "native_status": "Reference only; V4 checked i64 addition / explicit f64 cast / categorical domain tests as applicable",
       "research_cases": [
         "round45-integer-discrete-contracts",
         "round46-typed-graph-admission"
       ],
       "scope": "Finite category index/type admission",
-      "remaining": "Native category storage and marginalization"
+      "remaining": "Native category storage and marginalization; general native refinement"
     },
     {
       "operation": "boolean-select",
       "verified_reference_level": 3,
-      "native_status": "Reference only",
+      "native_status": "Reference only; V4 typed scalar reverse prototype with differential tests",
       "research_cases": [
         "round46-typed-graph-admission",
-        "round46-typed-graph-derivatives"
+        "round46-typed-graph-derivatives",
+        "round47-typed-graph-reverse"
       ],
-      "scope": "Fixed discrete control; admitted scalar tape derivatives",
-      "remaining": "Native conditional and parameter-dependent control semantics"
+      "scope": "Fixed discrete control; admitted scalar tape derivatives; whole typed scalar exact reverse transpose now proven",
+      "remaining": "Native conditional and parameter-dependent control semantics; Rust lowering and floating-point schedule correspondence"
     },
     {
       "operation": "typed-ssa",
       "verified_reference_level": 3,
-      "native_status": "Reference only",
+      "native_status": "Reference only; V4 typed scalar reverse prototype with differential tests",
       "research_cases": [
         "round46-typed-scalar-graph",
         "round46-typed-graph-admission",
-        "round46-typed-graph-derivatives"
+        "round46-typed-graph-derivatives",
+        "round47-typed-graph-reverse"
       ],
-      "scope": "Typed scalar execution and fixed-discrete derivative semantics",
-      "remaining": "Production lowering, complete reverse executor, vector shapes"
+      "scope": "Typed scalar execution and fixed-discrete derivative semantics; whole typed scalar exact reverse transpose now proven",
+      "remaining": "Production lowering, complete reverse executor, vector shapes; Rust lowering and floating-point schedule correspondence"
     },
     {
       "operation": "memory-arena",
       "verified_reference_level": 3,
-      "native_status": "Reference only",
+      "native_status": "V4 flat typed primal arenas with chronological layout validator and native tests; no adjoint reuse",
       "research_cases": [
         "round45-typed-arena-contracts",
-        "round46-typed-graph-liveness"
+        "round46-typed-graph-liveness",
+        "round47-chronological-arena"
       ],
-      "scope": "Conservative reference access lifetimes and admitted nonaliasing layout",
-      "remaining": "Native schedule including adjoints/replay, alignment, allocator verification"
+      "scope": "Linear reference admission and whole sequence of admitted writes preserves live values; native layout fixture and access checks",
+      "remaining": "Extract native schedules and prove all actual reads and writes match validated events; adjoint lifetimes, vectors, checkpointing and native machine refinement"
     }
   ]
 }

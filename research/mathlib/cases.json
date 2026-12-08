@@ -7591,6 +7591,49 @@
       ],
       "operations": [],
       "scope": "Conservative forward/reverse scalar reference events, extracted access lifetimes, checked layout nonaliasing. Not native scheduling, adjoint allocation or checkpoint replay."
+    },
+    {
+      "id": "round47-typed-graph-reverse",
+      "file": "cases/TypedGraphReverse.lean",
+      "dependencies": [
+        "cases/TypedScalarGraph.lean",
+        "cases/TypedGraphDerivatives.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.TypedGraphReverse.pair_zero",
+        "AxiomADResearch.TypedGraphReverse.pair_addAt",
+        "AxiomADResearch.TypedGraphReverse.pair_extend",
+        "AxiomADResearch.TypedGraphReverse.pull_pair",
+        "AxiomADResearch.TypedGraphReverse.reverse_pair",
+        "AxiomADResearch.TypedGraphReverse.gradient_pair",
+        "AxiomADResearch.TypedGraphReverse.gradient_derivative"
+      ],
+      "operations": [],
+      "scope": "Exact whole-tape reverse transposition and classical directional derivative for the typed scalar fragment; not native refinement."
+    },
+    {
+      "id": "round47-chronological-arena",
+      "file": "cases/ChronologicalArena.lean",
+      "dependencies": [
+        "cases/TypedArenaContracts.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.ChronologicalArena.check_cons",
+        "AxiomADResearch.ChronologicalArena.advance_key",
+        "AxiomADResearch.ChronologicalArena.allowed_bound",
+        "AxiomADResearch.ChronologicalArena.advance_monotone",
+        "AxiomADResearch.ChronologicalArena.check_previous",
+        "AxiomADResearch.ChronologicalArena.check_fits",
+        "AxiomADResearch.ChronologicalArena.check_pairwise",
+        "AxiomADResearch.ChronologicalArena.safe_live",
+        "AxiomADResearch.ChronologicalArena.admitted_no_alias",
+        "AxiomADResearch.ChronologicalArena.write_same",
+        "AxiomADResearch.ChronologicalArena.write_other_live",
+        "AxiomADResearch.ChronologicalArena.represents_step",
+        "AxiomADResearch.ChronologicalArena.represents_run"
+      ],
+      "operations": [],
+      "scope": "Linear last-expiration typed arena admission, global pairwise nonaliasing and live-value preservation through admitted write sequences. Not Rust scheduler extraction."
     }
   ]
 }

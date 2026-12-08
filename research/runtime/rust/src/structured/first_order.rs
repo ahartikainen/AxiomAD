@@ -16,6 +16,26 @@ pub struct GradientWorkspace {
     gradient: Vec<f64>,
 }
 
+impl GradientWorkspace {
+    /// Reserved element-buffer bytes for diagnostics. Excludes Vec headers,
+    /// plan metadata, allocator overhead and any other process memory.
+    pub fn allocated_buffer_bytes(&self) -> usize {
+        let floats = self
+            .values
+            .iter()
+            .chain(&self.slopes)
+            .chain(&self.adj)
+            .map(Vec::capacity)
+            .sum::<usize>()
+            + self.coeff.capacity()
+            + self.coeff_adj.capacity()
+            + self.scratch.capacity()
+            + self.gradient.capacity();
+        floats * std::mem::size_of::<f64>()
+            + (self.seen.capacity() + self.coeff_seen.capacity()) * std::mem::size_of::<bool>()
+    }
+}
+
 impl Coeff {
     pub(super) fn scalar(self, tape: &[f64]) -> f64 {
         match self {

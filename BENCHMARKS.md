@@ -152,3 +152,14 @@ python research/runtime/bench_gradient_upgrade.py \
   --stan-model /path/to/regression_model.so --stanc /path/to/stanc \
   --stan-optimization O1 --output gradient-comparison.json
 ```
+
+## Round 47: typed scalar V4 baseline
+
+The matched fixed-scale four-parameter regression benchmark compares
+vectorized V3, scalar V4 (packed and unpacked) and compiled Stan 2.40 O1.
+At N=5000, median warm times were 47.9159 us (V3), 484.9140 us (V4 packed),
+420.6954 us (V4 unpacked), and 12.4881 us (Stan O1). All tested derivatives
+agree within tolerance; V4 packed/unpacked agree bitwise. Workspace reuse
+reduces V4's reserved element-buffer capacity by 40.7%, but it does not
+make V4 faster than V3. See [round 47](research/verification/round47-v4.md)
+for the full scope and reproduction commands.
