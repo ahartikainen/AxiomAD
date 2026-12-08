@@ -7868,6 +7868,25 @@
         "bernoulli_logit_glm_lpmf"
       ],
       "scope": "Exact positive-normal coefficient-word decoding, 30 coefficient checks, log(2) enclosure and split constants, conditional integer selection and rounded reduction bounds. Native words tested; not a universal ISA proof."
+    },
+    {
+      "id": "round55-compact-storage-contracts",
+      "file": "cases/CompactStorageContracts.lean",
+      "theorems": [
+        "AxiomADResearch.CompactStorageContracts.nearest_even_error",
+        "AxiomADResearch.CompactStorageContracts.nearest_even_tie",
+        "AxiomADResearch.CompactStorageContracts.nearest_even_below",
+        "AxiomADResearch.CompactStorageContracts.nearest_even_above",
+        "AxiomADResearch.CompactStorageContracts.choose_sound",
+        "AxiomADResearch.CompactStorageContracts.choose_half",
+        "AxiomADResearch.CompactStorageContracts.choose_double"
+      ],
+      "dependencies": [],
+      "operations": [
+        "numeric_cast",
+        "precision_selection"
+      ],
+      "scope": "Nearest-even integer quotient error and ties; exact candidate word selection and fallback. Native bit shifts, per-format range analysis, and machine correspondence are separately tested, not proved here."
     }
   ]
 }

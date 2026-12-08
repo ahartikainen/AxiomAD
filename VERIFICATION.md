@@ -444,3 +444,23 @@ AVX-512 release; strict Clippy passed both configurations. No full fresh
 historical/dependency audit or remote CI rerun. Rounding storage and
 SIMD reassociation are explicit numerical choices, not exact compiler
 refinement or posterior correctness guarantees.
+
+## Round 55: compact blocked kernels and packet budgets
+
+See [round 55](research/verification/round55-v4-compact-precision.md).
+Seven ordinary and 15 optional FloatSpec named theorems passed strict fresh
+source compilation and kernel auditing against existing compiled dependencies:
+107 local declarations, 58 local theorem declarations, zero unexpected axioms.
+The single local unsafe declaration is generated Choice.ctorIdx._impl.
+Registered totals are 2293 ordinary + 69 optional = 2362. Exact candidate
+word selection, nearest-even quotient bounds, dyadic widening, ordered
+wide-reduction bounds, and a concrete rounded exponential packet error
+contract are available. Native conversion/ISA correspondence, finite range,
+full log1p and score error propagation, approximate precision selection and
+whole-graph verification remain open. No full fresh historical or optional
+closure audit. 79 Rust tests passed default and optional AVX-512 debug/release; strict
+Clippy passed both configurations. Independent rational
+checker passed 174148 native records; Python runtime tests passed 35/35.
+The new compact storage and packed likelihood paths remain explicit opt-ins.
+No sampling accuracy or native half arithmetic guarantee. Remote CI has not
+yet been rerun.

@@ -91,11 +91,15 @@ def main():
     cases = [c for c in load_cases(research) if c['id'] in {
         'round17-binary64-certificate', 'round45-integer-discrete-contracts',
         'round45-typed-arena-contracts', 'round46-certified-jet-arithmetic',
-        'round46-float-format-certificate', 'round54-logit-range-contracts'}]
-    require(len(cases) == 6, 'Required research cases missing')
+        'round46-float-format-certificate', 'round54-logit-range-contracts',
+        'round13-stable-bounded-transform', 'round48-bulk-vector-contracts',
+        'round49-bulk-glm-contracts', 'round51-bulk-optimization-contracts',
+        'round52-logit-polynomial-contracts'}]
+    require(len(cases) == 11, 'Required research cases missing')
     snapshots = {c['file']: (research / c['file']).read_bytes() for c in cases}
     for manifest_name in ('floatspec-contracts.json', 'floatspec-execution-contracts.json',
-                          'floatspec-horner-contracts.json', 'floatspec-range-precision.json'):
+                          'floatspec-horner-contracts.json', 'floatspec-range-precision.json',
+                          'floatspec-compact-precision.json', 'floatspec-packet-budget.json'):
         bridge = json.loads((directory / manifest_name).read_text())
         cases.append(bridge)
         snapshots[bridge['file']] = (directory / bridge['file']).read_bytes()

@@ -1,7 +1,10 @@
 //! Experimental shaped real-valued V4 executor. V3 and typed scalar V4
 //! remain independent references. Native precision modes are opt-in. No JIT,
 //! FFI or universal native proof is implied by the exact-real theorems.
+mod blocked32;
 mod blocked_glm;
+mod half;
+pub use half::{BFloat16, Binary16};
 mod blocked_logit;
 mod fold;
 mod group;
@@ -11,8 +14,8 @@ pub use logit_simd::LogitKernel;
 mod optimize;
 mod precision;
 pub use precision::{
-    CompactMixed64, CompactPlan, CompactWorkspace64, Float32MixedWorkspace, Float32Workspace,
-    StoragePolicy, StorageReport,
+    CompactMixed64, CompactPlan, CompactWorkspace64, ExactStoragePlan, Float32MixedWorkspace,
+    Float32Workspace, StoragePolicy, StorageReport,
 };
 mod simd;
 pub use optimize::{CompressionAttempt, FactorData, OptimizationOptions, OptimizationReport};
@@ -231,14 +234,46 @@ impl Neg for Dual {
     }
 }
 
-/// Widening binary32 storage to binary64 is exact. Only binary64 storage
-/// can enter the existing packed binary64 transcendental kernels.
-trait FixedData: Copy + Into<f64> {
+/// Sealed storage element type used by compact plans. Widening the supported
+/// finite formats to binary64 is exact. External implementations are excluded.
+#[doc(hidden)]
+pub trait FixedData: Copy + Into<f64> + storage_seal::Sealed {
+    fn as_binary16_words(_: &[Self]) -> Option<&[u16]> {
+        None
+    }
+    fn as_bfloat16_words(_: &[Self]) -> Option<&[u16]> {
+        None
+    }
+    fn as_f32_slice(_: &[Self]) -> Option<&[f32]> {
+        None
+    }
+
     fn as_f64_slice(_: &[Self]) -> Option<&[f64]> {
         None
     }
 }
-impl FixedData for f32 {}
+mod storage_seal {
+    pub trait Sealed {}
+    impl Sealed for f64 {}
+    impl Sealed for f32 {}
+    impl Sealed for super::Binary16 {}
+    impl Sealed for super::BFloat16 {}
+}
+impl FixedData for f32 {
+    fn as_f32_slice(xs: &[Self]) -> Option<&[f32]> {
+        Some(xs)
+    }
+}
+impl FixedData for Binary16 {
+    fn as_binary16_words(xs: &[Self]) -> Option<&[u16]> {
+        Some(Binary16::words(xs))
+    }
+}
+impl FixedData for BFloat16 {
+    fn as_bfloat16_words(xs: &[Self]) -> Option<&[u16]> {
+        Some(BFloat16::words(xs))
+    }
+}
 impl FixedData for f64 {
     fn as_f64_slice(xs: &[Self]) -> Option<&[f64]> {
         Some(xs)
@@ -605,6 +640,35 @@ pub struct Plan {
     blocked_logit: bool,
     blocked_glm: bool,
 }
+/// Pack only score-caching instructions; inactive/grouped and unsupported
+/// widths continue to use their row-major representation.
+fn pack_likelihoods<D: Copy>(steps: &[Step], data: &mut [D], logit: bool) {
+    for step in steps {
+        let matrix = match step.kind {
+            Kind::Glm {
+                family: Family::BernoulliLogit,
+                matrix,
+                score: Some(_),
+                ..
+            } if logit => matrix,
+            Kind::Normal {
+                matrix,
+                score: Some(_),
+                ..
+            }
+            | Kind::Glm {
+                family: Family::NormalLogScale | Family::PoissonLog,
+                matrix,
+                score: Some(_),
+                ..
+            } if !logit => matrix,
+            _ => continue,
+        };
+        if blocked_logit::supported(step.a.len) {
+            blocked_logit::pack(matrix.get_mut(data), step.a.len);
+        }
+    }
+}
 fn store(data: &mut Vec<f64>, values: &[f64]) -> Result<Span> {
     bounded_add(data.len(), values.len()).ok_or("constant resource limit")?;
     let s = Span {
@@ -929,19 +993,7 @@ impl Plan {
     /// Call once after other preparation/optimization steps.
     pub fn with_blocked_logit(mut self) -> Self {
         if !self.blocked_logit {
-            for step in &self.forward {
-                if let Kind::Glm {
-                    family: Family::BernoulliLogit,
-                    matrix,
-                    score: Some(_),
-                    ..
-                } = step.kind
-                {
-                    if blocked_logit::supported(step.a.len) {
-                        blocked_logit::pack(matrix.get_mut(&mut self.data), step.a.len);
-                    }
-                }
-            }
+            pack_likelihoods(&self.forward, &mut self.data, true);
             self.blocked_logit = true;
         }
         self
@@ -951,25 +1003,7 @@ impl Plan {
     /// Uses scalar exp for Poisson; no polynomial approximation is enabled.
     pub fn with_blocked_glm(mut self) -> Self {
         if !self.blocked_glm {
-            for step in &self.forward {
-                let matrix = match step.kind {
-                    Kind::Normal {
-                        matrix,
-                        score: Some(_),
-                        ..
-                    }
-                    | Kind::Glm {
-                        family: Family::NormalLogScale | Family::PoissonLog,
-                        matrix,
-                        score: Some(_),
-                        ..
-                    } => matrix,
-                    _ => continue,
-                };
-                if blocked_logit::supported(step.a.len) {
-                    blocked_logit::pack(matrix.get_mut(&mut self.data), step.a.len);
-                }
-            }
+            pack_likelihoods(&self.forward, &mut self.data, false);
             self.blocked_glm = true;
         }
         self
@@ -1167,18 +1201,16 @@ fn fixed_normal<const N: usize, T: Jet, D: FixedData>(
     score: &mut [T],
 ) -> T {
     if blocked {
-        if let (Some(m), Some(y)) = (D::as_f64_slice(matrix), D::as_f64_slice(y)) {
-            return blocked_glm::evaluate::<N, T>(
-                backend,
-                blocked_glm::Model::FixedNormal,
-                m,
-                y,
-                x,
-                T::c(0.),
-                T::c(1.),
-                score,
-            );
-        }
+        return blocked_glm::evaluate::<N, T, D>(
+            backend,
+            blocked_glm::Model::FixedNormal,
+            matrix,
+            y,
+            x,
+            T::c(0.),
+            T::c(1.),
+            score,
+        );
     }
     let x: &[T; N] = x.try_into().unwrap();
     let mut g = [T::c(0.); N];
@@ -1274,10 +1306,23 @@ fn fixed_bernoulli<const N: usize, T: Jet, D: FixedData>(
     x: &[T],
     score: &mut [T],
 ) -> T {
-    if let (Some(m), Some(labels)) = (D::as_f64_slice(matrix), D::as_f64_slice(y)) {
-        if blocked {
+    if blocked {
+        if let (Some(m), Some(labels)) = (D::as_f64_slice(matrix), D::as_f64_slice(y)) {
             return blocked_logit::evaluate::<N, T>(backend, kernel, m, labels, x, score);
         }
+        // Compact storage uses the stable scalar transcendental provider.
+        return blocked_glm::evaluate::<N, T, D>(
+            backend,
+            blocked_glm::Model::Bernoulli,
+            matrix,
+            y,
+            x,
+            T::c(0.),
+            T::c(1.),
+            score,
+        );
+    }
+    if let (Some(m), Some(labels)) = (D::as_f64_slice(matrix), D::as_f64_slice(y)) {
         if kernel == LogitKernel::ExperimentalPolynomial {
             if let Some(value) = logit_simd::evaluate::<N, T>(backend, m, labels, x, score) {
                 return value;
@@ -1337,14 +1382,12 @@ fn fixed_glm<const N: usize, T: Jet, D: FixedData>(
     score: &mut [T],
 ) -> T {
     if blocked {
-        if let (Some(m), Some(y)) = (D::as_f64_slice(matrix), D::as_f64_slice(y)) {
-            let model = match family {
-                Family::NormalLogScale => blocked_glm::Model::LogScaleNormal,
-                Family::PoissonLog => blocked_glm::Model::Poisson,
-                Family::BernoulliLogit => unreachable!(),
-            };
-            return blocked_glm::evaluate::<N, T>(backend, model, m, y, x, scale, inv, score);
-        }
+        let model = match family {
+            Family::NormalLogScale => blocked_glm::Model::LogScaleNormal,
+            Family::PoissonLog => blocked_glm::Model::Poisson,
+            Family::BernoulliLogit => unreachable!(),
+        };
+        return blocked_glm::evaluate::<N, T, D>(backend, model, matrix, y, x, scale, inv, score);
     }
     let x: &[T; N] = x.try_into().unwrap();
     let mut g = [T::c(0.); N];

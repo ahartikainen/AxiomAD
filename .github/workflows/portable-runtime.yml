@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - 'research/runtime/**'
+      - 'scripts/check_half_storage.py'
+      - 'scripts/test_half_storage.py'
       - 'research/mathlib/cases/Compiler*.lean'
       - 'research/mathlib/cases/Structured*.lean'
       - 'research/mathlib/cases/PackedRowsWire.lean'
@@ -14,6 +16,8 @@ on:
   pull_request:
     paths:
       - 'research/runtime/**'
+      - 'scripts/check_half_storage.py'
+      - 'scripts/test_half_storage.py'
       - 'research/mathlib/cases/Compiler*.lean'
       - 'research/mathlib/cases/Structured*.lean'
       - 'research/mathlib/cases/PackedRowsWire.lean'
@@ -37,10 +41,11 @@ jobs:
           cargo --version
       - name: Reference tests
         run: python3 -m unittest discover -s research/runtime -v
-      - name: QR and logit checker tests
+      - name: QR, logit and half-storage checker tests
         run: |
           python3 scripts/test_qr_certificate.py
           python3 scripts/test_logit_trace.py
+          python3 scripts/test_half_storage.py
       - name: Rust unit tests
         run: cargo test --locked --offline --manifest-path research/runtime/rust/Cargo.toml
       - name: Optional AVX-512 tests
@@ -78,6 +83,9 @@ jobs:
           cargo run --locked --offline --release --example v4_simd_fold_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-simd-fold-benchmark.csv
           cargo run --locked --offline --release --example v4_grouped_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-grouped-benchmark.csv
           cargo run --locked --offline --release --example v4_precision_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-precision-benchmark.csv
+          cargo run --locked --offline --release --example v4_compact_blocked_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-compact-blocked-benchmark.csv
+          cargo run --locked --offline --release --example half_storage_trace --manifest-path research/runtime/rust/Cargo.toml > v4-half-storage-trace.csv
+          python3 scripts/check_half_storage.py v4-half-storage-trace.csv > v4-half-storage-report.json
           AXIOMAD_BLOCKED_GLM=1 cargo run --locked --offline --release --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-blocked-glm-benchmark.csv
           cargo run --locked --offline --release --example v4_logit_trace --manifest-path research/runtime/rust/Cargo.toml > v4-logit-trace.csv
           if [ "$(wc -l < v4-logit-trace.csv)" -gt 1 ]; then
@@ -88,6 +96,7 @@ jobs:
             AXIOMAD_BLOCKED_LOGIT=1 AXIOMAD_GLM_FAMILY=bernoulli_logit AXIOMAD_LOGIT_BACKEND=avx2 cargo run --locked --offline --release --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-logit-blocked-avx2-benchmark.csv
           fi
           if python3 -c 'import subprocess,sys; v=subprocess.check_output(["rustc","--version"],text=True).split()[1].split("."); sys.exit(0 if tuple(map(int,v[:2])) >= (1,89) else 1)'; then
+            cargo run --locked --offline --release --features avx512 --example v4_compact_blocked_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-compact-blocked-avx512-benchmark.csv
             cargo run --locked --offline --release --features avx512 --example v4_simd_fold_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-simd-fold-avx512-benchmark.csv
             cargo run --locked --offline --release --features avx512 --example v4_logit_trace --manifest-path research/runtime/rust/Cargo.toml > v4-logit-avx512-trace.csv
             if grep -q '^Avx512,' v4-logit-avx512-trace.csv; then
@@ -116,6 +125,10 @@ jobs:
             v4-simd-fold-avx512-benchmark.csv
             v4-grouped-benchmark.csv
             v4-precision-benchmark.csv
+            v4-compact-blocked-benchmark.csv
+            v4-compact-blocked-avx512-benchmark.csv
+            v4-half-storage-trace.csv
+            v4-half-storage-report.json
             v4-blocked-glm-benchmark.csv
             v4-logit-trace.csv
             v4-logit-accuracy.json

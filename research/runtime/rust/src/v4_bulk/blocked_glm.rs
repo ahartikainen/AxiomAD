@@ -1,21 +1,22 @@
-//! Packed normal/Poisson likelihoods. Fixed eight-row column blocks, no
-//! second data copy. SIMD changes the observation reduction order. Poisson
-//! deliberately keeps scalar exp, so no new transcendental approximation.
+//! Packed normal/Poisson and compact reference Bernoulli likelihoods.
+//! Fixed eight-row column blocks, no second data copy. SIMD changes the
+//! observation reduction order. Reference exp/log1p remain scalar.
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 use super::SimdBackend;
-use super::{fixed_dot, glm_lane, row_axpy, AdmittedBackend, Family, Jet};
+use super::{fixed_dot, glm_lane, row_axpy, AdmittedBackend, Family, FixedData, Jet};
 const BLOCK: usize = 8;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Model {
     FixedNormal,
     LogScaleNormal,
     Poisson,
+    Bernoulli,
 }
 #[allow(clippy::too_many_arguments)]
-fn scalar_rows<const N: usize, T: Jet>(
+fn scalar_rows<const N: usize, T: Jet, D: FixedData>(
     model: Model,
-    matrix: &[f64],
-    y: &[f64],
+    matrix: &[D],
+    y: &[D],
     x: &[T; N],
     scale: T,
     inv: T,
@@ -26,7 +27,7 @@ fn scalar_rows<const N: usize, T: Jet>(
 ) {
     let full = y.len() / BLOCK * BLOCK;
     for (i, &yi) in y.iter().enumerate().skip(begin) {
-        let row: [f64; N] = if i < full {
+        let row: [D; N] = if i < full {
             let start = i / BLOCK * BLOCK * N + i % BLOCK;
             std::array::from_fn(|j| matrix[start + j * BLOCK])
         } else {
@@ -35,11 +36,12 @@ fn scalar_rows<const N: usize, T: Jet>(
         let eta = fixed_dot(&row, x);
         let (v, w, s) = match model {
             Model::FixedNormal => {
-                let r = eta - T::c(yi);
+                let r = eta - T::c(yi.into());
                 (r * r, -r, T::c(0.))
             }
-            Model::LogScaleNormal => glm_lane(Family::NormalLogScale, eta, yi, scale, inv),
-            Model::Poisson => glm_lane(Family::PoissonLog, eta, yi, scale, inv),
+            Model::LogScaleNormal => glm_lane(Family::NormalLogScale, eta, yi.into(), scale, inv),
+            Model::Poisson => glm_lane(Family::PoissonLog, eta, yi.into(), scale, inv),
+            Model::Bernoulli => glm_lane(Family::BernoulliLogit, eta, yi.into(), scale, inv),
         };
         *total += v;
         *gs += s;
@@ -47,11 +49,11 @@ fn scalar_rows<const N: usize, T: Jet>(
     }
 }
 #[allow(clippy::too_many_arguments)]
-pub(super) fn evaluate<const N: usize, T: Jet>(
+pub(super) fn evaluate<const N: usize, T: Jet, D: FixedData>(
     backend: AdmittedBackend,
     model: Model,
-    matrix: &[f64],
-    y: &[f64],
+    matrix: &[D],
+    y: &[D],
     x: &[T],
     scale: T,
     inv: T,
@@ -60,12 +62,22 @@ pub(super) fn evaluate<const N: usize, T: Jet>(
     let x: &[T; N] = x.try_into().unwrap();
     debug_assert_eq!(matrix.len(), N * y.len());
     debug_assert_eq!(score.len(), N + usize::from(model == Model::LogScaleNormal));
-    match backend.get() {
-        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-        SimdBackend::Avx2 => return unsafe { avx2(model, matrix, y, x, scale, inv, score) },
-        #[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
-        SimdBackend::Avx512 => return unsafe { avx512(model, matrix, y, x, scale, inv, score) },
-        _ => {}
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    if T::NARROW_INPUT && backend.get() != SimdBackend::Scalar && SimdBackend::Avx2.available() {
+        // AVX-512 plans may use the eight-lane AVX2 kernel after a separate
+        // CPU capability check. No unchecked dispatch.
+        return unsafe { super::blocked32::avx2(model, matrix, y, x, scale, inv, score) };
+    }
+    if !T::NARROW_INPUT {
+        match backend.get() {
+            #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+            SimdBackend::Avx2 => return unsafe { avx2(model, matrix, y, x, scale, inv, score) },
+            #[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
+            SimdBackend::Avx512 => {
+                return unsafe { avx512(model, matrix, y, x, scale, inv, score) }
+            }
+            _ => {}
+        }
     }
     let (mut g, mut gs, mut total) = ([T::c(0.); N], T::c(0.), T::c(0.));
     scalar_rows(
@@ -81,13 +93,42 @@ pub(super) fn evaluate<const N: usize, T: Jet>(
 use std::arch::x86::*;
 #[cfg(target_arch = "x86_64")]
 use std::arch::x86_64::*;
+/// Complete packet loads. Compact binary32 is widened by the ISA; half
+/// storage uses portable exact decoding of the same words.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[target_feature(enable = "avx2")]
+unsafe fn load4<D: FixedData>(xs: &[D]) -> __m256d {
+    if let Some(v) = D::as_f64_slice(xs) {
+        unsafe { _mm256_loadu_pd(v[..4].as_ptr()) }
+    } else if let Some(v) = D::as_f32_slice(xs) {
+        unsafe { _mm256_cvtps_pd(_mm_loadu_ps(v[..4].as_ptr())) }
+    } else {
+        // Every finite half word is exactly representable in binary32.
+        unsafe { _mm256_cvtps_pd(super::blocked32::load4_as32(xs)) }
+    }
+}
+#[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
+#[clippy::msrv = "1.89"]
+#[target_feature(enable = "avx512f")]
+unsafe fn load8<D: FixedData>(xs: &[D]) -> __m512d {
+    if let Some(v) = D::as_f64_slice(xs) {
+        unsafe { _mm512_loadu_pd(v[..8].as_ptr()) }
+    } else if let Some(v) = D::as_f32_slice(xs) {
+        unsafe { _mm512_cvtps_pd(_mm256_loadu_ps(v[..8].as_ptr())) }
+    } else if SimdBackend::Avx2.available() {
+        unsafe { _mm512_cvtps_pd(super::blocked32::load32(xs)) }
+    } else {
+        let a: [f64; 8] = std::array::from_fn(|j| xs[j].into());
+        unsafe { _mm512_loadu_pd(a.as_ptr()) }
+    }
+}
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[allow(clippy::too_many_arguments)]
 #[target_feature(enable = "avx2")]
-unsafe fn avx2<const N: usize, T: Jet>(
+unsafe fn avx2<const N: usize, T: Jet, D: FixedData>(
     model: Model,
-    matrix: &[f64],
-    y: &[f64],
+    matrix: &[D],
+    y: &[D],
     x: &[T; N],
     scale: T,
     inv: T,
@@ -109,9 +150,8 @@ unsafe fn avx2<const N: usize, T: Jet>(
     for i in (0..full).step_by(L) {
         let start = i / BLOCK * BLOCK * N + i % BLOCK;
         // Complete packets only, with validated dimensions. Unaligned loads.
-        let cols: [__m256d; N] = std::array::from_fn(|j| unsafe {
-            _mm256_loadu_pd(matrix.as_ptr().add(start + j * BLOCK))
-        });
+        let cols: [__m256d; N] =
+            std::array::from_fn(|j| unsafe { load4(&matrix[start + j * BLOCK..]) });
         let (mut eta, mut ed) = (zero, zero);
         for j in 0..N {
             eta = _mm256_add_pd(eta, _mm256_mul_pd(cols[j], beta[j]));
@@ -119,7 +159,7 @@ unsafe fn avx2<const N: usize, T: Jet>(
                 ed = _mm256_add_pd(ed, _mm256_mul_pd(cols[j], direction[j]));
             }
         }
-        let obs = unsafe { _mm256_loadu_pd(y.as_ptr().add(i)) };
+        let obs = unsafe { load4(&y[i..]) };
         let (v, w, s, dv, dw, ds) = match model {
             Model::FixedNormal => {
                 let r = _mm256_sub_pd(eta, obs);
@@ -157,6 +197,41 @@ unsafe fn avx2<const N: usize, T: Jet>(
                     (v, w, s, dv, dw, ds)
                 } else {
                     (v, w, s, zero, zero, zero)
+                }
+            }
+            Model::Bernoulli => {
+                // Stable reference transcendentals, SIMD prediction and
+                // accumulation. Reject nonfinite predictor or tangent.
+                let mut z = [0.; L];
+                let mut dz = [0.; L];
+                let mut labels = [0.; L];
+                unsafe {
+                    _mm256_storeu_pd(z.as_mut_ptr(), eta);
+                    _mm256_storeu_pd(dz.as_mut_ptr(), ed);
+                    _mm256_storeu_pd(labels.as_mut_ptr(), obs);
+                }
+                if z.iter().chain(&dz).any(|x| !x.is_finite()) {
+                    return T::c(f64::NAN);
+                }
+                let (mut vs, mut ws, mut dvs, mut dws) = ([0.; L], [0.; L], [0.; L], [0.; L]);
+                for j in 0..L {
+                    let (v, w, c) = super::bernoulli_parts(z[j], labels[j]);
+                    vs[j] = v;
+                    ws[j] = w;
+                    if T::DIRECTIONAL {
+                        dvs[j] = w * dz[j];
+                        dws[j] = c * dz[j];
+                    }
+                }
+                unsafe {
+                    (
+                        _mm256_loadu_pd(vs.as_ptr()),
+                        _mm256_loadu_pd(ws.as_ptr()),
+                        zero,
+                        _mm256_loadu_pd(dvs.as_ptr()),
+                        _mm256_loadu_pd(dws.as_ptr()),
+                        zero,
+                    )
                 }
             }
             Model::Poisson => {
@@ -220,10 +295,10 @@ unsafe fn avx2<const N: usize, T: Jet>(
 #[clippy::msrv = "1.89"]
 #[allow(clippy::too_many_arguments)]
 #[target_feature(enable = "avx512f")]
-unsafe fn avx512<const N: usize, T: Jet>(
+unsafe fn avx512<const N: usize, T: Jet, D: FixedData>(
     model: Model,
-    matrix: &[f64],
-    y: &[f64],
+    matrix: &[D],
+    y: &[D],
     x: &[T; N],
     scale: T,
     inv: T,
@@ -245,9 +320,8 @@ unsafe fn avx512<const N: usize, T: Jet>(
     for i in (0..full).step_by(L) {
         let start = i / BLOCK * BLOCK * N + i % BLOCK;
         // Complete packets only, with validated dimensions. Unaligned loads.
-        let cols: [__m512d; N] = std::array::from_fn(|j| unsafe {
-            _mm512_loadu_pd(matrix.as_ptr().add(start + j * BLOCK))
-        });
+        let cols: [__m512d; N] =
+            std::array::from_fn(|j| unsafe { load8(&matrix[start + j * BLOCK..]) });
         let (mut eta, mut ed) = (zero, zero);
         for j in 0..N {
             eta = _mm512_add_pd(eta, _mm512_mul_pd(cols[j], beta[j]));
@@ -255,7 +329,7 @@ unsafe fn avx512<const N: usize, T: Jet>(
                 ed = _mm512_add_pd(ed, _mm512_mul_pd(cols[j], direction[j]));
             }
         }
-        let obs = unsafe { _mm512_loadu_pd(y.as_ptr().add(i)) };
+        let obs = unsafe { load8(&y[i..]) };
         let (v, w, s, dv, dw, ds) = match model {
             Model::FixedNormal => {
                 let r = _mm512_sub_pd(eta, obs);
@@ -293,6 +367,41 @@ unsafe fn avx512<const N: usize, T: Jet>(
                     (v, w, s, dv, dw, ds)
                 } else {
                     (v, w, s, zero, zero, zero)
+                }
+            }
+            Model::Bernoulli => {
+                // Stable reference transcendentals, SIMD prediction and
+                // accumulation. Reject nonfinite predictor or tangent.
+                let mut z = [0.; L];
+                let mut dz = [0.; L];
+                let mut labels = [0.; L];
+                unsafe {
+                    _mm512_storeu_pd(z.as_mut_ptr(), eta);
+                    _mm512_storeu_pd(dz.as_mut_ptr(), ed);
+                    _mm512_storeu_pd(labels.as_mut_ptr(), obs);
+                }
+                if z.iter().chain(&dz).any(|x| !x.is_finite()) {
+                    return T::c(f64::NAN);
+                }
+                let (mut vs, mut ws, mut dvs, mut dws) = ([0.; L], [0.; L], [0.; L], [0.; L]);
+                for j in 0..L {
+                    let (v, w, c) = super::bernoulli_parts(z[j], labels[j]);
+                    vs[j] = v;
+                    ws[j] = w;
+                    if T::DIRECTIONAL {
+                        dvs[j] = w * dz[j];
+                        dws[j] = c * dz[j];
+                    }
+                }
+                unsafe {
+                    (
+                        _mm512_loadu_pd(vs.as_ptr()),
+                        _mm512_loadu_pd(ws.as_ptr()),
+                        zero,
+                        _mm512_loadu_pd(dvs.as_ptr()),
+                        _mm512_loadu_pd(dws.as_ptr()),
+                        zero,
+                    )
                 }
             }
             Model::Poisson => {

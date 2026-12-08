@@ -105,7 +105,7 @@
     {
       "operation": "sum",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests",
+      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests; compact packed GLMs have binary64 local accumulation for binary32 lane contributions",
       "research_cases": [
         "round33-native-graph-jets",
         "round33-structured-graph-reference",
@@ -113,7 +113,7 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Reference structured operations and tape admission, not full production lowering; round48 exact-real local pullback contract",
-      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement"
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; optional wide-reduction model is not native packet order refinement"
     },
     {
       "operation": "gather",
@@ -225,7 +225,7 @@
     {
       "operation": "normal_lpdf",
       "verified_reference_level": 3,
-      "native_status": "V3 composed; V4 fixed-scale and active log-scale fused kernels with gradient/HVP and matched Stan tests; opt-in automatic fixed-normal graph fusion and augmented QR with independent data certificate tests; opt-in blocked binary64 SIMD prediction and derivative accumulation, sampled composed graph and Stan tests",
+      "native_status": "V3 composed; V4 fixed-scale and active log-scale fused kernels with gradient/HVP and matched Stan tests; opt-in automatic fixed-normal graph fusion and augmented QR with independent data certificate tests; opt-in blocked binary64 SIMD prediction and derivative accumulation, sampled composed graph and Stan tests; opt-in packed compact storage and AVX2 binary32 local arithmetic with binary64 accumulation",
       "research_cases": [
         "round15-fused-normal",
         "round16-fused-normal-ad",
@@ -271,12 +271,13 @@
     {
       "operation": "float-cast",
       "verified_reference_level": 3,
-      "native_status": "Opt-in compact V4 binary32 fixed data with binary32 or binary64 computation, gradient and HVP; exact discrete-count admission and finite conversion tests",
+      "native_status": "Opt-in compact V4 binary32, binary16 and bfloat16 fixed data with binary32 or binary64 computation, gradient and HVP; exact discrete-count admission and finite conversion tests; exact-storage selection and native half-word trace checks",
       "research_cases": [
-        "round46-float-format-certificate"
+        "round46-float-format-certificate",
+        "round55-compact-storage-contracts"
       ],
-      "scope": "Finite four-format rational cast certificate",
-      "remaining": "Universal native conversion and arithmetic correspondence; whole-graph error certification; packed compact and native half-precision support; optional FloatSpec dyadic exactness model"
+      "scope": "Finite four-format rational cast certificate; nearest-even quotient and exact candidate word selection; optional FloatSpec exact dyadic widening model",
+      "remaining": "Universal native bit conversion and widening correspondence; approximate precision selection and whole-graph error certification; native half arithmetic"
     },
     {
       "operation": "integer-arithmetic",
@@ -340,7 +341,7 @@
     {
       "operation": "bernoulli_logit_lpmf",
       "verified_reference_level": 2,
-      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; signed-margin and analytic curvature kernel tested; explicit opt-in SIMD polynomial, eight-row blocked prediction/score/HVP and repeated-row aggregation, sampled tests",
+      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; signed-margin and analytic curvature kernel tested; explicit opt-in SIMD polynomial, eight-row blocked prediction/score/HVP and repeated-row aggregation, sampled tests; opt-in packed compact storage and AVX2 binary32 local arithmetic with binary64 accumulation",
       "research_cases": [
         "round49-bulk-glm-contracts",
         "round51-bulk-optimization-contracts",
@@ -349,12 +350,12 @@
         "round54-logit-range-contracts"
       ],
       "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; round51 exact signed-margin identities and score derivative; exact-real exp/log polynomial truncation, score/curvature sensitivity, grouped likelihood derivative contracts",
-      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; optional FloatSpec Horner and range-reduction contracts; complete native conversion, overflow, log-argument and final kernel error proof"
+      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; optional FloatSpec rounded exp packet bound, with native integer conversion, overflow, log-argument and final kernel error proof still open"
     },
     {
       "operation": "poisson_log_lpmf",
       "verified_reference_level": 1,
-      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; opt-in exact data row aggregation; opt-in blocked binary64 SIMD prediction and derivative accumulation, sampled composed graph and Stan tests",
+      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; opt-in exact data row aggregation; opt-in blocked binary64 SIMD prediction and derivative accumulation, sampled composed graph and Stan tests; opt-in packed compact storage and AVX2 binary32 local arithmetic with binary64 accumulation",
       "research_cases": [
         "round49-bulk-glm-contracts",
         "round52-logit-polynomial-contracts"
@@ -375,12 +376,12 @@
     {
       "operation": "simd_lanes",
       "verified_reference_level": 0,
-      "native_status": "V4 binary64 AVX2 and optional AVX-512 pointwise kernels and finite masks tested",
+      "native_status": "V4 binary64 AVX2 and optional AVX-512 pointwise kernels and finite masks tested; packed compact GLMs with AVX2 binary32 directional jets and wide local reductions; CPU-gated half decoding",
       "research_cases": [
         "round51-bulk-optimization-contracts"
       ],
       "scope": "Lane-list split and chunk bounds, no horizontal reassociation",
-      "remaining": "ISA-level correspondence, compiler and pointer refinement, mixed-mode SIMD"
+      "remaining": "ISA-level correspondence, compiler and pointer refinement, general mixed-mode SIMD; full AVX-512 binary32 likelihood kernel"
     }
   ]
 }

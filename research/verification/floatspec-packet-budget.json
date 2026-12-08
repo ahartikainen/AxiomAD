@@ -1,0 +1,17 @@
+{
+  "id": "round55-floatspec-packet-budget",
+  "file": "FloatSpecPacketBudget.lean",
+  "dependencies": [
+    "FloatSpecHornerContracts.lean",
+    "FloatSpecRangePrecision.lean",
+    "cases/LogitPolynomialContracts.lean"
+  ],
+  "theorems": [
+    "AxiomADResearch.FloatSpecPacketBudget.bounded_step",
+    "AxiomADResearch.FloatSpecPacketBudget.bounded_horner",
+    "AxiomADResearch.FloatSpecPacketBudget.coefficient_bound",
+    "AxiomADResearch.FloatSpecPacketBudget.exp_horner_identity",
+    "AxiomADResearch.FloatSpecPacketBudget.exp_packet_bound"
+  ],
+  "scope": "Uniform rounded Horner bound and exp(-a) packet error in the FloatSpec mathematical model for admitted range selection on [0,512]. Native instruction correspondence, finite machine range and logarithm packet verification remain separate."
+}

@@ -86,3 +86,5 @@ Mathlib.Algebra.BigOperators.Fin
 Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+Mathlib.Data.Int.Basic
+Mathlib.Data.List.Basic

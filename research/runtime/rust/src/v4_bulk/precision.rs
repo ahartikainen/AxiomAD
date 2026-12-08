@@ -21,36 +21,52 @@ pub struct StorageReport {
 }
 /// Owns the original schedule and a single compact fixed-data allocation.
 /// No binary64 numerical copy is retained. The plan is intentionally not
-/// exposed for further folding, compression, or binary64-only packing.
-pub struct CompactPlan {
+/// exposed for further folding or compression.
+pub struct CompactPlan<D = f32> {
     plan: Plan,
-    data: Vec<f32>,
+    data: Vec<D>,
     report: StorageReport,
 }
-fn narrow_exact(x: f64) -> bool {
-    f64::from(x as f32).to_bits() == x.to_bits()
+/// Automatic *lossless storage* selection only. This does not select a
+/// narrower arithmetic or adjoint precision, nor certify approximate AD.
+pub enum ExactStoragePlan {
+    Binary16(CompactPlan<Binary16>),
+    BFloat16(CompactPlan<BFloat16>),
+    Float32(CompactPlan),
+    Float64(Plan),
+}
+fn narrow32(x: f64) -> Option<f32> {
+    let v = x as f32;
+    v.is_finite().then_some(v)
+}
+fn exact<D: FixedData>(x: f64, narrow: fn(f64) -> Option<D>) -> bool {
+    narrow(x).is_some_and(|v| v.into().to_bits() == x.to_bits())
 }
 impl Plan {
-    /// Convert a prepared row-major plan's immutable data. This does not
-    /// redo earlier graph optimizations in binary32. In particular a QR
-    /// compression certificate for the original binary64 factor does not
-    /// certify the narrowed factor against the original data.
-    pub fn into_float32(self, policy: StoragePolicy) -> Result<CompactPlan> {
+    fn into_compact<D: FixedData>(
+        self,
+        policy: StoragePolicy,
+        narrow: fn(f64) -> Option<D>,
+    ) -> Result<CompactPlan<D>> {
         if self.blocked_logit || self.blocked_glm {
             return Err("compact precision requires row-major plan");
         }
         // Counts are part of the mathematical discrete data, not an
         // approximate storage quantity. Check both raw and grouped GLMs.
         for step in &self.forward {
-            let exact = |s: Span| s.get(&self.data).iter().all(|&x| narrow_exact(x));
+            let exact_span = |s: Span| s.get(&self.data).iter().all(|&x| exact(x, narrow));
             match step.kind {
                 Kind::Glm {
                     family: Family::PoissonLog | Family::BernoulliLogit,
                     y,
                     ..
-                } if !exact(y) => return Err("discrete observations not exact in binary32"),
-                Kind::GroupedGlm { counts, sums, .. } if !exact(counts) || !exact(sums) => {
-                    return Err("grouped counts not exact in binary32");
+                } if !exact_span(y) => {
+                    return Err("discrete observations not exact in compact storage")
+                }
+                Kind::GroupedGlm { counts, sums, .. }
+                    if !exact_span(counts) || !exact_span(sums) =>
+                {
+                    return Err("grouped counts not exact in compact storage");
                 }
                 _ => {}
             }
@@ -63,27 +79,62 @@ impl Plan {
             ..StorageReport::default()
         };
         for x in original {
-            let v = x as f32;
-            if !v.is_finite() {
-                return Err("fixed data outside binary32 finite domain");
-            }
-            if !narrow_exact(x) {
+            let v = narrow(x).ok_or("fixed data outside compact finite domain")?;
+            let widened: f64 = v.into();
+            if widened.to_bits() != x.to_bits() {
                 if policy == StoragePolicy::Exact {
-                    return Err("inexact binary32 fixed data");
+                    return Err("inexact compact fixed data");
                 }
                 report.changed_elements += 1;
-                if x != 0. && v == 0. {
+                if x != 0. && widened == 0. {
                     report.nonzero_to_zero += 1;
                 }
-                report.max_absolute_change =
-                    report.max_absolute_change.max((x - f64::from(v)).abs());
+                report.max_absolute_change = report.max_absolute_change.max((x - widened).abs());
             }
             data.push(v);
         }
         Ok(CompactPlan { plan, data, report })
     }
+    /// Convert a prepared row-major plan's immutable data. This does not
+    /// redo earlier graph optimizations in binary32. In particular a QR
+    /// compression certificate for the original binary64 factor does not
+    /// certify the narrowed factor against the original data.
+    pub fn into_float32(self, policy: StoragePolicy) -> Result<CompactPlan> {
+        self.into_compact(policy, narrow32)
+    }
+    /// Binary16 storage only, direct binary64-to-binary16 RNE.
+    pub fn into_float16(self, policy: StoragePolicy) -> Result<CompactPlan<Binary16>> {
+        self.into_compact(policy, Binary16::from_f64)
+    }
+    /// Bfloat16 storage only, direct binary64-to-bfloat16 RNE.
+    pub fn into_bfloat16(self, policy: StoragePolicy) -> Result<CompactPlan<BFloat16>> {
+        self.into_compact(policy, BFloat16::from_f64)
+    }
+    /// Choose the smallest storage width for which every fixed word
+    /// round-trips exactly (including signed zero). Ties prefer binary16.
+    /// No approximate policy or parameter narrowing is selected implicitly.
+    pub fn into_smallest_exact(self) -> Result<ExactStoragePlan> {
+        if self.blocked_logit || self.blocked_glm {
+            return Err("exact storage selection requires row-major plan");
+        }
+        if self.data.iter().all(|&x| exact(x, Binary16::from_f64)) {
+            Ok(ExactStoragePlan::Binary16(
+                self.into_float16(StoragePolicy::Exact)?,
+            ))
+        } else if self.data.iter().all(|&x| exact(x, BFloat16::from_f64)) {
+            Ok(ExactStoragePlan::BFloat16(
+                self.into_bfloat16(StoragePolicy::Exact)?,
+            ))
+        } else if self.data.iter().all(|&x| exact(x, narrow32)) {
+            Ok(ExactStoragePlan::Float32(
+                self.into_float32(StoragePolicy::Exact)?,
+            ))
+        } else {
+            Ok(ExactStoragePlan::Float64(self))
+        }
+    }
 }
-impl CompactPlan {
+impl<D: FixedData> CompactPlan<D> {
     pub fn stats(&self) -> Stats {
         self.plan.stats()
     }
@@ -91,12 +142,32 @@ impl CompactPlan {
         self.plan.metadata_bytes()
     }
     pub fn constant_bytes(&self) -> usize {
-        self.data.capacity() * size_of::<f32>()
+        self.data.capacity() * size_of::<D>()
     }
     pub fn storage_report(&self) -> StorageReport {
         self.report
     }
-    fn engine<T: Jet>(&self, backend: AdmittedBackend) -> Evaluation<'_, T, f32> {
+    /// Pack after conversion. No duplicate data or per-call unpacking arena.
+    /// Only active supported-width matrices are packed. The compact logit
+    /// kernel uses the stable scalar library transcendental provider.
+    pub fn with_blocked_logit(mut self) -> Self {
+        if !self.plan.blocked_logit {
+            pack_likelihoods(&self.plan.forward, &mut self.data, true);
+            self.plan.blocked_logit = true;
+        }
+        self
+    }
+    /// Opt in to reassociated packed normal/Poisson reductions. On AVX2
+    /// binary32 evaluation the lane arithmetic uses f32 and local likelihood
+    /// reductions use f64 before rounding the local results back to f32.
+    pub fn with_blocked_glm(mut self) -> Self {
+        if !self.plan.blocked_glm {
+            pack_likelihoods(&self.plan.forward, &mut self.data, false);
+            self.plan.blocked_glm = true;
+        }
+        self
+    }
+    fn engine<T: Jet>(&self, backend: AdmittedBackend) -> Evaluation<'_, T, D> {
         let s = self.stats();
         Evaluation {
             plan: &self.plan,
@@ -109,36 +180,51 @@ impl CompactPlan {
             gradient: vec![T::c(0.); s.gradient_elements],
         }
     }
-    /// Binary32 storage, arithmetic and accumulation. Inputs use the usual
-    /// f64 interface and are narrowed before execution (overflow rejects).
-    pub fn workspace32(&self, backend: SimdBackend) -> Result<Float32Workspace<'_>> {
+    /// Binary32 storage widening (if necessary), arithmetic and adjoints.
+    /// Inputs use the usual f64 interface and are narrowed before execution.
+    /// Packed AVX2 likelihoods use local wide reductions; general graph
+    /// arithmetic and returned values remain binary32.
+    pub fn workspace32(&self, backend: SimdBackend) -> Result<Float32Workspace<'_, D>> {
         let b = AdmittedBackend::new(backend).ok_or("SIMD backend unavailable")?;
         Ok(Float32Workspace(self.engine(b)))
     }
-    /// Binary32 fixed data, widened exactly on load; all arithmetic,
+    /// Compact fixed data, widened exactly on load; all arithmetic,
     /// parameters, accumulation and adjoints remain binary64.
-    pub fn workspace64(&self, backend: SimdBackend) -> Result<CompactWorkspace64<'_>> {
+    pub fn workspace64(&self, backend: SimdBackend) -> Result<CompactWorkspace64<'_, D>> {
         let b = AdmittedBackend::new(backend).ok_or("SIMD backend unavailable")?;
         Ok(CompactWorkspace64(self.engine(b)))
     }
-    pub fn mixed32(&self) -> Float32MixedWorkspace<'_> {
-        Float32MixedWorkspace {
-            engine: self.engine(AdmittedBackend::SCALAR),
-            gradient: vec![0.; self.stats().gradient_elements],
-            product: vec![0.; self.stats().gradient_elements],
-        }
+    pub fn mixed32(&self) -> Float32MixedWorkspace<'_, D> {
+        self.mixed32_with_backend(SimdBackend::Scalar)
+            .expect("scalar available")
     }
-    pub fn mixed64(&self) -> CompactMixed64<'_> {
-        CompactMixed64 {
-            engine: self.engine(AdmittedBackend::SCALAR),
+    pub fn mixed64(&self) -> CompactMixed64<'_, D> {
+        self.mixed64_with_backend(SimdBackend::Scalar)
+            .expect("scalar available")
+    }
+    pub fn mixed32_with_backend(
+        &self,
+        backend: SimdBackend,
+    ) -> Result<Float32MixedWorkspace<'_, D>> {
+        let b = AdmittedBackend::new(backend).ok_or("SIMD backend unavailable")?;
+        Ok(Float32MixedWorkspace {
+            engine: self.engine(b),
             gradient: vec![0.; self.stats().gradient_elements],
             product: vec![0.; self.stats().gradient_elements],
-        }
+        })
+    }
+    pub fn mixed64_with_backend(&self, backend: SimdBackend) -> Result<CompactMixed64<'_, D>> {
+        let b = AdmittedBackend::new(backend).ok_or("SIMD backend unavailable")?;
+        Ok(CompactMixed64 {
+            engine: self.engine(b),
+            gradient: vec![0.; self.stats().gradient_elements],
+            product: vec![0.; self.stats().gradient_elements],
+        })
     }
 }
-pub struct Float32Workspace<'a>(Evaluation<'a, f32, f32>);
-pub struct CompactWorkspace64<'a>(Evaluation<'a, f64, f32>);
-impl Float32Workspace<'_> {
+pub struct Float32Workspace<'a, D = f32>(Evaluation<'a, f32, D>);
+pub struct CompactWorkspace64<'a, D = f32>(Evaluation<'a, f64, D>);
+impl<D: FixedData> Float32Workspace<'_, D> {
     pub fn buffer_bytes(&self) -> usize {
         self.0.buffer_bytes()
     }
@@ -146,7 +232,7 @@ impl Float32Workspace<'_> {
         self.0.evaluate(inputs, None)
     }
 }
-impl CompactWorkspace64<'_> {
+impl<D: FixedData> CompactWorkspace64<'_, D> {
     pub fn buffer_bytes(&self) -> usize {
         self.0.buffer_bytes()
     }
@@ -154,19 +240,19 @@ impl CompactWorkspace64<'_> {
         self.0.evaluate(inputs, None)
     }
 }
-pub struct Float32MixedWorkspace<'a> {
-    engine: Evaluation<'a, Dual32, f32>,
+pub struct Float32MixedWorkspace<'a, D = f32> {
+    engine: Evaluation<'a, Dual32, D>,
     gradient: Vec<f32>,
     product: Vec<f32>,
 }
-pub struct CompactMixed64<'a> {
-    engine: Evaluation<'a, Dual, f32>,
+pub struct CompactMixed64<'a, D = f32> {
+    engine: Evaluation<'a, Dual, D>,
     gradient: Vec<f64>,
     product: Vec<f64>,
 }
 macro_rules! mixed_impl {
     ($name:ident,$f:ty) => {
-        impl $name<'_> {
+        impl<D: FixedData> $name<'_, D> {
             pub fn buffer_bytes(&self) -> usize {
                 self.engine.buffer_bytes()
                     + (self.gradient.capacity() + self.product.capacity()) * size_of::<$f>()
@@ -186,7 +272,7 @@ mixed_impl!(Float32MixedWorkspace, f32);
 mixed_impl!(CompactMixed64, f64);
 
 #[inline]
-fn bernoulli32(eta: f32, y: f64) -> (f32, f32, f32) {
+pub(super) fn bernoulli32(eta: f32, y: f64) -> (f32, f32, f32) {
     let sign = if y == 1. { 1. } else { -1. };
     let margin = sign * eta;
     let q = (-margin.abs()).exp();
@@ -262,6 +348,12 @@ struct Dual32 {
     d: f32,
 }
 impl Jet for Dual32 {
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    const DIRECTIONAL: bool = true;
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    fn tangent(self) -> f64 {
+        self.d.into()
+    }
     const NARROW_INPUT: bool = true;
     #[inline]
     fn c(v: f64) -> Self {

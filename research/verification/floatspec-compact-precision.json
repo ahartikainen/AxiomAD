@@ -1,0 +1,21 @@
+{
+  "id": "round55-floatspec-compact-precision",
+  "file": "FloatSpecCompactPrecision.lean",
+  "dependencies": [
+    "FloatSpecRangePrecision.lean",
+    "cases/CertifiedJetArithmetic.lean"
+  ],
+  "theorems": [
+    "AxiomADResearch.FloatSpecCompactPrecision.dyadic_exact32",
+    "AxiomADResearch.FloatSpecCompactPrecision.binary16_widen32",
+    "AxiomADResearch.FloatSpecCompactPrecision.bfloat16_widen32",
+    "AxiomADResearch.FloatSpecCompactPrecision.binary16_widen64",
+    "AxiomADResearch.FloatSpecCompactPrecision.bfloat16_widen64",
+    "AxiomADResearch.FloatSpecCompactPrecision.wide_step_center",
+    "AxiomADResearch.FloatSpecCompactPrecision.wide_step_error",
+    "AxiomADResearch.FloatSpecCompactPrecision.wide_fold_center",
+    "AxiomADResearch.FloatSpecCompactPrecision.wide_fold_sound",
+    "AxiomADResearch.FloatSpecCompactPrecision.narrow_after_wide"
+  ],
+  "scope": "Exact dyadic widening into binary32 and binary64 in FLT model; binary32 local rounding, binary64 reduction and final narrowing certificates. Finite machine range, upstream errors and native schedule refinement remain separate."
+}

@@ -10,9 +10,12 @@ pub(super) fn supported(width: usize) -> bool {
     matches!(width, 1 | 2 | 3 | 4 | 8)
 }
 
-pub(super) fn pack(matrix: &mut [f64], width: usize) {
+pub(super) fn pack<D: Copy>(matrix: &mut [D], width: usize) {
     debug_assert!(supported(width));
-    let mut tmp = [0.; BLOCK * BLOCK];
+    if matrix.is_empty() {
+        return;
+    }
+    let mut tmp = [matrix[0]; BLOCK * BLOCK];
     for block in matrix.chunks_exact_mut(BLOCK * width) {
         for i in 0..BLOCK {
             for j in 0..width {

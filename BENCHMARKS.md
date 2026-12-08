@@ -251,3 +251,18 @@ normal 8.77/21.49 -> 2.60/4.70, active-scale normal 13.35/46.07 ->
 3.30/6.18, Poisson 36.32/63.48 -> 34.64/37.60. Matched Stan O3 gradient
 13.06, 7.50, 68.34 us respectively (ordinary O3 fixed normal, CPU-native
 O3 GLM). Single-host sampled timings; no universal speedup claim.
+
+## Round 55: compact blocked precision
+
+See [round 55](research/verification/round55-v4-compact-precision.md).
+336 isolated matched configurations of active-scale normal, Bernoulli and
+Poisson, with 100 through 50000 observations, four coefficients, nine timing
+repetitions. At 50000 rows the fixed-data arena is 2 MB (f64), 1 MB (f32),
+or 0.5 MB (f16/bf16). AVX2 packed f64/f64 -> f32/f64 gradient medians in us:
+normal 52.31 -> 47.81, Bernoulli 1068.79 -> 659.44, Poisson 240.05 -> 239.82.
+Packed f32/f32: 110.93, 412.43, 197.46 us respectively. Wide accumulation
+and decode overhead can outweigh SIMD or storage savings. The Bernoulli
+reference f64 path is row-major, not the faster experimental polynomial;
+no new Stan comparison. Data are exactly representable in all formats;
+errors versus f64 are sampled, not certified end-to-end bounds. The clean
+isolated run replaces incomplete earlier timing files.
