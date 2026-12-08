@@ -1,6 +1,8 @@
 //! Matched fixed normal / GLM benchmarks; optional Linux BridgeStan builds.
 //! The AD-Hessian build is distinct from the ordinary O2/O3 gradient builds.
-use axiomad_v2::v4_bulk::{Family, Input, Op, OptimizationOptions, Plan, Shape};
+use axiomad_v2::v4_bulk::{
+    Family, Input, LogitKernel, Op, OptimizationOptions, Plan, Shape, SimdBackend,
+};
 use std::{
     alloc::{GlobalAlloc, Layout, System},
     cell::Cell,
@@ -280,6 +282,27 @@ mod stan {
 fn main() {
     // Optional argument: directory with six separately compiled models.
     let root = std::env::args_os().nth(1).map(std::path::PathBuf::from);
+    // Opt-in comparison of experimental SIMD transcendental arithmetic.
+    let logit = match std::env::var("AXIOMAD_LOGIT_BACKEND").as_deref() {
+        Ok("avx2") => Some(SimdBackend::Avx2),
+        Ok("avx512") => Some(SimdBackend::Avx512),
+        Err(std::env::VarError::NotPresent) => None,
+        _ => panic!("AXIOMAD_LOGIT_BACKEND must be avx2 or avx512"),
+    };
+    eprintln!("experimental logit backend: {logit:?}");
+    let only = std::env::var("AXIOMAD_GLM_FAMILY").ok();
+    if let Some(name) = &only {
+        assert!(
+            [
+                "fixed_normal",
+                "normal_log_scale",
+                "bernoulli_logit",
+                "poisson_log"
+            ]
+            .contains(&name.as_str()),
+            "invalid AXIOMAD_GLM_FAMILY"
+        );
+    }
     println!("family,n,dim,points,repeats,batch_passes,prepare_us,v4_gradient_us,v4_mixed_us,stan_o2_gradient_us,stan_o3_gradient_us,stan_ad_o3_gradient_us,stan_ad_o3_value_grad_hvp_us,v4_gradient_bytes,v4_mixed_bytes,metadata_bytes,fixed_data_bytes,gradient_allocs,mixed_allocs,max_value_error,max_gradient_error,max_hvp_error,qr_prepare_us,qr_gradient_us,qr_mixed_us,qr_gradient_bytes,qr_mixed_bytes,qr_metadata_bytes,qr_fixed_data_bytes,qr_gradient_allocs,qr_mixed_allocs,qr_factor_rows,qr_gram_bound,qr_fused_normals,qr_max_value_error,qr_max_gradient_error,qr_max_hvp_error,qr_batch_passes,qr_stan_o3_gradient_us,qr_stan_ad_o3_value_grad_hvp_us");
     for (name, family) in [
         ("fixed_normal", None),
@@ -287,6 +310,9 @@ fn main() {
         ("bernoulli_logit", Some(Family::BernoulliLogit)),
         ("poisson_log", Some(Family::PoissonLog)),
     ] {
+        if only.as_deref().is_some_and(|f| f != name) {
+            continue;
+        }
         for n in [100, 1000, 5000] {
             let normal = family == Some(Family::NormalLogScale);
             let dim = K + usize::from(normal);
@@ -382,8 +408,17 @@ fn main() {
             let mut qw = qp.as_ref().map(Plan::workspace);
             let mut qm = qp.as_ref().map(Plan::mixed_workspace);
             let mut qerr = [0f64; 3];
-            let mut w = p.workspace();
-            let mut mixed = p.mixed_workspace();
+            let (mut w, mut mixed) =
+                if let Some(b) = logit.filter(|_| family == Some(Family::BernoulliLogit)) {
+                    (
+                        p.workspace_with_logit_kernel(b, LogitKernel::ExperimentalPolynomial)
+                            .unwrap(),
+                        p.mixed_workspace_with_logit_kernel(b, LogitKernel::ExperimentalPolynomial)
+                            .unwrap(),
+                    )
+                } else {
+                    (p.workspace(), p.mixed_workspace())
+                };
             let json = if let Some(family) = family {
                 let f = match family {
                     Family::NormalLogScale => 0,

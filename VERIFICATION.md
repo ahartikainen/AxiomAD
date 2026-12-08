@@ -388,3 +388,18 @@ the available x86-64 CPU. 35 Python runtime tests, 11 proof-harness tests
 and 6 QR checker tests passed. Matched Stan comparisons passed. Formal
 machine/ISA correspondence, universal native rewrite and libm contracts
 remain open; CI still needs its remote rerun.
+
+## Round 52: polynomial Bernoulli and repeated-row aggregation
+
+See [round 52](research/verification/round52-v4-logit-grouping.md). 20 new
+named mathematical contracts compile strictly and pass the kernel audit.
+The ordinary and optional registries now contain 2268 and 41 named research
+theorems (2309 combined). The compiled dependency audit inspected five
+modules, 213 declarations, 139 theorems, zero unexpected axioms. Exact-real
+truncation and grouping identities are not a machine-level error or native
+refinement proof. Reference execution remains default; the SIMD polynomial
+and exact-data aggregation are explicit opt-ins. The original, narrower
+numeric provider is retained. The complete historical proof corpus was
+not rebuilt. Independent high-precision sampled tests passed 4620 points.
+See the validation archive for compiler logs, tests and benchmark evidence;
+remote CI has not yet been rerun.

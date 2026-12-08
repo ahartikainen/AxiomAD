@@ -211,3 +211,16 @@ N=32768: 412.02 -> 175.25 us warmed, 4194432 -> 262144 retained data bytes.
 Bernoulli-logit at N=5000: Round 50 131.97 us -> Round 51 119.17 us gradient;
 Stan O3 73.73 us. Combined value/gradient/HVP 190.34 -> 156.79 us.
 Measurements are matched workload-specific, not universal speedups.
+
+## Round 52: experimental polynomial SIMD, CPU-native Stan and grouping
+
+See [round 52](research/verification/round52-v4-logit-grouping.md). At 5000
+observations, Bernoulli gradient reference 125.00 us, experimental AVX2
+77.03, AVX-512 48.24, ordinary Stan O3 82.38. The stronger Stan GLM O3
+`-march=native` benchmark measured 29.19 us vs V4 AVX-512 49.67 in its
+matched run; Stan remains faster. This is not a native HVP build. Exact-data
+aggregation on 100000 observations with 64 repeated predictor rows reduces
+retained numeric data from 4 MB to 3072 B; direct/grouped median gradient
+Bernoulli 1998.41/1.39 us and Poisson 791.86/0.54 us. These are intentionally
+repetitive data and algorithmic savings, not general engine speedups. No
+matched grouped Stan comparison was run.

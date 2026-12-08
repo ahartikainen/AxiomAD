@@ -1182,3 +1182,216 @@ fn constant_likelihoods_fold_for_every_family() {
         }
     }
 }
+
+#[test]
+fn grouped_discrete_glms_match_direct() {
+    // Identical predictor rows with mixed binary responses or large counts.
+    for family in [Family::BernoulliLogit, Family::PoissonLog] {
+        let cols = 3;
+        let rows = 97;
+        let matrix = (0..rows)
+            .flat_map(|i| [1., (i % 7) as f64 / 4., (i % 3) as f64 - 1.])
+            .collect::<Vec<_>>();
+        let y = (0..rows)
+            .map(|i| {
+                if family == Family::BernoulliLogit {
+                    (i % 2) as f64
+                } else {
+                    (i % 13) as f64
+                }
+            })
+            .collect::<Vec<_>>();
+        let input = [active(Shape::Vector(cols))];
+        let ops = [Op::Glm {
+            family,
+            input: 0,
+            log_scale: None,
+            rows,
+            matrix: &matrix,
+            y: &y,
+        }];
+        let p = Plan::prepare(&input, &ops, 1, true).unwrap();
+        let (q, r) = Plan::prepare_grouped(&input, &ops, 1, true).unwrap();
+        assert_eq!(r.len(), 1);
+        assert_eq!(r[0].grouped_rows, 21);
+        assert!(r[0].applied);
+        assert!(q.constant_bytes() < p.constant_bytes());
+        let (mut a, mut b) = (p.mixed_workspace(), q.mixed_workspace());
+        let mut g = q.workspace();
+        for i in 0..100 {
+            let x = [i as f64 / 50. - 1., 0.3, -0.5];
+            let d = [0.2, 0.3, 1.];
+            let (v, ga, ha) = a.hvp(&x, &d).unwrap();
+            let (w, gb, hb) = b.hvp(&x, &d).unwrap();
+            close(v, w);
+            let (wg, gg) = g.gradient(&x).unwrap();
+            assert_eq!(w.to_bits(), wg.to_bits());
+            for j in 0..cols {
+                close(ga[j], gb[j]);
+                close(ha[j], hb[j]);
+                assert_eq!(gb[j].to_bits(), gg[j].to_bits());
+            }
+        }
+        CALLS.with(|c| c.set(0));
+        TRACK.with(|t| t.set(true));
+        for _ in 0..8 {
+            std::hint::black_box(g.gradient(&[0.2, 0.3, 0.4]).unwrap());
+            std::hint::black_box(b.hvp(&[0.2, 0.3, 0.4], &[1., 2., 3.]).unwrap());
+        }
+        TRACK.with(|t| t.set(false));
+        assert_eq!(CALLS.with(Cell::get), 0);
+        assert!(g.gradient(&[f64::INFINITY, 0., 0.]).is_err());
+        assert!(b.hvp(&[0., 0., 0.], &[f64::NAN, 0., 0.]).is_err());
+        assert!(g.gradient(&[0., 0., 0.]).is_ok());
+    }
+}
+
+#[test]
+fn grouping_admission_counts_and_signed_zero_keys() {
+    let input = [active(Shape::Vector(1))];
+    let matrix = [0., -0., 0., -0., 0., -0.];
+    let y = [f64::from(i32::MAX); 6];
+    let op = Op::Glm {
+        family: Family::PoissonLog,
+        input: 0,
+        log_scale: None,
+        rows: 6,
+        matrix: &matrix,
+        y: &y,
+    };
+    let (p, r) = Plan::prepare_grouped(&input, &[op], 1, true).unwrap();
+    assert_eq!(r[0].grouped_rows, 2);
+    assert!(r[0].applied);
+    let mut m = p.mixed_workspace();
+    let (v, g, h) = m.hvp(&[1.], &[1.]).unwrap();
+    assert_eq!(v, -6.);
+    assert_eq!(g, &[0.]);
+    assert_eq!(h, &[0.]);
+    let m = [1., 2., 3.];
+    let ys = [0., 1., 0.];
+    let op = Op::Glm {
+        family: Family::BernoulliLogit,
+        input: 0,
+        log_scale: None,
+        rows: 3,
+        matrix: &m,
+        y: &ys,
+    };
+    let (_, r) = Plan::prepare_grouped(&input, &[op], 1, true).unwrap();
+    assert!(!r[0].applied);
+    let ys = [0., 2., 0.];
+    let invalid = Op::Glm {
+        family: Family::BernoulliLogit,
+        input: 0,
+        log_scale: None,
+        rows: 3,
+        matrix: &m,
+        y: &ys,
+    };
+    assert!(Plan::prepare_grouped(&input, &[invalid], 1, true).is_err());
+}
+
+#[test]
+fn polynomial_logit_matches_reference_and_preserves_fallback() {
+    use axiomad_v2::v4_bulk::{LogitKernel, SimdBackend};
+    for backend in [SimdBackend::Avx2, SimdBackend::Avx512]
+        .into_iter()
+        .filter(|b| b.available())
+    {
+        let rows = if backend == SimdBackend::Avx2 { 4 } else { 8 };
+        let matrix = vec![1.; rows];
+        for yi in [0., 1.] {
+            let y = vec![yi; rows];
+            let p = Plan::prepare(
+                &[active(Shape::Vector(1))],
+                &[Op::Glm {
+                    family: Family::BernoulliLogit,
+                    input: 0,
+                    log_scale: None,
+                    rows,
+                    matrix: &matrix,
+                    y: &y,
+                }],
+                1,
+                true,
+            )
+            .unwrap();
+            let mut reference = p.mixed_workspace();
+            let mut mixed = p
+                .mixed_workspace_with_logit_kernel(backend, LogitKernel::ExperimentalPolynomial)
+                .unwrap();
+            let mut primal = p
+                .workspace_with_logit_kernel(backend, LogitKernel::ExperimentalPolynomial)
+                .unwrap();
+            let mut points = vec![
+                -1000., -745., -513., -512., -20., -0., 0., 20., 512., 513., 745., 1000.,
+            ];
+            // Sample the full range and both sides of reduction boundaries.
+            for k in 0..=738 {
+                let a = (k as f64 + 0.5) * std::f64::consts::LN_2;
+                for z in [a, a - 1e-12, a + 1e-12] {
+                    points.extend([z, -z]);
+                }
+            }
+            for x in points {
+                let (v, g, h) = reference.hvp(&[x], &[1.]).unwrap();
+                let (w, gg, hh) = mixed.hvp(&[x], &[1.]).unwrap();
+                let (pval, pg) = primal.gradient(&[x]).unwrap();
+                assert_eq!(w.to_bits(), pval.to_bits());
+                assert_eq!(gg[0].to_bits(), pg[0].to_bits());
+                for (a, b) in [(v, w), (g[0], gg[0]), (h[0], hh[0])] {
+                    if x.abs() > 512. {
+                        assert_eq!(a.to_bits(), b.to_bits());
+                    } else {
+                        assert!(
+                            (a - b).abs() <= 8e-15 * a.abs().max(b.abs()) + f64::from_bits(1),
+                            "{backend:?} {x} {a} {b}"
+                        );
+                    }
+                }
+            }
+            assert!(primal.gradient(&[f64::NAN]).is_err());
+            assert!(mixed.hvp(&[0.], &[f64::INFINITY]).is_err());
+            assert!(mixed.hvp(&[1.], &[1.]).is_ok());
+        }
+        // Independent predictors and a partial packet: check lane order,
+        // both label signs, and the original scalar tail.
+        let cols = rows;
+        let n = rows + 1;
+        let matrix = (0..n)
+            .flat_map(|i| (0..cols).map(move |j| f64::from(i % cols == j)))
+            .collect::<Vec<_>>();
+        let y = (0..n).map(|i| (i % 2) as f64).collect::<Vec<_>>();
+        let p = Plan::prepare(
+            &[active(Shape::Vector(cols))],
+            &[Op::Glm {
+                family: Family::BernoulliLogit,
+                input: 0,
+                log_scale: None,
+                rows: n,
+                matrix: &matrix,
+                y: &y,
+            }],
+            1,
+            true,
+        )
+        .unwrap();
+        let mut a = p.mixed_workspace();
+        let mut b = p
+            .mixed_workspace_with_logit_kernel(backend, LogitKernel::ExperimentalPolynomial)
+            .unwrap();
+        for i in 0..40 {
+            let x = (0..cols)
+                .map(|j| (j as f64 - 2.) * (i as f64 - 20.))
+                .collect::<Vec<_>>();
+            let d = (0..cols).map(|j| j as f64 * 0.1 - 1.).collect::<Vec<_>>();
+            let (v, g, h) = a.hvp(&x, &d).unwrap();
+            let (w, gg, hh) = b.hvp(&x, &d).unwrap();
+            close(v, w);
+            for j in 0..cols {
+                close(g[j], gg[j]);
+                close(h[j], hh[j]);
+            }
+        }
+    }
+}

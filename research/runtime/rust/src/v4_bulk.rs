@@ -2,6 +2,10 @@
 //! remain independent references. No JIT, FFI, mixed precision or native proof
 //! is implied by the exact-real local pullback theorems.
 mod fold;
+mod group;
+mod logit_simd;
+pub use group::GroupAttempt;
+pub use logit_simd::LogitKernel;
 mod optimize;
 mod simd;
 pub use optimize::{CompressionAttempt, FactorData, OptimizationOptions, OptimizationReport};
@@ -39,6 +43,11 @@ trait Jet:
     }
     fn exp(self) -> Self;
     fn bernoulli(self, y: f64) -> (Self, Self);
+    fn grouped_bernoulli(self, n: f64, k: f64) -> (Self, Self);
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    fn tangent(self) -> f64 {
+        0.
+    }
     #[inline]
     fn lanes<const OP: u8>(
         backend: AdmittedBackend,
@@ -82,6 +91,11 @@ impl Jet for f64 {
         (v, s)
     }
     #[inline]
+    fn grouped_bernoulli(self, n: f64, k: f64) -> (Self, Self) {
+        let (v, s, _) = grouped_bernoulli_parts(self, n, k);
+        (v, s)
+    }
+    #[inline]
     fn lanes<const OP: u8>(
         backend: AdmittedBackend,
         out: &mut [Self],
@@ -118,6 +132,19 @@ impl Jet for Dual {
     fn exp(self) -> Self {
         let v = self.v.exp();
         Self { v, d: v * self.d }
+    }
+    #[inline]
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    fn tangent(self) -> f64 {
+        self.d
+    }
+    #[inline]
+    fn grouped_bernoulli(self, n: f64, k: f64) -> (Self, Self) {
+        let (v, score, curvature) = grouped_bernoulli_parts(self.v, n, k);
+        (
+            Self::input(v, score * self.d),
+            Self::input(score, curvature * self.d),
+        )
     }
     #[inline]
     fn bernoulli(self, y: f64) -> (Self, Self) {
@@ -494,6 +521,13 @@ enum Kind {
         y: Span,
         score: Option<Span>,
     },
+    GroupedGlm {
+        family: Family,
+        matrix: Span,
+        counts: Span,
+        sums: Span,
+        score: Option<Span>,
+    },
 }
 #[derive(Clone, Copy, Debug)]
 struct Step {
@@ -561,6 +595,37 @@ impl Plan {
         ops: &[Op<'_>],
         output: usize,
         reuse: bool,
+    ) -> Result<(Self, LayoutCertificate)> {
+        Self::prepare_internal(inputs, ops, output, reuse, None)
+    }
+    /// Opt-in aggregation of bit-identical fixed predictor rows for Bernoulli
+    /// and Poisson GLMs. Exact-real targets are preserved up to fixed data
+    /// constants; floating-point order and exceptional results may differ.
+    /// Keep the ordinary plan if no grouping reduces retained storage.
+    pub fn prepare_grouped(
+        inputs: &[Input],
+        ops: &[Op<'_>],
+        output: usize,
+        reuse: bool,
+    ) -> Result<(Self, Vec<GroupAttempt>)> {
+        let baseline = Self::prepare(inputs, ops, output, reuse)?;
+        let mut report = Vec::new();
+        let (plan, _) = Self::prepare_internal(inputs, ops, output, reuse, Some(&mut report))?;
+        Ok((
+            if report.iter().any(|r| r.applied) {
+                plan
+            } else {
+                baseline
+            },
+            report,
+        ))
+    }
+    fn prepare_internal(
+        inputs: &[Input],
+        ops: &[Op<'_>],
+        output: usize,
+        reuse: bool,
+        mut grouping: Option<&mut Vec<GroupAttempt>>,
     ) -> Result<(Self, LayoutCertificate)> {
         let n = bounded_add(inputs.len(), ops.len()).ok_or("register resource limit")?;
         if output >= n {
@@ -733,11 +798,39 @@ impl Plan {
                     } else {
                         None
                     };
-                    Kind::Glm {
-                        family,
-                        matrix: store(&mut data, matrix)?,
-                        y: store(&mut data, y)?,
-                        score,
+                    let grouped = if let Some(report) = grouping.as_deref_mut() {
+                        if matches!(family, Family::BernoulliLogit | Family::PoissonLog) {
+                            let g = group::aggregate(family, matrix, y);
+                            let applied = g.matrix.len() + g.counts.len() + g.sums.len()
+                                < matrix.len() + y.len();
+                            report.push(GroupAttempt {
+                                register: r,
+                                original_rows: y.len(),
+                                grouped_rows: g.counts.len(),
+                                applied,
+                            });
+                            applied.then_some(g)
+                        } else {
+                            None
+                        }
+                    } else {
+                        None
+                    };
+                    if let Some(g) = grouped {
+                        Kind::GroupedGlm {
+                            family,
+                            matrix: store(&mut data, &g.matrix)?,
+                            counts: store(&mut data, &g.counts)?,
+                            sums: store(&mut data, &g.sums)?,
+                            score,
+                        }
+                    } else {
+                        Kind::Glm {
+                            family,
+                            matrix: store(&mut data, matrix)?,
+                            y: store(&mut data, y)?,
+                            score,
+                        }
                     }
                 }
             };
@@ -816,6 +909,7 @@ impl Plan {
         Evaluation {
             plan: self,
             backend,
+            logit_kernel: LogitKernel::Reference,
             primal: vec![T::c(0.); self.stats.primal_slots],
             adjoint: vec![T::c(0.); self.stats.adjoint_slots],
             scores: vec![T::c(0.); self.stats.score_slots],
@@ -829,6 +923,30 @@ impl Plan {
     pub fn workspace_with_backend(&self, backend: SimdBackend) -> Result<Workspace<'_>> {
         let backend = AdmittedBackend::new(backend).ok_or("SIMD backend unavailable")?;
         Ok(Workspace(self.evaluation(backend)))
+    }
+    /// Explicit opt-in; default libm behaviour is unchanged. Unsupported
+    /// widths, scalar backends, out-of-range packets and inactive GLMs use
+    /// the stable reference. The approximation has not been universally
+    /// certified in machine arithmetic.
+    pub fn workspace_with_logit_kernel(
+        &self,
+        backend: SimdBackend,
+        kernel: LogitKernel,
+    ) -> Result<Workspace<'_>> {
+        let mut w = self.workspace_with_backend(backend)?;
+        w.0.logit_kernel = kernel;
+        Ok(w)
+    }
+    pub fn mixed_workspace_with_logit_kernel(
+        &self,
+        backend: SimdBackend,
+        kernel: LogitKernel,
+    ) -> Result<MixedWorkspace<'_>> {
+        let backend = AdmittedBackend::new(backend).ok_or("SIMD backend unavailable")?;
+        let mut w = self.mixed_workspace();
+        w.engine.backend = backend;
+        w.engine.logit_kernel = kernel;
+        Ok(w)
     }
     pub fn mixed_workspace(&self) -> MixedWorkspace<'_> {
         MixedWorkspace {
@@ -847,6 +965,7 @@ pub struct MixedWorkspace<'a> {
 struct Evaluation<'a, T: Jet> {
     plan: &'a Plan,
     backend: AdmittedBackend,
+    logit_kernel: LogitKernel,
     primal: Vec<T>,
     adjoint: Vec<T>,
     scores: Vec<T>,
@@ -988,6 +1107,52 @@ fn bernoulli_parts(eta: f64, y: f64) -> (f64, f64, f64) {
     };
     (value, sign * score, -small * inv)
 }
+/// One exponential per distinct predictor, independent of the labels.
+/// Avoid subtraction of a near-one sigmoid from one in either tail.
+#[inline]
+fn grouped_bernoulli_parts(eta: f64, n: f64, k: f64) -> (f64, f64, f64) {
+    let q = (-eta.abs()).exp();
+    let inv = 1. / (1. + q);
+    let small = q * inv;
+    let failures = n - k;
+    let l = -n * q.ln_1p();
+    let (value, score) = if eta >= 0. {
+        (l - failures * eta, k * small - failures * inv)
+    } else {
+        (l + k * eta, k * inv - failures * small)
+    };
+    (value, score, -n * small * inv)
+}
+fn grouped_glm<T: Jet>(
+    family: Family,
+    matrix: &[f64],
+    counts: &[f64],
+    sums: &[f64],
+    x: &[T],
+    mut score: Option<&mut [T]>,
+) -> Result<T> {
+    let mut total = T::c(0.);
+    if let Some(g) = score.as_deref_mut() {
+        g.fill(T::c(0.));
+    }
+    for ((row, &n), &k) in matrix.chunks_exact(x.len()).zip(counts).zip(sums) {
+        let eta = row_dot(row, x);
+        if !eta.finite() {
+            return Err("nonfinite arithmetic");
+        }
+        let (v, w) = if family == Family::BernoulliLogit {
+            eta.grouped_bernoulli(n, k)
+        } else {
+            let rate = eta.exp() * T::c(n);
+            (T::c(k) * eta - rate, T::c(k) - rate)
+        };
+        total += v;
+        if let Some(g) = score.as_deref_mut() {
+            row_axpy(g, row, w);
+        }
+    }
+    Ok(total)
+}
 #[inline]
 fn bernoulli_lane<T: Jet>(eta: T, y: f64) -> (T, T) {
     if !eta.finite() {
@@ -996,11 +1161,18 @@ fn bernoulli_lane<T: Jet>(eta: T, y: f64) -> (T, T) {
     eta.bernoulli(y)
 }
 fn fixed_bernoulli<const N: usize, T: Jet>(
+    backend: AdmittedBackend,
+    kernel: LogitKernel,
     matrix: &[f64],
     y: &[f64],
     x: &[T],
     score: &mut [T],
 ) -> T {
+    if kernel == LogitKernel::ExperimentalPolynomial {
+        if let Some(value) = logit_simd::evaluate::<N, T>(backend, matrix, y, x, score) {
+            return value;
+        }
+    }
     let x: &[T; N] = x.try_into().unwrap();
     let mut g = [T::c(0.); N];
     let mut total = T::c(0.);
@@ -1212,6 +1384,26 @@ impl<T: Jet> Evaluation<'_, T> {
                     }
                     out[0] = T::c(-0.5) * sum;
                 }
+                Kind::GroupedGlm {
+                    family,
+                    matrix,
+                    counts,
+                    sums,
+                    score,
+                } => {
+                    let g = score.map(|g| g.get_mut(&mut self.scores));
+                    out[0] = grouped_glm(
+                        family,
+                        matrix.get(&p.data),
+                        counts.get(&p.data),
+                        sums.get(&p.data),
+                        src(s.a),
+                        g,
+                    )?;
+                    if let Some(g) = score {
+                        check_backend(self.backend, g.get(&self.scores))?;
+                    }
+                }
                 Kind::Glm {
                     family,
                     matrix,
@@ -1233,9 +1425,11 @@ impl<T: Jet> Evaluation<'_, T> {
                     if let Some(g) = score {
                         let g = g.get_mut(&mut self.scores);
                         out[0] = if family == Family::BernoulliLogit {
-                            width_dispatch!(x.len(), fixed_bernoulli(matrix, y, x, g), {
-                                glm(family, matrix, y, x, scale, inv, Some(g))?
-                            })
+                            width_dispatch!(
+                                x.len(),
+                                fixed_bernoulli(self.backend, self.logit_kernel, matrix, y, x, g),
+                                { glm(family, matrix, y, x, scale, inv, Some(g))? }
+                            )
                         } else {
                             width_dispatch!(
                                 x.len(),
@@ -1310,7 +1504,7 @@ impl<T: Jet> Evaluation<'_, T> {
                         });
                     }
                     Kind::Normal { score: Some(g), .. } => axpy(out, g.get(&self.scores), w[0]),
-                    Kind::Glm { score: Some(g), .. } => {
+                    Kind::Glm { score: Some(g), .. } | Kind::GroupedGlm { score: Some(g), .. } => {
                         let g = g.get(&self.scores);
                         if arg == 0 {
                             axpy(out, &g[..out.len()], w[0]);

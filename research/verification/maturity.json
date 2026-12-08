@@ -339,24 +339,26 @@
     },
     {
       "operation": "bernoulli_logit_lpmf",
-      "verified_reference_level": 1,
-      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; signed-margin and analytic curvature kernel tested",
+      "verified_reference_level": 2,
+      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; signed-margin and analytic curvature kernel tested; explicit opt-in SIMD polynomial and repeated-row aggregation, sampled tests",
       "research_cases": [
         "round49-bulk-glm-contracts",
-        "round51-bulk-optimization-contracts"
+        "round51-bulk-optimization-contracts",
+        "round52-logit-polynomial-contracts"
       ],
-      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; round51 exact signed-margin identities and score derivative",
-      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer"
+      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; round51 exact signed-margin identities and score derivative; exact-real exp/log polynomial truncation, score/curvature sensitivity, grouped likelihood derivative contracts",
+      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; universal machine coefficient/range reduction/polynomial error bounds and full grouping refinement"
     },
     {
       "operation": "poisson_log_lpmf",
       "verified_reference_level": 1,
-      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests",
+      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; opt-in exact data row aggregation",
       "research_cases": [
-        "round49-bulk-glm-contracts"
+        "round49-bulk-glm-contracts",
+        "round52-logit-polynomial-contracts"
       ],
-      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted",
-      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer"
+      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; grouped exact-real value and derivative identities, integer total bound",
+      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; native grouping and floating-point reduction refinement"
     },
     {
       "operation": "fixed_data_folding",

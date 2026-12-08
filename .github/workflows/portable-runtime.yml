@@ -37,8 +37,10 @@ jobs:
           cargo --version
       - name: Reference tests
         run: python3 -m unittest discover -s research/runtime -v
-      - name: QR certificate checker tests
-        run: python3 scripts/test_qr_certificate.py
+      - name: QR and logit checker tests
+        run: |
+          python3 scripts/test_qr_certificate.py
+          python3 scripts/test_logit_trace.py
       - name: Rust unit tests
         run: cargo test --locked --offline --manifest-path research/runtime/rust/Cargo.toml
       - name: Optional AVX-512 tests
@@ -74,8 +76,19 @@ jobs:
           cargo run --locked --offline --release --example v4_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-scalar-benchmark.csv
           cargo run --locked --offline --release --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-glm-benchmark.csv
           cargo run --locked --offline --release --example v4_simd_fold_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-simd-fold-benchmark.csv
+          cargo run --locked --offline --release --example v4_grouped_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-grouped-benchmark.csv
+          cargo run --locked --offline --release --example v4_logit_trace --manifest-path research/runtime/rust/Cargo.toml > v4-logit-trace.csv
+          if [ "$(wc -l < v4-logit-trace.csv)" -gt 1 ]; then
+            python3 scripts/check_logit_trace.py v4-logit-trace.csv > v4-logit-accuracy.json
+            AXIOMAD_GLM_FAMILY=bernoulli_logit AXIOMAD_LOGIT_BACKEND=avx2 cargo run --locked --offline --release --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-logit-avx2-benchmark.csv
+          fi
           if python3 -c 'import subprocess,sys; v=subprocess.check_output(["rustc","--version"],text=True).split()[1].split("."); sys.exit(0 if tuple(map(int,v[:2])) >= (1,89) else 1)'; then
             cargo run --locked --offline --release --features avx512 --example v4_simd_fold_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-simd-fold-avx512-benchmark.csv
+            cargo run --locked --offline --release --features avx512 --example v4_logit_trace --manifest-path research/runtime/rust/Cargo.toml > v4-logit-avx512-trace.csv
+            if grep -q '^Avx512,' v4-logit-avx512-trace.csv; then
+              python3 scripts/check_logit_trace.py v4-logit-avx512-trace.csv > v4-logit-avx512-accuracy.json
+              AXIOMAD_GLM_FAMILY=bernoulli_logit AXIOMAD_LOGIT_BACKEND=avx512 cargo run --locked --offline --release --features avx512 --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-logit-avx512-benchmark.csv
+            fi
           fi
           cargo run --locked --offline --quiet --example v4_bulk_layout_fixture --manifest-path research/runtime/rust/Cargo.toml > v4-bulk-layout.lean
           cargo run --locked --offline --quiet --release --example v4_qr_certificate --manifest-path research/runtime/rust/Cargo.toml > v4-qr-certificates.jsonl
@@ -93,5 +106,12 @@ jobs:
             v4-glm-benchmark.csv
             v4-simd-fold-benchmark.csv
             v4-simd-fold-avx512-benchmark.csv
+            v4-grouped-benchmark.csv
+            v4-logit-trace.csv
+            v4-logit-accuracy.json
+            v4-logit-avx2-benchmark.csv
+            v4-logit-avx512-trace.csv
+            v4-logit-avx512-accuracy.json
+            v4-logit-avx512-benchmark.csv
             v4-qr-certificates.jsonl
             v4-qr-certificate-report.json

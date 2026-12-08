@@ -7787,6 +7787,45 @@
         "bernoulli_logit_glm_lpmf"
       ],
       "scope": "Exact-real signed-margin value, score and curvature; scalar fixed-origin expression folding and classical derivative preservation; pointwise lane splitting, finite-check splitting and complete-chunk bounds. Native libm, pointer, shaped graph and FP refinement remain open."
+    },
+    {
+      "id": "round52-logit-polynomial-contracts",
+      "file": "cases/LogitPolynomialContracts.lean",
+      "dependencies": [
+        "cases/StableBoundedTransform.lean",
+        "cases/BulkVectorContracts.lean",
+        "cases/BulkGlmContracts.lean",
+        "cases/BulkOptimizationContracts.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.LogitPolynomialContracts.exp_poly_bound",
+        "AxiomADResearch.LogitPolynomialContracts.exp_range_reduction",
+        "AxiomADResearch.LogitPolynomialContracts.log_arg_bounds",
+        "AxiomADResearch.LogitPolynomialContracts.log_arg_identity",
+        "AxiomADResearch.LogitPolynomialContracts.log_poly_tail",
+        "AxiomADResearch.LogitPolynomialContracts.log_poly_scaled_bound",
+        "AxiomADResearch.LogitPolynomialContracts.small_score_lipschitz",
+        "AxiomADResearch.LogitPolynomialContracts.large_score_lipschitz",
+        "AxiomADResearch.LogitPolynomialContracts.curvature_lipschitz",
+        "AxiomADResearch.LogitPolynomialContracts.bern_group_value",
+        "AxiomADResearch.LogitPolynomialContracts.bern_group_score",
+        "AxiomADResearch.LogitPolynomialContracts.bern_group_deriv",
+        "AxiomADResearch.LogitPolynomialContracts.bern_group_second",
+        "AxiomADResearch.LogitPolynomialContracts.bern_group_stable_value",
+        "AxiomADResearch.LogitPolynomialContracts.bern_group_stable_score",
+        "AxiomADResearch.LogitPolynomialContracts.bern_group_stable_curvature",
+        "AxiomADResearch.LogitPolynomialContracts.poisson_group_value",
+        "AxiomADResearch.LogitPolynomialContracts.poisson_group_deriv",
+        "AxiomADResearch.LogitPolynomialContracts.poisson_group_second",
+        "AxiomADResearch.LogitPolynomialContracts.grouped_count_bound"
+      ],
+      "operations": [
+        "bernoulli_logit_lpmf",
+        "bernoulli_logit_glm_lpmf",
+        "poisson_log_lpmf",
+        "poisson_log_glm_lpmf"
+      ],
+      "scope": "Exact-real degree-13 exp and 16-term log1p truncation bounds, exact range reduction, error sensitivity of logistic scores and curvature, grouped Bernoulli and Poisson targets and derivatives, exact integer total bound. Native machine coefficient, range reduction, Horner arithmetic and ISA refinement remain open."
     }
   ]
 }
