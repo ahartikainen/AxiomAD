@@ -276,3 +276,14 @@ instructions; `Plan::workspace` creates reusable, plan-bound buffers;
 `Workspace::gradient` returns a real value and active-real-input gradient.
 There is no V4 wire/Python importer yet. It does not replace V3's
 vector-register kernels. See [round 47 contracts and benchmark](../verification/round47-v4.md).
+
+## Round 48: bulk V4 experimental API
+
+`axiomad_v2::v4_bulk` admits shaped real SSA registers, bulk vector and
+fixed-matrix operations, and explicitly selected fixed unit-scale normal
+regression. It has reusable flat block primal and adjoint arenas. Existing
+V3 and scalar V4 APIs remain unchanged. See [round 48 proof and benchmark
+contracts](../verification/round48-v4-bulk.md). The `v4_bench` example
+now includes bulk and fused timings; CSV columns are appended to preserve
+previous column names. No portable wire format, HVP API or Python binding
+is available for this prototype.

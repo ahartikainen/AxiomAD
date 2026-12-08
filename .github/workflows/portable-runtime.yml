@@ -62,6 +62,7 @@ jobs:
           cargo run --locked --offline --release --example structured_bench --manifest-path research/runtime/rust/Cargo.toml | tee structured-benchmark.csv
           cargo run --locked --offline --release --example structured_next_bench --manifest-path research/runtime/rust/Cargo.toml | tee structured-next-benchmark.csv
           cargo run --locked --offline --release --example v4_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-scalar-benchmark.csv
+          cargo run --locked --offline --quiet --example v4_bulk_layout_fixture --manifest-path research/runtime/rust/Cargo.toml > v4-bulk-layout.lean
       - name: Upload benchmark report
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -71,3 +72,4 @@ jobs:
             structured-benchmark.csv
             structured-next-benchmark.csv
             v4-scalar-benchmark.csv
+            v4-bulk-layout.lean

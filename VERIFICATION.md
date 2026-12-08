@@ -316,3 +316,16 @@ contiguous primal arenas and a reusable active-real adjoint workspace.
 The matched Stan/V3 benchmark establishes correctness on tested points
 and zero warmed Rust allocations, but V4 is slower due to scalarization.
 The native schedule and floating-point refinement remain open.
+
+## Round 48: shaped bulk reverse and block arenas
+
+See [round 48](research/verification/round48-v4-bulk.md). The fresh audit
+passed three cases (22 new and 15 dependency theorems), 168 declarations
+and 85 local theorem declarations, no unexpected axioms. The ordinary
+registry contains 2,190 named theorems; with the 41 optional FloatSpec
+contracts the combined registry contains 2,231. Exact local vector
+pullbacks, fixed-normal gradient/HVP, block writes and initialized
+adjoint accumulation are proved. The independent native layout fixture
+passes, and all 46 Rust tests pass in debug/release with strict Clippy.
+Native bulk schedule correspondence, floating-point refinement, full
+historical audit and V4 HVP implementation remain open.

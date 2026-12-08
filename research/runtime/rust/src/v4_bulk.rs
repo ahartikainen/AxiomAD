@@ -1,0 +1,809 @@
+//! Experimental shaped real-valued V4 executor. V3 and typed scalar V4
+//! remain independent references. No JIT, FFI, mixed precision or native proof
+//! is implied by the exact-real local pullback theorems.
+use crate::native_guards::{bounded_add, bounded_mul, LIMIT};
+use std::{cmp::Reverse, collections::BinaryHeap, mem::size_of};
+
+pub type Result<T> = std::result::Result<T, &'static str>;
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Shape {
+    Scalar,
+    Vector(usize),
+}
+impl Shape {
+    fn width(self) -> Result<usize> {
+        match self {
+            Self::Scalar => Ok(1),
+            Self::Vector(n) if (1..=LIMIT).contains(&n) => Ok(n),
+            _ => Err("invalid vector width"),
+        }
+    }
+}
+#[derive(Clone, Copy, Debug)]
+pub struct Input {
+    pub shape: Shape,
+    pub active: bool,
+}
+/// Absolute SSA register numbers; all operands precede their result.
+/// Matrices are immutable row-major data; no implicit broadcasting.
+#[derive(Clone, Copy, Debug)]
+pub enum Op<'a> {
+    Constant(Shape, &'a [f64]),
+    Add(usize, usize),
+    Sub(usize, usize),
+    Mul(usize, usize),
+    Scale(usize, usize), // scalar, scalar or vector
+    Sum(usize),
+    NegHalfSquaredNorm(usize),
+    MatVec {
+        input: usize,
+        rows: usize,
+        matrix: &'a [f64],
+    },
+    /// Fixed unit-scale normal target up to the additive normalizer.
+    FixedNormal {
+        input: usize,
+        rows: usize,
+        matrix: &'a [f64],
+        y: &'a [f64],
+    },
+}
+impl Op<'_> {
+    fn args(self) -> [Option<usize>; 2] {
+        match self {
+            Self::Constant(..) => [None, None],
+            Self::Add(a, b) | Self::Sub(a, b) | Self::Mul(a, b) | Self::Scale(a, b) => {
+                [Some(a), Some(b)]
+            }
+            Self::Sum(a)
+            | Self::NegHalfSquaredNorm(a)
+            | Self::MatVec { input: a, .. }
+            | Self::FixedNormal { input: a, .. } => [Some(a), None],
+        }
+    }
+    fn infer(self, shapes: &[Shape]) -> Result<Shape> {
+        if self.args().into_iter().flatten().any(|a| a >= shapes.len()) {
+            return Err("invalid SSA reference");
+        }
+        let t = match self {
+            Self::Constant(s, v) if v.len() == s.width()? && all_finite(v) => s,
+            Self::Add(a, b) | Self::Sub(a, b) | Self::Mul(a, b) if shapes[a] == shapes[b] => {
+                shapes[a]
+            }
+            Self::Scale(a, b) if shapes[a] == Shape::Scalar => shapes[b],
+            Self::Sum(_) | Self::NegHalfSquaredNorm(_) => Shape::Scalar,
+            Self::MatVec {
+                input,
+                rows,
+                matrix,
+            }
+            | Self::FixedNormal {
+                input,
+                rows,
+                matrix,
+                ..
+            } => {
+                let Shape::Vector(cols) = shapes[input] else {
+                    return Err("matrix input must be a vector");
+                };
+                if rows == 0 || bounded_mul(rows, cols) != Some(matrix.len()) || !all_finite(matrix)
+                {
+                    return Err("invalid matrix");
+                }
+                if let Self::FixedNormal { y, .. } = self {
+                    if y.len() != rows || !all_finite(y) {
+                        return Err("invalid observations");
+                    }
+                    Shape::Scalar
+                } else {
+                    Shape::Vector(rows)
+                }
+            }
+            _ => return Err("shape or constant mismatch"),
+        };
+        t.width()?;
+        Ok(t)
+    }
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+struct Span {
+    start: usize,
+    len: usize,
+}
+impl Span {
+    fn end(self) -> usize {
+        self.start + self.len
+    }
+    fn get(self, a: &[f64]) -> &[f64] {
+        &a[self.start..self.end()]
+    }
+    fn get_mut(self, a: &mut [f64]) -> &mut [f64] {
+        &mut a[self.start..self.end()]
+    }
+}
+#[derive(Clone, Copy, Debug)]
+struct Life {
+    reg: usize,
+    first: usize,
+    last: usize,
+    len: usize,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct LayoutEntry {
+    pub register: usize,
+    pub first: usize,
+    /// Inclusive last event.
+    pub last: usize,
+    pub offset: usize,
+    pub len: usize,
+}
+/// Diagnostic snapshot of the exact native planner's admitted allocations.
+/// Not retained in the execution plan.
+pub struct LayoutCertificate {
+    pub primal: Vec<LayoutEntry>,
+    pub adjoint: Vec<LayoutEntry>,
+}
+struct Packed {
+    slots: Vec<Option<Span>>,
+    capacity: usize,
+    entries: Vec<LayoutEntry>,
+}
+/// Variable-size first-fit allocator with coalescing. Inclusive lifetimes:
+/// the source and destination of the same instruction cannot overlap.
+fn pack(mut life: Vec<Life>, n: usize, reuse: bool) -> Result<Packed> {
+    life.sort_unstable_by_key(|l| (l.first, l.reg));
+    let mut slots = vec![None; n];
+    let mut busy = BinaryHeap::<Reverse<(usize, usize, usize)>>::new();
+    let mut free = Vec::<Span>::new();
+    let mut allocations = Vec::with_capacity(life.len());
+    let mut capacity = 0;
+    for l in life {
+        while let Some(&Reverse((last, start, len))) = busy.peek() {
+            if last >= l.first {
+                break;
+            }
+            busy.pop();
+            if reuse {
+                free.push(Span { start, len });
+            }
+        }
+        free.sort_unstable_by_key(|s| s.start);
+        let mut merged = 0;
+        for i in 0..free.len() {
+            let s = free[i];
+            if merged > 0 && free[merged - 1].end() == s.start {
+                free[merged - 1].len += s.len;
+            } else {
+                free[merged] = s;
+                merged += 1;
+            }
+        }
+        free.truncate(merged);
+        let start = if let Some(i) = free.iter().position(|s| s.len >= l.len) {
+            let start = free[i].start;
+            free[i].start += l.len;
+            free[i].len -= l.len;
+            if free[i].len == 0 {
+                free.remove(i);
+            }
+            start
+        } else {
+            let start = capacity;
+            capacity = bounded_add(capacity, l.len).ok_or("arena resource limit")?;
+            start
+        };
+        let span = Span { start, len: l.len };
+        slots[l.reg] = Some(span);
+        allocations.push(LayoutEntry {
+            register: l.reg,
+            first: l.first,
+            last: l.last,
+            offset: span.start,
+            len: span.len,
+        });
+        busy.push(Reverse((l.last, start, l.len)));
+    }
+    // Independent per-cell chronological admission, not the allocator's
+    // free-list bookkeeping. Total checked cells are resource bounded.
+    validate(&allocations, capacity)?;
+    Ok(Packed {
+        slots,
+        capacity,
+        entries: allocations,
+    })
+}
+fn validate(xs: &[LayoutEntry], capacity: usize) -> Result<()> {
+    let mut last = vec![None; capacity];
+    let mut prev = 0;
+    for a in xs {
+        let end = a.offset.checked_add(a.len).ok_or("invalid layout")?;
+        if a.first < prev || a.first > a.last || a.len == 0 || end > capacity {
+            return Err("invalid layout");
+        }
+        prev = a.first;
+        for cell in &mut last[a.offset..end] {
+            if cell.is_some_and(|end| end >= a.first) {
+                return Err("live overlap");
+            }
+            *cell = Some(a.last);
+        }
+    }
+    Ok(())
+}
+#[derive(Clone, Copy, Debug)]
+enum Kind {
+    Constant(Span),
+    Add,
+    Sub,
+    Mul,
+    Scale,
+    Sum,
+    Norm,
+    MatVec(Span),
+    Normal {
+        matrix: Span,
+        y: Span,
+        score: Option<Span>,
+    },
+}
+#[derive(Clone, Copy, Debug)]
+struct Step {
+    kind: Kind,
+    dst: Span,
+    a: Span,
+    b: Span,
+}
+#[derive(Clone, Copy, Debug)]
+struct Back {
+    step: Step,
+    w: Span,
+    a: Option<Span>,
+    b: Option<Span>,
+    event: usize,
+}
+#[derive(Clone, Copy, Debug)]
+struct Init {
+    event: usize,
+    span: Span,
+}
+#[derive(Clone, Copy, Debug)]
+struct InputSlot {
+    primal: Span,
+    adj: Option<Span>,
+    active: bool,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct Stats {
+    pub registers: usize,
+    pub forward_ops: usize,
+    pub reverse_ops: usize,
+    pub primal_slots: usize,
+    pub adjoint_slots: usize,
+    pub score_slots: usize,
+    pub input_elements: usize,
+    pub gradient_elements: usize,
+    pub constant_elements: usize,
+}
+pub struct Plan {
+    inputs: Vec<InputSlot>,
+    forward: Vec<Step>,
+    backward: Vec<Back>,
+    init: Vec<Init>,
+    data: Vec<f64>,
+    output: Span,
+    output_adj: Option<Span>,
+    stats: Stats,
+}
+fn store(data: &mut Vec<f64>, values: &[f64]) -> Result<Span> {
+    bounded_add(data.len(), values.len()).ok_or("constant resource limit")?;
+    let s = Span {
+        start: data.len(),
+        len: values.len(),
+    };
+    data.extend_from_slice(values);
+    Ok(s)
+}
+impl Plan {
+    pub fn prepare(inputs: &[Input], ops: &[Op<'_>], output: usize, reuse: bool) -> Result<Self> {
+        Self::prepare_with_layout(inputs, ops, output, reuse).map(|(plan, _)| plan)
+    }
+    pub fn prepare_with_layout(
+        inputs: &[Input],
+        ops: &[Op<'_>],
+        output: usize,
+        reuse: bool,
+    ) -> Result<(Self, LayoutCertificate)> {
+        let n = bounded_add(inputs.len(), ops.len()).ok_or("register resource limit")?;
+        if output >= n {
+            return Err("invalid output");
+        }
+        let mut shapes = Vec::with_capacity(n);
+        let mut active = Vec::with_capacity(n);
+        let mut total = 0;
+        let mut input_elements = 0;
+        let mut gradient_elements = 0;
+        for i in inputs {
+            let len = i.shape.width()?;
+            total = bounded_add(total, len).ok_or("logical element limit")?;
+            input_elements += len;
+            if i.active {
+                gradient_elements += len;
+            }
+            shapes.push(i.shape);
+            active.push(i.active);
+        }
+        for &op in ops {
+            let s = op.infer(&shapes)?;
+            total = bounded_add(total, s.width()?).ok_or("logical element limit")?;
+            active.push(op.args().into_iter().flatten().any(|a| active[a]));
+            shapes.push(s);
+        }
+        if shapes[output] != Shape::Scalar {
+            return Err("output must be scalar");
+        }
+        // Forward event = register number, seed/output read = n,
+        // reverse event = 2*n-r, gradient export = 2*n+1.
+        let mut last: Vec<_> = (0..n).collect();
+        for (i, &op) in ops.iter().enumerate() {
+            for a in op.args().into_iter().flatten() {
+                last[a] = last[a].max(inputs.len() + i);
+            }
+        }
+        last[output] = last[output].max(n);
+        let mut first_adj = vec![None; n];
+        let mut last_adj = vec![0; n];
+        if active[output] {
+            first_adj[output] = Some(n);
+        }
+        for (i, &op) in ops.iter().enumerate().rev() {
+            let r = inputs.len() + i;
+            if first_adj[r].is_none() {
+                continue;
+            }
+            let event = 2 * n - r;
+            last_adj[r] = event;
+            for a in op.args().into_iter().flatten().filter(|&a| active[a]) {
+                first_adj[a] = Some(first_adj[a].map_or(event, |old: usize| old.min(event)));
+            }
+            match op {
+                Op::Mul(a, b) | Op::Scale(a, b) => {
+                    if active[a] {
+                        last[b] = last[b].max(event);
+                    }
+                    if active[b] {
+                        last[a] = last[a].max(event);
+                    }
+                }
+                Op::NegHalfSquaredNorm(a) => last[a] = last[a].max(event),
+                _ => {}
+            }
+        }
+        for slot in last_adj.iter_mut().take(inputs.len()) {
+            *slot = 2 * n + 1;
+        }
+        let widths = shapes
+            .iter()
+            .map(|s| s.width().unwrap())
+            .collect::<Vec<_>>();
+        let Packed {
+            slots: p,
+            capacity: primal_slots,
+            entries: primal_entries,
+        } = pack(
+            (0..n)
+                .map(|r| Life {
+                    reg: r,
+                    first: r,
+                    last: last[r],
+                    len: widths[r],
+                })
+                .collect(),
+            n,
+            reuse,
+        )?;
+        let Packed {
+            slots: a,
+            capacity: adjoint_slots,
+            entries: adjoint_entries,
+        } = pack(
+            (0..n)
+                .filter_map(|r| {
+                    first_adj[r].map(|first| Life {
+                        reg: r,
+                        first,
+                        last: last_adj[r],
+                        len: widths[r],
+                    })
+                })
+                .collect(),
+            n,
+            reuse,
+        )?;
+        let mut init = (0..n)
+            .filter_map(|r| {
+                first_adj[r].map(|event| Init {
+                    event,
+                    span: a[r].unwrap(),
+                })
+            })
+            .collect::<Vec<_>>();
+        init.sort_unstable_by_key(|i| i.event);
+        let mut data = Vec::new();
+        let mut forward = Vec::with_capacity(ops.len());
+        let mut backward = Vec::new();
+        let mut score_slots = 0;
+        for (i, &op) in ops.iter().enumerate() {
+            let r = inputs.len() + i;
+            let kind = match op {
+                Op::Constant(_, v) => Kind::Constant(store(&mut data, v)?),
+                Op::Add(..) => Kind::Add,
+                Op::Sub(..) => Kind::Sub,
+                Op::Mul(..) => Kind::Mul,
+                Op::Scale(..) => Kind::Scale,
+                Op::Sum(_) => Kind::Sum,
+                Op::NegHalfSquaredNorm(_) => Kind::Norm,
+                Op::MatVec { matrix, .. } => Kind::MatVec(store(&mut data, matrix)?),
+                Op::FixedNormal {
+                    input, matrix, y, ..
+                } => {
+                    let score = if a[r].is_some() && active[input] {
+                        let s = Span {
+                            start: score_slots,
+                            len: widths[input],
+                        };
+                        score_slots =
+                            bounded_add(score_slots, s.len).ok_or("score resource limit")?;
+                        Some(s)
+                    } else {
+                        None
+                    };
+                    Kind::Normal {
+                        matrix: store(&mut data, matrix)?,
+                        y: store(&mut data, y)?,
+                        score,
+                    }
+                }
+            };
+            let [x, y] = op.args();
+            let step = Step {
+                kind,
+                dst: p[r].unwrap(),
+                a: x.map(|r| p[r].unwrap()).unwrap_or_default(),
+                b: y.map(|r| p[r].unwrap()).unwrap_or_default(),
+            };
+            forward.push(step);
+            if let Some(w) = a[r] {
+                backward.push(Back {
+                    step,
+                    w,
+                    a: x.and_then(|r| a[r]),
+                    b: y.and_then(|r| a[r]),
+                    event: 2 * n - r,
+                });
+            }
+        }
+        backward.reverse();
+        data.shrink_to_fit();
+        backward.shrink_to_fit();
+        init.shrink_to_fit();
+        let stats = Stats {
+            registers: n,
+            forward_ops: forward.len(),
+            reverse_ops: backward.len(),
+            primal_slots,
+            adjoint_slots,
+            score_slots,
+            input_elements,
+            gradient_elements,
+            constant_elements: data.len(),
+        };
+        Ok((
+            Self {
+                inputs: inputs
+                    .iter()
+                    .enumerate()
+                    .map(|(r, i)| InputSlot {
+                        primal: p[r].unwrap(),
+                        adj: a[r],
+                        active: i.active,
+                    })
+                    .collect(),
+                forward,
+                backward,
+                init,
+                data,
+                output: p[output].unwrap(),
+                output_adj: a[output],
+                stats,
+            },
+            LayoutCertificate {
+                primal: primal_entries,
+                adjoint: adjoint_entries,
+            },
+        ))
+    }
+    pub fn stats(&self) -> Stats {
+        self.stats
+    }
+    /// Reserved plan metadata only, excluding fixed numerical data.
+    pub fn metadata_bytes(&self) -> usize {
+        self.inputs.capacity() * size_of::<InputSlot>()
+            + self.forward.capacity() * size_of::<Step>()
+            + self.backward.capacity() * size_of::<Back>()
+            + self.init.capacity() * size_of::<Init>()
+    }
+    pub fn constant_bytes(&self) -> usize {
+        self.data.capacity() * size_of::<f64>()
+    }
+    pub fn workspace(&self) -> Workspace<'_> {
+        Workspace {
+            plan: self,
+            primal: vec![0.; self.stats.primal_slots],
+            adjoint: vec![0.; self.stats.adjoint_slots],
+            scores: vec![0.; self.stats.score_slots],
+            gradient: vec![0.; self.stats.gradient_elements],
+        }
+    }
+}
+pub struct Workspace<'a> {
+    plan: &'a Plan,
+    primal: Vec<f64>,
+    adjoint: Vec<f64>,
+    scores: Vec<f64>,
+    gradient: Vec<f64>,
+}
+fn all_finite(xs: &[f64]) -> bool {
+    xs.iter().all(|v| v.is_finite())
+}
+fn check(xs: &[f64]) -> Result<()> {
+    if all_finite(xs) {
+        Ok(())
+    } else {
+        Err("nonfinite arithmetic")
+    }
+}
+/// The planner and independent validator establish that every source span
+/// is wholly before or after a distinct destination span at the event.
+fn regions(buf: &mut [f64], dst: Span) -> (&[f64], &mut [f64], &[f64]) {
+    let (left, tail) = buf.split_at_mut(dst.start);
+    let (out, right) = tail.split_at_mut(dst.len);
+    (left, out, right)
+}
+fn source<'a>(left: &'a [f64], right: &'a [f64], dst: Span, s: Span) -> &'a [f64] {
+    if s.end() <= dst.start {
+        s.get(left)
+    } else {
+        &right[s.start - dst.end()..s.end() - dst.end()]
+    }
+}
+#[inline]
+fn dot(a: &[f64], b: &[f64]) -> f64 {
+    a.iter().zip(b).fold(0., |s, (&x, &y)| s + x * y)
+}
+#[inline]
+fn axpy(dst: &mut [f64], x: &[f64], w: f64) {
+    for (d, &v) in dst.iter_mut().zip(x) {
+        *d += w * v;
+    }
+}
+/// Fixed-width loops are selected once per bulk instruction, not per row.
+/// The order of the scalar sum and per-column accumulation is unchanged.
+#[inline]
+fn fixed_dot<const N: usize>(row: &[f64; N], x: &[f64; N]) -> f64 {
+    let mut v = 0.;
+    for j in 0..N {
+        v += row[j] * x[j];
+    }
+    v
+}
+fn fixed_matvec<const N: usize>(out: &mut [f64], matrix: &[f64], x: &[f64]) {
+    let x: &[f64; N] = x.try_into().unwrap();
+    for (o, row) in out.iter_mut().zip(matrix.chunks_exact(N)) {
+        *o = fixed_dot(row.try_into().unwrap(), x);
+    }
+}
+fn fixed_pull<const N: usize>(out: &mut [f64], matrix: &[f64], w: &[f64]) {
+    let mut g: [f64; N] = (&*out).try_into().unwrap();
+    for (&wi, row) in w.iter().zip(matrix.chunks_exact(N)) {
+        let row: &[f64; N] = row.try_into().unwrap();
+        for j in 0..N {
+            g[j] += wi * row[j];
+        }
+    }
+    out.copy_from_slice(&g);
+}
+fn fixed_normal<const N: usize>(matrix: &[f64], y: &[f64], x: &[f64], score: &mut [f64]) -> f64 {
+    let x: &[f64; N] = x.try_into().unwrap();
+    let mut g = [0.; N];
+    let mut sum = 0.;
+    for (row, &yi) in matrix.chunks_exact(N).zip(y) {
+        let row: &[f64; N] = row.try_into().unwrap();
+        let r = fixed_dot(row, x) - yi;
+        sum += r * r;
+        for j in 0..N {
+            g[j] += -r * row[j];
+        }
+    }
+    score.copy_from_slice(&g);
+    sum
+}
+macro_rules! width_dispatch {
+    ($width:expr, $f:ident($($arg:expr),*), $fallback:expr) => {
+        match $width {
+            1 => $f::<1>($($arg),*),
+            2 => $f::<2>($($arg),*),
+            3 => $f::<3>($($arg),*),
+            4 => $f::<4>($($arg),*),
+            8 => $f::<8>($($arg),*),
+            _ => $fallback,
+        }
+    };
+}
+fn init_until(adj: &mut [f64], init: &[Init], cursor: &mut usize, event: usize) {
+    while *cursor < init.len() && init[*cursor].event <= event {
+        init[*cursor].span.get_mut(adj).fill(0.);
+        *cursor += 1;
+    }
+}
+impl Workspace<'_> {
+    pub fn buffer_bytes(&self) -> usize {
+        (self.primal.capacity()
+            + self.adjoint.capacity()
+            + self.scores.capacity()
+            + self.gradient.capacity())
+            * size_of::<f64>()
+    }
+    /// Eager primal evaluation; unreachable reverse work is pruned. Failed
+    /// calls publish no result, and all reused adjoints are reinitialized.
+    pub fn gradient(&mut self, inputs: &[f64]) -> Result<(f64, &[f64])> {
+        let p = self.plan;
+        if inputs.len() != p.stats.input_elements {
+            return Err("input count mismatch");
+        }
+        check(inputs)?;
+        let mut cursor = 0;
+        for i in &p.inputs {
+            i.primal
+                .get_mut(&mut self.primal)
+                .copy_from_slice(&inputs[cursor..cursor + i.primal.len]);
+            cursor += i.primal.len;
+        }
+        for s in &p.forward {
+            let (left, out, right) = regions(&mut self.primal, s.dst);
+            let src = |r| source(left, right, s.dst, r);
+            match s.kind {
+                Kind::Constant(r) => out.copy_from_slice(r.get(&p.data)),
+                Kind::Add | Kind::Sub | Kind::Mul => {
+                    for ((o, &x), &y) in out.iter_mut().zip(src(s.a)).zip(src(s.b)) {
+                        *o = match s.kind {
+                            Kind::Add => x + y,
+                            Kind::Sub => x - y,
+                            _ => x * y,
+                        };
+                    }
+                }
+                Kind::Scale => {
+                    let w = src(s.a)[0];
+                    for (o, &x) in out.iter_mut().zip(src(s.b)) {
+                        *o = w * x;
+                    }
+                }
+                Kind::Sum => out[0] = src(s.a).iter().copied().sum(),
+                Kind::Norm => {
+                    let x = src(s.a);
+                    out[0] = -0.5 * dot(x, x);
+                }
+                Kind::MatVec(m) => {
+                    let x = src(s.a);
+                    let matrix = m.get(&p.data);
+                    width_dispatch!(x.len(), fixed_matvec(out, matrix, x), {
+                        for (o, row) in out.iter_mut().zip(matrix.chunks_exact(x.len())) {
+                            *o = dot(row, x);
+                        }
+                    });
+                }
+                Kind::Normal { matrix, y, score } => {
+                    let x = src(s.a);
+                    let mut sum = 0.;
+                    if let Some(g) = score {
+                        let g = g.get_mut(&mut self.scores);
+                        let matrix = matrix.get(&p.data);
+                        let y = y.get(&p.data);
+                        sum = width_dispatch!(x.len(), fixed_normal(matrix, y, x, g), {
+                            g.fill(0.);
+                            let mut total = 0.;
+                            for (row, &yi) in matrix.chunks_exact(x.len()).zip(y) {
+                                let r = dot(row, x) - yi;
+                                total += r * r;
+                                axpy(g, row, -r);
+                            }
+                            total
+                        });
+                        check(g)?;
+                    } else {
+                        for (row, &yi) in matrix
+                            .get(&p.data)
+                            .chunks_exact(x.len())
+                            .zip(y.get(&p.data))
+                        {
+                            let r = dot(row, x) - yi;
+                            sum += r * r;
+                        }
+                    }
+                    out[0] = -0.5 * sum;
+                }
+            }
+            check(out)?;
+        }
+        let value = p.output.get(&self.primal)[0];
+        let mut next = 0;
+        init_until(&mut self.adjoint, &p.init, &mut next, p.stats.registers);
+        if let Some(w) = p.output_adj {
+            w.get_mut(&mut self.adjoint)[0] = 1.;
+        }
+        for b in &p.backward {
+            init_until(&mut self.adjoint, &p.init, &mut next, b.event);
+            let s = b.step;
+            // Output cotangent must be disjoint from destinations (inclusive
+            // lifetimes). Process repeated operands twice, in argument order.
+            for (arg, dst) in [(0, b.a), (1, b.b)] {
+                let Some(dst) = dst else { continue };
+                let (left, out, right) = regions(&mut self.adjoint, dst);
+                let w = source(left, right, dst, b.w);
+                match s.kind {
+                    Kind::Add | Kind::Sub => {
+                        let sign = if arg == 1 && matches!(s.kind, Kind::Sub) {
+                            -1.
+                        } else {
+                            1.
+                        };
+                        axpy(out, w, sign);
+                    }
+                    Kind::Mul => {
+                        let v = if arg == 0 { s.b } else { s.a }.get(&self.primal);
+                        for ((d, &wi), &x) in out.iter_mut().zip(w).zip(v) {
+                            *d += wi * x;
+                        }
+                    }
+                    Kind::Scale => {
+                        if arg == 0 {
+                            out[0] += dot(w, s.b.get(&self.primal));
+                        } else {
+                            axpy(out, w, s.a.get(&self.primal)[0]);
+                        }
+                    }
+                    Kind::Sum => {
+                        for d in out.iter_mut() {
+                            *d += w[0];
+                        }
+                    }
+                    Kind::Norm => axpy(out, s.a.get(&self.primal), -w[0]),
+                    Kind::MatVec(m) => {
+                        let matrix = m.get(&p.data);
+                        width_dispatch!(out.len(), fixed_pull(out, matrix, w), {
+                            for (&wi, row) in w.iter().zip(matrix.chunks_exact(out.len())) {
+                                axpy(out, row, wi);
+                            }
+                        });
+                    }
+                    Kind::Normal { score: Some(g), .. } => axpy(out, g.get(&self.scores), w[0]),
+                    _ => return Err("invalid reverse operation"),
+                }
+                check(out)?;
+            }
+        }
+        let mut cursor = 0;
+        for i in &p.inputs {
+            if i.active {
+                let dst = &mut self.gradient[cursor..cursor + i.primal.len];
+                if let Some(a) = i.adj {
+                    dst.copy_from_slice(a.get(&self.adjoint));
+                } else {
+                    dst.fill(0.);
+                }
+                cursor += i.primal.len;
+            }
+        }
+        Ok((value, &self.gradient))
+    }
+}

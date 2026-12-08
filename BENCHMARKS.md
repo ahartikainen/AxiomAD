@@ -163,3 +163,14 @@ agree within tolerance; V4 packed/unpacked agree bitwise. Workspace reuse
 reduces V4's reserved element-buffer capacity by 40.7%, but it does not
 make V4 faster than V3. See [round 47](research/verification/round47-v4.md)
 for the full scope and reproduction commands.
+
+## Round 48: shaped bulk V4 and explicit fixed normal
+
+See [round 48](research/verification/round48-v4-bulk.md) for precise
+measurement scope, reproduction commands and full comparison. With four
+parameters and 5,000 observations, warmed medians in us are V3 44.2762,
+scalar V4 410.6462, bulk V4 32.3746, fused V4 8.2161, Stan O1 12.5757.
+All 192 comparisons meet the tolerance. The fused workspace is 144 bytes
+plus 376 bytes plan vector metadata and 200000 bytes fixed data (excluding
+headers/allocator overhead). This is an explicitly selected kernel, not
+an automatic Stan importer or general performance superiority claim.

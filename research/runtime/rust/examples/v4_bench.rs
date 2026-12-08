@@ -5,6 +5,7 @@
 use axiomad_v2::{
     structured::{GradientWorkspace, Policy, Prepared},
     v4::{Input, Op, Plan, Ty, Value},
+    v4_bulk as bulk,
 };
 use std::{
     alloc::{GlobalAlloc, Layout, System},
@@ -292,7 +293,7 @@ mod stan {
 }
 fn main() {
     let stan_path = std::env::args_os().nth(1).map(std::path::PathBuf::from);
-    println!("n,points,repeats,v3_prepare_us,v4_packed_prepare_us,v4_full_prepare_us,stan_prepare_us,v3_us,v4_packed_us,v4_full_us,stan_us,v3_buffer_bytes,v4_packed_buffer_bytes,v4_full_buffer_bytes,v4_plan_bytes,v4_full_plan_bytes,v4_registers,v4_primal_slots,v4_full_primal_slots,v4_adjoints,v3_alloc_calls,v4_packed_alloc_calls,v4_full_alloc_calls,max_value_abs_error,max_gradient_abs_error");
+    println!("n,points,repeats,v3_prepare_us,v4_packed_prepare_us,v4_full_prepare_us,stan_prepare_us,v3_us,v4_packed_us,v4_full_us,stan_us,v3_buffer_bytes,v4_packed_buffer_bytes,v4_full_buffer_bytes,v4_plan_bytes,v4_full_plan_bytes,v4_registers,v4_primal_slots,v4_full_primal_slots,v4_adjoints,v3_alloc_calls,v4_packed_alloc_calls,v4_full_alloc_calls,max_value_abs_error,max_gradient_abs_error,bulk_prepare_us,fused_prepare_us,bulk_us,fused_us,bulk_buffer_bytes,fused_buffer_bytes,bulk_metadata_bytes,fused_metadata_bytes,bulk_constant_bytes,fused_constant_bytes,bulk_alloc_calls,fused_alloc_calls,bulk_primal_slots,bulk_adj_slots,bulk_full_primal_slots,bulk_full_adj_slots");
     for n in [100, 1000, 5000] {
         let mut rng = 901u64 + n as u64;
         let mut rand = || {
@@ -316,6 +317,32 @@ fn main() {
         let (p4, t4) = elapsed(|| Plan::prepare(&[ACTIVE; K], &ops, output, true).unwrap());
         let (full, tf) = elapsed(|| Plan::prepare(&[ACTIVE; K], &ops, output, false).unwrap());
         let (stan, ts) = elapsed(|| stan_path.as_ref().map(|p| stan::Model::new(p, &x, &y)));
+        let matrix = x.iter().flatten().copied().collect::<Vec<_>>();
+        let bi = [bulk::Input {
+            shape: bulk::Shape::Vector(K),
+            active: true,
+        }];
+        let bo = [
+            bulk::Op::MatVec {
+                input: 0,
+                rows: n,
+                matrix: &matrix,
+            },
+            bulk::Op::Constant(bulk::Shape::Vector(n), &y),
+            bulk::Op::Sub(1, 2),
+            bulk::Op::NegHalfSquaredNorm(3),
+        ];
+        let fo = [bulk::Op::FixedNormal {
+            input: 0,
+            rows: n,
+            matrix: &matrix,
+            y: &y,
+        }];
+        let (bp, tb) = elapsed(|| bulk::Plan::prepare(&bi, &bo, 4, true).unwrap());
+        let (fp, tfs) = elapsed(|| bulk::Plan::prepare(&bi, &fo, 1, true).unwrap());
+        let bf = bulk::Plan::prepare(&bi, &bo, 4, false).unwrap();
+        let mut wb = bp.workspace();
+        let mut wn = fp.workspace();
         let mut w3 = GradientWorkspace::default();
         let mut w4 = p4.workspace();
         let mut wf = full.workspace();
@@ -331,6 +358,12 @@ fn main() {
             for (&x, &y) in g.iter().zip(h) {
                 err_g = err_g.max(compare(x, y));
             }
+            let (bv, bg) = wb.gradient(q).unwrap();
+            let (fv, fg) = wn.gradient(q).unwrap();
+            err_v = err_v.max(compare(b, bv)).max(compare(b, fv));
+            for ((&x, &y), &z) in h.iter().zip(bg).zip(fg) {
+                err_g = err_g.max(compare(x, y)).max(compare(x, z));
+            }
             if let Some(s) = &stan {
                 let (v, g) = s.eval(q);
                 err_v = err_v.max(compare(b, v));
@@ -344,6 +377,7 @@ fn main() {
             w4.allocated_buffer_bytes(),
             wf.allocated_buffer_bytes(),
         ];
+        let bulk_bytes = [wb.buffer_bytes(), wn.buffer_bytes()];
         let mut f3 = || {
             for q in &points {
                 black_box(
@@ -369,10 +403,27 @@ fn main() {
                 }
             }
         };
-        let alloc = [allocs(&mut f3), allocs(&mut f4), allocs(&mut ff)];
-        let fs_arr: [&mut dyn FnMut(); 4] = [&mut f3, &mut f4, &mut ff, &mut fs];
-        let mut times: [Vec<f64>; 4] = std::array::from_fn(|_| Vec::with_capacity(REPEATS));
-        let modes = if stan.is_some() { 4 } else { 3 };
+        let mut fb = || {
+            for q in &points {
+                black_box(wb.gradient(black_box(q)).unwrap());
+            }
+        };
+        let mut fnormal = || {
+            for q in &points {
+                black_box(wn.gradient(black_box(q)).unwrap());
+            }
+        };
+        let alloc = [
+            allocs(&mut f3),
+            allocs(&mut f4),
+            allocs(&mut ff),
+            allocs(&mut fb),
+            allocs(&mut fnormal),
+        ];
+        let fs_arr: [&mut dyn FnMut(); 6] =
+            [&mut f3, &mut f4, &mut ff, &mut fb, &mut fnormal, &mut fs];
+        let mut times: [Vec<f64>; 6] = std::array::from_fn(|_| Vec::with_capacity(REPEATS));
+        let modes = if stan.is_some() { 6 } else { 5 };
         for rep in 0..REPEATS {
             for j in 0..modes {
                 let k = (j + rep) % modes;
@@ -397,7 +448,7 @@ fn main() {
             format!("{:.4}", timings[0]),
             format!("{:.4}", timings[1]),
             format!("{:.4}", timings[2]),
-            format!("{:.4}", timings[3]),
+            format!("{:.4}", timings[5]),
             bytes[0].to_string(),
             bytes[1].to_string(),
             bytes[2].to_string(),
@@ -412,6 +463,22 @@ fn main() {
             alloc[2].to_string(),
             format!("{err_v:.9e}"),
             format!("{err_g:.9e}"),
+            format!("{tb:.3}"),
+            format!("{tfs:.3}"),
+            format!("{:.4}", timings[3]),
+            format!("{:.4}", timings[4]),
+            bulk_bytes[0].to_string(),
+            bulk_bytes[1].to_string(),
+            bp.metadata_bytes().to_string(),
+            fp.metadata_bytes().to_string(),
+            bp.constant_bytes().to_string(),
+            fp.constant_bytes().to_string(),
+            alloc[3].to_string(),
+            alloc[4].to_string(),
+            bp.stats().primal_slots.to_string(),
+            bp.stats().adjoint_slots.to_string(),
+            bf.stats().primal_slots.to_string(),
+            bf.stats().adjoint_slots.to_string(),
         ];
         println!("{}", values.join(","));
     }

@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -7634,6 +7634,54 @@
       ],
       "operations": [],
       "scope": "Linear last-expiration typed arena admission, global pairwise nonaliasing and live-value preservation through admitted write sequences. Not Rust scheduler extraction."
+    },
+    {
+      "id": "round48-bulk-vector-contracts",
+      "file": "cases/BulkVectorContracts.lean",
+      "dependencies": [],
+      "theorems": [
+        "AxiomADResearch.BulkVectorContracts.matrix_address_bound",
+        "AxiomADResearch.BulkVectorContracts.matvec_pair",
+        "AxiomADResearch.BulkVectorContracts.add_pair",
+        "AxiomADResearch.BulkVectorContracts.sub_pair",
+        "AxiomADResearch.BulkVectorContracts.mul_pair",
+        "AxiomADResearch.BulkVectorContracts.scale_pair",
+        "AxiomADResearch.BulkVectorContracts.sum_pair",
+        "AxiomADResearch.BulkVectorContracts.norm_deriv",
+        "AxiomADResearch.BulkVectorContracts.matvec_deriv",
+        "AxiomADResearch.BulkVectorContracts.normal_deriv",
+        "AxiomADResearch.BulkVectorContracts.normal_score_deriv"
+      ],
+      "operations": [
+        "Plus__",
+        "Minus__",
+        "Times__",
+        "sum",
+        "normal_lpdf"
+      ],
+      "scope": "Exact-real fixed matrix, elementwise, scale, sum and negative-half-norm pullbacks; fixed normal derivative and HVP. Not Rust/LLVM correspondence or ordered rounding guarantees."
+    },
+    {
+      "id": "round48-bulk-arena-contracts",
+      "file": "cases/BulkArenaContracts.lean",
+      "dependencies": [
+        "cases/TypedArenaContracts.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.BulkArenaContracts.block_live",
+        "AxiomADResearch.BulkArenaContracts.live_disjoint",
+        "AxiomADResearch.BulkArenaContracts.write_inside",
+        "AxiomADResearch.BulkArenaContracts.write_other_live",
+        "AxiomADResearch.BulkArenaContracts.clear_zero",
+        "AxiomADResearch.BulkArenaContracts.clear_preserves_live",
+        "AxiomADResearch.BulkArenaContracts.accum_inside",
+        "AxiomADResearch.BulkArenaContracts.accum_preserves_live",
+        "AxiomADResearch.BulkArenaContracts.accumulation_order",
+        "AxiomADResearch.BulkArenaContracts.initialized_accumulation",
+        "AxiomADResearch.BulkArenaContracts.reuse_independent"
+      ],
+      "operations": [],
+      "scope": "Half-open representation of inclusive native block lifetimes; nonaliasing, whole-span writes, adjoint initialization and ordered accumulation. Local reference contract; not a universal proof of emitted native events."
     }
   ]
 }

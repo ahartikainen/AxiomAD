@@ -496,3 +496,4 @@ mod ffi;
 
 // Experimental typed scalar SSA executor.
 pub mod v4;
+pub mod v4_bulk;

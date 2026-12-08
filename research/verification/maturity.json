@@ -92,26 +92,28 @@
     {
       "operation": "linear",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; structured reference",
+      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests",
       "research_cases": [
         "round33-native-graph-jets",
         "round33-structured-graph-reference",
-        "round34-native-tape-reference"
+        "round34-native-tape-reference",
+        "round48-bulk-vector-contracts"
       ],
-      "scope": "Reference structured operations and tape admission, not full production lowering",
-      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence"
+      "scope": "Reference structured operations and tape admission, not full production lowering; round48 exact-real local pullback contract",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement"
     },
     {
       "operation": "sum",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; structured reference",
+      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests",
       "research_cases": [
         "round33-native-graph-jets",
         "round33-structured-graph-reference",
-        "round34-native-tape-reference"
+        "round34-native-tape-reference",
+        "round48-bulk-vector-contracts"
       ],
-      "scope": "Reference structured operations and tape admission, not full production lowering",
-      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence"
+      "scope": "Reference structured operations and tape admission, not full production lowering; round48 exact-real local pullback contract",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement"
     },
     {
       "operation": "gather",
@@ -152,38 +154,41 @@
     {
       "operation": "add",
       "verified_reference_level": 3,
-      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests",
+      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests",
       "research_cases": [
         "round46-certified-jet-arithmetic",
         "round46-typed-graph-derivatives",
         "round46-float-format-certificate",
-        "round47-typed-graph-reverse"
+        "round47-typed-graph-reverse",
+        "round48-bulk-vector-contracts"
       ],
-      "scope": "Scalar reference mixed jets and reported-word error certificates; whole typed scalar exact reverse transpose now proven",
-      "remaining": "Production trace/input binding and machine correspondence; Rust lowering and floating-point schedule correspondence"
+      "scope": "Scalar reference mixed jets and reported-word error certificates; whole typed scalar exact reverse transpose now proven; round48 exact-real local pullback contract",
+      "remaining": "Production trace/input binding and machine correspondence; Rust lowering and floating-point schedule correspondence; native bulk schedule and floating-point refinement"
     },
     {
       "operation": "mul",
       "verified_reference_level": 3,
-      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests",
+      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests",
       "research_cases": [
         "round46-certified-jet-arithmetic",
         "round46-typed-graph-derivatives",
         "round46-float-format-certificate",
-        "round47-typed-graph-reverse"
+        "round47-typed-graph-reverse",
+        "round48-bulk-vector-contracts"
       ],
-      "scope": "Scalar reference mixed jets and reported-word error certificates; whole typed scalar exact reverse transpose now proven",
-      "remaining": "Production trace/input binding and machine correspondence; Rust lowering and floating-point schedule correspondence"
+      "scope": "Scalar reference mixed jets and reported-word error certificates; whole typed scalar exact reverse transpose now proven; round48 exact-real local pullback contract",
+      "remaining": "Production trace/input binding and machine correspondence; Rust lowering and floating-point schedule correspondence; native bulk schedule and floating-point refinement"
     },
     {
       "operation": "sub",
       "verified_reference_level": 2,
-      "native_status": "Composed V3 operations; isolated native probe",
+      "native_status": "Composed V3 operations; isolated native probe; V4 bulk f64 shaped prototype and differential tests",
       "research_cases": [
-        "round46-float-format-certificate"
+        "round46-float-format-certificate",
+        "round48-bulk-vector-contracts"
       ],
-      "scope": "Finite rational certificate for the reported scalar operation",
-      "remaining": "Full composed derivative and native numerical refinement"
+      "scope": "Finite rational certificate for the reported scalar operation; round48 exact-real local pullback contract",
+      "remaining": "Full composed derivative and native numerical refinement; native bulk schedule and floating-point refinement"
     },
     {
       "operation": "div",
@@ -220,15 +225,16 @@
     {
       "operation": "normal_lpdf",
       "verified_reference_level": 3,
-      "native_status": "Composed V3; experimental fused kernel",
+      "native_status": "Composed V3; experimental fused kernel; V4 explicit fused fixed unit-scale normal regression kernel and matched Stan benchmark",
       "research_cases": [
         "round15-fused-normal",
         "round16-fused-normal-ad",
         "round16-fused-normal-schedule",
-        "round38-fused-normal-numerical"
+        "round38-fused-normal-numerical",
+        "round48-bulk-vector-contracts"
       ],
-      "scope": "Reference fusion and schedule-dependent numerical contracts",
-      "remaining": "Actual native fused lowering and transcendental error provider"
+      "scope": "Reference fusion and schedule-dependent numerical contracts; fixed unit-scale regression exact score and HVP (HVP not native in V4)",
+      "remaining": "Actual native fused lowering and transcendental error provider; native bulk schedule and floating-point refinement"
     },
     {
       "operation": "cauchy_lpdf",
@@ -306,7 +312,7 @@
     {
       "operation": "typed-ssa",
       "verified_reference_level": 3,
-      "native_status": "Reference only; V4 typed scalar reverse prototype with differential tests",
+      "native_status": "Reference only; V4 typed scalar reverse prototype with differential tests; separate shaped real-only V4 bulk prototype",
       "research_cases": [
         "round46-typed-scalar-graph",
         "round46-typed-graph-admission",
@@ -314,19 +320,20 @@
         "round47-typed-graph-reverse"
       ],
       "scope": "Typed scalar execution and fixed-discrete derivative semantics; whole typed scalar exact reverse transpose now proven",
-      "remaining": "Production lowering, complete reverse executor, vector shapes; Rust lowering and floating-point schedule correspondence"
+      "remaining": "Unify discrete scalar and shaped real graphs, full native refinement, wire/importer, HVP and mixed precision"
     },
     {
       "operation": "memory-arena",
       "verified_reference_level": 3,
-      "native_status": "V4 flat typed primal arenas with chronological layout validator and native tests; no adjoint reuse",
+      "native_status": "V4 scalar flat typed primals; separate V4 bulk f64 variable-size primal/adjoint reuse, tested zero initialization and native layout fixture",
       "research_cases": [
         "round45-typed-arena-contracts",
         "round46-typed-graph-liveness",
-        "round47-chronological-arena"
+        "round47-chronological-arena",
+        "round48-bulk-arena-contracts"
       ],
-      "scope": "Linear reference admission and whole sequence of admitted writes preserves live values; native layout fixture and access checks",
-      "remaining": "Extract native schedules and prove all actual reads and writes match validated events; adjoint lifetimes, vectors, checkpointing and native machine refinement"
+      "scope": "Linear reference admission and whole sequence of admitted writes preserves live values; native layout fixture and access checks; whole-block writes and zero/ordered accumulation contracts",
+      "remaining": "Universal correspondence of native allocator, liveness, event execution and floating-point schedule; checkpointing and mixed-type bulk"
     }
   ]
 }
