@@ -7826,6 +7826,23 @@
         "poisson_log_glm_lpmf"
       ],
       "scope": "Exact-real degree-13 exp and 16-term log1p truncation bounds, exact range reduction, error sensitivity of logistic scores and curvature, grouped Bernoulli and Poisson targets and derivatives, exact integer total bound. Native machine coefficient, range reduction, Horner arithmetic and ISA refinement remain open."
+    },
+    {
+      "id": "round53-blocked-reduction-contracts",
+      "file": "cases/BlockedReductionContracts.lean",
+      "dependencies": [],
+      "theorems": [
+        "AxiomADResearch.BlockedReductionContracts.packed_bound",
+        "AxiomADResearch.BlockedReductionContracts.packed_injective",
+        "AxiomADResearch.BlockedReductionContracts.packed_decode",
+        "AxiomADResearch.BlockedReductionContracts.avx2_lane_bound",
+        "AxiomADResearch.BlockedReductionContracts.avx2_packet_injective",
+        "AxiomADResearch.BlockedReductionContracts.exact_packet_sum"
+      ],
+      "operations": [
+        "bernoulli_logit_glm_lpmf"
+      ],
+      "scope": "Eight-row packed column offsets, injectivity, AVX2 lane bounds and exact reassociated packet sums. Not machine arithmetic or native packing refinement."
     }
   ]
 }

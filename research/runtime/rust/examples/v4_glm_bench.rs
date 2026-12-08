@@ -289,7 +289,8 @@ fn main() {
         Err(std::env::VarError::NotPresent) => None,
         _ => panic!("AXIOMAD_LOGIT_BACKEND must be avx2 or avx512"),
     };
-    eprintln!("experimental logit backend: {logit:?}");
+    let blocked = std::env::var("AXIOMAD_BLOCKED_LOGIT").as_deref() == Ok("1");
+    eprintln!("experimental logit backend: {logit:?}, blocked: {blocked}");
     let only = std::env::var("AXIOMAD_GLM_FAMILY").ok();
     if let Some(name) = &only {
         assert!(
@@ -373,7 +374,14 @@ fn main() {
                     y: &y,
                 }
             };
-            let (p, tp) = elapsed(|| Plan::prepare(&inputs, &[op], inputs.len(), true).unwrap());
+            let (p, tp) = elapsed(|| {
+                let p = Plan::prepare(&inputs, &[op], inputs.len(), true).unwrap();
+                if blocked {
+                    p.with_blocked_logit()
+                } else {
+                    p
+                }
+            });
             // The fixed-normal QR benchmark starts from a genuinely
             // unfused graph, not a manually selected compressed kernel.
             let (qp, qtp, report) = if family.is_none() || normal {

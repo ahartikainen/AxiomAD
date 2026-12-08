@@ -3,12 +3,18 @@
 //! tested separately. The independent Decimal checker uses exact bit inputs.
 use axiomad_v2::v4_bulk::{Family, Input, LogitKernel, Op, Plan, Shape, SimdBackend};
 fn main() {
-    println!("backend,rows,eta_bits,y,value_bits,gradient_bits,hvp_bits");
+    let blocked = std::env::var("AXIOMAD_BLOCKED_LOGIT").as_deref() == Ok("1");
+    let layout = if blocked { "blocked" } else { "row-major" };
+    println!("backend,rows,eta_bits,y,value_bits,gradient_bits,hvp_bits,layout");
     for backend in [SimdBackend::Avx2, SimdBackend::Avx512]
         .into_iter()
         .filter(|b| b.available())
     {
-        let rows = if backend == SimdBackend::Avx2 { 4 } else { 8 };
+        let rows = if !blocked && backend == SimdBackend::Avx2 {
+            4
+        } else {
+            8
+        };
         let matrix = vec![1.; rows];
         for yi in [0., 1.] {
             let y = vec![yi; rows];
@@ -29,6 +35,7 @@ fn main() {
                 true,
             )
             .unwrap();
+            let p = if blocked { p.with_blocked_logit() } else { p };
             let mut w = p
                 .mixed_workspace_with_logit_kernel(backend, LogitKernel::ExperimentalPolynomial)
                 .unwrap();
@@ -43,7 +50,7 @@ fn main() {
             for eta in points {
                 let (v, g, h) = w.hvp(&[eta], &[1.]).unwrap();
                 println!(
-                    "{backend:?},{rows},{:016x},{yi},{:016x},{:016x},{:016x}",
+                    "{backend:?},{rows},{:016x},{yi},{:016x},{:016x},{:016x},{layout}",
                     eta.to_bits(),
                     v.to_bits(),
                     g[0].to_bits(),

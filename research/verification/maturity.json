@@ -340,14 +340,15 @@
     {
       "operation": "bernoulli_logit_lpmf",
       "verified_reference_level": 2,
-      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; signed-margin and analytic curvature kernel tested; explicit opt-in SIMD polynomial and repeated-row aggregation, sampled tests",
+      "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; signed-margin and analytic curvature kernel tested; explicit opt-in SIMD polynomial, eight-row blocked prediction/score/HVP and repeated-row aggregation, sampled tests",
       "research_cases": [
         "round49-bulk-glm-contracts",
         "round51-bulk-optimization-contracts",
-        "round52-logit-polynomial-contracts"
+        "round52-logit-polynomial-contracts",
+        "round53-blocked-reduction-contracts"
       ],
       "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; round51 exact signed-margin identities and score derivative; exact-real exp/log polynomial truncation, score/curvature sensitivity, grouped likelihood derivative contracts",
-      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; universal machine coefficient/range reduction/polynomial error bounds and full grouping refinement"
+      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; optional FloatSpec rounded Horner contract (explicit argument/coefficient radii); discharge universal native coefficient/range reduction/overflow/ISA and full grouping/blocked-schedule refinement"
     },
     {
       "operation": "poisson_log_lpmf",

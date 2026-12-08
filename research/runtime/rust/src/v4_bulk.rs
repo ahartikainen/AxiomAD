@@ -1,6 +1,7 @@
 //! Experimental shaped real-valued V4 executor. V3 and typed scalar V4
 //! remain independent references. No JIT, FFI, mixed precision or native proof
 //! is implied by the exact-real local pullback theorems.
+mod blocked_logit;
 mod fold;
 mod group;
 mod logit_simd;
@@ -32,6 +33,8 @@ trait Jet:
     + Div<Output = Self>
     + Neg<Output = Self>
 {
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    const DIRECTIONAL: bool = false;
     fn c(v: f64) -> Self;
     fn input(v: f64, d: f64) -> Self;
     fn value(self) -> f64;
@@ -112,6 +115,8 @@ struct Dual {
     d: f64,
 }
 impl Jet for Dual {
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    const DIRECTIONAL: bool = true;
     #[inline]
     fn c(v: f64) -> Self {
         Self { v, d: 0. }
@@ -576,6 +581,7 @@ pub struct Plan {
     output: Span,
     output_adj: Option<Span>,
     stats: Stats,
+    blocked_logit: bool,
 }
 fn store(data: &mut Vec<f64>, values: &[f64]) -> Result<Span> {
     bounded_add(data.len(), values.len()).ok_or("constant resource limit")?;
@@ -885,12 +891,37 @@ impl Plan {
                 output: p[output].unwrap(),
                 output_adj: a[output],
                 stats,
+                blocked_logit: false,
             },
             LayoutCertificate {
                 primal: primal_entries,
                 adjoint: adjoint_entries,
             },
         ))
+    }
+    /// Opt-in, in-place preparation of active Bernoulli matrices into
+    /// eight-row column blocks. The tail stays row-major. The reference
+    /// kernel preserves observation order; the experimental SIMD kernel
+    /// also changes the reduction order. No extra retained copy of X.
+    /// Call once after other preparation/optimization steps.
+    pub fn with_blocked_logit(mut self) -> Self {
+        if !self.blocked_logit {
+            for step in &self.forward {
+                if let Kind::Glm {
+                    family: Family::BernoulliLogit,
+                    matrix,
+                    score: Some(_),
+                    ..
+                } = step.kind
+                {
+                    if blocked_logit::supported(step.a.len) {
+                        blocked_logit::pack(matrix.get_mut(&mut self.data), step.a.len);
+                    }
+                }
+            }
+            self.blocked_logit = true;
+        }
+        self
     }
     pub fn stats(&self) -> Stats {
         self.stats
@@ -1163,11 +1194,15 @@ fn bernoulli_lane<T: Jet>(eta: T, y: f64) -> (T, T) {
 fn fixed_bernoulli<const N: usize, T: Jet>(
     backend: AdmittedBackend,
     kernel: LogitKernel,
+    blocked: bool,
     matrix: &[f64],
     y: &[f64],
     x: &[T],
     score: &mut [T],
 ) -> T {
+    if blocked {
+        return blocked_logit::evaluate::<N, T>(backend, kernel, matrix, y, x, score);
+    }
     if kernel == LogitKernel::ExperimentalPolynomial {
         if let Some(value) = logit_simd::evaluate::<N, T>(backend, matrix, y, x, score) {
             return value;
@@ -1427,7 +1462,15 @@ impl<T: Jet> Evaluation<'_, T> {
                         out[0] = if family == Family::BernoulliLogit {
                             width_dispatch!(
                                 x.len(),
-                                fixed_bernoulli(self.backend, self.logit_kernel, matrix, y, x, g),
+                                fixed_bernoulli(
+                                    self.backend,
+                                    self.logit_kernel,
+                                    p.blocked_logit,
+                                    matrix,
+                                    y,
+                                    x,
+                                    g
+                                ),
                                 { glm(family, matrix, y, x, scale, inv, Some(g))? }
                             )
                         } else {

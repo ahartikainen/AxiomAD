@@ -103,12 +103,6 @@ unsafe fn avx2<const N: usize, T: Jet>(
     let mut total = T::c(0.);
     let mut g = [T::c(0.); N];
     let n = y.len() / L * L;
-    let one = _mm256_set1_pd(1.);
-    let two = _mm256_set1_pd(2.);
-    let half = _mm256_set1_pd(0.5);
-    let log2e = _mm256_set1_pd(std::f64::consts::LOG2_E);
-    let hi = _mm256_set1_pd(HI);
-    let lo = _mm256_set1_pd(LO);
     for i in (0..n).step_by(L) {
         let block = &matrix[i * N..(i + L) * N];
         let eta: [T; L] =
@@ -119,27 +113,7 @@ unsafe fn avx2<const N: usize, T: Jet>(
             let a = eta.map(|v| v.value().abs());
             // SAFETY: a and every destination contain exactly L doubles.
             let a = unsafe { _mm256_loadu_pd(a.as_ptr()) };
-            let ki = _mm256_cvttpd_epi32(_mm256_add_pd(_mm256_mul_pd(a, log2e), half));
-            let k = _mm256_cvtepi32_pd(ki);
-            let r = _mm256_add_pd(_mm256_sub_pd(_mm256_mul_pd(k, hi), a), _mm256_mul_pd(k, lo));
-            let mut p = _mm256_set1_pd(EXP[13]);
-            for &c in EXP[..13].iter().rev() {
-                p = _mm256_add_pd(_mm256_mul_pd(p, r), _mm256_set1_pd(c));
-            }
-            // 2^(-k) is normal for every admitted exponent.
-            let scale = _mm256_castsi256_pd(_mm256_slli_epi64::<52>(_mm256_sub_epi64(
-                _mm256_set1_epi64x(1023),
-                _mm256_cvtepi32_epi64(ki),
-            )));
-            let q = _mm256_mul_pd(p, scale);
-            let inv = _mm256_div_pd(one, _mm256_add_pd(one, q));
-            let t = _mm256_div_pd(q, _mm256_add_pd(two, q));
-            let tt = _mm256_mul_pd(t, t);
-            let mut p = _mm256_set1_pd(LOG[15]);
-            for &c in LOG[..15].iter().rev() {
-                p = _mm256_add_pd(_mm256_mul_pd(p, tt), _mm256_set1_pd(c));
-            }
-            let l = _mm256_mul_pd(_mm256_mul_pd(two, t), p);
+            let (q, l, inv) = packet256(a);
             let (mut qs, mut ls, mut invs) = ([0.; L], [0.; L], [0.; L]);
             unsafe {
                 _mm256_storeu_pd(qs.as_mut_ptr(), q);
@@ -182,12 +156,6 @@ unsafe fn avx512<const N: usize, T: Jet>(
     let mut total = T::c(0.);
     let mut g = [T::c(0.); N];
     let n = y.len() / L * L;
-    let one = _mm512_set1_pd(1.);
-    let two = _mm512_set1_pd(2.);
-    let half = _mm512_set1_pd(0.5);
-    let log2e = _mm512_set1_pd(std::f64::consts::LOG2_E);
-    let hi = _mm512_set1_pd(HI);
-    let lo = _mm512_set1_pd(LO);
     for i in (0..n).step_by(L) {
         let block = &matrix[i * N..(i + L) * N];
         let eta: [T; L] =
@@ -198,27 +166,7 @@ unsafe fn avx512<const N: usize, T: Jet>(
             let a = eta.map(|v| v.value().abs());
             // SAFETY: a and every destination contain exactly L doubles.
             let a = unsafe { _mm512_loadu_pd(a.as_ptr()) };
-            let ki = _mm512_cvttpd_epi32(_mm512_add_pd(_mm512_mul_pd(a, log2e), half));
-            let k = _mm512_cvtepi32_pd(ki);
-            let r = _mm512_add_pd(_mm512_sub_pd(_mm512_mul_pd(k, hi), a), _mm512_mul_pd(k, lo));
-            let mut p = _mm512_set1_pd(EXP[13]);
-            for &c in EXP[..13].iter().rev() {
-                p = _mm512_add_pd(_mm512_mul_pd(p, r), _mm512_set1_pd(c));
-            }
-            // 2^(-k) is normal for every admitted exponent.
-            let scale = _mm512_castsi512_pd(_mm512_slli_epi64::<52>(_mm512_sub_epi64(
-                _mm512_set1_epi64(1023),
-                _mm512_cvtepi32_epi64(ki),
-            )));
-            let q = _mm512_mul_pd(p, scale);
-            let inv = _mm512_div_pd(one, _mm512_add_pd(one, q));
-            let t = _mm512_div_pd(q, _mm512_add_pd(two, q));
-            let tt = _mm512_mul_pd(t, t);
-            let mut p = _mm512_set1_pd(LOG[15]);
-            for &c in LOG[..15].iter().rev() {
-                p = _mm512_add_pd(_mm512_mul_pd(p, tt), _mm512_set1_pd(c));
-            }
-            let l = _mm512_mul_pd(_mm512_mul_pd(two, t), p);
+            let (q, l, inv) = packet512(a);
             let (mut qs, mut ls, mut invs) = ([0.; L], [0.; L], [0.; L]);
             unsafe {
                 _mm512_storeu_pd(qs.as_mut_ptr(), q);
@@ -270,4 +218,71 @@ pub(super) fn evaluate<const N: usize, T: Jet>(
             None
         }
     }
+}
+
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[target_feature(enable = "avx2")]
+pub(super) fn packet256(a: __m256d) -> (__m256d, __m256d, __m256d) {
+    let one = _mm256_set1_pd(1.);
+    let two = _mm256_set1_pd(2.);
+    let half = _mm256_set1_pd(0.5);
+    let log2e = _mm256_set1_pd(std::f64::consts::LOG2_E);
+    let hi = _mm256_set1_pd(HI);
+    let lo = _mm256_set1_pd(LO);
+    let ki = _mm256_cvttpd_epi32(_mm256_add_pd(_mm256_mul_pd(a, log2e), half));
+    let k = _mm256_cvtepi32_pd(ki);
+    let r = _mm256_add_pd(_mm256_sub_pd(_mm256_mul_pd(k, hi), a), _mm256_mul_pd(k, lo));
+    let mut p = _mm256_set1_pd(EXP[13]);
+    for &c in EXP[..13].iter().rev() {
+        p = _mm256_add_pd(_mm256_mul_pd(p, r), _mm256_set1_pd(c));
+    }
+    // 2^(-k) is normal for every admitted exponent.
+    let scale = _mm256_castsi256_pd(_mm256_slli_epi64::<52>(_mm256_sub_epi64(
+        _mm256_set1_epi64x(1023),
+        _mm256_cvtepi32_epi64(ki),
+    )));
+    let q = _mm256_mul_pd(p, scale);
+    let inv = _mm256_div_pd(one, _mm256_add_pd(one, q));
+    let t = _mm256_div_pd(q, _mm256_add_pd(two, q));
+    let tt = _mm256_mul_pd(t, t);
+    let mut p = _mm256_set1_pd(LOG[15]);
+    for &c in LOG[..15].iter().rev() {
+        p = _mm256_add_pd(_mm256_mul_pd(p, tt), _mm256_set1_pd(c));
+    }
+    let l = _mm256_mul_pd(_mm256_mul_pd(two, t), p);
+    (q, l, inv)
+}
+
+#[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
+#[clippy::msrv = "1.89"]
+#[target_feature(enable = "avx512f")]
+pub(super) fn packet512(a: __m512d) -> (__m512d, __m512d, __m512d) {
+    let one = _mm512_set1_pd(1.);
+    let two = _mm512_set1_pd(2.);
+    let half = _mm512_set1_pd(0.5);
+    let log2e = _mm512_set1_pd(std::f64::consts::LOG2_E);
+    let hi = _mm512_set1_pd(HI);
+    let lo = _mm512_set1_pd(LO);
+    let ki = _mm512_cvttpd_epi32(_mm512_add_pd(_mm512_mul_pd(a, log2e), half));
+    let k = _mm512_cvtepi32_pd(ki);
+    let r = _mm512_add_pd(_mm512_sub_pd(_mm512_mul_pd(k, hi), a), _mm512_mul_pd(k, lo));
+    let mut p = _mm512_set1_pd(EXP[13]);
+    for &c in EXP[..13].iter().rev() {
+        p = _mm512_add_pd(_mm512_mul_pd(p, r), _mm512_set1_pd(c));
+    }
+    // 2^(-k) is normal for every admitted exponent.
+    let scale = _mm512_castsi512_pd(_mm512_slli_epi64::<52>(_mm512_sub_epi64(
+        _mm512_set1_epi64(1023),
+        _mm512_cvtepi32_epi64(ki),
+    )));
+    let q = _mm512_mul_pd(p, scale);
+    let inv = _mm512_div_pd(one, _mm512_add_pd(one, q));
+    let t = _mm512_div_pd(q, _mm512_add_pd(two, q));
+    let tt = _mm512_mul_pd(t, t);
+    let mut p = _mm512_set1_pd(LOG[15]);
+    for &c in LOG[..15].iter().rev() {
+        p = _mm512_add_pd(_mm512_mul_pd(p, tt), _mm512_set1_pd(c));
+    }
+    let l = _mm512_mul_pd(_mm512_mul_pd(two, t), p);
+    (q, l, inv)
 }

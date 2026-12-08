@@ -1,0 +1,17 @@
+{
+  "id": "round53-floatspec-horner-contracts",
+  "file": "FloatSpecHornerContracts.lean",
+  "dependencies": [
+    "FloatSpecContracts.lean",
+    "cases/CertifiedJetArithmetic.lean"
+  ],
+  "theorems": [
+    "AxiomADResearch.FloatSpecHornerContracts.step_center",
+    "AxiomADResearch.FloatSpecHornerContracts.step_radius",
+    "AxiomADResearch.FloatSpecHornerContracts.certify_center",
+    "AxiomADResearch.FloatSpecHornerContracts.certify_sound",
+    "AxiomADResearch.FloatSpecHornerContracts.approximation_bound",
+    "AxiomADResearch.FloatSpecHornerContracts.scaled_bound"
+  ],
+  "scope": "Rounded Horner model with explicit coefficient and argument balls, separate multiply/add RNE, approximation and scaling error composition. Requires externally established exact truncation, range/overflow admission and native correspondence."
+}

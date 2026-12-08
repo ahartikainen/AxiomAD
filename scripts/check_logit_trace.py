@@ -34,7 +34,11 @@ def check(path):
             score = sign * (q * inv if margin >= 0 else inv)
             curvature = -q * inv * inv
             key = row["backend"]
-            if {"Avx2": 4, "Avx512": 8}.get(key) != n:
+            layout = row.get("layout", "row-major")
+            width = {"Avx2": 4, "Avx512": 8}.get(key)
+            if layout == "blocked" and width is not None:
+                width = 8
+            if layout not in ("row-major", "blocked") or width != n:
                 raise ValueError(f"invalid packet backend or width: {row}")
             rec = report.setdefault(key, {"points": 0, "max_relative": [Decimal(0)] * 3})
             for i, (field, exact) in enumerate(zip(("value_bits", "gradient_bits", "hvp_bits"), (value, score, curvature))):

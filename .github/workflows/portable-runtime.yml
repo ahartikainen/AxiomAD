@@ -81,6 +81,9 @@ jobs:
           if [ "$(wc -l < v4-logit-trace.csv)" -gt 1 ]; then
             python3 scripts/check_logit_trace.py v4-logit-trace.csv > v4-logit-accuracy.json
             AXIOMAD_GLM_FAMILY=bernoulli_logit AXIOMAD_LOGIT_BACKEND=avx2 cargo run --locked --offline --release --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-logit-avx2-benchmark.csv
+            AXIOMAD_BLOCKED_LOGIT=1 cargo run --locked --offline --release --example v4_logit_trace --manifest-path research/runtime/rust/Cargo.toml > v4-logit-blocked-trace.csv
+            python3 scripts/check_logit_trace.py v4-logit-blocked-trace.csv > v4-logit-blocked-accuracy.json
+            AXIOMAD_BLOCKED_LOGIT=1 AXIOMAD_GLM_FAMILY=bernoulli_logit AXIOMAD_LOGIT_BACKEND=avx2 cargo run --locked --offline --release --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-logit-blocked-avx2-benchmark.csv
           fi
           if python3 -c 'import subprocess,sys; v=subprocess.check_output(["rustc","--version"],text=True).split()[1].split("."); sys.exit(0 if tuple(map(int,v[:2])) >= (1,89) else 1)'; then
             cargo run --locked --offline --release --features avx512 --example v4_simd_fold_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-simd-fold-avx512-benchmark.csv
@@ -88,6 +91,9 @@ jobs:
             if grep -q '^Avx512,' v4-logit-avx512-trace.csv; then
               python3 scripts/check_logit_trace.py v4-logit-avx512-trace.csv > v4-logit-avx512-accuracy.json
               AXIOMAD_GLM_FAMILY=bernoulli_logit AXIOMAD_LOGIT_BACKEND=avx512 cargo run --locked --offline --release --features avx512 --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-logit-avx512-benchmark.csv
+              AXIOMAD_BLOCKED_LOGIT=1 cargo run --locked --offline --release --features avx512 --example v4_logit_trace --manifest-path research/runtime/rust/Cargo.toml > v4-logit-blocked-avx512-trace.csv
+              python3 scripts/check_logit_trace.py v4-logit-blocked-avx512-trace.csv > v4-logit-blocked-avx512-accuracy.json
+              AXIOMAD_BLOCKED_LOGIT=1 AXIOMAD_GLM_FAMILY=bernoulli_logit AXIOMAD_LOGIT_BACKEND=avx512 cargo run --locked --offline --release --features avx512 --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-logit-blocked-avx512-benchmark.csv
             fi
           fi
           cargo run --locked --offline --quiet --example v4_bulk_layout_fixture --manifest-path research/runtime/rust/Cargo.toml > v4-bulk-layout.lean
@@ -113,5 +119,11 @@ jobs:
             v4-logit-avx512-trace.csv
             v4-logit-avx512-accuracy.json
             v4-logit-avx512-benchmark.csv
+            v4-logit-blocked-trace.csv
+            v4-logit-blocked-accuracy.json
+            v4-logit-blocked-avx2-benchmark.csv
+            v4-logit-blocked-avx512-trace.csv
+            v4-logit-blocked-avx512-accuracy.json
+            v4-logit-blocked-avx512-benchmark.csv
             v4-qr-certificates.jsonl
             v4-qr-certificate-report.json

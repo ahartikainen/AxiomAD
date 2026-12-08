@@ -12,15 +12,23 @@ def word(x):
 
 
 class LogitTraceTests(unittest.TestCase):
-    def run_trace(self, value=-4*math.log(2), g=2., h=-1., backend="Avx2", rows=4, y=1):
+    def run_trace(self, value=-4*math.log(2), g=2., h=-1., backend="Avx2", rows=4, y=1, layout="row-major"):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d)/"trace.csv"
-            path.write_text("backend,rows,eta_bits,y,value_bits,gradient_bits,hvp_bits\n"
-                            f"{backend},{rows},{word(0.)},{y},{word(value)},{word(g)},{word(h)}\n")
+            path.write_text("backend,rows,eta_bits,y,value_bits,gradient_bits,hvp_bits,layout\n"
+                            f"{backend},{rows},{word(0.)},{y},{word(value)},{word(g)},{word(h)},{layout}\n")
             return check(path)
 
     def test_correct(self):
         self.assertEqual(self.run_trace()["Avx2"]["points"], 1)
+
+    def test_blocked_avx2(self):
+        self.assertEqual(self.run_trace(value=-8*math.log(2), g=4., h=-2.,
+                                        rows=8, layout="blocked")["Avx2"]["points"], 1)
+
+    def test_invalid_layout(self):
+        with self.assertRaises(ValueError):
+            self.run_trace(layout="unknown")
 
     def test_changed_score(self):
         with self.assertRaises(ValueError):

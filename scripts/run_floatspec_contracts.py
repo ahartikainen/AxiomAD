@@ -94,7 +94,8 @@ def main():
         'round46-float-format-certificate'}]
     require(len(cases) == 5, 'Required research cases missing')
     snapshots = {c['file']: (research / c['file']).read_bytes() for c in cases}
-    for manifest_name in ('floatspec-contracts.json', 'floatspec-execution-contracts.json'):
+    for manifest_name in ('floatspec-contracts.json', 'floatspec-execution-contracts.json',
+                          'floatspec-horner-contracts.json'):
         bridge = json.loads((directory / manifest_name).read_text())
         cases.append(bridge)
         snapshots[bridge['file']] = (directory / bridge['file']).read_bytes()

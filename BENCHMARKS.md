@@ -224,3 +224,14 @@ retained numeric data from 4 MB to 3072 B; direct/grouped median gradient
 Bernoulli 1998.41/1.39 us and Poisson 791.86/0.54 us. These are intentionally
 repetitive data and algorithmic savings, not general engine speedups. No
 matched grouped Stan comparison was run.
+
+## Round 53: blocked SIMD Bernoulli
+
+See [round 53](research/verification/round53-v4-blocked-logit.md). Same
+benchmark binary, row-major/blocked switches, four coefficients. At 5000
+observations AVX2 gradient 72.36 -> 48.56 us, mixed 97.42 -> 55.23 us;
+AVX-512 gradient 47.54 -> 24.27 us, mixed 68.27 -> 35.31 us. Paired
+CPU-native Stan gradient 23.59 us; close to blocked AVX-512, not a robust
+winner. No CPU-native Stan HVP measurement. The layout is opt-in and
+reassociates observation reductions. Fixed data and workspace sizes
+are unchanged; zero warmed Rust allocations in the benchmark.

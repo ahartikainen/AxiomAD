@@ -403,3 +403,25 @@ numeric provider is retained. The complete historical proof corpus was
 not rebuilt. Independent high-precision sampled tests passed 4620 points.
 See the validation archive for compiler logs, tests and benchmark evidence;
 remote CI has not yet been rerun.
+
+## Round 53: blocked SIMD Bernoulli and rounded Horner contracts
+
+See [round 53](research/verification/round53-v4-blocked-logit.md). Both new
+modules passed fresh strict source compilation and local kernel audits,
+using previously compiled dependency artifacts. Six ordinary and six
+optional FloatSpec named theorems; 41 local declarations, 27 local theorem
+declarations including generated helpers, zero unexpected axioms and zero
+local unsafe Lean declarations. The registries contain 2274 ordinary and
+47 optional named theorems (2321 combined). No full fresh dependency or
+historical proof rebuild. The Horner contract uses the FloatSpec rounding
+model and explicit coefficient/argument balls; native reduction, literal,
+overflow and ISA correspondence remain open. No universal logit machine
+error guarantee or posterior guarantee is claimed.
+
+67 Rust tests passed default debug/release and AVX-512 release; strict
+Clippy passed both configurations. 4620 sampled blocked SIMD Decimal
+comparisons, 768 matched benchmark parameter points, packed scalar
+bitwise and mixed-mode tests passed; the approximation and reassociated
+reduction remain opt-in. The portable workflow has been updated and
+syntax-checked, but not rerun remotely. See the validation archive for
+actual logs, source hashes and benchmarks.

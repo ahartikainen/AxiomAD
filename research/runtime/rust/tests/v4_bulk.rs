@@ -1395,3 +1395,160 @@ fn polynomial_logit_matches_reference_and_preserves_fallback() {
         }
     }
 }
+
+#[test]
+fn blocked_logit_layout_and_reduction() {
+    use axiomad_v2::v4_bulk::{LogitKernel, SimdBackend};
+    let mut cases = 0;
+    for cols in [1, 2, 3, 4, 5, 8, 9] {
+        for rows in [1, 3, 7, 8, 9, 12, 15, 16, 17, 33, 101] {
+            let matrix = (0..rows * cols)
+                .map(|i| ((i * 13 + i / cols * 7) % 101) as f64 / 51. - 1.)
+                .collect::<Vec<_>>();
+            let y = (0..rows)
+                .map(|i| (i % 3 == 0) as u8 as f64)
+                .collect::<Vec<_>>();
+            let inputs = [active(Shape::Vector(cols)), active(Shape::Scalar)];
+            let ops = [
+                Op::Glm {
+                    family: Family::BernoulliLogit,
+                    input: 0,
+                    log_scale: None,
+                    rows,
+                    matrix: &matrix,
+                    y: &y,
+                },
+                Op::Scale(1, 2),
+                Op::Add(2, 3),
+            ];
+            let a = Plan::prepare(&inputs, &ops, 4, true).unwrap();
+            let b = Plan::prepare(&inputs, &ops, 4, true)
+                .unwrap()
+                .with_blocked_logit()
+                .with_blocked_logit();
+            assert_eq!(a.constant_bytes(), b.constant_bytes());
+            let mut reference = a.mixed_workspace();
+            let mut packed_scalar = b.mixed_workspace();
+            for k in 0..12 {
+                let mut x = (0..cols)
+                    .map(|j| ((k * 31 + j * 19) % 37) as f64 / 18. - 1.)
+                    .collect::<Vec<_>>();
+                // Force out-of-range packets but retain many finite predictors.
+                if k == 11 {
+                    x[0] = 1000.;
+                }
+                x.push(-0.2);
+                let d = (0..=cols).map(|j| (j as f64 - 2.) / 3.).collect::<Vec<_>>();
+                let (v, g, h) = reference.hvp(&x, &d).unwrap();
+                let (pv, pg, ph) = packed_scalar.hvp(&x, &d).unwrap();
+                assert_eq!(v.to_bits(), pv.to_bits());
+                for (&a, &b) in g.iter().chain(h).zip(pg.iter().chain(ph)) {
+                    assert_eq!(a.to_bits(), b.to_bits());
+                }
+                for backend in [SimdBackend::Scalar, SimdBackend::Avx2, SimdBackend::Avx512]
+                    .into_iter()
+                    .filter(|b| b.available())
+                {
+                    let mut m = b
+                        .mixed_workspace_with_logit_kernel(
+                            backend,
+                            LogitKernel::ExperimentalPolynomial,
+                        )
+                        .unwrap();
+                    let mut w = b
+                        .workspace_with_logit_kernel(backend, LogitKernel::ExperimentalPolynomial)
+                        .unwrap();
+                    let (bv, bg, bh) = m.hvp(&x, &d).unwrap();
+                    let (wv, wg) = w.gradient(&x).unwrap();
+                    close(v, bv);
+                    close(bv, wv);
+                    for ((&a, &b), &c) in g.iter().zip(bg).zip(wg) {
+                        close(a, b);
+                        close(b, c);
+                    }
+                    for (&a, &b) in h.iter().zip(bh) {
+                        close(a, b);
+                    }
+                    cases += 1;
+                }
+            }
+        }
+    }
+    assert!(cases >= 924);
+}
+
+#[test]
+fn blocked_logit_rejection_and_no_allocations() {
+    use axiomad_v2::v4_bulk::{LogitKernel, SimdBackend};
+    let matrix = [2.; 16];
+    let y = [1.; 16];
+    let p = Plan::prepare(
+        &[active(Shape::Vector(1))],
+        &[Op::Glm {
+            family: Family::BernoulliLogit,
+            input: 0,
+            log_scale: None,
+            rows: 16,
+            matrix: &matrix,
+            y: &y,
+        }],
+        1,
+        true,
+    )
+    .unwrap()
+    .with_blocked_logit();
+    for backend in [SimdBackend::Scalar, SimdBackend::Avx2, SimdBackend::Avx512]
+        .into_iter()
+        .filter(|b| b.available())
+    {
+        let mut w = p
+            .workspace_with_logit_kernel(backend, LogitKernel::ExperimentalPolynomial)
+            .unwrap();
+        let mut m = p
+            .mixed_workspace_with_logit_kernel(backend, LogitKernel::ExperimentalPolynomial)
+            .unwrap();
+        assert!(w.gradient(&[f64::MAX]).is_err());
+        assert!(m.hvp(&[1.], &[f64::MAX]).is_err());
+        assert!(w.gradient(&[f64::NAN]).is_err());
+        CALLS.with(|c| c.set(0));
+        TRACK.with(|t| t.set(true));
+        for x in [-1000., -256., -0., 0., 256., 1000.] {
+            std::hint::black_box(w.gradient(&[x]).unwrap());
+            std::hint::black_box(m.hvp(&[x], &[1.]).unwrap());
+        }
+        TRACK.with(|t| t.set(false));
+        assert_eq!(CALLS.with(Cell::get), 0);
+    }
+}
+
+#[test]
+fn blocked_logit_inactive_and_grouped_unchanged() {
+    let matrix = [1.; 32];
+    let y = [1.; 16];
+    let op = Op::Glm {
+        family: Family::BernoulliLogit,
+        input: 0,
+        log_scale: None,
+        rows: 16,
+        matrix: &matrix,
+        y: &y,
+    };
+    let inputs = [inactive(Shape::Vector(2))];
+    let p = Plan::prepare(&inputs, &[op], 1, true).unwrap();
+    let q = Plan::prepare(&inputs, &[op], 1, true)
+        .unwrap()
+        .with_blocked_logit();
+    assert_eq!(
+        p.workspace().gradient(&[0.3, -0.2]).unwrap(),
+        q.workspace().gradient(&[0.3, -0.2]).unwrap()
+    );
+    let inputs = [active(Shape::Vector(2))];
+    let (p, r) = Plan::prepare_grouped(&inputs, &[op], 1, true).unwrap();
+    assert!(r[0].applied);
+    let (q, _) = Plan::prepare_grouped(&inputs, &[op], 1, true).unwrap();
+    let q = q.with_blocked_logit();
+    assert_eq!(
+        p.workspace().gradient(&[0.3, -0.2]).unwrap(),
+        q.workspace().gradient(&[0.3, -0.2]).unwrap()
+    );
+}
