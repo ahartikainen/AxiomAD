@@ -249,3 +249,25 @@ recursion limit to 8192, leaving its statement, `decide` proof, and
 strict axiom policy unchanged. See
 `research/verification/round44-floatspec-decoder.md`.
 Application checked; strict compilation remains pending.
+
+## Round 45: full FloatSpec audit and numerical contracts
+
+Round 44 has now been confirmed in the user's WSL build and GitHub Actions.
+All 67 production modules compiled and 10,002 theorem declarations were
+kernel-audited with no unexpected axioms. The transferred WSL cache was
+re-audited, and all 14 unsafe declarations are generated constructor-tag
+implementations. The updated audit records their names. New independent
+integer/discrete and typed-arena reference contracts are registered in the
+ordinary research DAG. The optional FloatSpec integration has its own pinned
+cache admission gate and fresh contract audit runner. See
+[round 45 numerical contracts](research/verification/round45-numeric-contracts.md)
+for reproduction and precise limitations. This is not a Rust floating-point
+refinement or production arena implementation.
+
+The fresh contract audit passed all four cases, including 57 new named
+theorems and the 17 existing binary64-certificate dependencies. It
+inspected 353 local declarations and 173 theorem declarations without
+unexpected axioms. The binary64 proof-carrying bridge and generic
+round-to-nearest error bounds cover four formats; arithmetic bounds are
+for the FloatSpec model with explicit hypotheses, not Rust operations.
+All 13 auditor and seven cache admission tests passed.

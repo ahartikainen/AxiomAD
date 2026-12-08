@@ -35,6 +35,14 @@ class TestFloatSpecAudit(unittest.TestCase):
         self.assertEqual(report['modules'][0]['theorems'], 2)
         self.assertEqual(report['unexpected_axioms'], [])
 
+    def test_unsafe_inventory(self):
+        self.compile('Unsafe', 'unsafe def testUnsafe : Nat := 7\n'
+                               'theorem testSafe : True := True.intro\n')
+        report = audit_modules(['FloatSpec.Unsafe'], self.root, self.env, self.args)
+        self.assertEqual(report['status'], 'passed', report)
+        self.assertEqual(report['modules'][0]['unsafe_names'], ['testUnsafe'])
+        self.assertEqual(report['modules'][0]['unsafe'], 1)
+
     def test_unused_private_axiom_rejected(self):
         self.compile('Bad', 'private axiom unused : False\n'
                              'theorem good : True := True.intro\n')

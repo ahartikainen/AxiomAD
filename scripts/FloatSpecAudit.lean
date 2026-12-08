@@ -17,11 +17,14 @@ elab "#auditFloatSpec" : command => do
       let mut count : Nat := 0
       let mut thms : Nat := 0
       let mut unsafeCount : Nat := 0
+      let mut unsafeNames : Array String := #[]
       let mut used : Array Name := #[]
       for info in env.header.moduleData[i]!.constants do
         count := count + 1
         if info.isTheorem then thms := thms + 1
-        if info.isUnsafe then unsafeCount := unsafeCount + 1
+        if info.isUnsafe then
+          unsafeCount := unsafeCount + 1
+          unsafeNames := unsafeNames.push info.name.toString
         let axioms ← collectAxioms info.name
         for ax in axioms do
           unless used.contains ax do used := used.push ax
@@ -32,7 +35,7 @@ elab "#auditFloatSpec" : command => do
       theorems := theorems + thms
       let row := Json.mkObj [("module", toJson mod.toString),
         ("declarations", toJson count), ("theorems", toJson thms),
-        ("unsafe", toJson unsafeCount), ("axioms", toJson (used.map Name.toString))]
+        ("unsafe", toJson unsafeCount), ("unsafe_names", toJson unsafeNames), ("axioms", toJson (used.map Name.toString))]
       logInfo m!"FLOATSPEC MODULE: {row.compress}"
   if modules == 0 || total == 0 then throwError "No FloatSpec declarations loaded"
   logInfo m!"FLOATSPEC AUDIT: {modules} modules, {total} declarations, {theorems} theorems"

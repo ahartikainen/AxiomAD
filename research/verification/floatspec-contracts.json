@@ -1,0 +1,32 @@
+{
+  "id": "round45-floatspec-contracts",
+  "file": "FloatSpecContracts.lean",
+  "dependencies": [
+    "cases/Binary64Certificate.lean"
+  ],
+  "theorems": [
+    "AxiomADResearch.FloatSpecDecoderBridge.binary64_widths",
+    "AxiomADResearch.FloatSpecDecoderBridge.split_fields",
+    "AxiomADResearch.FloatSpecDecoderBridge.decode_fields",
+    "AxiomADResearch.FloatSpecDecoderBridge.finite_fields",
+    "AxiomADResearch.FloatSpecDecoderBridge.expected_real",
+    "AxiomADResearch.FloatSpecDecoderBridge.real_of_decode",
+    "AxiomADResearch.FloatSpecDecoderBridge.expected_valid",
+    "AxiomADResearch.FloatSpecDecoderBridge.proofCarrying_finite",
+    "AxiomADResearch.FloatSpecDecoderBridge.proofCarrying_real",
+    "AxiomADResearch.FloatSpecRoundingBudget.round_error",
+    "AxiomADResearch.FloatSpecRoundingBudget.add_error",
+    "AxiomADResearch.FloatSpecRoundingBudget.sub_error",
+    "AxiomADResearch.FloatSpecRoundingBudget.mul_error",
+    "AxiomADResearch.FloatSpecRoundingBudget.div_error",
+    "AxiomADResearch.FloatSpecRoundingBudget.fma_error",
+    "AxiomADResearch.FloatSpecRoundingBudget.two_rounds",
+    "AxiomADResearch.FloatSpecRoundingBudget.binary64_error",
+    "AxiomADResearch.FloatSpecRoundingBudget.binary32_error",
+    "AxiomADResearch.FloatSpecRoundingBudget.binary16_error",
+    "AxiomADResearch.FloatSpecRoundingBudget.bfloat16_error",
+    "AxiomADResearch.FloatSpecRoundingBudget.rounded_add_budget",
+    "AxiomADResearch.FloatSpecRoundingBudget.rounded_mul_budget"
+  ],
+  "scope": "Generic RNE absolute/relative rounding, proof-carrying binary64 decoder and rational interpretation, finite nonoverflow model arithmetic, four precision formats, local propagation. Not Rust/LLVM correspondence."
+}

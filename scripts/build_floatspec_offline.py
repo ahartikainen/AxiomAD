@@ -106,7 +106,10 @@ def audit_modules(modules, build, env, args):
     bad = sorted({ax for row in rows for ax in row['axioms'] if ax not in expected_axioms})
     summary = re.findall(r'^FLOATSPEC AUDIT: (\d+) modules, (\d+) declarations, (\d+) theorems$', text, re.M)
     counts = [len(rows), sum(row['declarations'] for row in rows), sum(row['theorems'] for row in rows)]
-    consistent = len(summary) == 1 and list(map(int, summary[0])) == counts and len(covered) == len(rows)
+    consistent = (len(summary) == 1 and list(map(int, summary[0])) == counts
+                  and len(covered) == len(rows)
+                  and all(row['unsafe'] == len(set(row.get('unsafe_names', [])))
+                          == len(row.get('unsafe_names', [])) for row in rows))
     status = ('timeout' if rc == 124 else 'passed' if rc == 0 and not missing and not unexpected
               and not bad and consistent and not re.search(r'^.*:\d+:\d+: warning:', text, re.M) else 'failed')
     return dict(status=status, returncode=rc, seconds=round(time.monotonic()-start, 3),

@@ -816,7 +816,7 @@
         "Times__",
         "multi_normal_lpdf"
       ],
-      "scope": "Sherman–Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
+      "scope": "Sherman\u2013Morrison-style rank-one solve certificate using two existing solves and a nonzero scalar denominator. No inverse construction, positive-definiteness, numerical accuracy or uniqueness claim."
     },
     {
       "id": "gp-regular-grid-lags",
@@ -7392,6 +7392,57 @@
         "normal_id_glm_lpdf"
       ],
       "scope": "Shared-scale reciprocal and direct division error contracts, per-lane square and score budgets, reduction and broadcast bounds, end-to-end target/scale score bounds with explicit log and normalizer errors. Requires finite decoded and bound trace inputs."
+    },
+    {
+      "id": "round45-integer-discrete-contracts",
+      "file": "cases/IntegerDiscreteContracts.lean",
+      "theorems": [
+        "AxiomADResearch.IntegerDiscreteContracts.checked_some",
+        "AxiomADResearch.IntegerDiscreteContracts.checked_none",
+        "AxiomADResearch.IntegerDiscreteContracts.widen_exact",
+        "AxiomADResearch.IntegerDiscreteContracts.checkedOp_some",
+        "AxiomADResearch.IntegerDiscreteContracts.checkedDivRem_some",
+        "AxiomADResearch.IntegerDiscreteContracts.divRem_reconstruct",
+        "AxiomADResearch.IntegerDiscreteContracts.divRem_nonzero",
+        "AxiomADResearch.IntegerDiscreteContracts.divRem_zero",
+        "AxiomADResearch.IntegerDiscreteContracts.divRem_remainder_bound",
+        "AxiomADResearch.IntegerDiscreteContracts.wrap_range",
+        "AxiomADResearch.IntegerDiscreteContracts.wrap_exact",
+        "AxiomADResearch.IntegerDiscreteContracts.wrap_idempotent",
+        "AxiomADResearch.IntegerDiscreteContracts.wrap_add",
+        "AxiomADResearch.IntegerDiscreteContracts.wrap_mul",
+        "AxiomADResearch.IntegerDiscreteContracts.saturate_fits",
+        "AxiomADResearch.IntegerDiscreteContracts.saturate_exact",
+        "AxiomADResearch.IntegerDiscreteContracts.delta_add",
+        "AxiomADResearch.IntegerDiscreteContracts.delta_product",
+        "AxiomADResearch.IntegerDiscreteContracts.category_sound",
+        "AxiomADResearch.IntegerDiscreteContracts.category_none"
+      ],
+      "operations": [],
+      "scope": "Exact checked signed/unsigned arithmetic, truncating quotient/remainder, wrapping and saturation, finite differences and finite category validation. Reference semantics only; no Rust refinement."
+    },
+    {
+      "id": "round45-typed-arena-contracts",
+      "file": "cases/TypedArenaContracts.lean",
+      "theorems": [
+        "AxiomADResearch.TypedArenaContracts.index_in_bounds",
+        "AxiomADResearch.TypedArenaContracts.live_no_alias",
+        "AxiomADResearch.TypedArenaContracts.safePair_symm",
+        "AxiomADResearch.TypedArenaContracts.checkPairs_iff",
+        "AxiomADResearch.TypedArenaContracts.checkLayout_iff",
+        "AxiomADResearch.TypedArenaContracts.admitted_index",
+        "AxiomADResearch.TypedArenaContracts.admitted_pair",
+        "AxiomADResearch.TypedArenaContracts.admitted_no_alias",
+        "AxiomADResearch.TypedArenaContracts.pack_length",
+        "AxiomADResearch.TypedArenaContracts.pack_bounds",
+        "AxiomADResearch.TypedArenaContracts.pack_pairs",
+        "AxiomADResearch.TypedArenaContracts.pack_valid",
+        "AxiomADResearch.TypedArenaContracts.inactive_no_adjoint",
+        "AxiomADResearch.TypedArenaContracts.discrete_no_adjoint",
+        "AxiomADResearch.TypedArenaContracts.active_real_adjoint"
+      ],
+      "operations": [],
+      "scope": "Half-open allocation lifetimes, bounds, pairwise nonaliasing, executable admission checker, safe baseline packing and real-only adjoints. No schedule extraction, alignment or production memory reuse claim."
     }
   ]
 }
