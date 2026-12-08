@@ -224,3 +224,17 @@ the remaining Bits and Pff source errors and a candidate proof-script
 repair. The prior CI audits passed 5,298 (targeted) and 5,300 (full)
 theorems. The new vendor patch is source- and application-checked only;
 strict Lean compilation and downstream audit are still required.
+
+## Round 43: remaining normal-decoder and precision repairs
+
+The Round 42 all-production CI report (run 47990896881) built and audited
+56 of 67 modules: 11,751 declarations and 8,799 theorems, with no
+unexpected axioms. The main Pff module passed with 3,466 theorems.
+Two direct failures remained: normal-number validity proofs in Bits and
+concrete precision assumptions in Pff2FlocqAux. Round 43 supplies a fifth
+vendor compatibility patch. It uses the two remaining boundedness
+obligations directly after simplification and constructs local positive
+precision witnesses for 24 and 53. The source files match the failing
+CI hashes before applying the repair. No linter is disabled. See
+`research/verification/round43-floatspec-ci.md` for local resume instructions.
+The repair is source- and application-checked, not yet Lean-compiled.

@@ -1,0 +1,58 @@
+diff --git a/FloatSpec/src/IEEE754/Bits.lean b/FloatSpec/src/IEEE754/Bits.lean
+index b8e248b..b5a8dee 100644
+--- a/FloatSpec/src/IEEE754/Bits.lean
++++ b/FloatSpec/src/IEEE754/Bits.lean
+@@ -1952,8 +1952,7 @@ theorem validStandardFloatOfModel64 (x : Float.Model) :
+                 simp [h])
+             omega) (by omega)
+         simp only [specFloat_bounded, Bool.and_eq_true, decide_eq_true_eq] at hspec
+-        have hmPos : 0 < (1#1 ++ mantissaVec).toNat := by omega
+-        exact ⟨hmPos, hspec.1, hspec.2⟩
++        simpa [BitVec.toNat_append] using hspec
+ 
+ /-- Decoding a canonical Lean binary32 model yields a valid FLoCq binary32 value. -/
+ theorem validStandardFloatOfModel32 (x : Float32.Model) :
+@@ -2008,8 +2007,7 @@ theorem validStandardFloatOfModel32 (x : Float32.Model) :
+                 simp [h])
+             omega) (by omega)
+         simp only [specFloat_bounded, Bool.and_eq_true, decide_eq_true_eq] at hspec
+-        have hmPos : 0 < (1#1 ++ mantissaVec).toNat := by omega
+-        exact ⟨hmPos, hspec.1, hspec.2⟩
++        simpa [BitVec.toNat_append] using hspec
+ 
+ theorem standardFloatOfModel64_model64OfStandardFloat
+     (x : StandardFloat)
+diff --git a/FloatSpec/src/Pff/Pff2FlocqAux.lean b/FloatSpec/src/Pff/Pff2FlocqAux.lean
+index ce48ac8..9e367bd 100644
+--- a/FloatSpec/src/Pff/Pff2FlocqAux.lean
++++ b/FloatSpec/src/Pff/Pff2FlocqAux.lean
+@@ -2406,12 +2406,13 @@ noncomputable def round_NE_is_pff_round_b32_check (r : ℝ) : Id Unit :=
+   pure ()
+ 
+ theorem round_NE_is_pff_round_b32_from_hoare_payload
+-    (rnd : ℝ → Int) (r : ℝ) [Prec_gt_0 24] :
++    (rnd : ℝ → Int) (r : ℝ) :
+     ⦃⌜True⌝⦄
+     round_NE_is_pff_round_b32_check r
+     ⦃⇓_ => ⌜∃ f : PffFloat 2,
+         PFbounded bsingle f ∧ PFcanonic 2 bsingle 24 f ∧
+         pff_to_R_aux 2 f = FloatSpec.Calc.Round.round 2 (FLT_exp (-149) 24) FloatSpec.Calc.Round.nearestEvenMode r⌝⦄ := by
++  letI : Prec_gt_0 (24 : Int) := ⟨by norm_num⟩
+   intro _
+   simp only [wp, PostCond.noThrow, round_NE_is_pff_round_b32_check, pure]
+ 
+@@ -2448,12 +2449,13 @@ noncomputable def round_NE_is_pff_round_b64_check (r : ℝ) : Id Unit :=
+   pure ()
+ 
+ theorem round_NE_is_pff_round_b64_from_hoare_payload
+-    (rnd : ℝ → Int) (r : ℝ) [Prec_gt_0 53] :
++    (rnd : ℝ → Int) (r : ℝ) :
+     ⦃⌜True⌝⦄
+     round_NE_is_pff_round_b64_check r
+     ⦃⇓_ => ⌜∃ f : PffFloat 2,
+         PFbounded bdouble f ∧ PFcanonic 2 bdouble 53 f ∧
+         pff_to_R_aux 2 f = FloatSpec.Calc.Round.round 2 (FLT_exp (-1074) 53) FloatSpec.Calc.Round.nearestEvenMode r⌝⦄ := by
++  letI : Prec_gt_0 (53 : Int) := ⟨by norm_num⟩
+   intro _
+   simp only [wp, PostCond.noThrow, round_NE_is_pff_round_b64_check, pure]
+ 

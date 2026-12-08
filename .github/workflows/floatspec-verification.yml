@@ -54,6 +54,7 @@ jobs:
           git -C "$RUNNER_TEMP/FloatSpec" apply "$GITHUB_WORKSPACE/research/verification/vendor/floatspec-lean436-round-instances.patch"
           git -C "$RUNNER_TEMP/FloatSpec" apply "$GITHUB_WORKSPACE/research/verification/vendor/floatspec-lean436-binary-instances.patch"
           git -C "$RUNNER_TEMP/FloatSpec" apply "$GITHUB_WORKSPACE/research/verification/vendor/floatspec-lean436-bits-pff.patch"
+          git -C "$RUNNER_TEMP/FloatSpec" apply "$GITHUB_WORKSPACE/research/verification/vendor/floatspec-lean436-normal-bits-precision.patch"
       - name: Strict build and kernel axiom audit
         shell: bash
         run: |
