@@ -7953,6 +7953,49 @@
         "inc_beta"
       ],
       "scope": "Exact-real three-coordinate density JVPs, observation-score directional derivatives, centered gamma front with supplied exact Stirling correction, shared-prefactor hazard and log-tail curvature identities. No native special-function accuracy or convergence proof."
+    },
+    {
+      "id": "round58-native-certificates",
+      "file": "cases/Round58NativeCertificates.lean",
+      "dependencies": [
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.Round58NativeCertificates.accept_ball_sound",
+        "AxiomADResearch.Round58NativeCertificates.accept_log1pmx_sound",
+        "AxiomADResearch.Round58NativeCertificates.forward_derivative",
+        "AxiomADResearch.Round58NativeCertificates.principal_mono",
+        "AxiomADResearch.Round58NativeCertificates.lower_anti",
+        "AxiomADResearch.Round58NativeCertificates.forward_bounds_sound",
+        "AxiomADResearch.Round58NativeCertificates.accept_lambert_bracket_sound"
+      ],
+      "operations": [
+        "lambert_w0",
+        "lambert_wm1",
+        "log1p"
+      ],
+      "scope": "Exact-rational acceptance of reported log(1+r)-r; monotonic Lambert branch endpoint enclosure and unique root. Not machine-level refinement."
+    },
+    {
+      "id": "round58-hypergeometric-admission",
+      "file": "cases/Round58HypergeometricAdmission.lean",
+      "dependencies": [
+        "cases/SeriesTailCertificates.lean",
+        "cases/HypergeometricSeriesCertificates.lean",
+        "cases/HypergeometricArgumentJets.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.Round58HypergeometricAdmission.accept_ball_sound",
+        "AxiomADResearch.Round58HypergeometricAdmission.accept_2f1_sound",
+        "AxiomADResearch.Round58HypergeometricAdmission.partial_and_term_eq",
+        "AxiomADResearch.Round58HypergeometricAdmission.certify_fast_eq",
+        "AxiomADResearch.Round58HypergeometricAdmission.certify_jet_fast_eq"
+      ],
+      "operations": [
+        "hypergeometric_2F1"
+      ],
+      "scope": "Exact-rational acceptance of reported 2F1 value/argument first and second derivatives against certified mathematical series bounds. No general machine refinement."
     }
   ]
 }

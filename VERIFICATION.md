@@ -501,3 +501,16 @@ covers all 167 registered operation labels, including aliases and partially
 implemented domains; 33 labels remain missing dedicated native dispatch and
 69 have related building blocks. No new Stan timing, full historical proof
 rebuild or remote CI rerun is claimed.
+
+## Round 58: stable reductions and numerical admission
+
+See [round 58](research/verification/round58-special-reductions.md).
+Twelve named ordinary theorems passed strict compilation and local kernel
+axiom audits; 2327 ordinary + 77 optional = 2404 registered statements.
+Native V4 reductions, mixture, bounded Lambert W, 2F1, Owen T and active
+CDF parameter jets pass sampled independent numerical comparisons (612
+admitted, four expected rejections). Exact-rational reference checkers
+admitted 126 records and rejected four negative controls; executable
+Python checker/Lean correspondence is not formally established and the
+Lean evaluation fixtures exceeded local resource limits. Full native
+rounding, historical proof closure and remote CI remain open.

@@ -24,7 +24,9 @@ pub use simd::SimdBackend;
 
 use crate::native_guards::{bounded_add, bounded_mul, LIMIT};
 use crate::v4_probability::{Coordinates, PreparedDensity};
-use crate::v4_special::{point_density, SpecialFunction};
+use crate::v4_special::{
+    active_cdf, log_diff_exp, log_mix, owens_t, point_density, JointJet, SpecialFunction,
+};
 use std::{
     cmp::Reverse,
     collections::BinaryHeap,
@@ -318,6 +320,8 @@ pub enum Op<'a> {
     Mul(usize, usize),
     Scale(usize, usize), // scalar, scalar or vector
     Sum(usize),
+    /// Nonempty finite vector, stable normalized exponentials.
+    Softmax(usize),
     NegHalfSquaredNorm(usize),
     MatVec {
         input: usize,
@@ -367,6 +371,7 @@ impl Op<'_> {
                 input, log_scale, ..
             } => [Some(input), log_scale],
             Self::Sum(a)
+            | Self::Softmax(a)
             | Self::NegHalfSquaredNorm(a)
             | Self::MatVec { input: a, .. }
             | Self::FixedNormal { input: a, .. }
@@ -385,6 +390,7 @@ impl Op<'_> {
             }
             Self::Scale(a, b) if shapes[a] == Shape::Scalar => shapes[b],
             Self::Sum(_) | Self::NegHalfSquaredNorm(_) => Shape::Scalar,
+            Self::Softmax(a) if matches!(shapes[a], Shape::Vector(_)) => shapes[a],
             Self::MatVec {
                 input,
                 rows,
@@ -420,7 +426,11 @@ impl Op<'_> {
                 } else {
                     Shape::Vector(function.width())
                 };
-                if shapes[input] != expected {
+                if function.width() == 0 {
+                    if !matches!(shapes[input], Shape::Vector(_)) {
+                        return Err("log_sum_exp requires nonempty vector");
+                    }
+                } else if shapes[input] != expected {
                     return Err("invalid special function input shape");
                 }
                 Shape::Scalar
@@ -597,6 +607,7 @@ enum Kind {
     Mul,
     Scale,
     Sum,
+    Softmax,
     Norm,
     MatVec(Span),
     Normal {
@@ -818,6 +829,7 @@ impl Plan {
                     }
                 }
                 Op::NegHalfSquaredNorm(a) => last[a] = last[a].max(event),
+                Op::Softmax(_) => last[r] = last[r].max(event),
                 _ => {}
             }
         }
@@ -884,6 +896,7 @@ impl Plan {
                 Op::Mul(..) => Kind::Mul,
                 Op::Scale(..) => Kind::Scale,
                 Op::Sum(_) => Kind::Sum,
+                Op::Softmax(_) => Kind::Softmax,
                 Op::NegHalfSquaredNorm(_) => Kind::Norm,
                 Op::MatVec { matrix, .. } => Kind::MatVec(store(&mut data, matrix)?),
                 Op::FixedNormal {
@@ -1543,9 +1556,152 @@ fn fixed_density<T: Jet>(
         e.gradient[0] * direction[0] + e.gradient[1] * direction[1],
     ))
 }
+// Max-shift, with an explicit anchor lane and compensated-by-construction
+// tangent of the anchor. No temporary allocation or dense Jacobian.
+fn softmax_stats<T: Jet>(x: &[T]) -> Result<(usize, f64, f64, f64)> {
+    if x.is_empty() || x.iter().any(|v| !v.finite()) {
+        return Err("invalid softmax input");
+    }
+    let mut anchor = 0;
+    for i in 1..x.len() {
+        if x[i].value() > x[anchor].value() {
+            anchor = i;
+        }
+    }
+    let m = x[anchor].value();
+    let d = x[anchor].tangent();
+    let mut tail = 0.;
+    let mut centered = 0.;
+    for (i, v) in x.iter().enumerate() {
+        if i != anchor {
+            let weight = (v.value() - m).exp();
+            tail += weight;
+            if weight != 0. {
+                centered += weight * (v.tangent() - d);
+            }
+        }
+    }
+    let mean = centered / (1. + tail);
+    if !mean.is_finite() {
+        return Err("nonfinite softmax tangent");
+    }
+    Ok((anchor, m, tail, mean))
+}
+fn softmax_scores<T: Jet>(
+    x: &[T],
+    out: &mut [T],
+    anchor: usize,
+    m: f64,
+    tail: f64,
+    mean: f64,
+) -> Result<()> {
+    let mut anchor_tangent = 0.;
+    let d = x[anchor].tangent();
+    for (i, v) in x.iter().enumerate() {
+        if i != anchor {
+            let p = (v.value() - m).exp() / (1. + tail);
+            let dp = if p == 0. {
+                0.
+            } else {
+                p * ((v.tangent() - d) - mean)
+            };
+            out[i] = T::input(p, dp);
+            anchor_tangent -= dp;
+        }
+    }
+    out[anchor] = T::input(1. / (1. + tail), anchor_tangent);
+    check(out)
+}
+fn softmax<T: Jet>(x: &[T], out: &mut [T]) -> Result<()> {
+    if T::NARROW_INPUT {
+        return Err("softmax requires binary64 computation");
+    }
+    let (a, m, t, u) = softmax_stats(x)?;
+    softmax_scores(x, out, a, m, t, u)
+}
+fn softmax_pull<T: Jet>(p: &[T], w: &[T], out: &mut [T]) -> Result<()> {
+    // Use the largest probability as the baseline for the cotangent.
+    let mut a = 0;
+    for i in 1..p.len() {
+        if p[i].value() > p[a].value() {
+            a = i;
+        }
+    }
+    let mut mean = T::c(0.);
+    for i in 0..p.len() {
+        if i != a {
+            mean += p[i] * (w[i] - w[a]);
+        }
+    }
+    let mut anchor = T::c(0.);
+    for i in 0..p.len() {
+        if i != a {
+            let v = p[i] * (w[i] - w[a] - mean);
+            out[i] += v;
+            anchor = anchor - v;
+        }
+    }
+    out[a] += anchor;
+    check(out)
+}
+fn joint_special<T: Jet, const N: usize>(
+    e: JointJet<N>,
+    x: &[T],
+    score: Option<&mut [T]>,
+) -> Result<T> {
+    let mut tangent = 0.;
+    for (i, v) in x.iter().enumerate() {
+        tangent += e.gradient[i] * v.tangent();
+    }
+    if let Some(g) = score {
+        for (i, row) in e.hessian.iter().enumerate() {
+            let h = row.iter().zip(x).map(|(h, v)| h * v.tangent()).sum();
+            g[i] = T::input(e.gradient[i], h);
+        }
+        check(g)?;
+    }
+    Ok(T::input(e.value, tangent))
+}
 fn special<T: Jet>(function: SpecialFunction, x: &[T], score: Option<&mut [T]>) -> Result<T> {
     if T::NARROW_INPUT {
         return Err("special function requires binary64 computation");
+    }
+    match function {
+        SpecialFunction::ActiveCdf {
+            family,
+            tail,
+            logarithmic,
+        } => {
+            return joint_special(
+                active_cdf(
+                    family,
+                    x[0].value(),
+                    x[1].value(),
+                    x[2].value(),
+                    tail,
+                    logarithmic,
+                )?,
+                x,
+                score,
+            )
+        }
+        SpecialFunction::LogSumExp => {
+            let (a, m, t, u) = softmax_stats(x)?;
+            if let Some(g) = score {
+                softmax_scores(x, g, a, m, t, u)?;
+            }
+            return Ok(T::input(m + t.ln_1p(), x[a].tangent() + u));
+        }
+        SpecialFunction::LogDiffExp => {
+            return joint_special(log_diff_exp(x[0].value(), x[1].value())?, x, score)
+        }
+        SpecialFunction::LogMix => {
+            return joint_special(log_mix(x[0].value(), x[1].value(), x[2].value())?, x, score)
+        }
+        SpecialFunction::OwensT => {
+            return joint_special(owens_t(x[0].value(), x[1].value())?, x, score)
+        }
+        _ => {}
     }
     if let SpecialFunction::PointDensity(family) = function {
         let e = point_density(family, x[0].value(), x[1].value(), x[2].value())?;
@@ -1635,6 +1791,9 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
                     let w = src(s.a)[0];
                     let x = src(s.b);
                     T::lanes::<{ simd::SCALE }>(self.backend, out, x, x, w);
+                }
+                Kind::Softmax => {
+                    softmax(src(s.a), out)?;
                 }
                 Kind::Sum => out[0] = src(s.a).iter().copied().fold(T::c(-0.0), |a, b| a + b),
                 Kind::Norm => {
@@ -1815,6 +1974,9 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
                                 s.a.get(&self.primal)[0],
                             );
                         }
+                    }
+                    Kind::Softmax => {
+                        softmax_pull(s.dst.get(&self.primal), w, out)?;
                     }
                     Kind::Sum => {
                         for d in out.iter_mut() {

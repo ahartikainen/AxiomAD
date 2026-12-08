@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "Round 57 manual scoped review of native operator dispatches, not a proof audit or full Stan census. Missing dedicated means no callable implementation identified in reviewed dispatches, not absence of all related code. Every operation label may aggregate multiple proof cases and aliases. Evidence paths include reviewed sources for gaps; do not infer coverage from a name alone. Before/after statuses refer to Round 56/57. Priority 1 next, 2 follow-up, 3 broader work.",
+  "policy": "Round 58 manual scoped review of native operator dispatches, not a proof audit or full Stan census. Missing dedicated means no callable implementation identified in reviewed dispatches, not absence of all related code. Every operation label may aggregate multiple proof cases and aliases. Evidence paths include reviewed sources for gaps; do not infer coverage from a name alone. Before/after statuses refer to Round 57/58. Priority 1 next, 2 follow-up, 3 broader work.",
   "groups": [
     {
       "group": "scalar elementary",
@@ -219,7 +219,7 @@
         "digamma",
         "trigamma"
       ],
-      "before": "building_blocks",
+      "before": "bounded",
       "after": "bounded",
       "priority": 1,
       "scope": "Before: internal positive gamma jet. After: public scalar/graph second-order jets via LogGamma and Polygamma.",
@@ -236,7 +236,7 @@
         "tgamma",
         "polygamma"
       ],
-      "before": "missing_dedicated",
+      "before": "bounded",
       "after": "bounded",
       "priority": 1,
       "scope": "Positive gamma and polygamma orders 0 through 4 with argument derivatives (up to order 6 internally).",
@@ -256,14 +256,15 @@
         "gamma_lcdf",
         "gamma_lccdf"
       ],
-      "before": "missing_dedicated",
+      "before": "bounded",
       "after": "bounded",
       "priority": 1,
-      "scope": "Unit-rate fixed shape in [1/16,4096]; finite threshold jets in the stated domain, direct log tails. Rate conversion is not an integrated overload.",
-      "remaining": "Active shape/rate jets, certified tails and convergence, full Stan semantics. Gamma inverse has no dedicated existing certified reference identified.",
+      "scope": "Fixed-shape threshold jets and direct log tails retained; active shape, rate and argument jets for shape/rate in [0.5,8] and scaled argument in [1e-4,8].",
+      "remaining": "Certified active-series tails and roundoff, broader active domains, full Stan semantics and gamma inverse.",
       "reviewed_sources": [
         "research/runtime/rust/src/v4_special.rs",
-        "research/runtime/rust/src/v4_bulk.rs"
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special/round58.rs"
       ]
     },
     {
@@ -276,14 +277,15 @@
         "beta_lccdf",
         "inv_inc_beta"
       ],
-      "before": "missing_dedicated",
+      "before": "bounded",
       "after": "bounded",
       "priority": 1,
-      "scope": "Fixed positive shapes in [1/16,4096]; threshold jets/log tails and numerical inverse with residual guard.",
-      "remaining": "Active shape jets and inverse-shape jets; certified rational reference refinement and reliable representable-endpoint handling.",
+      "scope": "Fixed-shape threshold jets and numerical inverse retained; active alpha, beta and argument jets for shapes in [0.5,8] and argument in [1e-4,0.9999].",
+      "remaining": "Certified active-series tails and roundoff, inverse-shape jets and reliable representable-endpoint handling.",
       "reviewed_sources": [
         "research/runtime/rust/src/v4_special.rs",
-        "research/runtime/rust/src/v4_bulk.rs"
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special/round58.rs"
       ]
     },
     {
@@ -298,7 +300,7 @@
         "erfc",
         "inv_erfc"
       ],
-      "before": "missing_dedicated",
+      "before": "bounded",
       "after": "bounded",
       "priority": 1,
       "scope": "Standard Gaussian scalar threshold and probability jets; error functions and inverse erfc on bounded admitted domain.",
@@ -315,7 +317,7 @@
         "modified_bessel_first_kind",
         "modified_bessel_second_kind"
       ],
-      "before": "missing_dedicated",
+      "before": "bounded",
       "after": "bounded",
       "priority": 1,
       "scope": "Bounded integer-order J/I series and fixed real-order K integral quadrature, with argument derivatives.",
@@ -332,15 +334,16 @@
         "lambert_wm1"
       ],
       "before": "missing_dedicated",
-      "after": "missing_dedicated",
+      "after": "bounded",
       "priority": 1,
-      "scope": "No callable provider identified in the reviewed native dispatches. Existing real-branch and adaptive rational certificates are unusually strong.",
-      "remaining": "Implement both real branches, branch point and tail admission, inverse/jet checks and numerical refinement.",
+      "scope": "Bounded binary64 V4 real branches, argument gradient and HVP; exact rational unique-root bracket reference checks.",
+      "remaining": "Full near-branch-point and tail coverage; machine refinement and derivative error certificates.",
       "reviewed_sources": [
         "research/runtime/rust/src/lib.rs",
         "research/runtime/rust/src/v4_bulk.rs",
         "research/runtime/rust/src/v4_special.rs",
-        "research/runtime/stan_mir.py"
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/v4_special/round58.rs"
       ]
     },
     {
@@ -350,15 +353,16 @@
         "owens_t"
       ],
       "before": "missing_dedicated",
-      "after": "missing_dedicated",
+      "after": "bounded",
       "priority": 1,
-      "scope": "No callable provider identified; existing guarded hypergeometric argument jets and joint Owen T reference jets.",
-      "remaining": "Bounded native series / quadrature, derivative tests, domain and convergence/refinement.",
+      "scope": "Bounded fixed-parameter 2F1 argument jets and joint Owen T jets in binary64 V4; exact rational 2F1 argument-jet reference admission.",
+      "remaining": "Active 2F1 parameters, broad domains, native series/quadrature and roundoff proofs.",
       "reviewed_sources": [
         "research/runtime/rust/src/lib.rs",
         "research/runtime/rust/src/v4_bulk.rs",
         "research/runtime/rust/src/v4_special.rs",
-        "research/runtime/stan_mir.py"
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/v4_special/round58.rs"
       ]
     },
     {
@@ -370,15 +374,16 @@
         "log_diff_exp"
       ],
       "before": "missing_dedicated",
-      "after": "missing_dedicated",
+      "after": "bounded",
       "priority": 1,
-      "scope": "No dedicated callable provider identified; existing finite reduction, normalized mixture and covariance/JVP/HVP proof cases.",
-      "remaining": "Stable max-shift and zero/empty/tie policies, vector output for softmax, mixture graph integration and rounding.",
+      "scope": "Nonempty vector log_sum_exp and softmax, scalar log_diff_exp (x>y) and two-component log_mix (0<theta<1); V4 gradient/HVP.",
+      "remaining": "Full Stan overloads, endpoint conventions, importer and machine roundoff/underflow proofs.",
       "reviewed_sources": [
         "research/runtime/rust/src/lib.rs",
         "research/runtime/rust/src/v4_bulk.rs",
         "research/runtime/rust/src/v4_special.rs",
-        "research/runtime/stan_mir.py"
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/v4_special/round58.rs"
       ]
     },
     {

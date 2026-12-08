@@ -200,6 +200,7 @@ pub(super) fn remap<'a>(op: Op<'a>, map: &[Option<usize>]) -> Result<Op<'a>> {
         Op::Mul(a, b) => Op::Mul(m(a)?, m(b)?),
         Op::Scale(a, b) => Op::Scale(m(a)?, m(b)?),
         Op::Sum(a) => Op::Sum(m(a)?),
+        Op::Softmax(a) => Op::Softmax(m(a)?),
         Op::NegHalfSquaredNorm(a) => Op::NegHalfSquaredNorm(m(a)?),
         Op::MatVec {
             input,

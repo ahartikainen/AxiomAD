@@ -7,6 +7,12 @@ use crate::v4_probability::{
     MIN_PARAMETER,
 };
 
+mod round58;
+pub use round58::{
+    active_cdf, hypergeometric_2f1, lambert_w, log_diff_exp, log_mix, owens_t, JointJet,
+    LambertBranch,
+};
+
 /// The smaller CDF domain is intentional: iterative algorithms have a fixed
 /// work budget and do not implement a large-shape asymptotic expansion.
 pub const MIN_CDF_SHAPE: f64 = 0.0625;
@@ -733,13 +739,30 @@ pub enum SpecialFunction {
         order: f64,
     },
     PointDensity(Density),
+    LogSumExp,
+    Log1pmx,
+    LogDiffExp,
+    LogMix,
+    LambertW(LambertBranch),
+    Hypergeometric2F1 {
+        a: f64,
+        b: f64,
+        c: f64,
+    },
+    OwensT,
+    ActiveCdf {
+        family: Density,
+        tail: Tail,
+        logarithmic: bool,
+    },
 }
 impl SpecialFunction {
     pub fn width(self) -> usize {
-        if matches!(self, Self::PointDensity(_)) {
-            3
-        } else {
-            1
+        match self {
+            Self::PointDensity(_) | Self::LogMix | Self::ActiveCdf { .. } => 3,
+            Self::LogDiffExp | Self::OwensT => 2,
+            Self::LogSumExp => 0, // variable nonempty vector width
+            _ => 1,
         }
     }
     pub fn validate(self) -> Result<()> {
@@ -751,6 +774,7 @@ impl SpecialFunction {
             Self::BesselK { order } if !(-8.0..=8.0).contains(&order) => {
                 Err("unsupported Bessel K order")
             }
+            Self::Hypergeometric2F1 { a, b, c } => round58::validate_hypergeometric(a, b, c),
             Self::Polygamma(order) if order > 4 => Err("unsupported polygamma order"),
             _ => Ok(()),
         }
@@ -763,6 +787,12 @@ impl SpecialFunction {
             Self::Erfc => error_function(x, true),
             Self::InverseErfc => inverse_erfc(x),
             Self::LogGamma => log_gamma(x),
+            Self::Log1pmx => {
+                if !(-0.5..=0.5).contains(&x) {
+                    return Err("log1pmx outside bounded domain");
+                }
+                ScalarJet::checked(log1pmx(x), -x / (1. + x), -1. / (1. + x).powi(2))
+            }
             Self::Gamma => gamma(x),
             Self::Polygamma(order) => polygamma_jet(order, x),
             Self::Cdf {
@@ -773,7 +803,9 @@ impl SpecialFunction {
             Self::Quantile(distribution) => distribution.quantile(x),
             Self::Bessel { kind, order } => bessel_jet(kind, order, x),
             Self::BesselK { order } => bessel_k_jet(order, x),
-            Self::PointDensity(_) => Err("point density requires three coordinates"),
+            Self::LambertW(branch) => lambert_w(branch, x),
+            Self::Hypergeometric2F1 { a, b, c } => hypergeometric_2f1(a, b, c, x),
+            _ => Err("special function requires vector coordinates"),
         }
     }
 }

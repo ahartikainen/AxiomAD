@@ -135,3 +135,15 @@ research API results, not a production or end-to-end formal guarantee.
   `research/mathlib/round17-proof-gates.md`. No change to native execution,
   compiler lowering or numerical policies; the complete previous registry
   is not re-audited in this increment.
+
+## Round 58: stable reductions and numerical admission
+
+- Eight previously missing priority-one labels have bounded native V4
+  providers; active gamma/beta CDF parameter jets and log1pmx are added.
+  The 167-label reviewed census has 25 missing dedicated labels remaining.
+- Twelve additional registered exact-rational admission theorems passed
+  local strict builds and kernel audits. Reference versus machine
+  correspondence is still an explicit open gate.
+- Rust 93 tests, Python runtime 35 tests, checker/harness 58 tests passed.
+  See [round 58](research/verification/round58-special-reductions.md) for
+  numerical domains, oracle checks, exact-rational decisions, and limitations.

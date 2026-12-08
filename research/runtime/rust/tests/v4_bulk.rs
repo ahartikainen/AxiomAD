@@ -366,7 +366,7 @@ fn reference(ops: &[Op<'_>], x: &[f64], output: usize) -> Dual {
                         .fold(Dual::c(0.), |s, (&m, &x)| s.add(Dual::c(m).mul(x)))
                 })
                 .collect(),
-            Op::Glm { .. } | Op::FixedDensity { .. } | Op::Special { .. } => {
+            Op::Glm { .. } | Op::FixedDensity { .. } | Op::Special { .. } | Op::Softmax(_) => {
                 panic!("density checked by separate oracle")
             }
             Op::FixedNormal {
@@ -2391,4 +2391,129 @@ fn special_constant_folding_and_inactive_input_semantics() {
         assert_eq!(w.hvp(&x, &[0.5]).unwrap(), f.hvp(&x, &[0.5]).unwrap());
     }
     assert!(f.hvp(&[1., 0.], &[0.5]).is_err());
+}
+
+#[test]
+fn round58_softmax_liveness_and_zero_allocation() {
+    // Force the softmax result to remain live past later primal operations;
+    // both reverse seeds and primal output are used for the VJP.
+    let ins = [active(Shape::Vector(3)), inactive(Shape::Vector(3))];
+    let ops = [
+        Op::Softmax(0),
+        Op::Mul(2, 1),
+        Op::Sum(3),
+        Op::NegHalfSquaredNorm(2),
+        Op::Add(4, 5),
+    ];
+    let p = Plan::prepare(&ins, &ops, 6, true).unwrap();
+    let q = Plan::prepare(&ins, &ops, 6, false).unwrap();
+    let mut w = p.mixed_workspace();
+    let mut other = q.mixed_workspace();
+    for x in [
+        [0., 0., 0., 1., -2., 3.],
+        [1000., 999., -2000., 2., 3., 5.],
+        [0., -40., -41., 1., 2., 3.],
+    ] {
+        let d = [1., -0.7, 0.1];
+        let (v, g, h) = w.hvp(&x, &d).unwrap();
+        assert_eq!((v, g, h), other.hvp(&x, &d).unwrap());
+        close(g.iter().sum(), 0.);
+        close(h.iter().sum(), 0.);
+        assert_eq!(p.workspace().gradient(&x).unwrap(), (v, g));
+        CALLS.with(|c| c.set(0));
+        TRACK.with(|t| t.set(true));
+        let result = w.hvp(&x, &d);
+        TRACK.with(|t| t.set(false));
+        assert!(result.is_ok());
+        assert_eq!(CALLS.with(Cell::get), 0);
+    }
+}
+
+#[test]
+fn round58_constant_folding_and_domain_guards() {
+    use axiomad_v2::v4_bulk::{OptimizationOptions, SimdBackend, StoragePolicy};
+    use axiomad_v2::v4_special::{LambertBranch, SpecialFunction};
+    let s = [active(Shape::Scalar)];
+    let ops = [
+        Op::Constant(Shape::Vector(3), &[1., 2., 3.]),
+        Op::Softmax(1),
+        Op::Sum(2),
+        Op::Add(0, 3),
+    ];
+    let p = Plan::prepare(&s, &ops, 4, true).unwrap();
+    let (q, r) =
+        Plan::prepare_optimized(&s, &ops, 4, true, OptimizationOptions::default()).unwrap();
+    assert!(r.folded_fixed_ops >= 2);
+    assert_eq!(
+        p.mixed_workspace().hvp(&[1.], &[2.]).unwrap(),
+        q.mixed_workspace().hvp(&[1.], &[2.]).unwrap()
+    );
+    assert!(Plan::prepare(&s, &[Op::Softmax(0), Op::Sum(1)], 2, true).is_err());
+    assert!(Plan::prepare(
+        &s,
+        &[Op::Special {
+            input: 0,
+            function: SpecialFunction::LogSumExp
+        }],
+        1,
+        true
+    )
+    .is_err());
+    let ins = [active(Shape::Vector(2))];
+    let ops = [Op::Softmax(0), Op::Sum(1)];
+    let p = Plan::prepare(&ins, &ops, 2, true)
+        .unwrap()
+        .into_float32(StoragePolicy::Exact)
+        .unwrap();
+    assert!(p
+        .workspace32(SimdBackend::Scalar)
+        .unwrap()
+        .gradient(&[1., 2.])
+        .is_err());
+    assert!(p
+        .workspace64(SimdBackend::Scalar)
+        .unwrap()
+        .gradient(&[1., 2.])
+        .is_ok());
+    let p = Plan::prepare(
+        &s,
+        &[Op::Special {
+            input: 0,
+            function: SpecialFunction::LambertW(LambertBranch::Lower),
+        }],
+        1,
+        true,
+    )
+    .unwrap();
+    let mut w = p.mixed_workspace();
+    for x in [-1., 0., 1., f64::NAN] {
+        assert!(w.hvp(&[x], &[1.]).is_err());
+    }
+    assert!(w.hvp(&[-0.1], &[1.]).is_ok());
+}
+
+#[test]
+fn round58_active_cdf_complement_and_cross_partials() {
+    use axiomad_v2::v4_probability::Density;
+    use axiomad_v2::v4_special::{active_cdf, Tail};
+    for (family, x) in [
+        (Density::GammaShapeRate, [2., 3., 1.]),
+        (Density::BetaShapes, [1., 2., 0.4]),
+        (Density::BetaShapes, [2., 1., 0.6]),
+    ] {
+        let p = active_cdf(family, x[0], x[1], x[2], Tail::Lower, false).unwrap();
+        let q = active_cdf(family, x[0], x[1], x[2], Tail::Upper, false).unwrap();
+        close(p.value + q.value, 1.);
+        for i in 0..3 {
+            close(p.gradient[i] + q.gradient[i], 0.);
+            for j in 0..3 {
+                close(p.hessian[i][j], p.hessian[j][i]);
+                close(p.hessian[i][j] + q.hessian[i][j], 0.);
+            }
+        }
+        // Integer shape beta must retain derivatives of zero-valued terms.
+        if family == Density::BetaShapes {
+            assert!(p.gradient[0] < 0. && p.gradient[1] > 0.);
+        }
+    }
 }

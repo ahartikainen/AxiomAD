@@ -3,8 +3,8 @@
 //! disconnected ones, to preserve eager rejection. A nonfinite constant
 //! computation is retained rather than folded or discarded.
 use super::{
-    check, dot, fixed_density, glm, row_dot, simd, special, Dual, Family, Input, Jet, Op, Plan,
-    Result, Shape,
+    check, dot, fixed_density, glm, row_dot, simd, softmax, special, Dual, Family, Input, Jet, Op,
+    Plan, Result, Shape,
 };
 
 fn evaluate<T: Jet>(op: Op<'_>, a: &[T], b: &[T], shape: Shape) -> Result<Vec<T>> {
@@ -15,6 +15,7 @@ fn evaluate<T: Jet>(op: Op<'_>, a: &[T], b: &[T], shape: Shape) -> Result<Vec<T>
         Op::Sub(..) => simd::scalar::<{ simd::SUB }, _>(&mut out, a, b, T::c(0.)),
         Op::Mul(..) => simd::scalar::<{ simd::MUL }, _>(&mut out, a, b, T::c(0.)),
         Op::Scale(..) => simd::scalar::<{ simd::SCALE }, _>(&mut out, b, b, a[0]),
+        Op::Softmax(_) => softmax(a, &mut out)?,
         Op::Sum(_) => out[0] = a.iter().copied().fold(T::c(-0.0), |x, y| x + y),
         Op::NegHalfSquaredNorm(_) => out[0] = T::c(-0.5) * dot(a, a),
         Op::MatVec { matrix, .. } => {
