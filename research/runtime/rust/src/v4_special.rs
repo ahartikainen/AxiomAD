@@ -2,6 +2,7 @@
 //! derivative contracts and interval references exist in the research cases;
 //! the fast floating-point algorithms below are independently tested, not
 //! certified by those reference algorithms.
+use crate::native_guards::{square_parts, reciprocal_parts, sqrt_parts, div_parts, fma_value, nonzero_finite_word, positive_finite_word};
 use crate::v4_probability::{
     correction, gamma_jet, log_beta_unchecked, Density, Result, HALF_LOG_TWO_PI, MAX_PARAMETER,
     MIN_PARAMETER,
@@ -103,7 +104,7 @@ fn gamma_front(a: f64, z: f64, delta: f64) -> Result<f64> {
 fn beta_front(a: f64, b: f64, x: f64) -> f64 {
     if a >= 16. && b >= 16. {
         let s = a + b;
-        let delta = x.mul_add(s, -a);
+        let delta = fma_value(x, s, -a);
         let u = delta / a;
         let v = -delta / b;
         if u.abs() <= 0.5 && v.abs() <= 0.5 {
@@ -137,7 +138,7 @@ pub fn point_density(family: Density, a: f64, b: f64, x: f64) -> Result<PointEva
             if !z.is_finite() || z <= 0. {
                 return Err("gamma rate-observation product outside finite positive domain");
             }
-            let displacement = b.mul_add(x, -a);
+            let displacement = fma_value(b, x, -a);
             let r = displacement / a;
             let ga = if a >= 16. && r.abs() <= 0.5 {
                 r.ln_1p() + 0.5 / a - correction(a).digamma
@@ -145,7 +146,7 @@ pub fn point_density(family: Density, a: f64, b: f64, x: f64) -> Result<PointEva
                 b.ln() + x.ln() - ja.digamma
             };
             let gb = -displacement / b;
-            let gx = (-b).mul_add(x, a - 1.) / x;
+            let gx = fma_value(-b, x, a - 1.) / x;
             let [aa, ab, ax, bb, bx, xx] = [
                 -ja.trigamma,
                 b.recip(),
@@ -714,6 +715,13 @@ pub fn inverse_erfc(p: f64) -> Result<ScalarJet> {
 /// CDFs are not yet exposed. PointDensity has three active input coordinates.
 #[derive(Clone, Copy, Debug)]
 pub enum SpecialFunction {
+    // Binary64 local arithmetic through the existing score/HVP executor.
+    Neg,
+    Square,
+    Reciprocal,
+    Sqrt,
+    Divide,
+    Fma,
     LogGamma,
     Gamma,
     Normal {
@@ -759,8 +767,8 @@ pub enum SpecialFunction {
 impl SpecialFunction {
     pub fn width(self) -> usize {
         match self {
-            Self::PointDensity(_) | Self::LogMix | Self::ActiveCdf { .. } => 3,
-            Self::LogDiffExp | Self::OwensT => 2,
+            Self::PointDensity(_) | Self::LogMix | Self::ActiveCdf { .. } | Self::Fma => 3,
+            Self::LogDiffExp | Self::OwensT | Self::Divide => 2,
             Self::LogSumExp => 0, // variable nonempty vector width
             _ => 1,
         }
@@ -781,6 +789,21 @@ impl SpecialFunction {
     }
     pub fn scalar_jet(self, x: f64) -> Result<ScalarJet> {
         match self {
+            Self::Neg => ScalarJet::checked(crate::negate_f64(x), -1., 0.),
+            Self::Square => {
+                let (v, g, h) = square_parts(x, 2.);
+                ScalarJet::checked(v, g, h)
+            }
+            Self::Reciprocal => {
+                if !nonzero_finite_word(x.to_bits()) { return Err("reciprocal requires finite nonzero input"); }
+                let (v, g, h) = reciprocal_parts(x, 1., 2.);
+                ScalarJet::checked(v, g, h)
+            }
+            Self::Sqrt => {
+                if !positive_finite_word(x.to_bits()) { return Err("sqrt jet requires positive finite input"); }
+                let (v, g, h) = sqrt_parts(x, 1., 2.);
+                ScalarJet::checked(v, g, h)
+            }
             Self::Normal { tail, logarithmic } => normal_jet(x, tail, logarithmic),
             Self::NormalQuantile => normal_quantile(x),
             Self::Erf => error_function(x, false),
@@ -808,6 +831,22 @@ impl SpecialFunction {
             _ => Err("special function requires vector coordinates"),
         }
     }
+}
+
+/// Coordinates [a,b]. The admitted derivative domain excludes zero and
+/// all nonfinite values, and rejects nonfinite local results.
+pub fn divide_jet(a: f64, b: f64) -> Result<JointJet<2>> {
+    if !a.is_finite() || !nonzero_finite_word(b.to_bits()) {
+        return Err("division requires finite operands and nonzero denominator");
+    }
+    let (value, ga, gb, cross, hbb) = div_parts(a, b, 1., 2.);
+    JointJet { value, gradient: [ga, gb], hessian: [[0., cross], [cross, hbb]] }.checked()
+}
+/// Coordinates [a,b,c]. Fused value; derivatives of the exact-real expression.
+pub fn fma_jet(a: f64, b: f64, c: f64) -> Result<JointJet<3>> {
+    if ![a,b,c].iter().all(|v| v.is_finite()) { return Err("fma requires finite operands"); }
+    JointJet { value: fma_value(a, b, c), gradient: [b, a, 1.],
+        hessian: [[0.,1.,0.],[1.,0.,0.],[0.,0.,0.]] }.checked()
 }
 
 #[cfg(test)]

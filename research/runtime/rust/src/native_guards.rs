@@ -2099,3 +2099,117 @@ mod schedule_tests {
         }
     }
 }
+
+/// Abstract primitive operations. Concrete machine arithmetic is separately
+/// trusted until each implementation is linked to its IEEE refinement.
+pub(crate) trait ScalarArithmetic: Copy {
+    fn plus(self, rhs: Self) -> Self;
+    fn minus(self, rhs: Self) -> Self;
+    fn times(self, rhs: Self) -> Self;
+    fn quotient(self, rhs: Self) -> Self;
+    fn opposite(self) -> Self;
+}
+
+pub(crate) const LANE_ADD: u8 = 0;
+pub(crate) const LANE_SUB: u8 = 1;
+pub(crate) const LANE_MUL: u8 = 2;
+pub(crate) const LANE_SCALE: u8 = 3;
+pub(crate) const LANE_AXPY: u8 = 4;
+pub(crate) const LANE_ACC_MUL: u8 = 5;
+
+/// The scalar lane dispatcher, with explicit order and no FMA or
+/// reassociation. The same operation tags are used by the SIMD backends.
+#[inline]
+pub(crate) fn lane_value<T: ScalarArithmetic>(op: u8, previous: T, x: T, y: T, w: T) -> Option<T> {
+    match op {
+        LANE_ADD => Some(x.plus(y)),
+        LANE_SUB => Some(x.minus(y)),
+        LANE_MUL => Some(x.times(y)),
+        LANE_SCALE => Some(w.times(x)),
+        LANE_AXPY => Some(previous.plus(w.times(x))),
+        LANE_ACC_MUL => Some(previous.plus(x.times(y))),
+        _ => None,
+    }
+}
+
+/// The directional value formulas used by both binary32 and binary64 jets.
+/// The order of all rounded primitive calls is explicit.
+#[inline]
+pub(crate) fn jet_add<T: ScalarArithmetic>(a: (T, T), b: (T, T)) -> (T, T) {
+    (a.0.plus(b.0), a.1.plus(b.1))
+}
+#[inline]
+pub(crate) fn jet_sub<T: ScalarArithmetic>(a: (T, T), b: (T, T)) -> (T, T) {
+    (a.0.minus(b.0), a.1.minus(b.1))
+}
+#[inline]
+pub(crate) fn jet_mul<T: ScalarArithmetic>(a: (T, T), b: (T, T)) -> (T, T) {
+    (a.0.times(b.0), a.1.times(b.0).plus(a.0.times(b.1)))
+}
+#[inline]
+pub(crate) fn jet_div<T: ScalarArithmetic>(a: (T, T), b: (T, T)) -> (T, T) {
+    let v = a.0.quotient(b.0);
+    (v, a.1.minus(v.times(b.1)).quotient(b.0))
+}
+#[inline]
+pub(crate) fn jet_neg<T: ScalarArithmetic>(a: (T, T)) -> (T, T) {
+    (a.0.opposite(), a.1.opposite())
+}
+
+/// Flip only the binary64 sign bit, without floating arithmetic.
+#[inline]
+pub(crate) fn negate_word(word: u64) -> u64 {
+    if word >= 9_223_372_036_854_775_808 {
+        word - 9_223_372_036_854_775_808
+    } else {
+        word + 9_223_372_036_854_775_808
+    }
+}
+#[inline]
+pub(crate) fn square_parts<T: ScalarArithmetic>(x: T, two: T) -> (T, T, T) {
+    (x.times(x), two.times(x), two)
+}
+#[inline]
+pub(crate) fn reciprocal_parts<T: ScalarArithmetic>(x: T, one: T, two: T) -> (T, T, T) {
+    let y = one.quotient(x);
+    (y, y.opposite().times(y), two.times(y).times(y).times(y))
+}
+/// Concrete IEEE sqrt and fused rounding remain separate obligations.
+pub(crate) trait RootFma: ScalarArithmetic {
+    fn root(self) -> Self;
+    fn fused(self, b: Self, c: Self) -> Self;
+}
+#[inline]
+pub(crate) fn sqrt_parts<T: RootFma>(x: T, one: T, two: T) -> (T, T, T) {
+    let y = x.root();
+    let slope = one.quotient(two.times(y));
+    (y, slope, slope.quotient(x).opposite().quotient(two))
+}
+#[inline]
+pub(crate) fn fma_value<T: RootFma>(a: T, b: T, c: T) -> T {
+    a.fused(b, c)
+}
+#[inline]
+pub(crate) fn div_parts<T: ScalarArithmetic>(a: T, b: T, one: T, two: T) -> (T, T, T, T, T) {
+    let y = a.quotient(b);
+    let inv = one.quotient(b);
+    let slope_b = y.opposite().quotient(b);
+    let cross = inv.opposite().times(inv);
+    let curvature = two.times(y).times(inv).times(inv);
+    (y, inv, slope_b, cross, curvature)
+}
+
+#[cfg(test)]
+#[test]
+fn negation_word_preserves_every_sampled_payload() {
+    let mut word = 0u64;
+    let boundary = [0,1, (1u64<<52)-1, 1u64<<52, 0x7fefffffffffffff, 0x7ff0000000000000, 0x7ff0000000000001, 0x7ff8000000000000, u64::MAX];
+    for w in boundary.into_iter().chain((0..100_000).map(|_| {word=word.wrapping_mul(6364136223846793005).wrapping_add(1);word})) {
+        for w in [w,w^(1u64<<63)] {
+            let v=negate_word(w);
+            assert_eq!(v,w^(1u64<<63));
+            assert_eq!(negate_word(v),w);
+            assert_eq!(crate::negate_f64(f64::from_bits(w)).to_bits(),v);
+        }
+    }
+}

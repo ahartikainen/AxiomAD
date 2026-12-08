@@ -4,6 +4,30 @@ use std::collections::HashMap;
 
 mod native_guards;
 use native_guards::LIMIT;
+/// Rust bit reinterpretation is a trusted representation boundary; the
+/// sign-word transformation itself is extracted and proved.
+#[inline]
+pub(crate) fn negate_f64(x: f64) -> f64 {
+    f64::from_bits(native_guards::negate_word(x.to_bits()))
+}
+macro_rules! impl_scalar_arithmetic {
+    ($t:ty, $neg:expr) => {
+        impl crate::native_guards::ScalarArithmetic for $t {
+            #[inline] fn plus(self, b: Self) -> Self { self + b }
+            #[inline] fn minus(self, b: Self) -> Self { self - b }
+            #[inline] fn times(self, b: Self) -> Self { self * b }
+            #[inline] fn quotient(self, b: Self) -> Self { self / b }
+            #[inline] fn opposite(self) -> Self { ($neg)(self) }
+        }
+    };
+}
+impl_scalar_arithmetic!(f64, negate_f64);
+impl_scalar_arithmetic!(f32, |x: f32| -x);
+impl native_guards::RootFma for f64 {
+    #[inline] fn root(self) -> Self { self.sqrt() }
+    #[inline] fn fused(self, b: Self, c: Self) -> Self { self.mul_add(b, c) }
+}
+
 const LITERAL_LIMIT: u64 = 9_007_199_254_740_991;
 pub type EvalResult<T> = Result<T, String>;
 
@@ -347,16 +371,12 @@ struct Dual {
 }
 impl Dual {
     fn add(self, b: Self) -> Self {
-        Self {
-            v: self.v + b.v,
-            d: self.d + b.d,
-        }
+        let (v, d) = native_guards::jet_add((self.v, self.d), (b.v, b.d));
+        Self { v, d }
     }
     fn mul(self, b: Self) -> Self {
-        Self {
-            v: self.v * b.v,
-            d: self.d * b.v + self.v * b.d,
-        }
+        let (v, d) = native_guards::jet_mul((self.v, self.d), (b.v, b.d));
+        Self { v, d }
     }
     fn checked(self) -> EvalResult<Self> {
         finite(self.v)?;
@@ -379,8 +399,8 @@ impl Unary {
     fn evaluate(self, x: Dual) -> EvalResult<(Dual, Dual)> {
         let a = x.v;
         let (y, s, c) = match self {
-            Self::Neg => (-a, -1.0, 0.0),
-            Self::Square => (a * a, 2.0 * a, 2.0),
+            Self::Neg => (negate_f64(a), -1.0, 0.0),
+            Self::Square => native_guards::square_parts(a, 2.0),
             Self::Exp => {
                 let y = a.exp();
                 (y, y, y)
@@ -414,8 +434,7 @@ impl Unary {
                     finite(a)?;
                     return Err("reciprocal of zero".into());
                 }
-                let y = 1.0 / a;
-                (y, -y * y, 2.0 * y * y * y)
+                native_guards::reciprocal_parts(a, 1.0, 2.0)
             }
         };
         Ok((

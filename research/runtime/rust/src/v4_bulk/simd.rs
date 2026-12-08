@@ -62,27 +62,20 @@ impl AdmittedBackend {
 }
 // Operations: add, subtract, multiply, scale, scaled accumulation,
 // elementwise product accumulation. Preserve scalar operand order.
-pub(super) const ADD: u8 = 0;
-pub(super) const SUB: u8 = 1;
-pub(super) const MUL: u8 = 2;
-pub(super) const SCALE: u8 = 3;
-pub(super) const AXPY: u8 = 4;
-pub(super) const ACC_MUL: u8 = 5;
+pub(super) const ADD: u8 = crate::native_guards::LANE_ADD;
+pub(super) const SUB: u8 = crate::native_guards::LANE_SUB;
+pub(super) const MUL: u8 = crate::native_guards::LANE_MUL;
+pub(super) const SCALE: u8 = crate::native_guards::LANE_SCALE;
+pub(super) const AXPY: u8 = crate::native_guards::LANE_AXPY;
+pub(super) const ACC_MUL: u8 = crate::native_guards::LANE_ACC_MUL;
 #[inline]
 pub(super) fn scalar<const OP: u8, T>(out: &mut [T], a: &[T], b: &[T], w: T)
 where
-    T: Copy + std::ops::Add<Output = T> + std::ops::Sub<Output = T> + std::ops::Mul<Output = T>,
+    T: crate::native_guards::ScalarArithmetic,
 {
     for ((o, &x), &y) in out.iter_mut().zip(a).zip(b) {
-        *o = match OP {
-            ADD => x + y,
-            SUB => x - y,
-            MUL => x * y,
-            SCALE => w * x,
-            AXPY => *o + w * x,
-            ACC_MUL => *o + x * y,
-            _ => unreachable!(),
-        };
+        *o = crate::native_guards::lane_value(OP, *o, x, y, w)
+            .expect("invalid scalar lane opcode");
     }
 }
 #[inline]

@@ -657,3 +657,21 @@ rejected an unused generated Debug formatter; removing that derive restored
 verification without relaxing the axiom allowlist. The floating-point and
 directional primitive instances, full executor and descriptor correspondence
 are still open. See `research/verification/round66-native-accumulation-export.md`.
+
+### Round 67: scalar arithmetic and exact binary64 negation
+
+`NativeV4ScalarFormula.lean` proves the actual shared scalar lane dispatcher,
+directional arithmetic and local derivative formula routines, conditional
+on explicitly specified primitive method correspondence. `NativeNegateWord.lean`
+and `NativeBinary64Negation.lean` establish exact sign-word and decoded rational
+negation for every binary64 input word, including signed-zero bit behavior
+and unchanged nonfinite classification. No concrete IEEE rounding proof is
+claimed for the remaining operations. A minimal f64 probe passed Charon but
+failed Aeneas translation; the exact probe and logs accompany the validation
+archive. No allowlist change or new assumed primitive axioms. The fresh native
+audit passed 310 registrations, 82 bindings, 38 modules and 2,428 local
+declarations, preserving 289 earlier fingerprints and 70 bindings. Four
+previously reported Lean-generated unsafe definitions remain, with no new
+handwritten unsafe definitions. Complete caller, primitive, derivative-error
+and executor integration remain unresolved. No L4 promotion. See
+`research/verification/round67-native-scalar-arithmetic.md`.

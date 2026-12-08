@@ -266,3 +266,17 @@ Clippy passed. Primitive arithmetic and zero correspondence, full caller/access
 ordering and public input descriptor projection remain open. No whole-group
 L4 promotion or performance benchmark. See
 `research/verification/round66-native-accumulation-export.md`.
+
+### Round 67: scalar arithmetic refinement
+
+All nine scalar groups now have shaped binary64 value/gradient/HVP paths.
+Three new modules add 21 native statements and 12 Rust bindings: 310 native
+registrations, 82 bindings, 38 audited modules, 2,428 local declarations and
+zero unexpected axioms. All 289 previous fingerprints and 70 bindings are
+preserved. The actual scalar/jet kernels have explicit ordered formula
+contracts, and the extracted u64 sign transformation has an exact binary64
+decoder proof. Rust regression 115/115 and strict Clippy passed. Concrete
+f64 arithmetic translation is blocked by the tested pinned Aeneas backend;
+primitive instance, numerical error and complete executor correspondence
+remain open. No whole-operation L4 promotion. See
+`research/verification/round67-native-scalar-arithmetic.md`.

@@ -449,7 +449,7 @@ impl Workspace<'_> {
                 Forward::Copy(a) => self.read(a),
                 Forward::Add(a, b) => Value::Real(finite(self.real[a] + self.real[b])?),
                 Forward::Mul(a, b) => Value::Real(finite(self.real[a] * self.real[b])?),
-                Forward::Neg(a) => Value::Real(-self.real[a]),
+                Forward::Neg(a) => Value::Real(crate::negate_f64(self.real[a])),
                 Forward::IntAdd(a, b) => Value::Integer(
                     signed_add(self.integer[a], self.integer[b]).ok_or("integer overflow")?,
                 ),
@@ -488,7 +488,7 @@ impl Workspace<'_> {
                 }
                 Backward::Neg(w, a) => {
                     let w = self.adj[w];
-                    accum(&mut self.adj, a, -w)?;
+                    accum(&mut self.adj, a, crate::negate_f64(w))?;
                 }
                 Backward::Select(w, c, a, b) => {
                     let w = self.adj[w];

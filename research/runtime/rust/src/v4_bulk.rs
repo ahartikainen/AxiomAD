@@ -45,7 +45,8 @@ use std::{
 /// Jet arithmetic is a numerical implementation of real AD, not a proof of
 /// differentiability of the rounded machine program.
 trait Jet:
-    Copy
+    crate::native_guards::ScalarArithmetic
+    + Copy
     + Add<Output = Self>
     + AddAssign
     + Sub<Output = Self>
@@ -197,14 +198,13 @@ impl Jet for Dual {
         )
     }
 }
+impl_scalar_arithmetic!(Dual, |x: Dual| -x);
 impl Add for Dual {
     type Output = Self;
     #[inline]
     fn add(self, b: Self) -> Self {
-        Self {
-            v: self.v + b.v,
-            d: self.d + b.d,
-        }
+        let (v, d) = crate::native_guards::jet_add((self.v, self.d), (b.v, b.d));
+        Self { v, d }
     }
 }
 impl AddAssign for Dual {
@@ -217,41 +217,32 @@ impl Sub for Dual {
     type Output = Self;
     #[inline]
     fn sub(self, b: Self) -> Self {
-        Self {
-            v: self.v - b.v,
-            d: self.d - b.d,
-        }
+        let (v, d) = crate::native_guards::jet_sub((self.v, self.d), (b.v, b.d));
+        Self { v, d }
     }
 }
 impl Mul for Dual {
     type Output = Self;
     #[inline]
     fn mul(self, b: Self) -> Self {
-        Self {
-            v: self.v * b.v,
-            d: self.d * b.v + self.v * b.d,
-        }
+        let (v, d) = crate::native_guards::jet_mul((self.v, self.d), (b.v, b.d));
+        Self { v, d }
     }
 }
 impl Div for Dual {
     type Output = Self;
     #[inline]
     fn div(self, b: Self) -> Self {
-        let v = self.v / b.v;
-        Self {
-            v,
-            d: (self.d - v * b.d) / b.v,
-        }
+        let (v, d) = crate::native_guards::jet_div((self.v, self.d), (b.v, b.d));
+        Self { v, d }
     }
 }
 impl Neg for Dual {
     type Output = Self;
     #[inline]
     fn neg(self) -> Self {
-        Self {
-            v: -self.v,
-            d: -self.d,
-        }
+        let (v, d) = crate::native_guards::jet_neg((self.v, self.d));
+        Self { v, d }
     }
 }
 
@@ -1671,6 +1662,8 @@ fn special<T: Jet>(function: SpecialFunction, x: &[T], score: Option<&mut [T]>) 
         return Err("special function requires binary64 computation");
     }
     match function {
+        SpecialFunction::Divide => return joint_special(crate::v4_special::divide_jet(x[0].value(), x[1].value())?, x, score),
+        SpecialFunction::Fma => return joint_special(crate::v4_special::fma_jet(x[0].value(), x[1].value(), x[2].value())?, x, score),
         SpecialFunction::ActiveCdf {
             family,
             tail,

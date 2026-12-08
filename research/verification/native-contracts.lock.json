@@ -161,6 +161,13 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeV4GradientCopy.copy_span_spec"
     },
+    "native_guards.div_parts": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.div_parts",
+      "rust_symbol": "div_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.div_parts_spec"
+    },
     "native_guards.export_event": {
       "caller_status": "unproved",
       "generated_symbol": "native_guards.export_event",
@@ -210,6 +217,13 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeV4ActivityEvents.first_arrival_spec"
     },
+    "native_guards.fma_value": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.fma_value",
+      "rust_symbol": "fma_value",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.fma_value_spec"
+    },
     "native_guards.forward_lifetimes": {
       "caller_status": "unproved",
       "generated_symbol": "native_guards.forward_lifetimes",
@@ -245,6 +259,48 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeV4Requirements.inverse_matches_spec"
     },
+    "native_guards.jet_add": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.jet_add",
+      "rust_symbol": "jet_add",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_add_spec"
+    },
+    "native_guards.jet_div": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.jet_div",
+      "rust_symbol": "jet_div",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_div_spec"
+    },
+    "native_guards.jet_mul": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.jet_mul",
+      "rust_symbol": "jet_mul",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_mul_spec"
+    },
+    "native_guards.jet_neg": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.jet_neg",
+      "rust_symbol": "jet_neg",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_neg_spec"
+    },
+    "native_guards.jet_sub": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.jet_sub",
+      "rust_symbol": "jet_sub",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_sub_spec"
+    },
+    "native_guards.lane_value": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.lane_value",
+      "rust_symbol": "lane_value",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.lane_value_spec"
+    },
     "native_guards.layout_end": {
       "caller_status": "unproved",
       "generated_symbol": "native_guards.layout_end",
@@ -279,6 +335,13 @@
       "rust_symbol": "matrix_extent",
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeV4Admission.matrix_extent_spec"
+    },
+    "native_guards.negate_word": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.negate_word",
+      "rust_symbol": "negate_word",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeNegateWord.negate_word_spec"
     },
     "native_guards.next_adjoint": {
       "caller_status": "unproved",
@@ -335,6 +398,13 @@
       "rust_symbol": "propagate_activity",
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeV4GraphActivity.propagate_activity_spec"
+    },
+    "native_guards.reciprocal_parts": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.reciprocal_parts",
+      "rust_symbol": "reciprocal_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.reciprocal_parts_spec"
     },
     "native_guards.register_count_valid": {
       "caller_status": "unproved",
@@ -476,6 +546,20 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeV4Allocation.split_span_spec"
     },
+    "native_guards.sqrt_parts": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.sqrt_parts",
+      "rust_symbol": "sqrt_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.sqrt_parts_spec"
+    },
+    "native_guards.square_parts": {
+      "caller_status": "unproved",
+      "generated_symbol": "native_guards.square_parts",
+      "rust_symbol": "square_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.square_parts_spec"
+    },
     "native_guards.validate_spans": {
       "caller_status": "unproved",
       "generated_symbol": "native_guards.validate_spans",
@@ -492,6 +576,290 @@
     }
   },
   "contracts": {
+    "AxiomADResearch.NativeBinary64Negation.flipped_decode": {
+      "external_dependencies": [
+        "Bool",
+        "Bool.true",
+        "Decidable.decide",
+        "Eq",
+        "Fin",
+        "Fin.mk",
+        "Fin.val",
+        "HAdd.hAdd",
+        "HDiv.hDiv",
+        "HMod.hMod",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "LE.le",
+        "LT.lt",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Nat.decLe",
+        "Nat.decLt",
+        "Nat.instDiv",
+        "Nat.instMod",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Option",
+        "Option.map",
+        "Option.none",
+        "Option.some",
+        "Rat",
+        "Rat.instDiv",
+        "Rat.instMul",
+        "Rat.instNatCast",
+        "Rat.instNeg",
+        "Rat.instOfNat",
+        "Rat.instPowNat",
+        "Rat.monoid",
+        "instAddNat",
+        "instDecidableEqBool",
+        "instDecidableEqNat",
+        "instHAdd",
+        "instHDiv",
+        "instHMod",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat",
+        "instSubNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.Binary64Certificate.Fields": "a2bf9391e3b8ec1e514d5cca6ff309b65053af5cadc98e1cb8528fb72ba22f9c",
+        "AxiomADResearch.Binary64Certificate.Fields.exponent": "92aea945109f17da86aae652595ce847bbb8255f329552da2305dbb4dba03436",
+        "AxiomADResearch.Binary64Certificate.Fields.fraction": "977d916967c7647fb48bf7ba9823f7c8e6ffeedf9ed1c33962d758fbb6ae4266",
+        "AxiomADResearch.Binary64Certificate.Fields.mk": "6d631fa6db80f6607bdc77d1590a60e9cbd95e862b523cc22b1cac3e5fc4b8dc",
+        "AxiomADResearch.Binary64Certificate.Fields.negative": "8d12adcf20e7f15d1d74fc52d5ef5e8d3c8c2c80ce2b26eb3cf23d4b873aea91",
+        "AxiomADResearch.Binary64Certificate.decode": "eca17d059becc5da02ddab3733b7007f049de7f9ff784834ca281c71804245e1",
+        "AxiomADResearch.Binary64Certificate.fromBits": "c46e9d03449cdbadad77ea6a752e8a162162385ac1656aa8993a94f941074640",
+        "AxiomADResearch.Binary64Certificate.fromBits._proof_1": "26cdb07fc1170f4b20f867aea4d5d0ef6d56007e265e15c988eb176ea925168a",
+        "AxiomADResearch.Binary64Certificate.fromBits._proof_2": "67c14ee82e442d1f3bff5db6c7dce708e93d3b20fe42ffbf093325453fc0c7bd",
+        "AxiomADResearch.Binary64Certificate.magnitude": "03b7ac7c2dc0f6614de2c8297f6f7a7d2db1198280bc4d750ba88c72fbe6d592",
+        "AxiomADResearch.NativeBinary64Negation.flipped_decode": "83aec67b636ddcb7f001dc83dbae82c88dbde5ddd7bd6521f2a9d57e9c35d0e7",
+        "AxiomADResearch.NativeNegateWord.flipped": "8f9740e5943e9b327a3d7abee387cf91cba42120381d9334c3536dbc979bc615",
+        "AxiomADResearch.NativeNegateWord.sign": "f7ba897a85f6ce44f3489bcae746156b832b76407a22926b4d99d0e7e99b0ba2",
+        "_private.NativeBinary64Negation.0.AxiomADResearch.NativeBinary64Negation.flipFin": "e5a3a723b6d1712121f69a0f738a5927592bf29f2325bebe2899324b0ad415d9",
+        "_private.NativeBinary64Negation.0.AxiomADResearch.NativeBinary64Negation.flipFin._proof_1": "6bbb91f0c6a4780bdc3b16a5533995f6f8ae037dd01b7681eaf6da11dbb4d44b"
+      },
+      "sha256": "da474bf9052f17f9f6b28fd44b463816177378936125a2533e12dec2304528a6"
+    },
+    "AxiomADResearch.NativeBinary64Negation.flipped_exponent": {
+      "external_dependencies": [
+        "Bool",
+        "Decidable.decide",
+        "Eq",
+        "Fin",
+        "Fin.mk",
+        "Fin.val",
+        "HAdd.hAdd",
+        "HDiv.hDiv",
+        "HMod.hMod",
+        "HSub.hSub",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "Nat.decLe",
+        "Nat.decLt",
+        "Nat.instDiv",
+        "Nat.instMod",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHDiv",
+        "instHMod",
+        "instHSub",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat",
+        "instSubNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.Binary64Certificate.Fields": "a2bf9391e3b8ec1e514d5cca6ff309b65053af5cadc98e1cb8528fb72ba22f9c",
+        "AxiomADResearch.Binary64Certificate.Fields.exponent": "92aea945109f17da86aae652595ce847bbb8255f329552da2305dbb4dba03436",
+        "AxiomADResearch.Binary64Certificate.Fields.mk": "6d631fa6db80f6607bdc77d1590a60e9cbd95e862b523cc22b1cac3e5fc4b8dc",
+        "AxiomADResearch.Binary64Certificate.fromBits": "c46e9d03449cdbadad77ea6a752e8a162162385ac1656aa8993a94f941074640",
+        "AxiomADResearch.Binary64Certificate.fromBits._proof_1": "26cdb07fc1170f4b20f867aea4d5d0ef6d56007e265e15c988eb176ea925168a",
+        "AxiomADResearch.Binary64Certificate.fromBits._proof_2": "67c14ee82e442d1f3bff5db6c7dce708e93d3b20fe42ffbf093325453fc0c7bd",
+        "AxiomADResearch.NativeBinary64Negation.flipped_exponent": "9e8c331851305d8e2b0563e053d8ce5cf657e6ca8481dedb27d05f7836d95dd6",
+        "AxiomADResearch.NativeNegateWord.flipped": "8f9740e5943e9b327a3d7abee387cf91cba42120381d9334c3536dbc979bc615",
+        "AxiomADResearch.NativeNegateWord.sign": "f7ba897a85f6ce44f3489bcae746156b832b76407a22926b4d99d0e7e99b0ba2",
+        "_private.NativeBinary64Negation.0.AxiomADResearch.NativeBinary64Negation.flipFin": "e5a3a723b6d1712121f69a0f738a5927592bf29f2325bebe2899324b0ad415d9",
+        "_private.NativeBinary64Negation.0.AxiomADResearch.NativeBinary64Negation.flipFin._proof_1": "6bbb91f0c6a4780bdc3b16a5533995f6f8ae037dd01b7681eaf6da11dbb4d44b"
+      },
+      "sha256": "e7adb717e36d4c6058727a61a173aaa2bdce8ac77a52b73e719bcb7741552ff6"
+    },
+    "AxiomADResearch.NativeBinary64Negation.flipped_fraction": {
+      "external_dependencies": [
+        "Bool",
+        "Decidable.decide",
+        "Eq",
+        "Fin",
+        "Fin.mk",
+        "Fin.val",
+        "HAdd.hAdd",
+        "HDiv.hDiv",
+        "HMod.hMod",
+        "HSub.hSub",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "Nat.decLe",
+        "Nat.decLt",
+        "Nat.instDiv",
+        "Nat.instMod",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHDiv",
+        "instHMod",
+        "instHSub",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat",
+        "instSubNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.Binary64Certificate.Fields": "a2bf9391e3b8ec1e514d5cca6ff309b65053af5cadc98e1cb8528fb72ba22f9c",
+        "AxiomADResearch.Binary64Certificate.Fields.fraction": "977d916967c7647fb48bf7ba9823f7c8e6ffeedf9ed1c33962d758fbb6ae4266",
+        "AxiomADResearch.Binary64Certificate.Fields.mk": "6d631fa6db80f6607bdc77d1590a60e9cbd95e862b523cc22b1cac3e5fc4b8dc",
+        "AxiomADResearch.Binary64Certificate.fromBits": "c46e9d03449cdbadad77ea6a752e8a162162385ac1656aa8993a94f941074640",
+        "AxiomADResearch.Binary64Certificate.fromBits._proof_1": "26cdb07fc1170f4b20f867aea4d5d0ef6d56007e265e15c988eb176ea925168a",
+        "AxiomADResearch.Binary64Certificate.fromBits._proof_2": "67c14ee82e442d1f3bff5db6c7dce708e93d3b20fe42ffbf093325453fc0c7bd",
+        "AxiomADResearch.NativeBinary64Negation.flipped_fraction": "c0548c90ce05bb59378b044f477445fd290c92369680a3a4a0a728df8f91d1e9",
+        "AxiomADResearch.NativeNegateWord.flipped": "8f9740e5943e9b327a3d7abee387cf91cba42120381d9334c3536dbc979bc615",
+        "AxiomADResearch.NativeNegateWord.sign": "f7ba897a85f6ce44f3489bcae746156b832b76407a22926b4d99d0e7e99b0ba2",
+        "_private.NativeBinary64Negation.0.AxiomADResearch.NativeBinary64Negation.flipFin": "e5a3a723b6d1712121f69a0f738a5927592bf29f2325bebe2899324b0ad415d9",
+        "_private.NativeBinary64Negation.0.AxiomADResearch.NativeBinary64Negation.flipFin._proof_1": "6bbb91f0c6a4780bdc3b16a5533995f6f8ae037dd01b7681eaf6da11dbb4d44b"
+      },
+      "sha256": "05261acbbc9d76989bc2f99c6c62f465d52be93bf965ddb4496e068aab20a0f8"
+    },
+    "AxiomADResearch.NativeBinary64Negation.flipped_sign": {
+      "external_dependencies": [
+        "Bool",
+        "Bool.not",
+        "Decidable.decide",
+        "Eq",
+        "Fin",
+        "Fin.mk",
+        "Fin.val",
+        "HAdd.hAdd",
+        "HDiv.hDiv",
+        "HMod.hMod",
+        "HSub.hSub",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "Nat.decLe",
+        "Nat.decLt",
+        "Nat.instDiv",
+        "Nat.instMod",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHDiv",
+        "instHMod",
+        "instHSub",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat",
+        "instSubNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.Binary64Certificate.Fields": "a2bf9391e3b8ec1e514d5cca6ff309b65053af5cadc98e1cb8528fb72ba22f9c",
+        "AxiomADResearch.Binary64Certificate.Fields.mk": "6d631fa6db80f6607bdc77d1590a60e9cbd95e862b523cc22b1cac3e5fc4b8dc",
+        "AxiomADResearch.Binary64Certificate.Fields.negative": "8d12adcf20e7f15d1d74fc52d5ef5e8d3c8c2c80ce2b26eb3cf23d4b873aea91",
+        "AxiomADResearch.Binary64Certificate.fromBits": "c46e9d03449cdbadad77ea6a752e8a162162385ac1656aa8993a94f941074640",
+        "AxiomADResearch.Binary64Certificate.fromBits._proof_1": "26cdb07fc1170f4b20f867aea4d5d0ef6d56007e265e15c988eb176ea925168a",
+        "AxiomADResearch.Binary64Certificate.fromBits._proof_2": "67c14ee82e442d1f3bff5db6c7dce708e93d3b20fe42ffbf093325453fc0c7bd",
+        "AxiomADResearch.NativeBinary64Negation.flipped_sign": "9f7d5491b2fd23991e5f901986e5041347928506c4ce3a37b91ac8d6dcf21922",
+        "AxiomADResearch.NativeNegateWord.flipped": "8f9740e5943e9b327a3d7abee387cf91cba42120381d9334c3536dbc979bc615",
+        "AxiomADResearch.NativeNegateWord.sign": "f7ba897a85f6ce44f3489bcae746156b832b76407a22926b4d99d0e7e99b0ba2",
+        "_private.NativeBinary64Negation.0.AxiomADResearch.NativeBinary64Negation.flipFin": "e5a3a723b6d1712121f69a0f738a5927592bf29f2325bebe2899324b0ad415d9",
+        "_private.NativeBinary64Negation.0.AxiomADResearch.NativeBinary64Negation.flipFin._proof_1": "6bbb91f0c6a4780bdc3b16a5533995f6f8ae037dd01b7681eaf6da11dbb4d44b"
+      },
+      "sha256": "a491cbd1926f1739b8e316bf0ef12599275f5f6ab81ffd79ff8fd0b402e39354"
+    },
+    "AxiomADResearch.NativeBinary64Negation.negate_word_decode": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.U64",
+        "Aeneas.Std.UScalar.hBounds",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.U64",
+        "Aeneas.Std.WP.spec",
+        "Bool",
+        "Bool.true",
+        "Decidable.decide",
+        "Eq",
+        "Fin",
+        "Fin.mk",
+        "Fin.val",
+        "HAdd.hAdd",
+        "HDiv.hDiv",
+        "HMod.hMod",
+        "HMul.hMul",
+        "HPow.hPow",
+        "LE.le",
+        "LT.lt",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Nat.decLe",
+        "Nat.instDiv",
+        "Nat.instMod",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Option",
+        "Option.map",
+        "Option.none",
+        "Option.some",
+        "Rat",
+        "Rat.instDiv",
+        "Rat.instMul",
+        "Rat.instNatCast",
+        "Rat.instNeg",
+        "Rat.instOfNat",
+        "Rat.instPowNat",
+        "Rat.monoid",
+        "instAddNat",
+        "instDecidableEqBool",
+        "instDecidableEqNat",
+        "instHAdd",
+        "instHDiv",
+        "instHMod",
+        "instHMul",
+        "instHPow",
+        "instLENat",
+        "instLTNat",
+        "instOfNatNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.Binary64Certificate.Fields": "a2bf9391e3b8ec1e514d5cca6ff309b65053af5cadc98e1cb8528fb72ba22f9c",
+        "AxiomADResearch.Binary64Certificate.Fields.exponent": "92aea945109f17da86aae652595ce847bbb8255f329552da2305dbb4dba03436",
+        "AxiomADResearch.Binary64Certificate.Fields.fraction": "977d916967c7647fb48bf7ba9823f7c8e6ffeedf9ed1c33962d758fbb6ae4266",
+        "AxiomADResearch.Binary64Certificate.Fields.mk": "6d631fa6db80f6607bdc77d1590a60e9cbd95e862b523cc22b1cac3e5fc4b8dc",
+        "AxiomADResearch.Binary64Certificate.Fields.negative": "8d12adcf20e7f15d1d74fc52d5ef5e8d3c8c2c80ce2b26eb3cf23d4b873aea91",
+        "AxiomADResearch.Binary64Certificate.decode": "eca17d059becc5da02ddab3733b7007f049de7f9ff784834ca281c71804245e1",
+        "AxiomADResearch.Binary64Certificate.fromBits": "c46e9d03449cdbadad77ea6a752e8a162162385ac1656aa8993a94f941074640",
+        "AxiomADResearch.Binary64Certificate.fromBits._proof_1": "26cdb07fc1170f4b20f867aea4d5d0ef6d56007e265e15c988eb176ea925168a",
+        "AxiomADResearch.Binary64Certificate.fromBits._proof_2": "67c14ee82e442d1f3bff5db6c7dce708e93d3b20fe42ffbf093325453fc0c7bd",
+        "AxiomADResearch.Binary64Certificate.magnitude": "03b7ac7c2dc0f6614de2c8297f6f7a7d2db1198280bc4d750ba88c72fbe6d592",
+        "AxiomADResearch.NativeBinary64Negation.negate_word_decode": "8752fbf800803f5f7fc1c80dbb546fbe54a539737c80e63881649069f6f68395",
+        "native_guards.negate_word": "41908cc23fc5d797e5b3cfd120d9e890934e54068fc4d426b05f53c18cd3f402"
+      },
+      "sha256": "6fc4a3b16b93e0955d12736ebb17416f3dafa3bb2ee6a93d0244e648c2f84351"
+    },
     "AxiomADResearch.NativeBinary64Refinement.finite_decode": {
       "external_dependencies": [
         "Aeneas.Std.Result",
@@ -901,6 +1269,110 @@
         "native_guards.reverse_index": "29864c6790ceed4204362cae6e05ca8f4c39d90488f2bf28dd72ffaaba494be6"
       },
       "sha256": "634d55ce3529368c27b71d1dd3dacac58bc7815b9aa409a74acbb6f73283254c"
+    },
+    "AxiomADResearch.NativeNegateWord.flipped_bounds": {
+      "external_dependencies": [
+        "HAdd.hAdd",
+        "HSub.hSub",
+        "LT.lt",
+        "Nat",
+        "Nat.decLt",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHSub",
+        "instLTNat",
+        "instOfNatNat",
+        "instSubNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeNegateWord.flipped": "8f9740e5943e9b327a3d7abee387cf91cba42120381d9334c3536dbc979bc615",
+        "AxiomADResearch.NativeNegateWord.flipped_bounds": "7460ac9829f7cb6d86aaf8081d17022f0e9241bfd9f830ab6f79383cf36d26ee",
+        "AxiomADResearch.NativeNegateWord.sign": "f7ba897a85f6ce44f3489bcae746156b832b76407a22926b4d99d0e7e99b0ba2"
+      },
+      "sha256": "f722dbb85f9aa707c4276167e6688b78928dbb7127bcfe565fa2a87a6f6899c9"
+    },
+    "AxiomADResearch.NativeNegateWord.flipped_involution": {
+      "external_dependencies": [
+        "Eq",
+        "HAdd.hAdd",
+        "HSub.hSub",
+        "LT.lt",
+        "Nat",
+        "Nat.decLt",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHSub",
+        "instLTNat",
+        "instOfNatNat",
+        "instSubNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeNegateWord.flipped": "8f9740e5943e9b327a3d7abee387cf91cba42120381d9334c3536dbc979bc615",
+        "AxiomADResearch.NativeNegateWord.flipped_involution": "09578313dbbe307b048a070a80a97e8f464b968f0749bed30cf85960af4ee822",
+        "AxiomADResearch.NativeNegateWord.sign": "f7ba897a85f6ce44f3489bcae746156b832b76407a22926b4d99d0e7e99b0ba2"
+      },
+      "sha256": "51cb65ae1261bda847ff76a721002fb56039e0c045ed350180dde7631944c73d"
+    },
+    "AxiomADResearch.NativeNegateWord.flipped_magnitude_word": {
+      "external_dependencies": [
+        "Eq",
+        "HAdd.hAdd",
+        "HMod.hMod",
+        "HSub.hSub",
+        "LT.lt",
+        "Nat",
+        "Nat.decLt",
+        "Nat.instMod",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHMod",
+        "instHSub",
+        "instLTNat",
+        "instOfNatNat",
+        "instSubNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeNegateWord.flipped": "8f9740e5943e9b327a3d7abee387cf91cba42120381d9334c3536dbc979bc615",
+        "AxiomADResearch.NativeNegateWord.flipped_magnitude_word": "3af09fa1ced3f85f70e6e06e7839f2ebfbee7426709eb667d80d3af8884ee888",
+        "AxiomADResearch.NativeNegateWord.sign": "f7ba897a85f6ce44f3489bcae746156b832b76407a22926b4d99d0e7e99b0ba2"
+      },
+      "sha256": "bde073172d9eb93ba7326441dcaa32ec976e703ac2216849660d6e40e763a4bb"
+    },
+    "AxiomADResearch.NativeNegateWord.negate_word_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.U64",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.U64",
+        "Aeneas.Std.WP.spec",
+        "Eq",
+        "HAdd.hAdd",
+        "HSub.hSub",
+        "LT.lt",
+        "Nat",
+        "Nat.decLt",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHSub",
+        "instLTNat",
+        "instOfNatNat",
+        "instSubNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeNegateWord.flipped": "8f9740e5943e9b327a3d7abee387cf91cba42120381d9334c3536dbc979bc615",
+        "AxiomADResearch.NativeNegateWord.negate_word_spec": "76da4a93ae7dc37f177f86364a1d9450709fc8facaa9c1bce9b481b3801f1705",
+        "AxiomADResearch.NativeNegateWord.sign": "f7ba897a85f6ce44f3489bcae746156b832b76407a22926b4d99d0e7e99b0ba2",
+        "native_guards.negate_word": "41908cc23fc5d797e5b3cfd120d9e890934e54068fc4d426b05f53c18cd3f402"
+      },
+      "sha256": "b93070d7677c2749a8a9222c94735a63912b417cc90fc932ff81005c6d8f8250"
     },
     "AxiomADResearch.NativeV4Accumulation.accumulate_broadcast_spec": {
       "external_dependencies": [
@@ -13625,6 +14097,387 @@
       },
       "sha256": "4198086f74806a6c0c4a923cf84c654f0dc4cbd12ad107f29f6e80d0947833c5"
     },
+    "AxiomADResearch.NativeV4ScalarFormula.div_parts_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.core.marker.Copy",
+        "Eq",
+        "Prod",
+        "Prod.mk"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines": "c651c0d1e4fd59056a518f56dbb0dad3f455a4bda1e1765be010500d16496786",
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines.mk": "a83dca5f8bda7cc6926d60a5177e8e402a4a4d17618d5bb1eeb0053fe646feae",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations": "22f90af4c4cc4875a4880c9b036da2c12aefe6fd88750b87f1cef17c4c2f3bb8",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.add": "6b32de971da06cccd7ef1610a764e8e3c45c955dd36ea98389bb06a640e8cb28",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.div": "64ea2f760c8b76cbd09912ad47d2a57c6922967a70a99d410e35cc0ca2ab9f1d",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mk": "cd0635141c96f7b1e4e5b7e5f50b6a69014d7e5db1b758bb946f52e721562ea2",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mul": "f052f2b76cf1b676cd110b0284bbc5396d4992d701e06f69eb9370b8b872d120",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.neg": "9063cdd18e990bd480f9664c62e1ab7a81593b38d0e4d1f3b4e47c4d067f192a",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.sub": "3574f5dfd2baf32efc637a241d409f08c9d3ab51cf269bed8cf1531ea866c9df",
+        "AxiomADResearch.NativeV4ScalarFormula.div_parts_spec": "7dd76108a22fe49a938226ead263e58be6d9aebe91c6e7446f4faeac4b720740",
+        "native_guards.ScalarArithmetic": "c24b23441bab0e2c04ad3dd825674ec2c594c7c9092e1b6f1a6f9a240ece7770",
+        "native_guards.ScalarArithmetic.minus": "a1f4bcb5b11486b452953223a9a898de2afeb949660dc04e097d5e552154997f",
+        "native_guards.ScalarArithmetic.mk": "ada464639d7ba0dc216b1847bbf79a311c5ca0c13a385bbfd544d64fd9a6d99b",
+        "native_guards.ScalarArithmetic.opposite": "2ea21b0def2532a5a21034b5273a8a645cd6ca918d262cbea2deebb1dee6243d",
+        "native_guards.ScalarArithmetic.plus": "bb9bd044c1d2e2eb98283a87aa16ac0fa0647e3dc1430a982c79a093566eb9bb",
+        "native_guards.ScalarArithmetic.quotient": "38c6f26adce4e585e2fdedad767ecd1cd318f428c219786cb3d2245e2b0224fc",
+        "native_guards.ScalarArithmetic.times": "9c5a878ab945d7f4b71653b90bcf978959568999e06dc8c422471ec50669f8b6",
+        "native_guards.div_parts": "3eecd72d91959965aaa2b190bef477c3534958b275f8b32e29bfd47e93e86559"
+      },
+      "sha256": "27cfab1c6ea90dc7d37cb1c2efe541af94b25f5cd0091cb82328f11fe2344b9e"
+    },
+    "AxiomADResearch.NativeV4ScalarFormula.fma_value_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.core.marker.Copy",
+        "Eq"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.fma_value_spec": "3c0fa0272b139cded726f40f503395c2006cba8e0fac00a29d54f324406ad595",
+        "native_guards.RootFma": "08e51c1ed71ac5fcbbc0754f041d361d36ac6862d70483b6bfaaa8ae2ec7ed5c",
+        "native_guards.RootFma.fused": "f18c21a1b4ac558412c8bcab5f988ab35b8bafbf791d1fb2f4ae7e1ebffc4f6b",
+        "native_guards.RootFma.mk": "e0912c1077a7a5b6ba23e3742867770976742c434468b4cceff3b29622b67238",
+        "native_guards.ScalarArithmetic": "c24b23441bab0e2c04ad3dd825674ec2c594c7c9092e1b6f1a6f9a240ece7770",
+        "native_guards.ScalarArithmetic.mk": "ada464639d7ba0dc216b1847bbf79a311c5ca0c13a385bbfd544d64fd9a6d99b",
+        "native_guards.fma_value": "dab3d079c98cbf3213626ea42e338cca68b33d834e034278265d0f3b2df7ad35"
+      },
+      "sha256": "b79eb20692a142dbbe45070b1f9ff68a8e4f5f1dbce6c9a20ae1e015a7017eb0"
+    },
+    "AxiomADResearch.NativeV4ScalarFormula.jet_add_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.core.marker.Copy",
+        "Eq",
+        "Prod",
+        "Prod.fst",
+        "Prod.mk",
+        "Prod.snd"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines": "c651c0d1e4fd59056a518f56dbb0dad3f455a4bda1e1765be010500d16496786",
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines.mk": "a83dca5f8bda7cc6926d60a5177e8e402a4a4d17618d5bb1eeb0053fe646feae",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations": "22f90af4c4cc4875a4880c9b036da2c12aefe6fd88750b87f1cef17c4c2f3bb8",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.add": "6b32de971da06cccd7ef1610a764e8e3c45c955dd36ea98389bb06a640e8cb28",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.div": "64ea2f760c8b76cbd09912ad47d2a57c6922967a70a99d410e35cc0ca2ab9f1d",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mk": "cd0635141c96f7b1e4e5b7e5f50b6a69014d7e5db1b758bb946f52e721562ea2",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mul": "f052f2b76cf1b676cd110b0284bbc5396d4992d701e06f69eb9370b8b872d120",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.neg": "9063cdd18e990bd480f9664c62e1ab7a81593b38d0e4d1f3b4e47c4d067f192a",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.sub": "3574f5dfd2baf32efc637a241d409f08c9d3ab51cf269bed8cf1531ea866c9df",
+        "AxiomADResearch.NativeV4ScalarFormula.jet_add_spec": "1d8abd849193d0c8d8eb8e4a213a1c3875965850d22a4daaa89f45509b97fbb4",
+        "native_guards.ScalarArithmetic": "c24b23441bab0e2c04ad3dd825674ec2c594c7c9092e1b6f1a6f9a240ece7770",
+        "native_guards.ScalarArithmetic.minus": "a1f4bcb5b11486b452953223a9a898de2afeb949660dc04e097d5e552154997f",
+        "native_guards.ScalarArithmetic.mk": "ada464639d7ba0dc216b1847bbf79a311c5ca0c13a385bbfd544d64fd9a6d99b",
+        "native_guards.ScalarArithmetic.opposite": "2ea21b0def2532a5a21034b5273a8a645cd6ca918d262cbea2deebb1dee6243d",
+        "native_guards.ScalarArithmetic.plus": "bb9bd044c1d2e2eb98283a87aa16ac0fa0647e3dc1430a982c79a093566eb9bb",
+        "native_guards.ScalarArithmetic.quotient": "38c6f26adce4e585e2fdedad767ecd1cd318f428c219786cb3d2245e2b0224fc",
+        "native_guards.ScalarArithmetic.times": "9c5a878ab945d7f4b71653b90bcf978959568999e06dc8c422471ec50669f8b6",
+        "native_guards.jet_add": "a975cd8284e3946590efb83733b2bbfefa5933160d3785bd530374000815b6e6"
+      },
+      "sha256": "497ddb8bb951b0ea0812ea251b69e045d4d26a5e44151a80b3afd8648fe73bf0"
+    },
+    "AxiomADResearch.NativeV4ScalarFormula.jet_div_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.core.marker.Copy",
+        "Eq",
+        "Prod",
+        "Prod.fst",
+        "Prod.mk",
+        "Prod.snd"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines": "c651c0d1e4fd59056a518f56dbb0dad3f455a4bda1e1765be010500d16496786",
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines.mk": "a83dca5f8bda7cc6926d60a5177e8e402a4a4d17618d5bb1eeb0053fe646feae",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations": "22f90af4c4cc4875a4880c9b036da2c12aefe6fd88750b87f1cef17c4c2f3bb8",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.add": "6b32de971da06cccd7ef1610a764e8e3c45c955dd36ea98389bb06a640e8cb28",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.div": "64ea2f760c8b76cbd09912ad47d2a57c6922967a70a99d410e35cc0ca2ab9f1d",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mk": "cd0635141c96f7b1e4e5b7e5f50b6a69014d7e5db1b758bb946f52e721562ea2",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mul": "f052f2b76cf1b676cd110b0284bbc5396d4992d701e06f69eb9370b8b872d120",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.neg": "9063cdd18e990bd480f9664c62e1ab7a81593b38d0e4d1f3b4e47c4d067f192a",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.sub": "3574f5dfd2baf32efc637a241d409f08c9d3ab51cf269bed8cf1531ea866c9df",
+        "AxiomADResearch.NativeV4ScalarFormula.jet_div_spec": "83e6c670f628f8ca4de9d54cd76f558d024fc084902c7717b9998bc35411ca31",
+        "native_guards.ScalarArithmetic": "c24b23441bab0e2c04ad3dd825674ec2c594c7c9092e1b6f1a6f9a240ece7770",
+        "native_guards.ScalarArithmetic.minus": "a1f4bcb5b11486b452953223a9a898de2afeb949660dc04e097d5e552154997f",
+        "native_guards.ScalarArithmetic.mk": "ada464639d7ba0dc216b1847bbf79a311c5ca0c13a385bbfd544d64fd9a6d99b",
+        "native_guards.ScalarArithmetic.opposite": "2ea21b0def2532a5a21034b5273a8a645cd6ca918d262cbea2deebb1dee6243d",
+        "native_guards.ScalarArithmetic.plus": "bb9bd044c1d2e2eb98283a87aa16ac0fa0647e3dc1430a982c79a093566eb9bb",
+        "native_guards.ScalarArithmetic.quotient": "38c6f26adce4e585e2fdedad767ecd1cd318f428c219786cb3d2245e2b0224fc",
+        "native_guards.ScalarArithmetic.times": "9c5a878ab945d7f4b71653b90bcf978959568999e06dc8c422471ec50669f8b6",
+        "native_guards.jet_div": "a975cd8284e3946590efb83733b2bbfefa5933160d3785bd530374000815b6e6"
+      },
+      "sha256": "230349e95f95fe81318680149d3ee9feb6928cda054c453ea17fc8efa4d7ee3a"
+    },
+    "AxiomADResearch.NativeV4ScalarFormula.jet_mul_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.core.marker.Copy",
+        "Eq",
+        "Prod",
+        "Prod.fst",
+        "Prod.mk",
+        "Prod.snd"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines": "c651c0d1e4fd59056a518f56dbb0dad3f455a4bda1e1765be010500d16496786",
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines.mk": "a83dca5f8bda7cc6926d60a5177e8e402a4a4d17618d5bb1eeb0053fe646feae",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations": "22f90af4c4cc4875a4880c9b036da2c12aefe6fd88750b87f1cef17c4c2f3bb8",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.add": "6b32de971da06cccd7ef1610a764e8e3c45c955dd36ea98389bb06a640e8cb28",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.div": "64ea2f760c8b76cbd09912ad47d2a57c6922967a70a99d410e35cc0ca2ab9f1d",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mk": "cd0635141c96f7b1e4e5b7e5f50b6a69014d7e5db1b758bb946f52e721562ea2",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mul": "f052f2b76cf1b676cd110b0284bbc5396d4992d701e06f69eb9370b8b872d120",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.neg": "9063cdd18e990bd480f9664c62e1ab7a81593b38d0e4d1f3b4e47c4d067f192a",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.sub": "3574f5dfd2baf32efc637a241d409f08c9d3ab51cf269bed8cf1531ea866c9df",
+        "AxiomADResearch.NativeV4ScalarFormula.jet_mul_spec": "5772aead61fe3b211f25bd95c8c5c7a860873c5eebf217c6b3da73094190ef44",
+        "native_guards.ScalarArithmetic": "c24b23441bab0e2c04ad3dd825674ec2c594c7c9092e1b6f1a6f9a240ece7770",
+        "native_guards.ScalarArithmetic.minus": "a1f4bcb5b11486b452953223a9a898de2afeb949660dc04e097d5e552154997f",
+        "native_guards.ScalarArithmetic.mk": "ada464639d7ba0dc216b1847bbf79a311c5ca0c13a385bbfd544d64fd9a6d99b",
+        "native_guards.ScalarArithmetic.opposite": "2ea21b0def2532a5a21034b5273a8a645cd6ca918d262cbea2deebb1dee6243d",
+        "native_guards.ScalarArithmetic.plus": "bb9bd044c1d2e2eb98283a87aa16ac0fa0647e3dc1430a982c79a093566eb9bb",
+        "native_guards.ScalarArithmetic.quotient": "38c6f26adce4e585e2fdedad767ecd1cd318f428c219786cb3d2245e2b0224fc",
+        "native_guards.ScalarArithmetic.times": "9c5a878ab945d7f4b71653b90bcf978959568999e06dc8c422471ec50669f8b6",
+        "native_guards.jet_mul": "a975cd8284e3946590efb83733b2bbfefa5933160d3785bd530374000815b6e6"
+      },
+      "sha256": "2e3f1e4ea9747e745000e434a98b0db10fd9e10aa99f9ed22dbd2f801e807191"
+    },
+    "AxiomADResearch.NativeV4ScalarFormula.jet_neg_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.core.marker.Copy",
+        "Eq",
+        "Prod",
+        "Prod.fst",
+        "Prod.mk",
+        "Prod.snd"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines": "c651c0d1e4fd59056a518f56dbb0dad3f455a4bda1e1765be010500d16496786",
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines.mk": "a83dca5f8bda7cc6926d60a5177e8e402a4a4d17618d5bb1eeb0053fe646feae",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations": "22f90af4c4cc4875a4880c9b036da2c12aefe6fd88750b87f1cef17c4c2f3bb8",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.add": "6b32de971da06cccd7ef1610a764e8e3c45c955dd36ea98389bb06a640e8cb28",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.div": "64ea2f760c8b76cbd09912ad47d2a57c6922967a70a99d410e35cc0ca2ab9f1d",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mk": "cd0635141c96f7b1e4e5b7e5f50b6a69014d7e5db1b758bb946f52e721562ea2",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mul": "f052f2b76cf1b676cd110b0284bbc5396d4992d701e06f69eb9370b8b872d120",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.neg": "9063cdd18e990bd480f9664c62e1ab7a81593b38d0e4d1f3b4e47c4d067f192a",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.sub": "3574f5dfd2baf32efc637a241d409f08c9d3ab51cf269bed8cf1531ea866c9df",
+        "AxiomADResearch.NativeV4ScalarFormula.jet_neg_spec": "c30ad789f3d76dee362e62f038bb02852628a9a9d6a1c33c058ef19b2ac11b09",
+        "native_guards.ScalarArithmetic": "c24b23441bab0e2c04ad3dd825674ec2c594c7c9092e1b6f1a6f9a240ece7770",
+        "native_guards.ScalarArithmetic.minus": "a1f4bcb5b11486b452953223a9a898de2afeb949660dc04e097d5e552154997f",
+        "native_guards.ScalarArithmetic.mk": "ada464639d7ba0dc216b1847bbf79a311c5ca0c13a385bbfd544d64fd9a6d99b",
+        "native_guards.ScalarArithmetic.opposite": "2ea21b0def2532a5a21034b5273a8a645cd6ca918d262cbea2deebb1dee6243d",
+        "native_guards.ScalarArithmetic.plus": "bb9bd044c1d2e2eb98283a87aa16ac0fa0647e3dc1430a982c79a093566eb9bb",
+        "native_guards.ScalarArithmetic.quotient": "38c6f26adce4e585e2fdedad767ecd1cd318f428c219786cb3d2245e2b0224fc",
+        "native_guards.ScalarArithmetic.times": "9c5a878ab945d7f4b71653b90bcf978959568999e06dc8c422471ec50669f8b6",
+        "native_guards.jet_neg": "06e5fcc5d19a3a25b6c0d1988cc474620c9b15b73a012c413e42a8947c7769d9"
+      },
+      "sha256": "74bebd9af7e58a185ccc2d9c3b3726768e2cf13d41b4e912a0c75f311e59e966"
+    },
+    "AxiomADResearch.NativeV4ScalarFormula.jet_sub_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.core.marker.Copy",
+        "Eq",
+        "Prod",
+        "Prod.fst",
+        "Prod.mk",
+        "Prod.snd"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines": "c651c0d1e4fd59056a518f56dbb0dad3f455a4bda1e1765be010500d16496786",
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines.mk": "a83dca5f8bda7cc6926d60a5177e8e402a4a4d17618d5bb1eeb0053fe646feae",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations": "22f90af4c4cc4875a4880c9b036da2c12aefe6fd88750b87f1cef17c4c2f3bb8",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.add": "6b32de971da06cccd7ef1610a764e8e3c45c955dd36ea98389bb06a640e8cb28",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.div": "64ea2f760c8b76cbd09912ad47d2a57c6922967a70a99d410e35cc0ca2ab9f1d",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mk": "cd0635141c96f7b1e4e5b7e5f50b6a69014d7e5db1b758bb946f52e721562ea2",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mul": "f052f2b76cf1b676cd110b0284bbc5396d4992d701e06f69eb9370b8b872d120",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.neg": "9063cdd18e990bd480f9664c62e1ab7a81593b38d0e4d1f3b4e47c4d067f192a",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.sub": "3574f5dfd2baf32efc637a241d409f08c9d3ab51cf269bed8cf1531ea866c9df",
+        "AxiomADResearch.NativeV4ScalarFormula.jet_sub_spec": "ec6b5adc28280f58a9f0d0e98528bfba8e9cddde50b7c59a949eda059d5602db",
+        "native_guards.ScalarArithmetic": "c24b23441bab0e2c04ad3dd825674ec2c594c7c9092e1b6f1a6f9a240ece7770",
+        "native_guards.ScalarArithmetic.minus": "a1f4bcb5b11486b452953223a9a898de2afeb949660dc04e097d5e552154997f",
+        "native_guards.ScalarArithmetic.mk": "ada464639d7ba0dc216b1847bbf79a311c5ca0c13a385bbfd544d64fd9a6d99b",
+        "native_guards.ScalarArithmetic.opposite": "2ea21b0def2532a5a21034b5273a8a645cd6ca918d262cbea2deebb1dee6243d",
+        "native_guards.ScalarArithmetic.plus": "bb9bd044c1d2e2eb98283a87aa16ac0fa0647e3dc1430a982c79a093566eb9bb",
+        "native_guards.ScalarArithmetic.quotient": "38c6f26adce4e585e2fdedad767ecd1cd318f428c219786cb3d2245e2b0224fc",
+        "native_guards.ScalarArithmetic.times": "9c5a878ab945d7f4b71653b90bcf978959568999e06dc8c422471ec50669f8b6",
+        "native_guards.jet_sub": "a975cd8284e3946590efb83733b2bbfefa5933160d3785bd530374000815b6e6"
+      },
+      "sha256": "3630bee84c5d4003a0db291c64e6bc4660a182894d60a0a48245f0e759aa218a"
+    },
+    "AxiomADResearch.NativeV4ScalarFormula.lane_tag_valid": {
+      "external_dependencies": [
+        "Bool",
+        "Bool.true",
+        "Eq",
+        "Iff",
+        "LE.le",
+        "Nat",
+        "OfNat.ofNat",
+        "Option",
+        "Option.isSome",
+        "Option.none",
+        "Option.some",
+        "instDecidableEqNat",
+        "instLENat",
+        "instOfNatNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.Operations": "22f90af4c4cc4875a4880c9b036da2c12aefe6fd88750b87f1cef17c4c2f3bb8",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.add": "6b32de971da06cccd7ef1610a764e8e3c45c955dd36ea98389bb06a640e8cb28",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mk": "cd0635141c96f7b1e4e5b7e5f50b6a69014d7e5db1b758bb946f52e721562ea2",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mul": "f052f2b76cf1b676cd110b0284bbc5396d4992d701e06f69eb9370b8b872d120",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.sub": "3574f5dfd2baf32efc637a241d409f08c9d3ab51cf269bed8cf1531ea866c9df",
+        "AxiomADResearch.NativeV4ScalarFormula.laneSpec": "b938a4dcf9034713981e5e5de8c145d685fa0911ef7fd74e8ae829cc7c55b313",
+        "AxiomADResearch.NativeV4ScalarFormula.lane_tag_valid": "d4ef9f3bca8331b55f56329b456025c419ff72593425ce31d82172623d119a7a"
+      },
+      "sha256": "d8eb070847c2af4a57a340847643557e4203695831edfe024a90050cff65e8b9"
+    },
+    "AxiomADResearch.NativeV4ScalarFormula.lane_value_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.U8",
+        "Aeneas.Std.UScalar.val",
+        "Aeneas.Std.UScalarTy.U8",
+        "Aeneas.Std.core.marker.Copy",
+        "Eq",
+        "Nat",
+        "OfNat.ofNat",
+        "Option",
+        "Option.none",
+        "Option.some",
+        "instDecidableEqNat",
+        "instOfNatNat",
+        "ite"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines": "c651c0d1e4fd59056a518f56dbb0dad3f455a4bda1e1765be010500d16496786",
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines.mk": "a83dca5f8bda7cc6926d60a5177e8e402a4a4d17618d5bb1eeb0053fe646feae",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations": "22f90af4c4cc4875a4880c9b036da2c12aefe6fd88750b87f1cef17c4c2f3bb8",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.add": "6b32de971da06cccd7ef1610a764e8e3c45c955dd36ea98389bb06a640e8cb28",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.div": "64ea2f760c8b76cbd09912ad47d2a57c6922967a70a99d410e35cc0ca2ab9f1d",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mk": "cd0635141c96f7b1e4e5b7e5f50b6a69014d7e5db1b758bb946f52e721562ea2",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mul": "f052f2b76cf1b676cd110b0284bbc5396d4992d701e06f69eb9370b8b872d120",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.neg": "9063cdd18e990bd480f9664c62e1ab7a81593b38d0e4d1f3b4e47c4d067f192a",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.sub": "3574f5dfd2baf32efc637a241d409f08c9d3ab51cf269bed8cf1531ea866c9df",
+        "AxiomADResearch.NativeV4ScalarFormula.laneSpec": "b938a4dcf9034713981e5e5de8c145d685fa0911ef7fd74e8ae829cc7c55b313",
+        "AxiomADResearch.NativeV4ScalarFormula.lane_value_spec": "17af3f8a3cc214aa8cd725e772685fbaf271c651d2bc70da3625fef75a9b28b5",
+        "native_guards.ScalarArithmetic": "c24b23441bab0e2c04ad3dd825674ec2c594c7c9092e1b6f1a6f9a240ece7770",
+        "native_guards.ScalarArithmetic.minus": "a1f4bcb5b11486b452953223a9a898de2afeb949660dc04e097d5e552154997f",
+        "native_guards.ScalarArithmetic.mk": "ada464639d7ba0dc216b1847bbf79a311c5ca0c13a385bbfd544d64fd9a6d99b",
+        "native_guards.ScalarArithmetic.opposite": "2ea21b0def2532a5a21034b5273a8a645cd6ca918d262cbea2deebb1dee6243d",
+        "native_guards.ScalarArithmetic.plus": "bb9bd044c1d2e2eb98283a87aa16ac0fa0647e3dc1430a982c79a093566eb9bb",
+        "native_guards.ScalarArithmetic.quotient": "38c6f26adce4e585e2fdedad767ecd1cd318f428c219786cb3d2245e2b0224fc",
+        "native_guards.ScalarArithmetic.times": "9c5a878ab945d7f4b71653b90bcf978959568999e06dc8c422471ec50669f8b6",
+        "native_guards.lane_value": "5a8a0a70bf85f590a46967f96276b17ed97518762a29cb251653a47a5d46fbb2"
+      },
+      "sha256": "522243778a9c2be99ab0e87e7212b2af595ea23fc524ef32bb2d2a3d83ea0c72"
+    },
+    "AxiomADResearch.NativeV4ScalarFormula.reciprocal_parts_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.core.marker.Copy",
+        "Eq",
+        "Prod",
+        "Prod.mk"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines": "c651c0d1e4fd59056a518f56dbb0dad3f455a4bda1e1765be010500d16496786",
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines.mk": "a83dca5f8bda7cc6926d60a5177e8e402a4a4d17618d5bb1eeb0053fe646feae",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations": "22f90af4c4cc4875a4880c9b036da2c12aefe6fd88750b87f1cef17c4c2f3bb8",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.add": "6b32de971da06cccd7ef1610a764e8e3c45c955dd36ea98389bb06a640e8cb28",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.div": "64ea2f760c8b76cbd09912ad47d2a57c6922967a70a99d410e35cc0ca2ab9f1d",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mk": "cd0635141c96f7b1e4e5b7e5f50b6a69014d7e5db1b758bb946f52e721562ea2",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mul": "f052f2b76cf1b676cd110b0284bbc5396d4992d701e06f69eb9370b8b872d120",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.neg": "9063cdd18e990bd480f9664c62e1ab7a81593b38d0e4d1f3b4e47c4d067f192a",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.sub": "3574f5dfd2baf32efc637a241d409f08c9d3ab51cf269bed8cf1531ea866c9df",
+        "AxiomADResearch.NativeV4ScalarFormula.reciprocal_parts_spec": "87189287bb23f846087bc33ecce85e0d4bba5cd4869a7ed9085406eb0aa9dc48",
+        "native_guards.ScalarArithmetic": "c24b23441bab0e2c04ad3dd825674ec2c594c7c9092e1b6f1a6f9a240ece7770",
+        "native_guards.ScalarArithmetic.minus": "a1f4bcb5b11486b452953223a9a898de2afeb949660dc04e097d5e552154997f",
+        "native_guards.ScalarArithmetic.mk": "ada464639d7ba0dc216b1847bbf79a311c5ca0c13a385bbfd544d64fd9a6d99b",
+        "native_guards.ScalarArithmetic.opposite": "2ea21b0def2532a5a21034b5273a8a645cd6ca918d262cbea2deebb1dee6243d",
+        "native_guards.ScalarArithmetic.plus": "bb9bd044c1d2e2eb98283a87aa16ac0fa0647e3dc1430a982c79a093566eb9bb",
+        "native_guards.ScalarArithmetic.quotient": "38c6f26adce4e585e2fdedad767ecd1cd318f428c219786cb3d2245e2b0224fc",
+        "native_guards.ScalarArithmetic.times": "9c5a878ab945d7f4b71653b90bcf978959568999e06dc8c422471ec50669f8b6",
+        "native_guards.reciprocal_parts": "34b7f4cf56dbb3b80cab0c810415237b38ce58d9005d004ea2557b81632e10ca"
+      },
+      "sha256": "8b4406119019ca3a7715a9972e0ed3a0db9a0624974eed84e7427241e7e258d0"
+    },
+    "AxiomADResearch.NativeV4ScalarFormula.sqrt_parts_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.core.marker.Copy",
+        "Eq",
+        "Prod",
+        "Prod.mk"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines": "c651c0d1e4fd59056a518f56dbb0dad3f455a4bda1e1765be010500d16496786",
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines.mk": "a83dca5f8bda7cc6926d60a5177e8e402a4a4d17618d5bb1eeb0053fe646feae",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations": "22f90af4c4cc4875a4880c9b036da2c12aefe6fd88750b87f1cef17c4c2f3bb8",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.add": "6b32de971da06cccd7ef1610a764e8e3c45c955dd36ea98389bb06a640e8cb28",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.div": "64ea2f760c8b76cbd09912ad47d2a57c6922967a70a99d410e35cc0ca2ab9f1d",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mk": "cd0635141c96f7b1e4e5b7e5f50b6a69014d7e5db1b758bb946f52e721562ea2",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mul": "f052f2b76cf1b676cd110b0284bbc5396d4992d701e06f69eb9370b8b872d120",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.neg": "9063cdd18e990bd480f9664c62e1ab7a81593b38d0e4d1f3b4e47c4d067f192a",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.sub": "3574f5dfd2baf32efc637a241d409f08c9d3ab51cf269bed8cf1531ea866c9df",
+        "AxiomADResearch.NativeV4ScalarFormula.sqrt_parts_spec": "4877b2c690365533b66132824f49aaf5dd1b90a9d7c33e12c932d577a0da9fb0",
+        "native_guards.RootFma": "08e51c1ed71ac5fcbbc0754f041d361d36ac6862d70483b6bfaaa8ae2ec7ed5c",
+        "native_guards.RootFma.ScalarArithmeticInst": "4d33a72a55933655376605288ed15867098a3caba021b26a8d94aec8d91ad8d3",
+        "native_guards.RootFma.mk": "e0912c1077a7a5b6ba23e3742867770976742c434468b4cceff3b29622b67238",
+        "native_guards.RootFma.root": "6e899a6241f0d013caaf7e28d23b7256e8039eaf7e6ec2775d16fcff22c170b1",
+        "native_guards.ScalarArithmetic": "c24b23441bab0e2c04ad3dd825674ec2c594c7c9092e1b6f1a6f9a240ece7770",
+        "native_guards.ScalarArithmetic.minus": "a1f4bcb5b11486b452953223a9a898de2afeb949660dc04e097d5e552154997f",
+        "native_guards.ScalarArithmetic.mk": "ada464639d7ba0dc216b1847bbf79a311c5ca0c13a385bbfd544d64fd9a6d99b",
+        "native_guards.ScalarArithmetic.opposite": "2ea21b0def2532a5a21034b5273a8a645cd6ca918d262cbea2deebb1dee6243d",
+        "native_guards.ScalarArithmetic.plus": "bb9bd044c1d2e2eb98283a87aa16ac0fa0647e3dc1430a982c79a093566eb9bb",
+        "native_guards.ScalarArithmetic.quotient": "38c6f26adce4e585e2fdedad767ecd1cd318f428c219786cb3d2245e2b0224fc",
+        "native_guards.ScalarArithmetic.times": "9c5a878ab945d7f4b71653b90bcf978959568999e06dc8c422471ec50669f8b6",
+        "native_guards.sqrt_parts": "fde33692617033b2328cc626a019559019ff887338d2da57d07705c590e19c35"
+      },
+      "sha256": "7b335db47fc0d4d5cb2ac497355bb54422c5a9c983f1e5efb0c4172d9515f682"
+    },
+    "AxiomADResearch.NativeV4ScalarFormula.square_parts_spec": {
+      "external_dependencies": [
+        "Aeneas.Std.Result",
+        "Aeneas.Std.Result.ok",
+        "Aeneas.Std.core.marker.Copy",
+        "Eq",
+        "Prod",
+        "Prod.mk"
+      ],
+      "local_dependencies": {
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines": "c651c0d1e4fd59056a518f56dbb0dad3f455a4bda1e1765be010500d16496786",
+        "AxiomADResearch.NativeV4ScalarFormula.ArithmeticRefines.mk": "a83dca5f8bda7cc6926d60a5177e8e402a4a4d17618d5bb1eeb0053fe646feae",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations": "22f90af4c4cc4875a4880c9b036da2c12aefe6fd88750b87f1cef17c4c2f3bb8",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.add": "6b32de971da06cccd7ef1610a764e8e3c45c955dd36ea98389bb06a640e8cb28",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.div": "64ea2f760c8b76cbd09912ad47d2a57c6922967a70a99d410e35cc0ca2ab9f1d",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mk": "cd0635141c96f7b1e4e5b7e5f50b6a69014d7e5db1b758bb946f52e721562ea2",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.mul": "f052f2b76cf1b676cd110b0284bbc5396d4992d701e06f69eb9370b8b872d120",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.neg": "9063cdd18e990bd480f9664c62e1ab7a81593b38d0e4d1f3b4e47c4d067f192a",
+        "AxiomADResearch.NativeV4ScalarFormula.Operations.sub": "3574f5dfd2baf32efc637a241d409f08c9d3ab51cf269bed8cf1531ea866c9df",
+        "AxiomADResearch.NativeV4ScalarFormula.square_parts_spec": "77a41f1d638d78c19965c60c071f30538238333c0fd2448825dfc6c578c95235",
+        "native_guards.ScalarArithmetic": "c24b23441bab0e2c04ad3dd825674ec2c594c7c9092e1b6f1a6f9a240ece7770",
+        "native_guards.ScalarArithmetic.minus": "a1f4bcb5b11486b452953223a9a898de2afeb949660dc04e097d5e552154997f",
+        "native_guards.ScalarArithmetic.mk": "ada464639d7ba0dc216b1847bbf79a311c5ca0c13a385bbfd544d64fd9a6d99b",
+        "native_guards.ScalarArithmetic.opposite": "2ea21b0def2532a5a21034b5273a8a645cd6ca918d262cbea2deebb1dee6243d",
+        "native_guards.ScalarArithmetic.plus": "bb9bd044c1d2e2eb98283a87aa16ac0fa0647e3dc1430a982c79a093566eb9bb",
+        "native_guards.ScalarArithmetic.quotient": "38c6f26adce4e585e2fdedad767ecd1cd318f428c219786cb3d2245e2b0224fc",
+        "native_guards.ScalarArithmetic.times": "9c5a878ab945d7f4b71653b90bcf978959568999e06dc8c422471ec50669f8b6",
+        "native_guards.square_parts": "4b9c5b33c5f2a251f81563859a05fba5aece971b074a98f2e3d34d8cf282e5b3"
+      },
+      "sha256": "8ae921213e9b2dea28900e31fadb05aa17f8c9c315e095de9eec245c1c626d58"
+    },
     "AxiomADResearch.NativeV4ScheduleBridge.admitted_live_read_slot": {
       "external_dependencies": [
         "Aeneas.Std.Result",
@@ -15783,6 +16636,11 @@
     }
   },
   "full_only_contracts": [
+    "AxiomADResearch.NativeBinary64Negation.flipped_decode",
+    "AxiomADResearch.NativeBinary64Negation.flipped_exponent",
+    "AxiomADResearch.NativeBinary64Negation.flipped_fraction",
+    "AxiomADResearch.NativeBinary64Negation.flipped_sign",
+    "AxiomADResearch.NativeBinary64Negation.negate_word_decode",
     "AxiomADResearch.NativeBinary64Refinement.finite_decode",
     "AxiomADResearch.NativeBinary64Refinement.nonzero_decode",
     "AxiomADResearch.NativeBinary64Refinement.positive_decode"

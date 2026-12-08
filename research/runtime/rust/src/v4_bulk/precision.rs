@@ -486,14 +486,13 @@ impl Jet for Dual32 {
         )
     }
 }
+impl_scalar_arithmetic!(Dual32, |x: Dual32| -x);
 impl Add for Dual32 {
     type Output = Self;
     #[inline]
     fn add(self, b: Self) -> Self {
-        Self {
-            v: self.v + b.v,
-            d: self.d + b.d,
-        }
+        let (v, d) = crate::native_guards::jet_add((self.v, self.d), (b.v, b.d));
+        Self { v, d }
     }
 }
 impl AddAssign for Dual32 {
@@ -506,40 +505,31 @@ impl Sub for Dual32 {
     type Output = Self;
     #[inline]
     fn sub(self, b: Self) -> Self {
-        Self {
-            v: self.v - b.v,
-            d: self.d - b.d,
-        }
+        let (v, d) = crate::native_guards::jet_sub((self.v, self.d), (b.v, b.d));
+        Self { v, d }
     }
 }
 impl Mul for Dual32 {
     type Output = Self;
     #[inline]
     fn mul(self, b: Self) -> Self {
-        Self {
-            v: self.v * b.v,
-            d: self.d * b.v + self.v * b.d,
-        }
+        let (v, d) = crate::native_guards::jet_mul((self.v, self.d), (b.v, b.d));
+        Self { v, d }
     }
 }
 impl Div for Dual32 {
     type Output = Self;
     #[inline]
     fn div(self, b: Self) -> Self {
-        let v = self.v / b.v;
-        Self {
-            v,
-            d: (self.d - v * b.d) / b.v,
-        }
+        let (v, d) = crate::native_guards::jet_div((self.v, self.d), (b.v, b.d));
+        Self { v, d }
     }
 }
 impl Neg for Dual32 {
     type Output = Self;
     #[inline]
     fn neg(self) -> Self {
-        Self {
-            v: -self.v,
-            d: -self.d,
-        }
+        let (v, d) = crate::native_guards::jet_neg((self.v, self.d));
+        Self { v, d }
     }
 }

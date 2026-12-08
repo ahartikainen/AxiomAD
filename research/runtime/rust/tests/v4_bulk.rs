@@ -2561,3 +2561,58 @@ fn required_certificate_preserves_graph_event_lifetimes() {
         assert_eq!(fields(&certificate.adjoint), expected_adjoint);
     }
 }
+
+#[test]
+fn scalar_arithmetic_value_gradient_and_hvp() {
+    use axiomad_v2::v4_bulk::SimdBackend;
+    use axiomad_v2::v4_special::SpecialFunction as F;
+    // Independent analytic fixtures, not the native local-jet providers.
+    for (f, x, value, first, second) in [
+        (F::Neg, 2., -2., -1., 0.),
+        (F::Square, 3., 9., 6., 2.),
+        (F::Reciprocal, -2., -0.5, -0.25, -0.25),
+        (F::Sqrt, 4., 2., 0.25, -0.03125),
+    ] {
+        for reuse in [false, true] {
+            let p = Plan::prepare(&[active(Shape::Scalar)], &[Op::Special { input: 0, function: f }], 1, reuse).unwrap();
+            let mut m = p.mixed_workspace();
+            let mut w = p.workspace_with_backend(SimdBackend::Scalar).unwrap();
+            let (v,g,h) = m.hvp(&[x], &[3.]).unwrap();
+            close(v,value); close(g[0],first); close(h[0],3.*second);
+            let (v,g) = w.gradient(&[x]).unwrap();
+            close(v,value); close(g[0],first);
+            if matches!(f,F::Reciprocal|F::Sqrt) {
+                assert!(m.hvp(&[0.], &[1.]).is_err());
+                assert!(m.hvp(&[-0.], &[1.]).is_err());
+                assert!(m.hvp(&[f64::INFINITY], &[1.]).is_err());
+                assert!(m.hvp(&[x], &[3.]).is_ok());
+            }
+        }
+    }
+    for reuse in [false, true] {
+        let p = Plan::prepare(&[active(Shape::Vector(2))], &[Op::Special { input: 0, function: F::Divide }], 1, reuse).unwrap();
+        let mut m = p.mixed_workspace();
+        let (v,g,h) = m.hvp(&[6.,2.], &[2.,3.]).unwrap();
+        close(v,3.); close(g[0],0.5); close(g[1],-1.5);
+        close(h[0],-0.75); close(h[1],4.);
+        assert!(m.hvp(&[6.,0.], &[2.,3.]).is_err());
+        assert!(m.hvp(&[6.,2.], &[2.,3.]).is_ok());
+        let p = Plan::prepare(&[active(Shape::Vector(3))], &[Op::Special { input: 0, function: F::Fma }], 1, reuse).unwrap();
+        let mut m = p.mixed_workspace();
+        let (v,g,h) = m.hvp(&[3.,5.,7.], &[2.,4.,8.]).unwrap();
+        assert_eq!((v,g,h),(22., &[5.,3.,1.][..], &[4.,2.,0.][..]));
+        // Separates one fused rounding from a rounded multiply followed by add.
+        let e = 2f64.powi(-27);
+        let (v,_,_) = m.hvp(&[1.+e,1.-e,-1.], &[0.;3]).unwrap();
+        assert_eq!(v,-e*e);
+        assert_eq!((1.+e)*(1.-e)-1.,0.);
+    }
+    for (op,value,g,h) in [
+        (Op::Add(0,1),7.,[1.,1.],[0.,0.]),
+        (Op::Sub(0,1),-1.,[1.,-1.],[0.,0.]),
+        (Op::Mul(0,1),12.,[4.,3.],[5.,2.]),
+    ] {
+        let p = Plan::prepare(&[active(Shape::Scalar);2], &[op], 2, true).unwrap();
+        assert_eq!(p.mixed_workspace().hvp(&[3.,4.], &[2.,5.]).unwrap(), (value,&g[..],&h[..]));
+    }
+}

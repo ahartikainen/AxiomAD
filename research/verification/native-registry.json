@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Actual extracted guards, bulk layout admission and graph schedules, initialization, relative addresses, generic accumulation and gradient export. External callers and concrete numerical instances remain unproved.",
+  "scope": "Actual extracted guards, bulk layout admission and graph schedules, initialization, relative addresses, generic accumulation and gradient export. External callers and concrete numerical instances remain unproved. Ordered scalar formulas under explicit primitive contracts; exact binary64 sign-word transformation and decode.",
   "modules": [
     {
       "file": "NativeGuards.lean",
@@ -629,6 +629,59 @@
         "NativeV4GradientCopy.lean"
       ],
       "kind": "native"
+    },
+    {
+      "file": "NativeV4ScalarFormula.lean",
+      "namespace": "AxiomADResearch.NativeV4ScalarFormula",
+      "theorems": [
+        "lane_value_spec",
+        "lane_tag_valid",
+        "jet_add_spec",
+        "jet_sub_spec",
+        "jet_mul_spec",
+        "jet_div_spec",
+        "jet_neg_spec",
+        "square_parts_spec",
+        "reciprocal_parts_spec",
+        "sqrt_parts_spec",
+        "fma_value_spec",
+        "div_parts_spec"
+      ],
+      "dependencies": [
+        "NativeGuards.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeNegateWord.lean",
+      "namespace": "AxiomADResearch.NativeNegateWord",
+      "theorems": [
+        "negate_word_spec",
+        "flipped_bounds",
+        "flipped_involution",
+        "flipped_magnitude_word"
+      ],
+      "dependencies": [
+        "NativeGuards.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeBinary64Negation.lean",
+      "namespace": "AxiomADResearch.NativeBinary64Negation",
+      "theorems": [
+        "flipped_exponent",
+        "flipped_fraction",
+        "flipped_sign",
+        "flipped_decode",
+        "negate_word_decode"
+      ],
+      "dependencies": [
+        "NativeNegateWord.lean",
+        "Binary64Certificate.lean"
+      ],
+      "kind": "native",
+      "full_only": true
     }
   ],
   "algorithms": [
@@ -686,7 +739,8 @@
       "theorem": "AxiomADResearch.NativeGuards.positive_word_spec",
       "callers": [
         "research/runtime/rust/src/lib.rs",
-        "research/runtime/rust/src/structured/first_order.rs"
+        "research/runtime/rust/src/structured/first_order.rs",
+        "research/runtime/rust/src/v4_special.rs"
       ],
       "caller_status": "unproved"
     },
@@ -698,7 +752,8 @@
       "theorem": "AxiomADResearch.NativeGuards.nonzero_word_spec",
       "callers": [
         "research/runtime/rust/src/lib.rs",
-        "research/runtime/rust/src/structured/first_order.rs"
+        "research/runtime/rust/src/structured/first_order.rs",
+        "research/runtime/rust/src/v4_special.rs"
       ],
       "caller_status": "unproved"
     },
@@ -1344,6 +1399,147 @@
         "research/runtime/rust/src/v4_bulk.rs"
       ],
       "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.lane_value",
+      "rust_symbol": "lane_value",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.lane_value",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.lane_value_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk/simd.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.jet_add",
+      "rust_symbol": "jet_add",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.jet_add",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_add_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/precision.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.jet_sub",
+      "rust_symbol": "jet_sub",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.jet_sub",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_sub_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/precision.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.jet_mul",
+      "rust_symbol": "jet_mul",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.jet_mul",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_mul_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/precision.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.jet_div",
+      "rust_symbol": "jet_div",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.jet_div",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_div_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/precision.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.jet_neg",
+      "rust_symbol": "jet_neg",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.jet_neg",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_neg_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/precision.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.square_parts",
+      "rust_symbol": "square_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.square_parts",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.square_parts_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_special.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.reciprocal_parts",
+      "rust_symbol": "reciprocal_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.reciprocal_parts",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.reciprocal_parts_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_special.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.sqrt_parts",
+      "rust_symbol": "sqrt_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.sqrt_parts",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.sqrt_parts_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_special.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.fma_value",
+      "rust_symbol": "fma_value",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.fma_value",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.fma_value_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_special.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.div_parts",
+      "rust_symbol": "div_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.div_parts",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.div_parts_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_special.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.negate_word",
+      "rust_symbol": "negate_word",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.negate_word",
+      "theorem": "AxiomADResearch.NativeNegateWord.negate_word_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs"
+      ],
+      "caller_status": "unproved"
     }
   ],
   "conditional": [
@@ -1361,6 +1557,11 @@
       "id": "v4.bulk.schedule",
       "module": "NativeV4ScheduleBridge.lean",
       "remaining": "Full public Op/shape projection and birth/seed-table correspondence; normalized reverse primal-retention, initialization, relative source indices, generic broadcast/weighted update traversal and active-input gradient export now proved. Concrete arithmetic, other pullbacks, score arena, full executor access/order and proof that caller descriptors are correct remain open."
+    },
+    {
+      "id": "v4.scalar.arithmetic",
+      "module": "NativeV4ScalarFormula.lean",
+      "remaining": "Concrete IEEE primitive instances, full public dispatch and caller/executor refinement, derivative and rounding propagation; no complete group promoted to L4."
     }
   ]
 }

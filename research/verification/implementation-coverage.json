@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "Round 58 manual scoped review of native operator dispatches, not a proof audit or full Stan census. Missing dedicated means no callable implementation identified in reviewed dispatches, not absence of all related code. Every operation label may aggregate multiple proof cases and aliases. Evidence paths include reviewed sources for gaps; do not infer coverage from a name alone. Before/after statuses refer to Round 57/58. Priority 1 next, 2 follow-up, 3 broader work.",
+  "policy": "Round 67 scoped manual review of native dispatches, not a proof audit or full Stan census. Before/after refer to Round 66/67. Bounded indicates a callable finite-domain path; it does not imply formal native refinement or full overloads. Priority 1 next, 2 follow-up, 3 broader work.",
   "groups": [
     {
       "group": "scalar elementary",
@@ -19,12 +19,14 @@
       "before": "available",
       "after": "available",
       "priority": 3,
-      "scope": "Existing scalar/structured native unary operators and scoped MIR aliases. Not full Stan overload coverage.",
+      "scope": "Existing scalar/structured native unary operators and scoped MIR aliases. Not full Stan overload coverage. Round 67 also exposes negation, square and reciprocal in the shaped binary64 local-score path.",
       "remaining": "Numerical provider refinement, full shape and domain coverage, shaped V4 unary operators.",
       "reviewed_sources": [
         "research/runtime/rust/src/lib.rs",
         "research/runtime/rust/src/structured/mod.rs",
-        "research/runtime/stan_mir.py"
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs"
       ]
     },
     {
@@ -57,7 +59,6 @@
         "PPlus__",
         "Divide__",
         "EltDivide__",
-        "divide",
         "dot_product"
       ],
       "before": "composed",
@@ -333,7 +334,7 @@
         "lambert_w0",
         "lambert_wm1"
       ],
-      "before": "missing_dedicated",
+      "before": "bounded",
       "after": "bounded",
       "priority": 1,
       "scope": "Bounded binary64 V4 real branches, argument gradient and HVP; exact rational unique-root bracket reference checks.",
@@ -352,7 +353,7 @@
         "hypergeometric_2F1",
         "owens_t"
       ],
-      "before": "missing_dedicated",
+      "before": "bounded",
       "after": "bounded",
       "priority": 1,
       "scope": "Bounded fixed-parameter 2F1 argument jets and joint Owen T jets in binary64 V4; exact rational 2F1 argument-jet reference admission.",
@@ -373,7 +374,7 @@
         "log_mix",
         "log_diff_exp"
       ],
-      "before": "missing_dedicated",
+      "before": "bounded",
       "after": "bounded",
       "priority": 1,
       "scope": "Nonempty vector log_sum_exp and softmax, scalar log_diff_exp (x>y) and two-component log_mix (0<theta<1); V4 gradient/HVP.",
@@ -389,7 +390,6 @@
     {
       "group": "remaining elementary functions",
       "operations": [
-        "sqrt",
         "inv_sqrt",
         "exp2",
         "expm1",
@@ -545,22 +545,72 @@
       ]
     },
     {
-      "group": "FMA and constants",
+      "group": "remaining constants",
       "operations": [
-        "fma",
         "pi",
         "negative_infinity"
       ],
       "before": "building_blocks",
       "after": "building_blocks",
       "priority": 3,
-      "scope": "FMA used internally and independently probed; finite constants can be supplied, but eager runtime rejects nonfinite inputs. Not a complete public FMA or extended-real constant implementation.",
-      "remaining": "Dedicated FMA AD op and finite/extended-real semantics where appropriate.",
+      "scope": "Finite constants can be supplied; eager runtime rejects nonfinite inputs.",
+      "remaining": "Finite/extended-real semantics where appropriate.",
       "reviewed_sources": [
         "research/runtime/rust/src/lib.rs",
         "research/runtime/rust/src/v4_bulk.rs",
         "research/runtime/rust/src/v4_special.rs",
         "research/runtime/rust/examples/float_trace.rs"
+      ]
+    },
+    {
+      "group": "binary64 division",
+      "operations": [
+        "divide"
+      ],
+      "before": "composed",
+      "after": "bounded",
+      "priority": 3,
+      "scope": "Shaped V4 SpecialFunction::Divide on two-coordinate binary64 vectors, finite nonzero denominator, finite local jet; gradient/HVP.",
+      "remaining": "Concrete IEEE primitive and whole caller/executor refinement, numerical bounds, other precision modes and general Stan overloads.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/native_guards.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/tests/v4_bulk.rs"
+      ]
+    },
+    {
+      "group": "binary64 square root",
+      "operations": [
+        "sqrt"
+      ],
+      "before": "building_blocks",
+      "after": "bounded",
+      "priority": 2,
+      "scope": "Shaped V4 SpecialFunction::Sqrt on positive scalar binary64 arguments; finite value/slope/curvature; gradient/HVP.",
+      "remaining": "Concrete IEEE primitive and whole caller/executor refinement, numerical bounds, other precision modes and general Stan overloads.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/native_guards.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/tests/v4_bulk.rs"
+      ]
+    },
+    {
+      "group": "binary64 fused multiply-add",
+      "operations": [
+        "fma"
+      ],
+      "before": "building_blocks",
+      "after": "bounded",
+      "priority": 3,
+      "scope": "Shaped V4 SpecialFunction::Fma on three-coordinate binary64 vectors; one fused value rounding and analytic gradient/HVP.",
+      "remaining": "Concrete IEEE primitive and whole caller/executor refinement, numerical bounds, other precision modes and general Stan overloads.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/native_guards.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/tests/v4_bulk.rs"
       ]
     }
   ]
