@@ -499,3 +499,5 @@ pub mod v4;
 pub mod v4_bulk;
 
 pub mod v4_probability;
+
+pub mod v4_special;

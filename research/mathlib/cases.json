@@ -7928,6 +7928,31 @@
         "numeric_cast"
       ],
       "scope": "Exact-real outward admission and dot product perturbation bounds. Machine enclosure assumptions and complete native evaluation/posterior errors remain separate."
+    },
+    {
+      "id": "round57-point-density-contracts",
+      "file": "cases/PointDensityContracts.lean",
+      "dependencies": [
+        "cases/LogGammaNormalizer.lean",
+        "cases/DensitySufficientContracts.lean"
+      ],
+      "theorems": [
+        "AxiomADResearch.PointDensityContracts.gamma_point_jvp",
+        "AxiomADResearch.PointDensityContracts.beta_point_jvp",
+        "AxiomADResearch.PointDensityContracts.gamma_observation_score_jvp",
+        "AxiomADResearch.PointDensityContracts.beta_observation_score_jvp",
+        "AxiomADResearch.PointDensityContracts.gamma_front_centered",
+        "AxiomADResearch.PointDensityContracts.shared_prefactor_hazard",
+        "AxiomADResearch.PointDensityContracts.log_tail_curvature_identity"
+      ],
+      "operations": [
+        "gamma_lpdf",
+        "beta_lpdf",
+        "gamma_p",
+        "gamma_q",
+        "inc_beta"
+      ],
+      "scope": "Exact-real three-coordinate density JVPs, observation-score directional derivatives, centered gamma front with supplied exact Stirling correction, shared-prefactor hazard and log-tail curvature identities. No native special-function accuracy or convergence proof."
     }
   ]
 }

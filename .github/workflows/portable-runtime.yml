@@ -9,6 +9,11 @@ on:
       - 'scripts/test_half_storage.py'
       - 'scripts/check_storage_tolerance.py'
       - 'scripts/check_v4_density.py'
+      - 'scripts/check_v4_special.py'
+      - 'scripts/build_implementation_inventory.py'
+      - 'scripts/test_implementation_inventory.py'
+      - 'research/verification/implementation-coverage.json'
+      - 'research/mathlib/cases.json'
       - 'research/mathlib/cases/Compiler*.lean'
       - 'research/mathlib/cases/Structured*.lean'
       - 'research/mathlib/cases/PackedRowsWire.lean'
@@ -22,6 +27,11 @@ on:
       - 'scripts/test_half_storage.py'
       - 'scripts/check_storage_tolerance.py'
       - 'scripts/check_v4_density.py'
+      - 'scripts/check_v4_special.py'
+      - 'scripts/build_implementation_inventory.py'
+      - 'scripts/test_implementation_inventory.py'
+      - 'research/verification/implementation-coverage.json'
+      - 'research/mathlib/cases.json'
       - 'research/mathlib/cases/Compiler*.lean'
       - 'research/mathlib/cases/Structured*.lean'
       - 'research/mathlib/cases/PackedRowsWire.lean'
@@ -50,6 +60,7 @@ jobs:
           python3 scripts/test_qr_certificate.py
           python3 scripts/test_logit_trace.py
           python3 scripts/test_half_storage.py
+          python3 scripts/test_implementation_inventory.py
       - name: Rust unit tests
         run: cargo test --locked --offline --manifest-path research/runtime/rust/Cargo.toml
       - name: Optional AVX-512 tests
@@ -92,6 +103,8 @@ jobs:
           python3 scripts/check_half_storage.py v4-half-storage-trace.csv > v4-half-storage-report.json
           cargo run --locked --offline --release --example v4_density_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-density-benchmark.csv
           cargo run --locked --offline --release --example v4_density_trace --manifest-path research/runtime/rust/Cargo.toml > v4-density-trace.csv
+          cargo run --locked --offline --release --example v4_special_trace --manifest-path research/runtime/rust/Cargo.toml > v4-special-trace.csv
+          python3 scripts/build_implementation_inventory.py --output implementation-inventory
           cargo run --locked --offline --release --example v4_storage_tolerance_trace --manifest-path research/runtime/rust/Cargo.toml > v4-storage-tolerance-trace.csv
           python3 scripts/check_storage_tolerance.py v4-storage-tolerance-trace.csv > v4-storage-tolerance-report.json
           AXIOMAD_BLOCKED_GLM=1 cargo run --locked --offline --release --example v4_glm_bench --manifest-path research/runtime/rust/Cargo.toml | tee v4-blocked-glm-benchmark.csv
@@ -139,6 +152,8 @@ jobs:
             v4-half-storage-report.json
             v4-density-benchmark.csv
             v4-density-trace.csv
+            v4-special-trace.csv
+            implementation-inventory/
             v4-storage-tolerance-trace.csv
             v4-storage-tolerance-report.json
             v4-blocked-glm-benchmark.csv

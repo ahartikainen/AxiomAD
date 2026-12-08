@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "policy": "Round 57 manual scoped review of native operator dispatches, not a proof audit or full Stan census. Missing dedicated means no callable implementation identified in reviewed dispatches, not absence of all related code. Every operation label may aggregate multiple proof cases and aliases. Evidence paths include reviewed sources for gaps; do not infer coverage from a name alone. Before/after statuses refer to Round 56/57. Priority 1 next, 2 follow-up, 3 broader work.",
+  "groups": [
+    {
+      "group": "scalar elementary",
+      "operations": [
+        "neg",
+        "PMinus__",
+        "square",
+        "exp",
+        "log",
+        "inv",
+        "inv_logit",
+        "sigmoid",
+        "softplus",
+        "log1p_exp"
+      ],
+      "before": "available",
+      "after": "available",
+      "priority": 3,
+      "scope": "Existing scalar/structured native unary operators and scoped MIR aliases. Not full Stan overload coverage.",
+      "remaining": "Numerical provider refinement, full shape and domain coverage, shaped V4 unary operators.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/structured/mod.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "basic arithmetic",
+      "operations": [
+        "add",
+        "Plus__",
+        "EltTimes__",
+        "multiply",
+        "Times__",
+        "subtract",
+        "Minus__",
+        "sum"
+      ],
+      "before": "available",
+      "after": "available",
+      "priority": 3,
+      "scope": "Scalar/elementwise arithmetic, sum and selected fixed linear maps in native executors; scoped MIR lowering.",
+      "remaining": "General matrix products, broadcasting and full overload/refinement coverage.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "composed arithmetic",
+      "operations": [
+        "PPlus__",
+        "Divide__",
+        "EltDivide__",
+        "divide",
+        "dot_product"
+      ],
+      "before": "composed",
+      "after": "composed",
+      "priority": 3,
+      "scope": "Identity, reciprocal/multiply and multiply/sum in the scalar/structured lowering.",
+      "remaining": "Dedicated bulk operators and complete domain/rounding/refinement coverage.",
+      "reviewed_sources": [
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/lib.rs"
+      ]
+    },
+    {
+      "group": "squared norm",
+      "operations": [
+        "dot_self"
+      ],
+      "before": "building_blocks",
+      "after": "building_blocks",
+      "priority": 3,
+      "scope": "V4 NegHalfSquaredNorm and multiply/sum primitives; no dedicated general dot_self dispatch reviewed.",
+      "remaining": "Expose dot_self, derivative and rounding schedule.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "typed discrete control",
+      "operations": [
+        "Equals__",
+        "NEquals__",
+        "Geq__",
+        "Greater__",
+        "Leq__",
+        "Less__",
+        "PNot__"
+      ],
+      "before": "building_blocks",
+      "after": "building_blocks",
+      "priority": 2,
+      "scope": "Typed scalar categorical equality, Boolean not and select are available; general real/integer comparisons and Stan overloads not exposed in this reviewed subset.",
+      "remaining": "Complete typed comparison and control-flow semantics; branch admission.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "shape and indexing",
+      "operations": [
+        "Transpose__",
+        "transpose",
+        "append_col",
+        "append_row",
+        "col",
+        "cols",
+        "diag_matrix",
+        "diag_pre_multiply",
+        "dims",
+        "multiply_lower_tri_self_transpose",
+        "quad_form_diag",
+        "rep_array",
+        "rep_matrix",
+        "rep_row_vector",
+        "rep_vector",
+        "rows",
+        "segment",
+        "size",
+        "sub_col",
+        "tail",
+        "to_matrix",
+        "to_vector"
+      ],
+      "before": "building_blocks",
+      "after": "building_blocks",
+      "priority": 3,
+      "scope": "Structured native linear maps, gather/scatter and shape-aware V4 vectors provide building blocks. No claim that all named operators or overloads are callable.",
+      "remaining": "Typed shaped lowering, index validation, dynamic shape semantics and matrix kernels.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/structured/mod.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "fixed-design normal",
+      "operations": [
+        "normal_lpdf",
+        "normal_id_glm_lpdf",
+        "std_normal_lpdf"
+      ],
+      "before": "bounded",
+      "after": "bounded",
+      "priority": 2,
+      "scope": "Scoped V3/MIR normal lowering and V4 fixed-design unit/active-scale kernels, QR and compact SIMD.",
+      "remaining": "General normalized point density and arbitrary changing vector parameters, importer coverage.",
+      "reviewed_sources": [
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "group": "composed continuous densities",
+      "operations": [
+        "cauchy_lpdf",
+        "lognormal_lpdf",
+        "logistic_lpdf"
+      ],
+      "before": "composed",
+      "after": "composed",
+      "priority": 3,
+      "scope": "Scoped MIR lowering into native structured primitives.",
+      "remaining": "Dedicated V4 density ops, wider overloads and verified numerical domains.",
+      "reviewed_sources": [
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/structured/mod.rs"
+      ]
+    },
+    {
+      "group": "logit and log-rate GLMs",
+      "operations": [
+        "bernoulli_logit_glm_lpmf",
+        "bernoulli_logit_lpmf",
+        "poisson_log_glm_lpmf",
+        "poisson_log_lpmf"
+      ],
+      "before": "bounded",
+      "after": "bounded",
+      "priority": 2,
+      "scope": "V4 fixed-design kernels, grouping and optional SIMD; normalized constants and input admission depend on family.",
+      "remaining": "General varying-data and vectorized likelihoods, importer and end-to-end numerical refinement.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ]
+    },
+    {
+      "group": "gamma and beta densities",
+      "operations": [
+        "gamma_lpdf",
+        "beta_lpdf"
+      ],
+      "before": "bounded",
+      "after": "bounded",
+      "priority": 1,
+      "scope": "Before: shared-parameter fixed-data. After: additionally all three active point coordinates, analytic gradient/HVP, centered point prefactors.",
+      "remaining": "Vectorized varying parameters; Stirling remainder, floating-point refinement, support boundaries and importer.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_probability.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "group": "gamma family",
+      "operations": [
+        "lgamma",
+        "digamma",
+        "trigamma"
+      ],
+      "before": "building_blocks",
+      "after": "bounded",
+      "priority": 1,
+      "scope": "Before: internal positive gamma jet. After: public scalar/graph second-order jets via LogGamma and Polygamma.",
+      "remaining": "Universal remainder and roundoff proof, negative noninteger arguments, poles and overflow-aware value-only API.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_probability.rs",
+        "research/runtime/rust/src/v4_special.rs"
+      ]
+    },
+    {
+      "group": "gamma and higher polygamma",
+      "operations": [
+        "gamma",
+        "tgamma",
+        "polygamma"
+      ],
+      "before": "missing_dedicated",
+      "after": "bounded",
+      "priority": 1,
+      "scope": "Positive gamma and polygamma orders 0 through 4 with argument derivatives (up to order 6 internally).",
+      "remaining": "General real nonpole domains and formal Stirling remainder and rounding proof.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "group": "incomplete gamma",
+      "operations": [
+        "gamma_p",
+        "gamma_q",
+        "gamma_cdf",
+        "gamma_lcdf",
+        "gamma_lccdf"
+      ],
+      "before": "missing_dedicated",
+      "after": "bounded",
+      "priority": 1,
+      "scope": "Unit-rate fixed shape in [1/16,4096]; finite threshold jets in the stated domain, direct log tails. Rate conversion is not an integrated overload.",
+      "remaining": "Active shape/rate jets, certified tails and convergence, full Stan semantics. Gamma inverse has no dedicated existing certified reference identified.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "group": "incomplete beta",
+      "operations": [
+        "beta_cdf",
+        "beta_inc",
+        "inc_beta",
+        "beta_lcdf",
+        "beta_lccdf",
+        "inv_inc_beta"
+      ],
+      "before": "missing_dedicated",
+      "after": "bounded",
+      "priority": 1,
+      "scope": "Fixed positive shapes in [1/16,4096]; threshold jets/log tails and numerical inverse with residual guard.",
+      "remaining": "Active shape jets and inverse-shape jets; certified rational reference refinement and reliable representable-endpoint handling.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "group": "Gaussian and error functions",
+      "operations": [
+        "Phi",
+        "normal_cdf",
+        "normal_lcdf",
+        "normal_lccdf",
+        "inv_Phi",
+        "erf",
+        "erfc",
+        "inv_erfc"
+      ],
+      "before": "missing_dedicated",
+      "after": "bounded",
+      "priority": 1,
+      "scope": "Standard Gaussian scalar threshold and probability jets; error functions and inverse erfc on bounded admitted domain.",
+      "remaining": "Location/scale overloads, vectorized input, tail/quantile refinement to certified references.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "group": "Bessel functions",
+      "operations": [
+        "bessel_first_kind",
+        "modified_bessel_first_kind",
+        "modified_bessel_second_kind"
+      ],
+      "before": "missing_dedicated",
+      "after": "bounded",
+      "priority": 1,
+      "scope": "Bounded integer-order J/I series and fixed real-order K integral quadrature, with argument derivatives.",
+      "remaining": "Scaled kernels, larger arguments/orders, active order, certified series/quadrature and roundoff.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "group": "Lambert W",
+      "operations": [
+        "lambert_w0",
+        "lambert_wm1"
+      ],
+      "before": "missing_dedicated",
+      "after": "missing_dedicated",
+      "priority": 1,
+      "scope": "No callable provider identified in the reviewed native dispatches. Existing real-branch and adaptive rational certificates are unusually strong.",
+      "remaining": "Implement both real branches, branch point and tail admission, inverse/jet checks and numerical refinement.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "hypergeometric and Owen T",
+      "operations": [
+        "hypergeometric_2F1",
+        "owens_t"
+      ],
+      "before": "missing_dedicated",
+      "after": "missing_dedicated",
+      "priority": 1,
+      "scope": "No callable provider identified; existing guarded hypergeometric argument jets and joint Owen T reference jets.",
+      "remaining": "Bounded native series / quadrature, derivative tests, domain and convergence/refinement.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "stable reductions and mixtures",
+      "operations": [
+        "log_sum_exp",
+        "softmax",
+        "log_mix",
+        "log_diff_exp"
+      ],
+      "before": "missing_dedicated",
+      "after": "missing_dedicated",
+      "priority": 1,
+      "scope": "No dedicated callable provider identified; existing finite reduction, normalized mixture and covariance/JVP/HVP proof cases.",
+      "remaining": "Stable max-shift and zero/empty/tie policies, vector output for softmax, mixture graph integration and rounding.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "remaining elementary functions",
+      "operations": [
+        "sqrt",
+        "inv_sqrt",
+        "exp2",
+        "expm1",
+        "log1p",
+        "log2",
+        "log10",
+        "sin",
+        "cos",
+        "tan",
+        "asin",
+        "acos",
+        "atan",
+        "atan2",
+        "sinh",
+        "cosh",
+        "tanh",
+        "asinh",
+        "acosh",
+        "atanh",
+        "hypot",
+        "pow",
+        "Pow__",
+        "logit",
+        "cloglog",
+        "inv_cloglog",
+        "log_inv_logit",
+        "log1m_inv_logit",
+        "log1m_exp",
+        "lmultiply"
+      ],
+      "before": "building_blocks",
+      "after": "building_blocks",
+      "priority": 2,
+      "scope": "Some functions are used internally or in native probes (sqrt, log1p, etc.); the reviewed public AD operator dispatches do not expose this full named set.",
+      "remaining": "Implement dedicated scalar jets, domains and exceptional values; then shape/lowering support. Proof scopes differ per label.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/examples/float_trace.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "other probability kernels",
+      "operations": [
+        "bernoulli_lpmf",
+        "poisson_lpmf",
+        "binomial_lpmf",
+        "binomial_logit_lpmf",
+        "categorical_lpmf",
+        "categorical_logit_lpmf",
+        "dirichlet_lpdf",
+        "inv_gamma_lpdf",
+        "student_t_lpdf",
+        "student_t_lccdf",
+        "neg_binomial_2_lpmf",
+        "exponential_lpdf",
+        "weibull_lpdf",
+        "uniform_lpdf",
+        "double_exponential_lpdf",
+        "lkj_corr_cholesky_lpdf"
+      ],
+      "before": "missing_dedicated",
+      "after": "missing_dedicated",
+      "priority": 2,
+      "scope": "No dedicated callable operation for these labels found in reviewed native dispatches. Related fixed-design GLM, gamma/beta and typed categorical primitives are available.",
+      "remaining": "Implement scoped densities/reductions and tails. Some proofs cover only statistics, conditional derivatives or normalizers; review each linked proof scope first.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_probability.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "structured probability and factorizations",
+      "operations": [
+        "multi_normal_lpdf",
+        "multi_normal_cholesky_lpdf",
+        "cholesky_decompose",
+        "eigenvalues_sym",
+        "eigenvectors_sym",
+        "gp_exp_quad_cov"
+      ],
+      "before": "building_blocks",
+      "after": "building_blocks",
+      "priority": 2,
+      "scope": "Structured matvec/triangular solve and fixed-linear primitives; no full native implementation for every named active factorization or density identified.",
+      "remaining": "Active factorization/eigenvalue domains, Cholesky/MVN kernels, covariance graph, matrix adjoints and numerical stability.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/structured/mod.rs",
+        "research/runtime/rust/src/structured/solve.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "quadrature and ODE",
+      "operations": [
+        "integrate_1d",
+        "integrate_ode_bdf",
+        "integrate_ode_rk45"
+      ],
+      "before": "missing_dedicated",
+      "after": "missing_dedicated",
+      "priority": 3,
+      "scope": "No general callable quadrature or ODE solver identified; related proof cases have specific hypotheses, and the special-function K integral is not a general solver.",
+      "remaining": "Executable adaptive integrator, sensitivity algorithms, termination/error control, stiffness and domain handling.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "additional reductions",
+      "operations": [
+        "max",
+        "min",
+        "mean",
+        "sd",
+        "prod",
+        "cumulative_sum"
+      ],
+      "before": "missing_dedicated",
+      "after": "missing_dedicated",
+      "priority": 2,
+      "scope": "Existing sum and internal local reductions are not the full callable named reduction set.",
+      "remaining": "Stable mean/variance, product with zeros, tie/subgradient policy, prefix-sum reverse and shape contracts.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/structured/mod.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ]
+    },
+    {
+      "group": "precision and casting",
+      "operations": [
+        "numeric_cast",
+        "precision_selection"
+      ],
+      "before": "bounded",
+      "after": "bounded",
+      "priority": 2,
+      "scope": "Compact storage, nearest-even half conversion, integer conversion subset, lossless and tolerance-based selection.",
+      "remaining": "End-to-end gradient error propagation and formal native conversions/refinement.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "group": "FMA and constants",
+      "operations": [
+        "fma",
+        "pi",
+        "negative_infinity"
+      ],
+      "before": "building_blocks",
+      "after": "building_blocks",
+      "priority": 3,
+      "scope": "FMA used internally and independently probed; finite constants can be supplied, but eager runtime rejects nonfinite inputs. Not a complete public FMA or extended-real constant implementation.",
+      "remaining": "Dedicated FMA AD op and finite/extended-real semantics where appropriate.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/examples/float_trace.rs"
+      ]
+    }
+  ]
+}

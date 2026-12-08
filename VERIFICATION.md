@@ -484,3 +484,20 @@ Clippy passed. Independent oracles passed 5488 special-function/density
 records and 59015 storage decisions with no false acceptances. No full
 historical or fresh optional closure audit, new Stan comparison or remote CI
 rerun is claimed.
+
+## Round 57: bounded special functions and implementation inventory
+
+See [round 57](research/verification/round57-special-functions.md).
+Seven ordinary named theorems passed strict compilation and local kernel
+axiom auditing against existing compiled dependencies (14 local declarations,
+zero unexpected axioms or unsafe declarations). Registered totals: 2315
+ordinary + 77 optional = 2392. New native binary64 point-density, CDF/tail,
+inverse, gamma-family, Gaussian/error-function and bounded Bessel jets are
+experimental; reference proofs do not establish native error bounds. The
+independent trace oracle passed 6148 admitted rows and reported 114 explicit
+rejections, with no error above the scaled 1e-8 fixture tolerance. Inverse
+locations use SciPy, other references use 80-digit mpmath. The scoped inventory
+covers all 167 registered operation labels, including aliases and partially
+implemented domains; 33 labels remain missing dedicated native dispatch and
+69 have related building blocks. No new Stan timing, full historical proof
+rebuild or remote CI rerun is claimed.

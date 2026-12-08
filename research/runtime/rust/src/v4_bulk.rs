@@ -24,6 +24,7 @@ pub use simd::SimdBackend;
 
 use crate::native_guards::{bounded_add, bounded_mul, LIMIT};
 use crate::v4_probability::{Coordinates, PreparedDensity};
+use crate::v4_special::{point_density, SpecialFunction};
 use std::{
     cmp::Reverse,
     collections::BinaryHeap,
@@ -337,6 +338,12 @@ pub enum Op<'a> {
         density: PreparedDensity,
         coordinates: Coordinates,
     },
+    /// Experimental binary64 local special function, scalar or three-coordinate
+    /// density. Immutable shape/order arguments are in the descriptor.
+    Special {
+        input: usize,
+        function: SpecialFunction,
+    },
     /// Fixed row-major design and observations; log_scale is a scalar SSA
     /// operand exactly when family is NormalLogScale. Count observations
     /// must be exact nonnegative i32 integers (binary for Bernoulli).
@@ -363,7 +370,8 @@ impl Op<'_> {
             | Self::NegHalfSquaredNorm(a)
             | Self::MatVec { input: a, .. }
             | Self::FixedNormal { input: a, .. }
-            | Self::FixedDensity { input: a, .. } => [Some(a), None],
+            | Self::FixedDensity { input: a, .. }
+            | Self::Special { input: a, .. } => [Some(a), None],
         }
     }
     fn infer(self, shapes: &[Shape]) -> Result<Shape> {
@@ -405,6 +413,18 @@ impl Op<'_> {
                 }
             }
             Self::FixedDensity { input, .. } if shapes[input] == Shape::Vector(2) => Shape::Scalar,
+            Self::Special { input, function } => {
+                function.validate()?;
+                let expected = if function.width() == 1 {
+                    Shape::Scalar
+                } else {
+                    Shape::Vector(function.width())
+                };
+                if shapes[input] != expected {
+                    return Err("invalid special function input shape");
+                }
+                Shape::Scalar
+            }
             Self::Glm {
                 family,
                 input,
@@ -593,6 +613,10 @@ enum Kind {
     FixedDensity {
         density: PreparedDensity,
         coordinates: Coordinates,
+        score: Option<Span>,
+    },
+    Special {
+        function: SpecialFunction,
         score: Option<Span>,
     },
     GroupedGlm {
@@ -902,6 +926,20 @@ impl Plan {
                         coordinates,
                         score,
                     }
+                }
+                Op::Special { input, function } => {
+                    let score = if a[r].is_some() && active[input] {
+                        let span = Span {
+                            start: score_slots,
+                            len: widths[input],
+                        };
+                        score_slots =
+                            bounded_add(score_slots, span.len).ok_or("score resource limit")?;
+                        Some(span)
+                    } else {
+                        None
+                    };
+                    Kind::Special { function, score }
                 }
                 Op::Glm {
                     family,
@@ -1505,6 +1543,34 @@ fn fixed_density<T: Jet>(
         e.gradient[0] * direction[0] + e.gradient[1] * direction[1],
     ))
 }
+fn special<T: Jet>(function: SpecialFunction, x: &[T], score: Option<&mut [T]>) -> Result<T> {
+    if T::NARROW_INPUT {
+        return Err("special function requires binary64 computation");
+    }
+    if let SpecialFunction::PointDensity(family) = function {
+        let e = point_density(family, x[0].value(), x[1].value(), x[2].value())?;
+        let d = [x[0].tangent(), x[1].tangent(), x[2].tangent()];
+        let h = e.hvp(d)?;
+        if let Some(g) = score {
+            for i in 0..3 {
+                g[i] = T::input(e.gradient[i], h[i]);
+            }
+            check(g)?;
+        }
+        Ok(T::input(
+            e.value,
+            e.gradient[0] * d[0] + e.gradient[1] * d[1] + e.gradient[2] * d[2],
+        ))
+    } else {
+        let e = function.scalar_jet(x[0].value())?;
+        let d = x[0].tangent();
+        if let Some(g) = score {
+            g[0] = T::input(e.first, e.second * d);
+            check(g)?;
+        }
+        Ok(T::input(e.value, e.first * d))
+    }
+}
 fn init_until<T: Jet>(adj: &mut [T], init: &[Init], cursor: &mut usize, event: usize) {
     while *cursor < init.len() && init[*cursor].event <= event {
         init[*cursor].span.get_mut(adj).fill(T::c(0.));
@@ -1625,6 +1691,10 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
                 } => {
                     let g = score.map(|g| g.get_mut(&mut self.scores));
                     out[0] = fixed_density(density, coordinates, src(s.a), g)?;
+                }
+                Kind::Special { function, score } => {
+                    let g = score.map(|g| g.get_mut(&mut self.scores));
+                    out[0] = special(function, src(s.a), g)?;
                 }
                 Kind::GroupedGlm {
                     family,
@@ -1764,9 +1834,8 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
                         });
                     }
                     Kind::Normal { score: Some(g), .. }
-                    | Kind::FixedDensity { score: Some(g), .. } => {
-                        axpy(out, g.get(&self.scores), w[0])
-                    }
+                    | Kind::FixedDensity { score: Some(g), .. }
+                    | Kind::Special { score: Some(g), .. } => axpy(out, g.get(&self.scores), w[0]),
                     Kind::Glm { score: Some(g), .. } | Kind::GroupedGlm { score: Some(g), .. } => {
                         let g = g.get(&self.scores);
                         if arg == 0 {

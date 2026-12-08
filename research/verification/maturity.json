@@ -387,22 +387,100 @@
     {
       "operation": "gamma_lpdf",
       "verified_reference_level": 1,
-      "native_status": "Experimental explicit V4 fixed-observation density operation, binary64 normalized value, analytic gradient and HVP; independent 100-digit comparisons",
+      "native_status": "Experimental explicit V4 fixed-observation density operation, binary64 normalized value, analytic gradient and HVP; independent 100-digit comparisons; Round 57 active-observation three-coordinate point density also exposed through V4 Special",
       "research_cases": [
-        "round56-density-sufficient-contracts"
+        "round56-density-sufficient-contracts",
+        "round57-point-density-contracts"
       ],
-      "scope": "Exact sufficient statistics and joint derivative formulas, score JVP with digamma derivative premises, recurrence and log-coordinate identities",
-      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; general varying parameters/data, importer and native scheduling refinement"
+      "scope": "Exact sufficient statistics and joint derivative formulas, score JVP with digamma derivative premises, recurrence and log-coordinate identities; point JVP and observation-score JVP",
+      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; vectorized varying parameters/data, importer and native scheduling refinement"
     },
     {
       "operation": "beta_lpdf",
       "verified_reference_level": 1,
-      "native_status": "Experimental explicit V4 fixed-observation density operation, binary64 normalized value, analytic gradient and HVP; independent 100-digit comparisons",
+      "native_status": "Experimental explicit V4 fixed-observation density operation, binary64 normalized value, analytic gradient and HVP; independent 100-digit comparisons; Round 57 active-observation three-coordinate point density also exposed through V4 Special",
       "research_cases": [
-        "round56-density-sufficient-contracts"
+        "round56-density-sufficient-contracts",
+        "round57-point-density-contracts"
       ],
-      "scope": "Exact sufficient statistics and joint derivative formulas, score JVP with digamma derivative premises, recurrence and log-coordinate identities",
-      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; general varying parameters/data, importer and native scheduling refinement"
+      "scope": "Exact sufficient statistics and joint derivative formulas, score JVP with digamma derivative premises, recurrence and log-coordinate identities; point JVP and observation-score JVP",
+      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; vectorized varying parameters/data, importer and native scheduling refinement"
+    },
+    {
+      "operation": "gamma-family",
+      "verified_reference_level": 3,
+      "native_status": "Round 57 experimental bounded binary64 scalar/graph second-order jets; independent sampled numerical checks, no native refinement",
+      "research_cases": [
+        "round19-gamma-derivative-certificates",
+        "round19-log-gamma-certificate",
+        "round25-higher-polygamma",
+        "round25-gamma-family-jets",
+        "round32-gamma-interval-reference",
+        "round33-gamma-point-convergence"
+      ],
+      "scope": "Positive gamma-family reference certificates and higher derivatives; native Gamma, LogGamma and polygamma orders 0-4",
+      "remaining": "Native shifted Stirling truncation and rounding proofs, negative arguments/poles, value-only overflow handling"
+    },
+    {
+      "operation": "incomplete-gamma",
+      "verified_reference_level": 3,
+      "native_status": "Round 57 experimental bounded binary64 scalar/graph second-order jets; independent sampled numerical checks, no native refinement",
+      "research_cases": [
+        "round21-incomplete-gamma-certificates",
+        "round21-incomplete-gamma-tail",
+        "round22-incomplete-gamma-shape",
+        "round25-joint-gamma-moments",
+        "round25-gamma-joint-hessian",
+        "round57-point-density-contracts"
+      ],
+      "scope": "Fixed unit-rate shape native threshold jets; existing interval certificates and joint shape calculus have separate scopes",
+      "remaining": "Joint active shape/rate native jets; series/fraction and log-tail rounding, certified convergence and dedicated gamma inverse reference"
+    },
+    {
+      "operation": "incomplete-beta",
+      "verified_reference_level": 3,
+      "native_status": "Round 57 experimental bounded binary64 scalar/graph second-order jets; independent sampled numerical checks, no native refinement",
+      "research_cases": [
+        "round21-incomplete-beta-certificates",
+        "round22-incomplete-beta-shape",
+        "round25-beta-joint-derivative",
+        "round26-beta-joint-hessian",
+        "round34-beta-adaptive-reference",
+        "round34-beta-inverse-jets"
+      ],
+      "scope": "Fixed-shape native threshold and inverse-probability jets, existing adaptive rational reference and joint shape calculus",
+      "remaining": "Joint native shape jets; inverse active shapes; continued-fraction and root-refinement proof"
+    },
+    {
+      "operation": "gaussian-cdf-inverse-erf",
+      "verified_reference_level": 3,
+      "native_status": "Round 57 experimental bounded binary64 scalar/graph second-order jets; independent sampled numerical checks, no native refinement",
+      "research_cases": [
+        "round19-normal-distribution-certificates",
+        "round23-normal-tail-jets",
+        "round30-gaussian-adaptive",
+        "round30-adaptive-inverse",
+        "round31-gaussian-inverse-jets",
+        "round31-gaussian-inverse-jet-search"
+      ],
+      "scope": "Standard normal tail and inverse reference, native scalar standard Gaussian and error-function jets",
+      "remaining": "Native gamma-half numerical path refinement, full location/scale overloads, unrepresentable derivatives"
+    },
+    {
+      "operation": "bessel-j-i-k",
+      "verified_reference_level": 3,
+      "native_status": "Round 57 experimental bounded binary64 scalar/graph second-order jets; independent sampled numerical checks, no native refinement",
+      "research_cases": [
+        "round28-bessel-series",
+        "round28-bessel-argument-jets",
+        "round28-bessel-numerical-jets",
+        "round29-bessel-k-reference",
+        "round29-bessel-k-numerical-jets",
+        "round29-scaled-bessel-jets",
+        "round30-bessel-k-convergence"
+      ],
+      "scope": "Bounded J/I integer-order series and K fixed real-order integral moments; existing exact-real and rational reference contracts",
+      "remaining": "Native truncation/quadrature/rounding certificates, scaling, wider domains and active order"
     }
   ]
 }

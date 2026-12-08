@@ -8,8 +8,8 @@
 /// Both endpoints are included; log coordinates must map into the same box.
 pub const MIN_PARAMETER: f64 = 1.0 / 1_048_576.0;
 pub const MAX_PARAMETER: f64 = 1_048_576.0;
-const HALF_LOG_TWO_PI: f64 = 0.918_938_533_204_672_7;
-const STIRLING: [f64; 8] = [
+pub(crate) const HALF_LOG_TWO_PI: f64 = 0.918_938_533_204_672_7;
+pub(crate) const STIRLING: [f64; 8] = [
     1.0 / 12.0,
     -1.0 / 360.0,
     1.0 / 1260.0,
@@ -47,7 +47,7 @@ pub struct GammaJet {
 
 /// Stirling correction and its first two derivatives at x >= 16.
 #[inline]
-fn correction(x: f64) -> GammaJet {
+pub(crate) fn correction(x: f64) -> GammaJet {
     let r = x.recip();
     let r2 = r * r;
     let mut l = 0.;
@@ -100,7 +100,7 @@ pub fn gamma_jet(x: f64) -> Result<GammaJet> {
 /// Avoid subtracting three large log-gamma values in a beta normalizer.
 /// Shift both arguments to >= 16 using the beta recurrence; then combine
 /// the leading Stirling terms using log1p of the shape ratios.
-fn log_beta_unchecked(mut a: f64, mut b: f64) -> f64 {
+pub(crate) fn log_beta_unchecked(mut a: f64, mut b: f64) -> f64 {
     let mut shift = 0.;
     while a < 16. {
         shift += (b / a).ln_1p();

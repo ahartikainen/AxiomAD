@@ -3,8 +3,8 @@
 //! disconnected ones, to preserve eager rejection. A nonfinite constant
 //! computation is retained rather than folded or discarded.
 use super::{
-    check, dot, fixed_density, glm, row_dot, simd, Dual, Family, Input, Jet, Op, Plan, Result,
-    Shape,
+    check, dot, fixed_density, glm, row_dot, simd, special, Dual, Family, Input, Jet, Op, Plan,
+    Result, Shape,
 };
 
 fn evaluate<T: Jet>(op: Op<'_>, a: &[T], b: &[T], shape: Shape) -> Result<Vec<T>> {
@@ -36,6 +36,9 @@ fn evaluate<T: Jet>(op: Op<'_>, a: &[T], b: &[T], shape: Shape) -> Result<Vec<T>
             ..
         } => {
             out[0] = fixed_density(density, coordinates, a, None)?;
+        }
+        Op::Special { function, .. } => {
+            out[0] = special(function, a, None)?;
         }
         Op::Glm {
             family, matrix, y, ..

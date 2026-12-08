@@ -230,6 +230,10 @@ pub(super) fn remap<'a>(op: Op<'a>, map: &[Option<usize>]) -> Result<Op<'a>> {
             density,
             coordinates,
         },
+        Op::Special { input, function } => Op::Special {
+            input: m(input)?,
+            function,
+        },
         Op::Glm {
             family,
             input,

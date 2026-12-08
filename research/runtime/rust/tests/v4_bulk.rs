@@ -366,7 +366,7 @@ fn reference(ops: &[Op<'_>], x: &[f64], output: usize) -> Dual {
                         .fold(Dual::c(0.), |s, (&m, &x)| s.add(Dual::c(m).mul(x)))
                 })
                 .collect(),
-            Op::Glm { .. } | Op::FixedDensity { .. } => {
+            Op::Glm { .. } | Op::FixedDensity { .. } | Op::Special { .. } => {
                 panic!("density checked by separate oracle")
             }
             Op::FixedNormal {
@@ -2280,4 +2280,115 @@ fn automatic_approximate_storage_selection_keeps_counts_exact() {
         .unwrap(),
         StoragePlan::Float32(_)
     ));
+}
+
+#[test]
+fn special_scalar_and_point_compose_and_recover() {
+    use axiomad_v2::v4_bulk::{SimdBackend, StoragePolicy};
+    use axiomad_v2::v4_probability::Density;
+    use axiomad_v2::v4_special::{point_density, Bessel, Cdf, SpecialFunction, Tail};
+    let input = [active(Shape::Vector(3)), active(Shape::Scalar)];
+    let f = SpecialFunction::Cdf {
+        distribution: Cdf::Beta {
+            alpha: 2.,
+            beta: 3.,
+        },
+        tail: Tail::Lower,
+        logarithmic: true,
+    };
+    let ops = [
+        Op::Special {
+            input: 0,
+            function: SpecialFunction::PointDensity(Density::GammaShapeRate),
+        },
+        Op::Special {
+            input: 1,
+            function: f,
+        },
+        Op::Mul(2, 3),
+    ];
+    let p = Plan::prepare(&input, &ops, 4, true).unwrap();
+    let mut m = p.mixed_workspace();
+    let mut w = p.workspace();
+    let x = [3.2, 0.8, 1.5, 0.4];
+    let d = [0.1, -0.2, 0.3, -0.4];
+    let e = point_density(Density::GammaShapeRate, x[0], x[1], x[2]).unwrap();
+    let a = f.scalar_jet(x[3]).unwrap();
+    let h = e.hvp([d[0], d[1], d[2]]).unwrap();
+    let et = e.gradient[0] * d[0] + e.gradient[1] * d[1] + e.gradient[2] * d[2];
+    let (v, g, hv) = m.hvp(&x, &d).unwrap();
+    close(v, e.value * a.value);
+    for i in 0..3 {
+        close(g[i], e.gradient[i] * a.value);
+        close(hv[i], h[i] * a.value + e.gradient[i] * a.first * d[3]);
+    }
+    close(g[3], e.value * a.first);
+    close(hv[3], et * a.first + e.value * a.second * d[3]);
+    let expected = (v, g.to_vec(), hv.to_vec());
+    CALLS.with(|c| c.set(0));
+    TRACK.with(|t| t.set(true));
+    for _ in 0..8 {
+        assert!(m.hvp(&[x[0], x[1], x[2], 1.], &d).is_err());
+        assert_eq!(
+            m.hvp(&x, &d).unwrap(),
+            (expected.0, expected.1.as_slice(), expected.2.as_slice())
+        );
+        assert_eq!(w.gradient(&x).unwrap(), (expected.0, expected.1.as_slice()));
+    }
+    TRACK.with(|t| t.set(false));
+    assert_eq!(CALLS.with(Cell::get), 0);
+    let compact = p.into_float32(StoragePolicy::Exact).unwrap();
+    assert!(compact
+        .workspace32(SimdBackend::Scalar)
+        .unwrap()
+        .gradient(&x)
+        .is_err());
+    assert_eq!(
+        compact.mixed64().hvp(&x, &d).unwrap(),
+        (expected.0, expected.1.as_slice(), expected.2.as_slice())
+    );
+    assert!(Plan::prepare(
+        &[active(Shape::Scalar)],
+        &[Op::Special {
+            input: 0,
+            function: SpecialFunction::Bessel {
+                kind: Bessel::First,
+                order: 33
+            }
+        }],
+        1,
+        true
+    )
+    .is_err());
+    assert!(Plan::prepare(&[active(Shape::Vector(2))], &[ops[0]], 1, true).is_err());
+}
+
+#[test]
+fn special_constant_folding_and_inactive_input_semantics() {
+    use axiomad_v2::v4_bulk::OptimizationOptions;
+    use axiomad_v2::v4_special::SpecialFunction;
+    let ins = [active(Shape::Scalar), inactive(Shape::Scalar)];
+    let ops = [
+        Op::Constant(Shape::Scalar, &[1.]),
+        Op::Special {
+            input: 2,
+            function: SpecialFunction::LogGamma,
+        },
+        Op::Special {
+            input: 1,
+            function: SpecialFunction::LogGamma,
+        },
+        Op::Add(0, 3),
+        Op::Add(5, 4),
+    ];
+    let baseline = Plan::prepare(&ins, &ops, 6, true).unwrap();
+    let (folded, report) =
+        Plan::prepare_optimized(&ins, &ops, 6, true, OptimizationOptions::default()).unwrap();
+    assert!(report.folded_fixed_ops >= 1);
+    let mut w = baseline.mixed_workspace();
+    let mut f = folded.mixed_workspace();
+    for x in [[1., 1.], [2., 2.], [3., 5.]] {
+        assert_eq!(w.hvp(&x, &[0.5]).unwrap(), f.hvp(&x, &[0.5]).unwrap());
+    }
+    assert!(f.hvp(&[1., 0.], &[0.5]).is_err());
 }
