@@ -3,8 +3,8 @@
 //! and floating-point correspondence remain separate verification obligations.
 use crate::native_guards::{
     activity_valid, binary_activity, category_member, category_valid, cell_advance, lifetime_reusable,
-    lifetime_valid, next_adjoint, prior_reference, register_count_valid, retain_until, reverse_event,
-    signed_add,
+    lifetime_valid, next_adjoint, prior_reference, register_count_valid, retain_reads, reverse_event,
+    signed_add, ReadEvent,
 };
 use std::{cmp::Reverse, collections::BinaryHeap, mem::size_of};
 
@@ -247,28 +247,36 @@ impl Plan {
         // event for register r is 2*n-r. Retain precisely the primal reads
         // that are needed by the emitted reverse instructions.
         let mut last: Vec<usize> = (0..n).collect();
+        let mut reads = Vec::with_capacity(5);
         for (i, &op) in ops.iter().enumerate() {
             let r = inputs.len() + i;
             for a in op.operands().into_iter().flatten() {
-                last[a] = retain_until(last[a], r);
+                reads.push(ReadEvent { register: a, event: r });
             }
             if active[r] {
                 let event = reverse_event(n, r).ok_or("invalid reverse event")?;
                 match op {
                     Op::Mul(a, b) => {
                         if active[a] {
-                            last[b] = retain_until(last[b], event);
+                            reads.push(ReadEvent { register: b, event });
                         }
                         if active[b] {
-                            last[a] = retain_until(last[a], event);
+                            reads.push(ReadEvent { register: a, event });
                         }
                     }
-                    Op::Select(c, _, _) => last[c] = retain_until(last[c], event),
+                    Op::Select(c, _, _) => reads.push(ReadEvent { register: c, event }),
                     _ => {}
                 }
             }
+            if !retain_reads(&mut last, &reads) {
+                return Err("invalid primal read event");
+            }
+            reads.clear();
         }
-        last[output] = retain_until(last[output], n);
+        if !retain_reads(&mut last, &[ReadEvent { register: output, event: n }]) {
+            return Err("invalid output read event");
+        }
+        drop(reads);
         let mut planners: [ArenaPlanner; 4] = std::array::from_fn(|_| ArenaPlanner::default());
         let mut layout = Vec::with_capacity(n);
         let mut adjoints = 0;

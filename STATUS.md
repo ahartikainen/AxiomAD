@@ -209,3 +209,17 @@ freshly audited modules and 1,070 local declarations; all 101 prior contract
 fingerprints preserved, zero unexpected axioms. The graph-to-requirement
 analysis, allocator generation and executor callers remain open. No whole-group
 L4 promotion. See `research/verification/round62-native-required-layout.md`.
+
+### Round 63: native graph activity and forward lifetime scheduling
+
+The extracted bulk activity and forward lifetime loops now have exact contracts
+on normalized graph descriptors; the shared read-event retention loop has an
+exact maximum-event and batched-composition contract. Earliest adjoint arrival,
+input-adjoint export and requirement-table construction are directly refined.
+Seven new proof modules register 63 additional statements and 14 Rust functions,
+bringing the native registry to 181 statements and 49 bindings. The schedule
+bridge connects supplied logical reads to admitted physical slots. Rust debug
+106/106 and strict all-features Clippy passed. Full public graph projection,
+reverse traversal/read selection, initialization and actual execution remain
+open; see `research/verification/round63-native-schedule.md` and the validation
+archive for proof-audit evidence and limits. No whole-operation L4 promotion.

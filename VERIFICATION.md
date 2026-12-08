@@ -586,3 +586,20 @@ constructor-index definitions. This is a verified checker for the supplied
 logical requirements, not a proof of the graph liveness producer, the heap/free
 list allocator, the caller, or the complete numerical executor. See
 `research/verification/round62-native-required-layout.md`.
+
+### Round 63: native graph scheduling and requirement production
+
+Seven new extracted-function/bridge proof modules register 63 public statements
+and 14 direct Rust contracts. Bulk graph activity and forward lifetimes have
+exact terminating loop specifications on supplied normalized operand rows.
+The shared read-event loop proves exact least-safe retention; earliest adjoint
+arrival, export-prefix retention and exact requirement construction are also
+refined. The cross-module bridge relates successful read batches and built
+requirements to admitted runtime slot bounds and disjointness. It does not
+assume the correctness of an unproved numerical executor, nor establish the
+full graph-to-descriptor projection, reverse reachability/read selection or
+executor control flow. See `research/verification/round63-native-schedule.md`.
+The complete fresh audit passed 181 registrations, 49 bindings, 23 modules
+and 1,491 local declarations, with zero unexpected axioms and the three
+previously reported generated unsafe constructor-index definitions. All 118
+prior specification fingerprints and 35 prior algorithm bindings are preserved.

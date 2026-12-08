@@ -23,9 +23,10 @@ use simd::AdmittedBackend;
 pub use simd::SimdBackend;
 
 use crate::native_guards::{
-    admit_required_layout, bounded_add, coalesce_spans, export_event, lifetime_reusable,
-    matrix_extent, prior_reference, retain_until, reverse_event, split_span, vector_width_valid,
-    ArenaValidation, LifetimeRequirement, Span, LIMIT,
+    admit_required_layout, bounded_add, build_requirements, coalesce_spans, export_event,
+    export_prefix, first_arrival, forward_lifetimes, lifetime_reusable, matrix_extent,
+    prior_reference, propagate_activity, retain_reads, reverse_event, split_span, vector_width_valid,
+    ActivityRow, ArenaValidation, LifetimeRequirement, ReadEvent, Span, LIMIT,
 };
 use crate::v4_probability::{Coordinates, PreparedDensity};
 use crate::v4_special::{
@@ -797,11 +798,18 @@ impl Plan {
             shapes.push(i.shape);
             active.push(i.active);
         }
+        let mut activity_rows = Vec::with_capacity(n);
+        activity_rows.resize(inputs.len(), ActivityRow { a: None, b: None });
         for &op in ops {
             let s = op.infer(&shapes)?;
             total = bounded_add(total, s.width()?).ok_or("logical element limit")?;
-            active.push(op.args().into_iter().flatten().any(|a| active[a]));
+            let [a, b] = op.args();
+            activity_rows.push(ActivityRow { a, b });
+            active.push(false);
             shapes.push(s);
+        }
+        if !propagate_activity(&mut active, &activity_rows, inputs.len()) {
+            return Err("invalid graph activity");
         }
         if shapes[output] != Shape::Scalar {
             return Err("output must be scalar");
@@ -809,12 +817,11 @@ impl Plan {
         // Forward event = register number, seed/output read = n,
         // reverse event = 2*n-r, gradient export = 2*n+1.
         let mut last: Vec<_> = (0..n).collect();
-        for (i, &op) in ops.iter().enumerate() {
-            for a in op.args().into_iter().flatten() {
-                last[a] = retain_until(last[a], inputs.len() + i);
-            }
+        if !forward_lifetimes(&mut last, &activity_rows, inputs.len(), output) {
+            return Err("invalid forward lifetime graph");
         }
-        last[output] = retain_until(last[output], n);
+        drop(activity_rows);
+        let mut reads = Vec::with_capacity(2);
         let mut first_adj = vec![None; n];
         let mut last_adj = vec![0; n];
         if active[output] {
@@ -828,60 +835,56 @@ impl Plan {
             let event = reverse_event(n, r).ok_or("invalid reverse event")?;
             last_adj[r] = event;
             for a in op.args().into_iter().flatten().filter(|&a| active[a]) {
-                first_adj[a] = Some(first_adj[a].map_or(event, |old: usize| old.min(event)));
+                first_adj[a] = Some(first_arrival(first_adj[a], event));
             }
             match op {
                 Op::Mul(a, b) | Op::Scale(a, b) => {
                     if active[a] {
-                        last[b] = retain_until(last[b], event);
+                        reads.push(ReadEvent { register: b, event });
                     }
                     if active[b] {
-                        last[a] = retain_until(last[a], event);
+                        reads.push(ReadEvent { register: a, event });
                     }
                 }
-                Op::NegHalfSquaredNorm(a) => last[a] = retain_until(last[a], event),
-                Op::Softmax(_) => last[r] = retain_until(last[r], event),
+                Op::NegHalfSquaredNorm(a) => reads.push(ReadEvent { register: a, event }),
+                Op::Softmax(_) => reads.push(ReadEvent { register: r, event }),
                 _ => {}
             }
+            if !retain_reads(&mut last, &reads) {
+                return Err("invalid primal read event");
+            }
+            reads.clear();
         }
+        drop(reads);
         let export = export_event(n).ok_or("invalid export event")?;
-        for slot in last_adj.iter_mut().take(inputs.len()) {
-            *slot = export;
+        if !export_prefix(&mut last_adj, inputs.len(), export) {
+            return Err("invalid gradient export prefix");
         }
         let widths = shapes
             .iter()
             .map(|s| s.width().unwrap())
             .collect::<Vec<_>>();
+        let mut required = vec![None; n];
+        {
+            let births = (0..n).map(Some).collect::<Vec<_>>();
+            if !build_requirements(&mut required, &births, &last, &widths) {
+                return Err("invalid primal requirements");
+            }
+        }
         let Packed {
             slots: p,
             capacity: primal_slots,
             entries: primal_entries,
-        } = pack(
-            &(0..n)
-                .map(|r| Some(LifetimeRequirement {
-                    first: r,
-                    last: last[r],
-                    len: widths[r],
-                }))
-                .collect::<Vec<_>>(),
-            reuse,
-        )?;
+        } = pack(&required, reuse)?;
+        if !build_requirements(&mut required, &first_adj, &last_adj, &widths) {
+            return Err("invalid adjoint requirements");
+        }
         let Packed {
             slots: a,
             capacity: adjoint_slots,
             entries: adjoint_entries,
-        } = pack(
-            &(0..n)
-                .map(|r| {
-                    first_adj[r].map(|first| LifetimeRequirement {
-                        first,
-                        last: last_adj[r],
-                        len: widths[r],
-                    })
-                })
-                .collect::<Vec<_>>(),
-            reuse,
-        )?;
+        } = pack(&required, reuse)?;
+        drop(required);
         let mut init = (0..n)
             .filter_map(|r| {
                 first_adj[r].map(|event| Init {

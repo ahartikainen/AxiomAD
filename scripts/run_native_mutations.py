@@ -36,8 +36,15 @@ MUTANTS = [
      "Some(i) => i != index,\n        None => false,", "inverse_matches_spec", False),
     ("skip-inverse-check", "check_required_rows(required, xs, inverse) && check_inverse_rows(xs, inverse)",
      "check_required_rows(required, xs, inverse)", "check_layout_requirements_spec", False),
+    ("activity-inverted-store", "active[register] = value;", "active[register] = !value;", "activity_step_spec", False),
+    ("forward-second-operand", "retain_optional(last, row.a, register) && retain_optional(last, row.b, register)",
+     "retain_optional(last, row.a, register) && retain_optional(last, row.a, register)", "forward_step_spec", False),
+    ("requirement-width-substitution", "                len: width,", "                len: last,", "requirement_row_spec", False),
 ]
 THEOREM_MODULES = {
+    "activity_step_spec": "NativeV4GraphActivity.lean",
+    "forward_step_spec": "NativeV4ForwardLifetimes.lean",
+    "requirement_row_spec": "NativeV4BuildRequirements.lean",
     "span_loop_spec": "NativeV4SpanLoop.lean",
     "validator_loop_spec": "NativeV4ArenaLoop.lean",
     "bind_loop_spec": "NativeV4SlotBinding.lean",

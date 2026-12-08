@@ -922,3 +922,394 @@ mod arena_loop_tests {
         ));
     }
 }
+
+/// One logical primal read and its inclusive schedule event.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct ReadEvent {
+    pub(crate) register: usize,
+    pub(crate) event: usize,
+}
+
+/// Update one logical register, rejecting a missing register before indexing.
+pub(crate) fn retain_read(last: &mut [usize], read: ReadEvent) -> bool {
+    if read.register >= last.len() {
+        return false;
+    }
+    last[read.register] = retain_until(last[read.register], read.event);
+    true
+}
+
+/// Fold a stream of logical read events into inclusive last-use bounds.
+/// Failure may leave the processed prefix applied; callers discard it.
+pub(crate) fn retain_reads(last: &mut [usize], reads: &[ReadEvent]) -> bool {
+    let mut i = 0;
+    while i < reads.len() {
+        if !retain_read(last, reads[i]) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+/// Earliest arrival of an adjoint, including the output seed.
+pub(crate) fn first_arrival(old: Option<usize>, event: usize) -> usize {
+    match old {
+        Some(v) if v <= event => v,
+        _ => event,
+    }
+}
+
+/// Activity of a single optional operand. Invalid indices are rejected even
+/// when the other operand is already active.
+pub(crate) fn operand_activity(active: &[bool], operand: Option<usize>) -> Option<bool> {
+    match operand {
+        None => Some(false),
+        Some(a) if a < active.len() => Some(active[a]),
+        _ => None,
+    }
+}
+
+// Explicit match is part of the extraction-friendly Rust fragment.
+#[allow(clippy::manual_map)]
+pub(crate) fn pair_activity(active: &[bool], a: Option<usize>, b: Option<usize>) -> Option<bool> {
+    match operand_activity(active, a) {
+        None => None,
+        Some(x) => match operand_activity(active, b) {
+            None => None,
+            Some(y) => Some(binary_activity(x, y)),
+        },
+    }
+}
+
+/// Bulk graph activity descriptor, indexed by destination SSA register.
+/// Inputs have no descriptor semantics; their activity is supplied externally.
+#[derive(Clone, Copy)]
+pub(crate) struct ActivityRow {
+    pub(crate) a: Option<usize>,
+    pub(crate) b: Option<usize>,
+}
+
+pub(crate) fn prior_optional(register: usize, operand: Option<usize>) -> bool {
+    match operand {
+        None => true,
+        Some(a) => prior_reference(register, a),
+    }
+}
+
+/// Evaluate a single row from the already computed SSA prefix.
+pub(crate) fn activity_step(active: &mut [bool], row: ActivityRow, register: usize) -> bool {
+    if register >= active.len()
+        || !prior_optional(register, row.a)
+        || !prior_optional(register, row.b)
+    {
+        return false;
+    }
+    match pair_activity(active, row.a, row.b) {
+        Some(value) => {
+            active[register] = value;
+            true
+        }
+        None => false,
+    }
+}
+
+/// Full oldest-first activity propagation on admitted bulk operand rows.
+/// Input activity is preserved. Invalid descriptors are rejected.
+pub(crate) fn propagate_activity(active: &mut [bool], rows: &[ActivityRow], inputs: usize) -> bool {
+    if active.len() != rows.len() || inputs > active.len() {
+        return false;
+    }
+    let mut i = inputs;
+    while i < rows.len() {
+        if !activity_step(active, rows[i], i) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+/// Extend exactly the input adjoint prefix to the gradient-export event.
+pub(crate) fn export_prefix(last: &mut [usize], inputs: usize, event: usize) -> bool {
+    if inputs > last.len() {
+        return false;
+    }
+    let mut i = 0;
+    while i < inputs {
+        last[i] = event;
+        i += 1;
+    }
+    true
+}
+
+/// A missing first-use event is an absent adjoint; present rows must be valid.
+pub(crate) fn requirement_row(
+    first: Option<usize>,
+    last: usize,
+    width: usize,
+) -> Option<Option<LifetimeRequirement>> {
+    match first {
+        None => Some(None),
+        Some(begin) if begin <= last && vector_width_valid(width) => {
+            Some(Some(LifetimeRequirement {
+                first: begin,
+                last,
+                len: width,
+            }))
+        }
+        _ => None,
+    }
+}
+
+/// Construct the exact logical requirement table from schedule bounds and widths.
+/// Missing first-use events represent absent adjoints. Primal callers supply
+/// each register's birth event. Rejection may leave the prefix initialized.
+pub(crate) fn build_requirements(
+    out: &mut [Option<LifetimeRequirement>],
+    first: &[Option<usize>],
+    last: &[usize],
+    widths: &[usize],
+) -> bool {
+    if out.len() != first.len() || out.len() != last.len() || out.len() != widths.len() {
+        return false;
+    }
+    let mut i = 0;
+    while i < out.len() {
+        match requirement_row(first[i], last[i], widths[i]) {
+            None => return false,
+            Some(row) => out[i] = row,
+        }
+        i += 1;
+    }
+    true
+}
+
+pub(crate) fn retain_optional(last: &mut [usize], operand: Option<usize>, event: usize) -> bool {
+    match operand {
+        None => true,
+        Some(register) => retain_read(last, ReadEvent { register, event }),
+    }
+}
+
+/// The forward event for a bulk SSA row is its destination register.
+pub(crate) fn forward_step(last: &mut [usize], row: ActivityRow, register: usize) -> bool {
+    if register >= last.len()
+        || !prior_optional(register, row.a)
+        || !prior_optional(register, row.b)
+    {
+        return false;
+    }
+    retain_optional(last, row.a, register) && retain_optional(last, row.b, register)
+}
+
+/// All forward reads and the output read, with no materialized edge list.
+/// The caller initializes each last-use cell to the register's birth event.
+pub(crate) fn forward_lifetimes(
+    last: &mut [usize],
+    rows: &[ActivityRow],
+    inputs: usize,
+    output: usize,
+) -> bool {
+    if last.len() != rows.len() || inputs > last.len() || output >= last.len() {
+        return false;
+    }
+    let mut i = inputs;
+    while i < rows.len() {
+        if !forward_step(last, rows[i], i) {
+            return false;
+        }
+        i += 1;
+    }
+    retain_read(
+        last,
+        ReadEvent {
+            register: output,
+            event: rows.len(),
+        },
+    )
+}
+
+#[cfg(test)]
+mod schedule_tests {
+    use super::*;
+
+    #[test]
+    fn graph_activity_and_forward_schedule_against_oracle() {
+        let mut cases = 0usize;
+        let mut accepted = 0usize;
+        let mut forward_cases = 0usize;
+        for n in 0usize..=3 {
+            let choices = n + 2; // None, 0..=n (including invalid references)
+            let decode = |digit: usize| digit.checked_sub(1);
+            for inputs in 0..=n {
+                for mut code in 0..(choices * choices).pow((n - inputs) as u32) {
+                    let mut rows = vec![ActivityRow { a: None, b: None }; n];
+                    for row in &mut rows[inputs..] {
+                        row.a = decode(code % choices);
+                        code /= choices;
+                        row.b = decode(code % choices);
+                        code /= choices;
+                    }
+                    let valid = (inputs..n)
+                        .all(|r| [rows[r].a, rows[r].b].into_iter().flatten().all(|a| a < r));
+                    for mask in 0..(1usize << inputs) {
+                        let mut flags: Vec<_> = (0..n)
+                            .map(|r| r >= inputs || mask & (1 << r) != 0)
+                            .collect();
+                        assert_eq!(propagate_activity(&mut flags, &rows, inputs), valid);
+                        cases += 1;
+                        if valid {
+                            accepted += 1;
+                            // Independent transitive input-dependency masks, not a boolean fold.
+                            let mut deps = vec![0usize; n];
+                            for (r, dep) in deps.iter_mut().enumerate().take(inputs) {
+                                *dep = 1 << r;
+                            }
+                            for r in inputs..n {
+                                deps[r] = [rows[r].a, rows[r].b]
+                                    .into_iter()
+                                    .flatten()
+                                    .map(|a| deps[a])
+                                    .fold(0, |a, b| a | b);
+                            }
+                            assert_eq!(
+                                flags,
+                                deps.iter().map(|d| d & mask != 0).collect::<Vec<_>>()
+                            );
+                        }
+                    }
+                    for output in 0..=n {
+                        let mut last: Vec<_> = (0..n).collect();
+                        assert_eq!(
+                            forward_lifetimes(&mut last, &rows, inputs, output),
+                            valid && output < n
+                        );
+                        forward_cases += 1;
+                        if valid && output < n {
+                            // Global per-register oracle, independent of the chronological update loop.
+                            let expected: Vec<_> = (0..n)
+                                .map(|r| {
+                                    (inputs..n)
+                                        .filter(|&j| rows[j].a == Some(r) || rows[j].b == Some(r))
+                                        .chain((r == output).then_some(n))
+                                        .chain([r])
+                                        .max()
+                                        .unwrap()
+                                })
+                                .collect();
+                            assert_eq!(last, expected);
+                        }
+                    }
+                }
+            }
+        }
+        assert!(!propagate_activity(&mut [true], &[], 0));
+        assert!(!propagate_activity(
+            &mut [true],
+            &[ActivityRow { a: None, b: None }],
+            2
+        ));
+        assert!(!forward_lifetimes(&mut [0], &[], 0, 0));
+        println!("activity cases={cases}, accepted={accepted}, forward cases={forward_cases}");
+    }
+
+    #[test]
+    fn read_events_against_global_maximum() {
+        let mut cases = 0usize;
+        let events = [0, 1, 7, usize::MAX];
+        for n in 0usize..=3 {
+            let choices = (n + 1) * events.len();
+            for count in 0..=3 {
+                for mut code in 0..choices.pow(count as u32) {
+                    let mut reads = Vec::new();
+                    for _ in 0..count {
+                        reads.push(ReadEvent {
+                            register: code % (n + 1),
+                            event: events[(code / (n + 1)) % events.len()],
+                        });
+                        code /= choices;
+                    }
+                    let mut last: Vec<_> = (0..n).collect();
+                    let valid = reads.iter().all(|read| read.register < n);
+                    assert_eq!(retain_reads(&mut last, &reads), valid);
+                    if valid {
+                        for (r, value) in last.into_iter().enumerate() {
+                            let expected = reads
+                                .iter()
+                                .filter(|x| x.register == r)
+                                .map(|x| x.event)
+                                .chain([r])
+                                .max()
+                                .unwrap();
+                            assert_eq!(value, expected);
+                        }
+                        let mut split: Vec<_> = (0..n).collect();
+                        for read in &reads {
+                            assert!(retain_reads(&mut split, std::slice::from_ref(read)));
+                        }
+                        let mut whole: Vec<_> = (0..n).collect();
+                        assert!(retain_reads(&mut whole, &reads));
+                        assert_eq!(whole, split);
+                    }
+                    cases += 1;
+                }
+            }
+        }
+        println!("read event stream cases={cases}");
+    }
+
+    #[test]
+    fn schedule_requirements_and_export_boundaries() {
+        let events = [0, 1, LIMIT, usize::MAX];
+        for first in [None, Some(0), Some(1), Some(usize::MAX)] {
+            for last in events {
+                for width in [0, 1, LIMIT, LIMIT + 1, usize::MAX] {
+                    let mut out = [Some(LifetimeRequirement {
+                        first: 5,
+                        last: 6,
+                        len: 7,
+                    })];
+                    let valid = first.is_none_or(|f| f <= last && width > 0 && width <= LIMIT);
+                    assert_eq!(
+                        build_requirements(&mut out, &[first], &[last], &[width]),
+                        valid
+                    );
+                    if valid {
+                        match (first, out[0]) {
+                            (None, None) => {}
+                            (Some(f), Some(row)) => {
+                                assert_eq!((row.first, row.last, row.len), (f, last, width))
+                            }
+                            _ => panic!("incorrect requirement presence"),
+                        }
+                    }
+                }
+                assert_eq!(
+                    first_arrival(first, last),
+                    first.map_or(last, |f| f.min(last))
+                );
+            }
+        }
+        let mut out = [None];
+        assert!(!build_requirements(&mut out, &[], &[0], &[1]));
+        assert!(!build_requirements(&mut out, &[None], &[], &[1]));
+        assert!(!build_requirements(&mut out, &[None], &[0], &[]));
+        for count in 0..=5 {
+            for event in events {
+                let mut last = [1, 2, 3, 4];
+                assert_eq!(export_prefix(&mut last, count, event), count <= 4);
+                for (i, value) in last.into_iter().enumerate() {
+                    assert_eq!(
+                        value,
+                        if count <= 4 && i < count {
+                            event
+                        } else {
+                            i + 1
+                        }
+                    );
+                }
+            }
+        }
+    }
+}

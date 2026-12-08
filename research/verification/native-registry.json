@@ -259,6 +259,143 @@
         "NativeV4Requirements.lean"
       ],
       "kind": "native"
+    },
+    {
+      "file": "NativeV4ReadEvents.lean",
+      "namespace": "AxiomADResearch.NativeV4ReadEvents",
+      "theorems": [
+        "retain_read_spec",
+        "empty_prefix",
+        "extend_prefix",
+        "retain_reads_spec",
+        "admitted_read_retained",
+        "admitted_least",
+        "admitted_no_shorten",
+        "reject_invalid_read",
+        "chain_length",
+        "chain_no_shorten",
+        "chain_read_retained",
+        "chain_least"
+      ],
+      "dependencies": [
+        "NativeV4Allocation.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4ActivityEvents.lean",
+      "namespace": "AxiomADResearch.NativeV4ActivityEvents",
+      "theorems": [
+        "first_arrival_spec",
+        "arrival_before_new",
+        "arrival_before_old",
+        "arrival_is_event",
+        "operand_activity_spec",
+        "pair_activity_spec",
+        "activity_invalid_left",
+        "activity_invalid_right",
+        "activity_both_absent",
+        "activity_two_operands"
+      ],
+      "dependencies": [
+        "NativeV4Allocation.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4GraphActivity.lean",
+      "namespace": "AxiomADResearch.NativeV4GraphActivity",
+      "theorems": [
+        "prior_optional_spec",
+        "operand_prior_value",
+        "pair_prior_value",
+        "activity_step_spec",
+        "bit_preserved",
+        "row_preserved",
+        "activity_initial",
+        "activity_extend",
+        "propagate_activity_spec",
+        "activity_unique"
+      ],
+      "dependencies": [
+        "NativeV4ActivityEvents.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4ExportEvents.lean",
+      "namespace": "AxiomADResearch.NativeV4ExportEvents",
+      "theorems": [
+        "export_empty",
+        "export_extend",
+        "export_prefix_spec",
+        "exported_input",
+        "exported_noninput_unchanged",
+        "export_after_reverse"
+      ],
+      "dependencies": [
+        "NativeV4Admission.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4BuildRequirements.lean",
+      "namespace": "AxiomADResearch.NativeV4BuildRequirements",
+      "theorems": [
+        "requirement_row_spec",
+        "table_initial",
+        "table_extend",
+        "build_requirements_spec",
+        "built_absent",
+        "built_present"
+      ],
+      "dependencies": [
+        "NativeV4Admission.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4ForwardLifetimes.lean",
+      "namespace": "AxiomADResearch.NativeV4ForwardLifetimes",
+      "theorems": [
+        "retain_optional_spec",
+        "before_mono",
+        "forward_step_spec",
+        "forward_initial",
+        "forward_extend",
+        "forward_lifetimes_spec",
+        "forward_operand_retained",
+        "forward_output_retained",
+        "forward_least"
+      ],
+      "dependencies": [
+        "NativeV4ReadEvents.lean",
+        "NativeV4GraphActivity.lean"
+      ],
+      "kind": "native"
+    },
+    {
+      "file": "NativeV4ScheduleBridge.lean",
+      "namespace": "AxiomADResearch.NativeV4ScheduleBridge",
+      "theorems": [
+        "bounded_read_requirement",
+        "stream_read_live",
+        "forward_read_live_after_reverse",
+        "output_live_after_reverse",
+        "exported_requirement_live",
+        "admitted_live_read_slot",
+        "admitted_simultaneous_reads_disjoint",
+        "batched_read_live",
+        "forward_read_live_after_batches",
+        "output_live_after_batches"
+      ],
+      "dependencies": [
+        "NativeV4ForwardLifetimes.lean",
+        "NativeV4ExportEvents.lean",
+        "NativeV4BuildRequirements.lean",
+        "NativeV4RequiredAdmission.lean"
+      ],
+      "kind": "native"
     }
   ],
   "algorithms": [
@@ -526,10 +663,7 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "generated_symbol": "native_guards.retain_until",
       "theorem": "AxiomADResearch.NativeV4Allocation.retain_until_spec",
-      "callers": [
-        "research/runtime/rust/src/v4.rs",
-        "research/runtime/rust/src/v4_bulk.rs"
-      ],
+      "callers": [],
       "caller_status": "unproved"
     },
     {
@@ -634,6 +768,145 @@
         "research/runtime/rust/src/v4_bulk.rs"
       ],
       "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.retain_read",
+      "rust_symbol": "retain_read",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.retain_read",
+      "theorem": "AxiomADResearch.NativeV4ReadEvents.retain_read_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.retain_reads",
+      "rust_symbol": "retain_reads",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.retain_reads",
+      "theorem": "AxiomADResearch.NativeV4ReadEvents.retain_reads_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.first_arrival",
+      "rust_symbol": "first_arrival",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.first_arrival",
+      "theorem": "AxiomADResearch.NativeV4ActivityEvents.first_arrival_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.operand_activity",
+      "rust_symbol": "operand_activity",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.operand_activity",
+      "theorem": "AxiomADResearch.NativeV4ActivityEvents.operand_activity_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.pair_activity",
+      "rust_symbol": "pair_activity",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.pair_activity",
+      "theorem": "AxiomADResearch.NativeV4ActivityEvents.pair_activity_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.prior_optional",
+      "rust_symbol": "prior_optional",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.prior_optional",
+      "theorem": "AxiomADResearch.NativeV4GraphActivity.prior_optional_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.activity_step",
+      "rust_symbol": "activity_step",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.activity_step",
+      "theorem": "AxiomADResearch.NativeV4GraphActivity.activity_step_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.propagate_activity",
+      "rust_symbol": "propagate_activity",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.propagate_activity",
+      "theorem": "AxiomADResearch.NativeV4GraphActivity.propagate_activity_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.export_prefix",
+      "rust_symbol": "export_prefix",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.export_prefix",
+      "theorem": "AxiomADResearch.NativeV4ExportEvents.export_prefix_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.requirement_row",
+      "rust_symbol": "requirement_row",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.requirement_row",
+      "theorem": "AxiomADResearch.NativeV4BuildRequirements.requirement_row_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.build_requirements",
+      "rust_symbol": "build_requirements",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.build_requirements",
+      "theorem": "AxiomADResearch.NativeV4BuildRequirements.build_requirements_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.retain_optional",
+      "rust_symbol": "retain_optional",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.retain_optional",
+      "theorem": "AxiomADResearch.NativeV4ForwardLifetimes.retain_optional_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.forward_step",
+      "rust_symbol": "forward_step",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.forward_step",
+      "theorem": "AxiomADResearch.NativeV4ForwardLifetimes.forward_step_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.forward_lifetimes",
+      "rust_symbol": "forward_lifetimes",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.forward_lifetimes",
+      "theorem": "AxiomADResearch.NativeV4ForwardLifetimes.forward_lifetimes_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "caller_status": "unproved"
     }
   ],
   "conditional": [
@@ -646,6 +919,11 @@
       "id": "v4.bulk.allocator",
       "module": "NativeV4SlotBinding.lean",
       "remaining": "Heap/free-list search termination/completeness and resource behavior, semantic graph-to-requirement liveness generation, scratch initialization and caller/executor refinement. Exact logical requirement coverage, widths, lifetimes and admitted certificate/table nonaliasing are now checked and proved."
+    },
+    {
+      "id": "v4.bulk.schedule",
+      "module": "NativeV4ScheduleBridge.lean",
+      "remaining": "Full public Op/shape projection and birth/seed initialization, reverse reachability and primal-read selection completeness, Rust caller control flow and actual executor access/initialization trace. Extracted forward/activity loops and exact batched retention, export prefix and requirement construction are proved over supplied descriptors/tables."
     }
   ]
 }
