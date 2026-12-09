@@ -1,0 +1,53 @@
+name: Unified Rust API
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/runtime/axiomad/**'
+      - 'research/runtime/rust/**'
+      - '.github/workflows/unified-rust.yml'
+  pull_request:
+    paths:
+      - 'research/runtime/axiomad/**'
+      - 'research/runtime/rust/**'
+      - '.github/workflows/unified-rust.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            rust: stable
+          - os: windows-2022
+            rust: stable
+          - os: macos-15
+            rust: stable
+          - os: ubuntu-24.04
+            rust: '1.85.0'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Rust toolchain
+        run: rustup toolchain install ${{ matrix.rust }} --profile minimal
+      - name: Test unified facade
+        run: cargo +${{ matrix.rust }} test --locked --offline --manifest-path research/runtime/axiomad/Cargo.toml
+      - name: Test public example
+        run: cargo +${{ matrix.rust }} run --locked --offline --manifest-path research/runtime/axiomad/Cargo.toml --example basic
+      - name: Generated operation registry
+        if: matrix.os == 'ubuntu-24.04' && matrix.rust == 'stable'
+        shell: bash
+        run: |
+          cargo +stable run --quiet --locked --offline --manifest-path research/runtime/axiomad/Cargo.toml --example operation_registry > /tmp/operation-registry.csv
+          diff -u research/runtime/axiomad/operation-registry.csv /tmp/operation-registry.csv
+      - name: Strict Clippy
+        if: matrix.os == 'ubuntu-24.04' && matrix.rust == 'stable'
+        run: |
+          rustup component add clippy --toolchain stable
+          cargo +stable clippy --locked --offline --all-targets --all-features --manifest-path research/runtime/axiomad/Cargo.toml -- -D warnings

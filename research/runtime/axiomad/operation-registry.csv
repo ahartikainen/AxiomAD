@@ -1,0 +1,24 @@
+operation,structured_v3_fast,bulk_v4_fast,bulk_v4_checked,bulk_v4_integer_checked,bulk_v4_certified,bulk_scalar_operand,shape_rule,facade_formal_status
+input,true,true,true,true,true,false,"scalar or vector",unassessed
+constant,true,true,true,true,true,false,"finite scalar or vector",unassessed
+add,true,true,true,true,true,false,"equal shapes",unassessed
+sub,true,true,true,true,true,false,"equal shapes",unassessed
+mul,true,true,true,true,true,false,"equal shapes",unassessed
+scale,true,true,true,true,true,false,"scalar times scalar or vector",unassessed
+neg,true,true,true,true,true,true,"elementwise in V3; scalar in V4",unassessed
+square,true,true,true,true,true,true,"elementwise in V3; scalar in V4",unassessed
+reciprocal,true,true,true,true,true,true,"elementwise in V3; scalar in V4",unassessed
+sqrt,false,true,true,true,true,true,"positive scalar",unassessed
+exp,true,false,false,false,false,false,"elementwise",unassessed
+log,true,false,false,false,false,false,"elementwise positive input",unassessed
+sigmoid,true,false,false,false,false,false,"elementwise",unassessed
+softplus,true,false,false,false,false,false,"elementwise",unassessed
+divide_packed,false,true,true,true,true,false,"vector of length 2 to scalar",unassessed
+fma_packed,false,true,true,true,true,false,"vector of length 3 to scalar",unassessed
+sum,true,true,true,true,true,false,"scalar or vector to scalar",unassessed
+softmax,false,true,false,false,false,false,"nonempty vector",unassessed
+log_sum_exp,false,true,false,false,false,false,"nonempty vector to scalar",unassessed
+broadcast,true,false,false,false,false,false,"scalar to vector",unassessed
+gather,true,false,false,false,false,false,"indexed vector",unassessed
+scatter,true,false,false,false,false,false,"indexed additive vector",unassessed
+matvec,true,true,false,false,false,false,"fixed row-major matrix and vector",unassessed

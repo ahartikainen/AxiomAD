@@ -1,0 +1,14 @@
+[package]
+name = "axiomad"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+description = "Experimental unified typed graph and automatic differentiation API"
+publish = false
+
+[dependencies]
+axiomad_v2 = { package = "axiomad-v2-research", path = "../rust" }
+
+[features]
+avx512 = ["axiomad_v2/avx512"]
