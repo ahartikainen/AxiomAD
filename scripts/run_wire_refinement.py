@@ -23,6 +23,7 @@ SOURCES = ROOT / "research/verification/wire-refinement"
 WIRE_RUST = ROOT / "research/runtime/rust/src/v4_bulk/certified_wire"
 DECIMAL_SOURCE = WIRE_RUST / "candidate_decimal_bytes.rs"
 GROUP_SOURCE = WIRE_RUST / "group_words.rs"
+FRAMING_SOURCE = WIRE_RUST / "framing.rs"
 LEAN_PIN = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 CHARON_PIN = "e24d723784bbaf54f33165d3b50ef1fe056de168"
 AENEAS_PIN = "nightly-2026.12.07-7d2dc39"
@@ -35,6 +36,15 @@ MODULES = (
     ("NativeDecimalCandidateProof", "AxiomADResearch.NativeDecimalCandidateProof", 9),
     ("GroupWords", "group_words", 0),
     ("NativeGroupWordsProof", "AxiomADResearch.NativeGroupWordsProof", 8),
+    ("NativeCertifiedText", "AxiomADResearch.NativeCertifiedText", 0),
+    ("NativeTextCodecProof", "AxiomADResearch.NativeTextCodecProof", 14),
+    ("Framing", "framing", 0),
+    ("NativeFramingProof", "AxiomADResearch.NativeFramingProof", 4),
+    ("NativeDecimalTextProof", "AxiomADResearch.NativeDecimalTextProof", 7),
+)
+PRODUCTION_MODULES = (
+    ("NativeProductionPacketProof", "AxiomADResearch.NativeProductionPacketProof", 13),
+    ("NativeProductionTextGateProof", "AxiomADResearch.NativeProductionTextGateProof", 2),
 )
 
 
@@ -43,19 +53,22 @@ def digest(data: bytes) -> str:
 
 
 def check_source_binding() -> dict:
-    """The two copied adapter functions and three packet blocks must be exact.
+    """Bind historical reference blocks and current production sources.
 
-    This is textual provenance, not a proof of identity of two kernel names.
-    The copies have their own namespace; the production adapter is unchanged.
+    Textual provenance supplements (does not replace) the direct kernel
+    theorems in the production bridge and text codec proof modules.
     """
     adapter = ROOT / "scripts/NativeCertifiedWorkspace.lean"
     request = ROOT / "research/verification/NativeCertifiedRequest.lean"
-    at = adapter.read_text(encoding="utf-8")
+    text_codec = SOURCES / "NativeCertifiedText.lean"
+    at = text_codec.read_text(encoding="utf-8")
     rt = request.read_text(encoding="utf-8")
     wt = (SOURCES / "NativeWireRefinement.lean").read_text(encoding="utf-8")
     pt = (SOURCES / "NativePacketCodecRefinement.lean").read_text(encoding="utf-8")
     blocks = [
-        ("adapter_codec", adapter, at[at.index("private def encodeLine "):at.index("/-- Response is a versioned acceptance marker")].replace("private def ", "def "), wt),
+        ("adapter_encode", text_codec, at[at.index("def encodeLine "):at.index("def splitFields ")].strip(), wt),
+        ("adapter_split", text_codec, at[at.index("def splitFields "):at.index("def parseLine ")].strip(), wt),
+        ("adapter_parse", text_codec, at[at.index("def parseLine "):at.index("/-- The marker")].replace("def parseLine ", "def parseLineChars ").strip(), wt),
         ("packet_types", request, rt[rt.index("structure GroupSpec "):rt.index("-- All fields")], pt),
         ("packet_word", request, rt[rt.index("def asWord "):rt.index("def asIndex ")], pt),
         ("packet_core", request, rt[rt.index("def GroupSpec.valid "):rt.index("theorem decode_exact ")], pt),
@@ -68,7 +81,8 @@ def check_source_binding() -> dict:
         records[key] = {"source": str(path.relative_to(ROOT)),
                         "source_sha256": digest(path.read_bytes()),
                         "copied_block_sha256": digest(block.encode())}
-    for key, path in (("production_decimal", DECIMAL_SOURCE), ("production_group_words", GROUP_SOURCE)):
+    for key, path in (("production_decimal", DECIMAL_SOURCE), ("production_group_words", GROUP_SOURCE),
+                      ("production_framing", FRAMING_SOURCE), ("production_adapter", adapter)):
         records[key] = {"source": str(path.relative_to(ROOT)), "source_sha256": digest(path.read_bytes())}
     caller = WIRE_RUST.parent / "certified.rs"
     records["production_caller"] = {"source": str(caller.relative_to(ROOT)),
@@ -150,6 +164,8 @@ def main() -> None:
     parser.add_argument("--aeneas", type=Path)
     parser.add_argument("--nightly", type=Path)
     parser.add_argument("--snapshot-only", action="store_true")
+    parser.add_argument("--native-build", type=Path,
+                        help="Compiled full native proof directory; also check production packet/gate bridge")
     parser.add_argument("--timeout", type=int, default=300)
     parser.add_argument("--memory-mib", type=int, default=8192)
     args = parser.parse_args()
@@ -165,7 +181,13 @@ def main() -> None:
     output.mkdir(parents=True, exist_ok=False)
     build = output / "build"
     build.mkdir()
-    paths = [str(build)] + [str(Path(p).resolve()) for p in args.lean_path.split(os.pathsep) if p]
+    paths = [str(build)]
+    if args.native_build:
+        native_build = args.native_build.resolve()
+        if not (native_build / "NativeOutputBudget.olean").is_file():
+            parser.error("--native-build must contain the compiled NativeOutputBudget dependency")
+        paths.append(str(native_build))
+    paths.extend(str(Path(p).resolve()) for p in args.lean_path.split(os.pathsep) if p)
     if args.mathlib:
         mathlib = args.mathlib.resolve()
         paths.append(str(mathlib / ".lake/build/lib/lean"))
@@ -177,7 +199,7 @@ def main() -> None:
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(dict.fromkeys(paths)), CARGO_NET_OFFLINE="true")
     report = {"status": "incomplete", "source_binding": check_source_binding(),
               "fresh_extraction": False, "versions": {}, "modules": {},
-              "production_wire_sources": True, "strict_l4_promotions": 0}
+              "production_wire_sources": True, "production_packet_bridge": False, "strict_l4_promotions": 0}
     (output / "source-binding.json").write_text(json.dumps(report["source_binding"], indent=2) + "\n")
 
     def run(cmd, label, run_env=env):
@@ -208,6 +230,7 @@ def main() -> None:
                 shutil.copyfile(p, build / p.name)
         shutil.copyfile(DECIMAL_SOURCE, build / "candidate_decimal_bytes.rs")
         shutil.copyfile(GROUP_SOURCE, build / "group_words.rs")
+        shutil.copyfile(FRAMING_SOURCE, build / "framing.rs")
         if not args.snapshot_only:
             aeneas = args.aeneas.resolve()
             nightly = args.nightly.resolve()
@@ -218,7 +241,7 @@ def main() -> None:
             version([aeneas / "charon", "version"], "charon-version", CHARON_PIN, rust_env)
             version([aeneas / "aeneas", "-version"], "aeneas-version", AENEAS_PIN)
             for stem, module in (("candidate_decimal_bytes", "CandidateDecimalBytes"),
-                                 ("group_words", "GroupWords")):
+                                 ("group_words", "GroupWords"), ("framing", "Framing")):
                 run([aeneas / "charon", "rustc", "--preset", "aeneas", "--dest", build,
                      "--error-on-warnings", "--", "--crate-type=lib", "--edition=2021", stem + ".rs"], stem + "-charon", rust_env)
                 (build / (module + ".lean")).unlink()
@@ -227,7 +250,16 @@ def main() -> None:
                 if (build / (module + ".lean")).read_bytes() != (SOURCES / (module + ".lean")).read_bytes():
                     raise ValueError(f"Fresh extraction differs from retained snapshot: {module}")
             report["fresh_extraction"] = True
-        for name, namespace, expected_count in MODULES:
+        modules = MODULES
+        if args.native_build:
+            # Rebuild the actual two production definitions from current
+            # source, rather than trusting a stale decoder .olean.
+            for name in ("NativeCertifiedRequest", "NativeCertifiedGate"):
+                src = ROOT / "research/verification" / (name + ".lean")
+                shutil.copyfile(src, build / src.name)
+                compile_lean(name)
+            modules += PRODUCTION_MODULES
+        for name, namespace, expected_count in modules:
             file = build / (name + ".lean")
             source = file.read_text(encoding="utf-8")
             names = [namespace + "." + n for n in re.findall(r"(?m)^theorem (\w+)", source)]
@@ -246,9 +278,12 @@ def main() -> None:
             info = audit_log(log, names, name)
             info["source_sha256"] = digest((SOURCES / file.name).read_bytes())
             report["modules"][name] = info
+        report["production_packet_bridge"] = args.native_build is not None
         report["target_theorems"] = sum(m["target_theorems"] for m in report["modules"].values())
         report["status"] = "passed"
         print(f"PASS: {report['target_theorems']} target theorems; no unexpected axioms; production wire sources audited.")
+        if not args.native_build:
+            print("Production packet/gate bridge not checked; supply --native-build for the full audit.")
     finally:
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 

@@ -18,9 +18,12 @@ use std::time::{Duration, Instant};
 #[rustfmt::skip]
 #[path = "certified_wire/candidate_decimal_bytes.rs"]
 mod decimal_bytes;
+#[path = "certified_wire/framing.rs"]
+mod framing;
 #[path = "certified_wire/group_words.rs"]
 mod group_words;
-use decimal_bytes::{canonical_decimal_bytes, decode_decimal_u64};
+use decimal_bytes::{canonical_decimal_bytes, decimal_matches, decode_decimal_u64};
+use framing::{field_end, receipt_body_end};
 use group_words::{append_group, append_words};
 
 const MAX_COORDINATES: usize = 24;
@@ -123,17 +126,9 @@ impl LeanVerifier {
     }
 
     fn verify(&self, packet: &[u64]) -> Result<CertificateReceipt<ErrorRadius>> {
-        let mut line = packet
-            .iter()
-            .map(u64::to_string)
-            .collect::<Vec<_>>()
-            .join(" ");
-        line.push('\n');
+        let line = encode_packet_line(packet)?;
         // Bounded input/output, no shell and no persistent files containing
         // private input/direction words. No output is exposed on any error.
-        if packet.len() > MAX_PACKET_WORDS || line.len() > 8192 {
-            return Err("certificate packet limit");
-        }
         let mut child = Command::new(&self.lean)
             .args(["-j1", "-DwarningAsError=true", "--run"])
             .arg(&self.adapter)
@@ -192,15 +187,68 @@ impl ReceiptProvider<ErrorRadius> for LeanVerifier {
     }
 }
 
+// Formatting is an untrusted proposal. Validate every generated decimal
+// token against its original word before constructing the outgoing line.
+fn encode_packet_line(packet: &[u64]) -> Result<String> {
+    if packet.is_empty() || packet.len() > MAX_PACKET_WORDS {
+        return Err("certificate packet limit");
+    }
+    let mut line = String::new();
+    for (i, &word) in packet.iter().enumerate() {
+        let token = word.to_string();
+        if !decimal_matches(token.as_bytes(), word) {
+            return Err("invalid certificate integer encoding");
+        }
+        if i != 0 {
+            line.push(' ');
+        }
+        line.push_str(&token);
+    }
+    line.push('\n');
+    if line.len() > 8192 {
+        return Err("certificate packet limit");
+    }
+    Ok(line)
+}
+
+#[cfg(test)]
 fn canonical_nat(s: &str) -> bool {
     canonical_decimal_bytes(s.as_bytes())
 }
-fn read_u64(it: &mut impl Iterator<Item = impl AsRef<str>>) -> Result<u64> {
+
+// A byte-wise iterator preserving exactly the empty fields that split(' ')
+// would produce. Unlike a whitespace splitter, it never skips extra spaces.
+struct ReceiptFields<'a> {
+    body: &'a [u8],
+    next: Option<usize>,
+}
+impl<'a> ReceiptFields<'a> {
+    fn new(body: &'a [u8]) -> Self {
+        Self {
+            body,
+            next: Some(0),
+        }
+    }
+}
+impl<'a> Iterator for ReceiptFields<'a> {
+    type Item = &'a [u8];
+    fn next(&mut self) -> Option<Self::Item> {
+        let start = self.next?;
+        let stop = field_end(self.body, start);
+        self.next = if stop < self.body.len() {
+            Some(stop + 1)
+        } else {
+            None
+        };
+        Some(&self.body[start..stop])
+    }
+}
+
+fn read_u64<'a>(it: &mut impl Iterator<Item = &'a [u8]>) -> Result<u64> {
     let tok = it.next().ok_or("truncated certificate receipt")?;
-    let s = tok.as_ref();
-    match decode_decimal_u64(s.as_bytes()) {
+    match decode_decimal_u64(tok) {
         Some(value) => Ok(value),
-        None if !canonical_nat(s) => Err("noncanonical certificate integer"),
+        None if !canonical_decimal_bytes(tok) => Err("noncanonical certificate integer"),
         None => Err("oversized certificate integer"),
     }
 }
@@ -208,13 +256,9 @@ fn parse_receipt(packet: &[u64], response: &[u8]) -> Result<CertificateReceipt<E
     if response.len() > MAX_RECEIPT_BYTES {
         return Err("certificate response limit");
     }
-    let response = std::str::from_utf8(response).map_err(|_| "invalid certificate text")?;
-    let response = response
-        .strip_suffix('\n')
-        .ok_or("unterminated certificate receipt")?;
-    let response = response.strip_suffix('\r').unwrap_or(response);
-    let mut fields = response.split(' ');
-    if fields.next() != Some("AXIOMAD-CERT-1") {
+    let end = receipt_body_end(response).ok_or("unterminated certificate receipt")?;
+    let mut fields = ReceiptFields::new(&response[..end]);
+    if fields.next() != Some(b"AXIOMAD-CERT-1".as_slice()) {
         return Err("missing certificate acceptance marker");
     }
     let count = read_u64(&mut fields)?;
@@ -232,12 +276,16 @@ fn parse_receipt(packet: &[u64], response: &[u8]) -> Result<CertificateReceipt<E
     for _ in 0..count {
         let n = fields.next().ok_or("missing radius numerator")?;
         let d = fields.next().ok_or("missing radius denominator")?;
-        if !canonical_nat(n) || !canonical_nat(d) || d == "0" {
+        if !canonical_decimal_bytes(n) || !canonical_decimal_bytes(d) || d == b"0" {
             return Err("invalid certificate radius");
         }
         radii.push(ErrorRadius {
-            numerator: n.to_owned(),
-            denominator: d.to_owned(),
+            numerator: std::str::from_utf8(n)
+                .map_err(|_| "invalid radius text")?
+                .to_owned(),
+            denominator: std::str::from_utf8(d)
+                .map_err(|_| "invalid radius text")?
+                .to_owned(),
         });
     }
     if fields.next().is_some() {
@@ -611,6 +659,63 @@ mod tests {
         )
         .is_err());
         assert!(parse_receipt(&[1], b"AXIOMAD-CERT-1 1 1 1 0 \xff\n").is_err());
+    }
+
+    #[test]
+    fn checked_decimal_packet_formatter_preserves_every_word() {
+        let mut state = 0x8241c64e6du64;
+        let mut words = vec![0, 1, 9, 10, u64::MAX, (-0.0f64).to_bits()];
+        for _ in 0..250 {
+            state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
+            words.push(state);
+        }
+        let line = encode_packet_line(&words).unwrap();
+        assert_eq!(
+            line,
+            words
+                .iter()
+                .map(u64::to_string)
+                .collect::<Vec<_>>()
+                .join(" ")
+                + "\n"
+        );
+        assert!(encode_packet_line(&[]).is_err());
+        assert!(encode_packet_line(&[0; 257]).is_err());
+        for &w in &words {
+            let t = w.to_string();
+            assert!(decimal_matches(t.as_bytes(), w));
+            assert!(!decimal_matches(t.as_bytes(), w.wrapping_add(1)));
+            assert!(!decimal_matches(format!("0{t}").as_bytes(), w));
+        }
+    }
+
+    #[test]
+    fn byte_receipt_framing_matches_reference_including_empty_fields() {
+        // Exhaustively enumerate small binary bodies, including CR/LF,
+        // extra spaces, NUL and non-UTF8. Retain all empty fields.
+        let alphabet = [b'0', b' ', b'\r', b'\n', 0, 255];
+        for len in 0..=5usize {
+            for mut code in 0..alphabet.len().pow(len as u32) {
+                let mut bytes = vec![0u8; len];
+                for b in &mut bytes {
+                    *b = alphabet[code % alphabet.len()];
+                    code /= alphabet.len();
+                }
+                let expected = bytes
+                    .strip_suffix(b"\n")
+                    .map(|body| body.strip_suffix(b"\r").unwrap_or(body).len());
+                assert_eq!(receipt_body_end(&bytes), expected);
+                assert_eq!(
+                    ReceiptFields::new(&bytes).collect::<Vec<_>>(),
+                    bytes.split(|&b| b == b' ').collect::<Vec<_>>()
+                );
+            }
+        }
+        let mut edge = vec![b'0'; MAX_RECEIPT_BYTES];
+        edge[MAX_RECEIPT_BYTES - 1] = b'\n';
+        assert_eq!(receipt_body_end(&edge), Some(MAX_RECEIPT_BYTES - 1));
+        edge.push(b'\n');
+        assert_eq!(receipt_body_end(&edge), None);
     }
 
     #[test]

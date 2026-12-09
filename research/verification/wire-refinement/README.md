@@ -1,4 +1,4 @@
-# Rounds 82-84: wire refinement and production integration
+# Rounds 82-86: wire refinement and production integration
 
 Baseline: rounds 78-81 (`4876a0100abaff0022b61ec4101d064e9b90acad`
 original commit; replayed tree used for the round 82-83 audit). Round 84
@@ -57,6 +57,57 @@ integrated parser/serializer, including overflow, large radii and capacity
 edges. Successful receipt release still requires the existing authentic
 verifier premise.
 
+## Rounds 85-86: actual decoder and text/byte framing
+
+Round 85 adds `NativeProductionPacketProof.lean` (13 named targets).
+The theorem `append_group_production_spec` relates the extracted Rust
+`append_group` to the actual `NativeCertifiedRequest.readGroup` kernel
+constant. `append_rows_production_spec` does the same for operation rows
+with the explicit row-width premise; `decode_encode_complete` establishes
+full production packet round trips under the documented protocol limits.
+These are not merely source-copy equivalence claims. No existing production
+packet decoder or native contract theorem is modified.
+
+Round 86 adds `NativeCertifiedText.lean`, used directly by the production
+Lean executable adapter. Its pure request reader uses the proved character
+splitter (rather than the historical `splitOn` implementation). It renders
+only nonnegative exact rational radii with a count between 1 and 49. The
+receipt framing theorem recovers the original ordered rational values,
+including arbitrary-precision numerators and denominators. The independent
+receipt-line reader does not model terminal newlines or Rust IO.
+
+The production Rust formatter now checks every candidate decimal token
+with the freshly extracted `decimal_matches` guard. The proof establishes
+canonical ASCII decimal syntax and exact mathematical word value on success,
+including agreement with Lean's natural-number parser for the explicit
+ASCII character mapping. The formatter itself, final Rust `String` assembly,
+and UTF-8 conversion are not extracted. The production receipt parser uses
+the freshly extracted `receipt_body_end` and `field_end` functions instead
+of Rust string pattern operations. The two helpers have total WP proofs
+for exact LF/CRLF termination and the first ASCII space boundary. The outer
+field iterator, receipt assembly, and OS transport still require formal
+refinement. Existing acceptance/rejection behavior is exercised by Rust
+regressions, including exhaustive short binary frames and empty fields.
+
+`NativeTextCodecProof` (14 targets), `NativeFramingProof` (4 targets),
+`NativeDecimalTextProof` (7 targets), and `NativeProductionTextGateProof`
+(2 targets) add to the 13 round-85 targets: 40 new named theorems, 99 total
+wire targets including the 59 historical targets. The final gate-composition
+proof connects the actual packet/text round trip and authentic gate receipt
+to the same ordered exact rationals. It does not prove the entire typed Rust
+public API correct. The official 567-contract and 112-binding registry,
+39/39 strict L3 and 0/39 strict L4 are unchanged.
+
+The independent wire audit now supports `--native-build`. It rebuilds the
+actual `NativeCertifiedRequest` and `NativeCertifiedGate` source against the
+compiled native dependencies before auditing the two production bridge
+modules. A standalone audit without that option checks the independent text,
+byte and reference packet modules only (84 targets) and explicitly reports
+that the production bridge was skipped. CI retains the complete native
+verifier build and passes it to the full wire audit. The native installation
+also compiles and retains the actual `NativeCertifiedText` source/module
+needed by the executable adapter.
+
 ## Reproduction
 
 Run from the repository root with the pinned Lean and Aeneas/Mathlib
@@ -66,12 +117,14 @@ compiled library directories in `LEAN_PATH`. The output path must not exist.
 python3 scripts/run_wire_refinement.py \
   --output /tmp/wire-refinement-audit \
   --aeneas /path/to/aeneas-bin \
-  --nightly /path/to/rust-nightly
+  --nightly /path/to/rust-nightly \
+  --native-build /path/to/full-native-verifier
 ```
 
 `--aeneas` points to a directory containing `charon` and `aeneas`.
 `--nightly` contains `bin/rustc` and `lib`. Supply `--mathlib` for a
 Mathlib checkout if its compiled libraries are not already on LEAN_PATH.
+Obtain the full native verifier with `scripts/run_native_refinement.py --verifier-build` (and the usual pinned toolchain arguments). Omit `--native-build` for the standalone subset.
 Use `--snapshot-only` to kernel-check the retained generated source without
 fresh extraction. Use `--timeout` to increase the per-command limit.
 

@@ -159,6 +159,14 @@ def main():
              "NativeIntegrity.lean"], build, env, "integrity-build.log")
         results = run_dag(cases, lambda c, _: run_one(c, snapshots, build, env, output, args.timeout,
                                                     native_contracts=True), 1)
+        # The production adapter imports this pure text codec. Compile it from
+        # the same source independently audited by run_wire_refinement.py.
+        text_codec = PROOFS / "wire-refinement/NativeCertifiedText.lean"
+        if not args.v4_only and all(r["status"] == "passed" for r in results):
+            (build / text_codec.name).write_bytes(text_codec.read_bytes())
+            (source_dir / text_codec.name).write_bytes(text_codec.read_bytes())
+            run(["lean", "-j1", "-DwarningAsError=true", f"--root={build}", "-o",
+                 "NativeCertifiedText.olean", text_codec.name], build, env, "certified-text-build.log")
         budget_evidence = None
         if args.budget_input is not None and all(r["status"] == "passed" for r in results):
             adapter = ROOT / "scripts/NativeBudgetCheck.lean"
@@ -225,7 +233,9 @@ def main():
         installation = {"lean": str(Path(version(["lean", "--print-prefix"], env)) / "bin/lean"),
                         "adapter": str(installed), "adapter_sha256": digest(installed.read_bytes()),
                         "lean_path": env["LEAN_PATH"], "contract_lock_sha256": report["contract_lock_sha256"],
-                        "revision": report["axiomad_revision"], "trust": "Local trusted pinned installation; do not modify."}
+                        "revision": report["axiomad_revision"],
+                        "text_codec_sha256": digest((retained / "NativeCertifiedText.lean").read_bytes()),
+                        "trust": "Local trusted pinned installation; do not modify."}
         write(retained / "verifier-installation.json", installation)
         write(output / "verifier-installation.json", installation)
     write(output / "results.json", report)

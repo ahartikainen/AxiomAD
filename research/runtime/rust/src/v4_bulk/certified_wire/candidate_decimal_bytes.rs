@@ -22,3 +22,12 @@ pub fn decode_decimal_u64(s: &[u8]) -> Option<u64> {
     }
     Some(value)
 }
+
+// The formatter is only a producer of candidate bytes. A production request
+// may use them only after the verified decoder has checked the original word.
+pub fn decimal_matches(s: &[u8], word: u64) -> bool {
+    match decode_decimal_u64(s) {
+        Some(value) => value == word,
+        None => false,
+    }
+}

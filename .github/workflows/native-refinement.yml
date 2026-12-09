@@ -81,14 +81,6 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "$MATHLIB_REV"
           cmp lean-toolchain "$RUNNER_TEMP/mathlib4/lean-toolchain"
           (cd "$RUNNER_TEMP/mathlib4" && lake exe cache get)
-      - name: Fresh production wire extraction and proof audit
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/run_wire_refinement.py \
-            --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
-            --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/wire" \
-            --timeout 600
       - name: Fresh complete native extraction, proof audit and contract lock
         shell: bash
         run: |
@@ -97,10 +89,18 @@ jobs:
           python3 scripts/run_native_refinement.py \
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
             --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/full" \
-            --timeout 600 --budget-input research/verification/fixtures/native-budget.json \
+            --verifier-build "$RUNNER_TEMP/native-verifier" --timeout 600 --budget-input research/verification/fixtures/native-budget.json \
             --certified-probe research/runtime/rust/target/debug/examples/certified_arithmetic
           python3 scripts/check_native_budget_fixture.py \
             research/verification/fixtures/native-budget.json "$RUNNER_TEMP/native-report/full/budget-check.json"
+      - name: Fresh production wire extraction and proof audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/run_wire_refinement.py \
+            --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
+            --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/wire" \
+            --native-build "$RUNNER_TEMP/native-verifier" --timeout 600
       - name: Challenge extracted proofs with real Rust mutations
         shell: bash
         run: |

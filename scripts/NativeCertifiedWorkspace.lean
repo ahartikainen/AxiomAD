@@ -1,12 +1,14 @@
 import NativeCertifiedGate
+import NativeCertifiedText
 
 /-! Trusted executable adapter for the audited canonical request/acceptance
 core. Float arithmetic only PROPOSES a candidate; every word and every radius
-is independently checked by `certifyPacket`. The decimal text and process
-transport are not formalized. This process accepts one bounded request and
+is independently checked by `certifyPacket`. The pure decimal text codec is audited separately;
+process transport remains a trusted boundary. This process accepts one bounded request and
 never returns raw numerical values on rejection. -/
 open Aeneas Aeneas.Std AxiomADResearch
 open NativeCertifiedRequest NativeCertifiedGate NativeScalarSweepBudget NativeScalarGraphCompiler
+open NativeCertifiedText
 
 private def floatOfWord (w : U64) : Float := Float.ofBits (UInt64.ofNat w.val)
 
@@ -40,25 +42,18 @@ private def produce : Producer := fun p => do
   let ws ← asSlice words.toList
   some ⟨expected,rows,indices,ws,actual⟩
 
-private def encodeLine (xs : List Nat) : String := String.intercalate " " (xs.map toString)
-
-private def parseLine (line : String) : Option (List Nat) := do
-  let fields ← (line.splitOn " ").mapM String.toNat?
-  if fields.length > 256 || fields.any (· ≥ 2^64) || encodeLine fields != line then none else some fields
-
-/-- Response is a versioned acceptance marker, the exact request fields,
-and the nonnegative exact rational bounds as canonical numerator/denominator
-pairs. No result or tolerance is taken from the floating-point producer. -/
-private def response (r : Receipt) : String :=
-  String.intercalate " " (["AXIOMAD-CERT-1",toString r.echo.length,encodeLine r.echo,toString r.radii.length] ++
-    r.radii.flatMap fun q => [toString q.num,toString q.den])
+/-- Use the production pure text codec; it refuses negative radii or
+    an invalid radius count rather than rendering an ambiguous receipt. -/
+private def response (r : Receipt) : Option String :=
+  encodeReceipt r.echo r.radii
 
 private def checkLine (line : String) : Except UInt32 String := do
   if line.utf8ByteSize > 8192 then throw 2
   let line := (line.dropEndWhile (· == '\n')).toString
   let some fields := parseLine line | throw 2
   let some receipt := certifyPacket fields produce | throw 3
-  return response receipt
+  let some text := response receipt | throw 3
+  return text
 
 /-- The optional batch mode is solely for the test relay, which amortizes
     import cost in resource-constrained CI/development environments. The

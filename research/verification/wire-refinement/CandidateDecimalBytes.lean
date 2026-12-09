@@ -145,4 +145,13 @@ def decode_decimal_u64 (s : Slice Std.U8) : Result (Option Std.U64) := do
   then decode_decimal_u64_loop s 0#usize 0#u64
   else ok none
 
+/-- [candidate_decimal_bytes::decimal_matches]:
+    Source: 'candidate_decimal_bytes.rs', lines 28:0-33:1
+    Visibility: public -/
+def decimal_matches (s : Slice Std.U8) (word : Std.U64) : Result Bool := do
+  let o ← decode_decimal_u64 s
+  match o with
+  | none => ok false
+  | some value => ok (value = word)
+
 end candidate_decimal_bytes
