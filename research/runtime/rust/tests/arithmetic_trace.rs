@@ -54,3 +54,33 @@ fn trace_fails_closed_at_domain_and_alignment_boundaries() {
         &[row(3, 0, 1, 0)],
     ));
 }
+
+#[test]
+fn trace_binds_exact_input_prefix_and_ordered_output_words() {
+    use axiomad_v2::verify_bound_arithmetic_trace;
+    let inputs = [2.0_f64.to_bits(), (-0.0_f64).to_bits(), 3.0_f64.to_bits()];
+    let rows = [row(5, 0, 2, 0), row(0, 1, 0, 0), row(3, 3, 2, 0)];
+    let words = [inputs[0], inputs[1], inputs[2], 6.0_f64.to_bits(), 0, 9.0_f64.to_bits()];
+    let indices = [5, 4, 3, 5, 0];
+    let outputs = indices.map(|i| words[i]);
+    assert!(verify_bound_arithmetic_trace(&inputs, &rows, &indices, &words, &outputs));
+    assert!(!verify_bound_arithmetic_trace(&inputs[..2], &rows, &indices, &words, &outputs));
+    assert!(!verify_bound_arithmetic_trace(&[inputs[0], 0, inputs[2]], &rows, &indices, &words, &outputs));
+    let mut swapped = outputs;
+    swapped.swap(0, 2);
+    assert!(!verify_bound_arithmetic_trace(&inputs, &rows, &indices, &words, &swapped));
+    let mut bad = outputs;
+    bad[1] = (-0.0_f64).to_bits();
+    assert!(!verify_bound_arithmetic_trace(&inputs, &rows, &indices, &words, &bad));
+    assert!(!verify_bound_arithmetic_trace(&inputs, &rows, &[words.len()], &words, &[0]));
+    assert!(!verify_bound_arithmetic_trace(&inputs, &rows, &indices, &words, &outputs[..4]));
+    assert!(!verify_bound_arithmetic_trace(&inputs, &rows, &[], &words, &[]));
+    let mut wrong_rows = rows;
+    wrong_rows[0].op = 3;
+    assert!(!verify_bound_arithmetic_trace(&inputs, &wrong_rows, &indices, &words, &outputs));
+    let other_inputs = [4.0_f64.to_bits(), inputs[1], inputs[2]];
+    let other_words = [other_inputs[0], other_inputs[1], other_inputs[2], 12.0_f64.to_bits(), 0, 15.0_f64.to_bits()];
+    let other_outputs = indices.map(|i| other_words[i]);
+    assert!(verify_arithmetic_trace(&other_words, &rows));
+    assert!(!verify_bound_arithmetic_trace(&inputs, &rows, &indices, &other_words, &other_outputs));
+}

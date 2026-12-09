@@ -732,3 +732,20 @@ an executable radius checker. All 39 scoped groups remain at L3; no complete
 L4 claim. Fresh full native audit: 399 contracts, 107 bindings, 51 modules,
 3,211 local declarations, no unexpected axioms. Earlier 379 contracts and
 103 bindings preserved. See `research/verification/round71-signed-arithmetic-trace.md`.
+
+### Round 72: executable arithmetic budget and binding
+
+`NativeExecutableBudget.lean` implements the rational decoding, local
+roundoff and perturbation calculations, margin checks and independent radius
+table checker. `NativeTraceBinding.lean` proves the extracted Rust prefix and
+output scans and the combined executable Lean certificate gate, including
+its bound against `programExact`, which is independent of candidate words.
+`NativeLocalReal.lean` identifies the exact-real specialization of the
+existing local Rust formulas with classical first and second derivatives.
+The executable checker is sound on acceptance; actual shaped AD graph-to-
+trace generation and result register correspondence remain open. No L4
+promotion. Fresh audit: 420 native contracts, 110 bindings, 54 modules,
+3,382 declarations, zero unexpected axioms, all 399 prior fingerprints and
+107 bindings preserved. Four pre-existing generated unsafe declarations
+remain in the dependency closure; the three new modules have none. See
+`research/verification/round72-executable-budget-trace-binding.md`.

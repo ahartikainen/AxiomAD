@@ -88,7 +88,9 @@ jobs:
           python3 scripts/run_native_refinement.py \
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
             --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/full" \
-            --timeout 600
+            --timeout 600 --budget-input research/verification/fixtures/native-budget.json
+          python3 scripts/check_native_budget_fixture.py \
+            research/verification/fixtures/native-budget.json "$RUNNER_TEMP/native-report/full/budget-check.json"
       - name: Challenge extracted proofs with real Rust mutations
         shell: bash
         run: |

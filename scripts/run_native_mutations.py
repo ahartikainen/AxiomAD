@@ -89,8 +89,17 @@ MUTANTS = [
      "if finite_word(words[i]) { return false; }", "inputs_loop_spec", False),
     ("trace-check-earlier-result", "if !certify_trace_row(words, inputs + j, rows[j]) { return false; }",
      "if !certify_trace_row(words, inputs, rows[j]) { return false; }", "rows_loop_spec", False),
+    ("trace-invert-input-binding", "if words[i] != expected[i] { return false; }",
+     "if words[i] == expected[i] { return false; }", "prefix_loop_spec", False),
+    ("trace-invert-output-binding", "if j >= words.len() || words[j] != outputs[i] { return false; }",
+     "if j >= words.len() || words[j] == outputs[i] { return false; }", "outputs_loop_spec", False),
+    ("trace-skip-output-binding", "if !trace_outputs_match(words, indices, outputs) { return false; }",
+     "let _ = outputs;", "verify_bound_arithmetic_trace_spec", False),
 ]
 THEOREM_MODULES = {
+    "prefix_loop_spec": "NativeTraceBinding.lean",
+    "outputs_loop_spec": "NativeTraceBinding.lean",
+    "verify_bound_arithmetic_trace_spec": "NativeTraceBinding.lean",
     "certify_trace_row_spec": "NativeArithmeticTrace.lean",
     "inputs_loop_spec": "NativeArithmeticTrace.lean",
     "rows_loop_spec": "NativeArithmeticTrace.lean",

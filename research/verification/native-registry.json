@@ -915,6 +915,61 @@
       ],
       "kind": "native",
       "full_only": true
+    },
+    {
+      "file": "NativeExecutableBudget.lean",
+      "namespace": "AxiomADResearch.NativeExecutableBudget",
+      "theorems": [
+        "wordRat_cast",
+        "roundRat_cast",
+        "mulRat_cast",
+        "divRat_cast",
+        "perturbRat_cast",
+        "marginRat_spec",
+        "rowRadius_sound",
+        "checkRadii_spec",
+        "computeRadii_checked",
+        "computed_trace_budget"
+      ],
+      "dependencies": [
+        "NativeTraceBudget.lean"
+      ],
+      "kind": "native",
+      "full_only": true
+    },
+    {
+      "file": "NativeTraceBinding.lean",
+      "namespace": "AxiomADResearch.NativeTraceBinding",
+      "theorems": [
+        "trace_prefix_matches_spec",
+        "trace_outputs_match_spec",
+        "verify_bound_arithmetic_trace_spec",
+        "bound_trace_export_budget",
+        "verify_bound_trace_export_budget",
+        "certifyBoundBudget_spec",
+        "bound_trace_exact_program",
+        "certifyBoundBudget_program_spec"
+      ],
+      "dependencies": [
+        "NativeExecutableBudget.lean"
+      ],
+      "kind": "native",
+      "full_only": true
+    },
+    {
+      "file": "NativeLocalReal.lean",
+      "namespace": "AxiomADResearch.NativeLocalReal",
+      "theorems": [
+        "localReal_value",
+        "localReal_first",
+        "localReal_second"
+      ],
+      "dependencies": [
+        "NativeScalarLocal.lean",
+        "NativeTraceBudget.lean"
+      ],
+      "kind": "native",
+      "full_only": true
     }
   ],
   "algorithms": [
@@ -2010,6 +2065,33 @@
       "source": "research/runtime/rust/src/native_guards.rs",
       "generated_symbol": "native_guards.verify_arithmetic_trace",
       "theorem": "AxiomADResearch.NativeArithmeticTrace.verify_arithmetic_trace_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.trace_prefix_matches",
+      "rust_symbol": "trace_prefix_matches",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.trace_prefix_matches",
+      "theorem": "AxiomADResearch.NativeTraceBinding.trace_prefix_matches_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.trace_outputs_match",
+      "rust_symbol": "trace_outputs_match",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.trace_outputs_match",
+      "theorem": "AxiomADResearch.NativeTraceBinding.trace_outputs_match_spec",
+      "callers": [],
+      "caller_status": "unproved"
+    },
+    {
+      "id": "native_guards.verify_bound_arithmetic_trace",
+      "rust_symbol": "verify_bound_arithmetic_trace",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "generated_symbol": "native_guards.verify_bound_arithmetic_trace",
+      "theorem": "AxiomADResearch.NativeTraceBinding.verify_bound_arithmetic_trace_spec",
       "callers": [],
       "caller_status": "unproved"
     }

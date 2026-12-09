@@ -332,3 +332,18 @@ native audit: 399 contracts, 107 Rust bindings, 51 modules, 3,211 local
 declarations and zero unexpected axioms. All 379 earlier fingerprints and
 103 earlier algorithm bindings preserved. See
 `research/verification/round71-signed-arithmetic-trace.md`.
+
+### Round 72: executable radii and fixed-program trace binding
+
+The new extracted Rust checker binds every candidate input and reported
+result to the independently fixed arithmetic program. The exact-rational
+Lean checker now computes and validates the whole radius table, proving
+error bounds against the independent program semantics on acceptance.
+Classical local value, gradient and Hessian contracts cover all nine scalar
+opcodes. This is not yet a proof of shaped V4 AD program generation or
+output-register selection; all 39 groups remain at L3. Fresh native audit:
+420 contracts, 110 Rust bindings, 54 modules, 3,382 local declarations, no
+unexpected axioms; all 399 previous contracts and 107 bindings preserved.
+Rust 122/122, strict Clippy and the executable five-case budget fixture
+with 12 exact independent radius comparisons passed. See
+`research/verification/round72-executable-budget-trace-binding.md`.

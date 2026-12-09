@@ -48,7 +48,11 @@ def main():
                         help="Audit the integer/arena V4 refinement and its dependency closure only")
     parser.add_argument("--update-contract-lock", action="store_true",
                         help="Bootstrap or append to the reviewed lock after a full successful audit")
+    parser.add_argument("--budget-input", type=Path,
+                        help="Execute the bound arithmetic budget JSON adapter after the full proof build")
     args = parser.parse_args()
+    if args.v4_only and args.budget_input is not None:
+        parser.error("the budget adapter requires the full native dependency build")
     if args.v4_only and args.update_contract_lock:
         parser.error("a focused audit cannot update the contract lock")
     registry = load_registry()
@@ -142,6 +146,17 @@ def main():
              "NativeIntegrity.lean"], build, env, "integrity-build.log")
         results = run_dag(cases, lambda c, _: run_one(c, snapshots, build, env, output, args.timeout,
                                                     native_contracts=True), 1)
+        budget_evidence = None
+        if args.budget_input is not None and all(r["status"] == "passed" for r in results):
+            adapter = ROOT / "scripts/NativeBudgetCheck.lean"
+            request = args.budget_input.resolve()
+            (source_dir / adapter.name).write_bytes(adapter.read_bytes())
+            (source_dir / "budget-requests.json").write_bytes(request.read_bytes())
+            run(["lean", "-j1", "-DwarningAsError=true", "--run", str(adapter),
+                 str(request)], build, env, "budget-check.json")
+            budget_evidence = {"adapter_sha256": digest(adapter.read_bytes()),
+                               "input_sha256": digest(request.read_bytes()),
+                               "result_sha256": digest((output / "budget-check.json").read_bytes())}
     report = {"schema_version": 2, "axiomad_revision": revision(ROOT),
               "registry_sha256": digest(REGISTRY.read_bytes()), "rust_scope": scope,
               "working_tree_status": subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], text=True),
@@ -150,6 +165,8 @@ def main():
               "rust_source_sha256": digest(rust_source), "auditor_sha256": digest(auditor),
               "v4_only": args.v4_only,
               "allowed_axioms": sorted(ALLOW), "cases": results}
+    if budget_evidence is not None:
+        report["budget_execution"] = budget_evidence
     report["contract_integrity"] = "not_checked"
     code = 1
     if all(r["status"] == "passed" for r in results):

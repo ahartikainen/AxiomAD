@@ -2598,3 +2598,46 @@ pub fn verify_arithmetic_trace(words: &[u64], rows: &[ArithmeticTraceRow]) -> bo
     if !trace_inputs_finite(words, inputs) { return false; }
     certify_trace_rows(words, rows, inputs)
 }
+
+/// Bind all supplied input words to the prefix of the candidate trace.
+/// Bitwise equality deliberately distinguishes the two signs of zero.
+pub(crate) fn trace_prefix_matches(words: &[u64], expected: &[u64]) -> bool {
+    if expected.len() > words.len() { return false; }
+    let mut i = 0;
+    while i < expected.len() {
+        if words[i] != expected[i] { return false; }
+        i += 1;
+    }
+    true
+}
+
+/// Bind every reported result, in its requested order, to a trace register.
+/// Repeated register indices are allowed; unrequested trailing results are not.
+pub(crate) fn trace_outputs_match(words: &[u64], indices: &[usize], outputs: &[u64]) -> bool {
+    if indices.len() != outputs.len() { return false; }
+    let mut i = 0;
+    while i < indices.len() {
+        let j = indices[i];
+        if j >= words.len() || words[j] != outputs[i] { return false; }
+        i += 1;
+    }
+    true
+}
+
+/// Verify a candidate for an externally fixed arithmetic program. The caller
+/// supplies the required rows, input words and ordered result-register indices;
+/// the candidate supplies only the trace words and reported output words.
+/// This does not yet prove that the caller's program implements an AD graph.
+#[allow(clippy::len_zero)] // Keep the extracted slice-length guard explicit.
+pub fn verify_bound_arithmetic_trace(
+    expected: &[u64], rows: &[ArithmeticTraceRow], indices: &[usize],
+    words: &[u64], outputs: &[u64],
+) -> bool {
+    if rows.len() >= words.len() || expected.len() != words.len() - rows.len() {
+        return false;
+    }
+    if indices.len() == 0 || indices.len() > LIMIT { return false; }
+    if !trace_prefix_matches(words, expected) { return false; }
+    if !trace_outputs_match(words, indices, outputs) { return false; }
+    verify_arithmetic_trace(words, rows)
+}
