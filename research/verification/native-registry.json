@@ -970,6 +970,96 @@
       ],
       "kind": "native",
       "full_only": true
+    },
+    {
+      "file": "NativeScalarGraphReal.lean",
+      "namespace": "AxiomADResearch.NativeScalarGraphReal",
+      "theorems": [
+        "direction_real",
+        "forward_derivative",
+        "pair_addAt",
+        "pull_pair",
+        "pair_snoc",
+        "reverse_pair",
+        "pair_unit_left",
+        "pair_unit_right",
+        "gradient_coordinate",
+        "pull_derivative",
+        "reverse_derivative",
+        "hvp_derivative",
+        "classical_gradient",
+        "classical_hvp"
+      ],
+      "dependencies": [
+        "NativeLocalReal.lean"
+      ],
+      "kind": "native",
+      "full_only": true
+    },
+    {
+      "file": "NativeScalarGraphSymbolic.lean",
+      "namespace": "AxiomADResearch.NativeScalarGraphSymbolic",
+      "theorems": [
+        "denote_zero",
+        "denote_one",
+        "denote_two",
+        "denote_neg",
+        "denote_add",
+        "denote_sub",
+        "denote_mul",
+        "denote_divide",
+        "denote_root",
+        "denote_fused",
+        "symbolic_local_sound",
+        "interpret_snoc",
+        "sym_value_sound",
+        "sym_local_sound",
+        "sym_tangent_sound",
+        "sym_eval_sound",
+        "sym_forward_sound",
+        "sym_addAt_sound",
+        "sym_pull_sound",
+        "sym_tail_sound",
+        "sym_reverse_sound",
+        "sym_hvp_local_sound",
+        "sym_pull_tangent_sound",
+        "sym_reverse_tangent_sound",
+        "sym_unit_sound",
+        "sym_gradient_sound",
+        "sym_hvp_sound"
+      ],
+      "dependencies": [
+        "NativeScalarGraphReal.lean"
+      ],
+      "kind": "native",
+      "full_only": true
+    },
+    {
+      "file": "NativeScalarGraphCompiler.lean",
+      "namespace": "AxiomADResearch.NativeScalarGraphCompiler",
+      "theorems": [
+        "allRows_append",
+        "allRows_index",
+        "lower_layout",
+        "lower_sound",
+        "lowerMany_layout",
+        "lowerMany_sound",
+        "outputs_sound",
+        "compile_sound",
+        "program_meaning",
+        "constant_word_real",
+        "prefix_length",
+        "prefix_meaning",
+        "prefix_inputs",
+        "graph_program_exact",
+        "certifyGraphBudget_spec"
+      ],
+      "dependencies": [
+        "NativeScalarGraphSymbolic.lean",
+        "NativeTraceBinding.lean"
+      ],
+      "kind": "native",
+      "full_only": true
     }
   ],
   "algorithms": [
