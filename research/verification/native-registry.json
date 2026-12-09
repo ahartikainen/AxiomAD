@@ -855,6 +855,7 @@
     {
       "caller_status": "unproved",
       "callers": [
+        "research/runtime/rust/src/exact_arithmetic.rs",
         "research/runtime/rust/src/lib.rs"
       ],
       "generated_symbol": "native_guards.negate_word",
@@ -874,7 +875,9 @@
     },
     {
       "caller_status": "unproved",
-      "callers": [],
+      "callers": [
+        "research/runtime/rust/src/exact_arithmetic.rs"
+      ],
       "generated_symbol": "native_guards.compare_scaled",
       "id": "native_guards.compare_scaled",
       "rust_symbol": "compare_scaled",
@@ -883,7 +886,9 @@
     },
     {
       "caller_status": "unproved",
-      "callers": [],
+      "callers": [
+        "research/runtime/rust/src/exact_arithmetic.rs"
+      ],
       "generated_symbol": "native_guards.binary_parts",
       "id": "native_guards.binary_parts",
       "rust_symbol": "binary_parts",
@@ -937,7 +942,9 @@
     },
     {
       "caller_status": "unproved",
-      "callers": [],
+      "callers": [
+        "research/runtime/rust/src/exact_arithmetic.rs"
+      ],
       "generated_symbol": "native_guards.sum_binary_parts",
       "id": "native_guards.sum_binary_parts",
       "rust_symbol": "sum_binary_parts",

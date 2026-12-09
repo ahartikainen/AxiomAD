@@ -172,6 +172,19 @@
           "ad_trace_correspondence": false,
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
+        },
+        "exact_local_refinement": {
+          "status": "proved_exact_admission_policy",
+          "scope": "Public exact_arithmetic::exact_square_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "absolute_error_on_acceptance": 0,
+          "total_extracted_execution": true,
+          "complete_finite_admission": false,
+          "proof": "AxiomADResearch.NativeExactArithmeticAdmission.square_full_refinement",
+          "calculus_proof": "AxiomADResearch.NativeExactArithmeticCalculus.exact_square_refinement",
+          "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+          "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+          "audit": "scripts/run_exact_arithmetic.py",
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
         }
       },
       "certified_result_release": {
@@ -269,6 +282,19 @@
           "ad_trace_correspondence": false,
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
+        },
+        "exact_local_refinement": {
+          "status": "proved_exact_admission_policy",
+          "scope": "Public exact_arithmetic::exact_reciprocal_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "absolute_error_on_acceptance": 0,
+          "total_extracted_execution": true,
+          "complete_finite_admission": false,
+          "proof": "AxiomADResearch.NativeExactArithmeticAdmission.reciprocal_full_refinement",
+          "calculus_proof": "AxiomADResearch.NativeExactArithmeticCalculus.exact_reciprocal_refinement",
+          "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+          "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+          "audit": "scripts/run_exact_arithmetic.py",
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
         }
       },
       "certified_result_release": {
@@ -460,6 +486,19 @@
           "ad_trace_correspondence": false,
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
+        },
+        "exact_local_refinement": {
+          "status": "proved_exact_admission_policy",
+          "scope": "Public exact_arithmetic::exact_add_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "absolute_error_on_acceptance": 0,
+          "total_extracted_execution": true,
+          "complete_finite_admission": false,
+          "proof": "AxiomADResearch.NativeExactArithmeticAdmission.add_full_refinement",
+          "calculus_proof": "AxiomADResearch.NativeExactArithmeticCalculus.exact_add_refinement",
+          "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+          "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+          "audit": "scripts/run_exact_arithmetic.py",
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
         }
       },
       "certified_result_release": {
@@ -539,6 +578,19 @@
           "ad_trace_correspondence": false,
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
+        },
+        "exact_local_refinement": {
+          "status": "proved_exact_admission_policy",
+          "scope": "Public exact_arithmetic::exact_mul_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "absolute_error_on_acceptance": 0,
+          "total_extracted_execution": true,
+          "complete_finite_admission": false,
+          "proof": "AxiomADResearch.NativeExactArithmeticAdmission.mul_full_refinement",
+          "calculus_proof": "AxiomADResearch.NativeExactArithmeticCalculus.exact_mul_refinement",
+          "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+          "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+          "audit": "scripts/run_exact_arithmetic.py",
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
         }
       },
       "certified_result_release": {
@@ -615,6 +667,19 @@
           "ad_trace_correspondence": false,
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
+        },
+        "exact_local_refinement": {
+          "status": "proved_exact_admission_policy",
+          "scope": "Public exact_arithmetic::exact_sub_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "absolute_error_on_acceptance": 0,
+          "total_extracted_execution": true,
+          "complete_finite_admission": false,
+          "proof": "AxiomADResearch.NativeExactArithmeticAdmission.sub_full_refinement",
+          "calculus_proof": "AxiomADResearch.NativeExactArithmeticCalculus.exact_sub_refinement",
+          "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+          "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+          "audit": "scripts/run_exact_arithmetic.py",
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
         }
       },
       "l3_evidence": {
@@ -700,6 +765,19 @@
           "ad_trace_correspondence": false,
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
+        },
+        "exact_local_refinement": {
+          "status": "proved_exact_admission_policy",
+          "scope": "Public exact_arithmetic::exact_div_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "absolute_error_on_acceptance": 0,
+          "total_extracted_execution": true,
+          "complete_finite_admission": false,
+          "proof": "AxiomADResearch.NativeExactArithmeticAdmission.div_full_refinement",
+          "calculus_proof": "AxiomADResearch.NativeExactArithmeticCalculus.exact_div_refinement",
+          "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+          "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+          "audit": "scripts/run_exact_arithmetic.py",
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
         }
       },
       "l3_evidence": {
