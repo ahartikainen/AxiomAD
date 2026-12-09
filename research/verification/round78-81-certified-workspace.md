@@ -136,3 +136,12 @@ first parallel one-shot run encountered a resource/timeout rejection;
 raising the timeout and using one shared test process resolved it. CI
 uses the direct one-shot protocol, one worker and a 120-second per-call
 limit. The batch relay is not a production dependency.
+
+## Round 84 follow-up
+
+The production certified workspace now uses the extracted and audited
+byte-wise decimal decoder and bounded group/word encoder. See
+[`wire-refinement/README.md`](wire-refinement/README.md) for proof scope,
+reproduction, and remaining descriptor and transport obligations. The
+trusted outer caller is not yet fully refined; the original strict L4
+status and authenticity premise remain unchanged.

@@ -14,6 +14,15 @@ use std::process::{Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
+// The standalone source is also the input to the pinned extraction audit.
+#[rustfmt::skip]
+#[path = "certified_wire/candidate_decimal_bytes.rs"]
+mod decimal_bytes;
+#[path = "certified_wire/group_words.rs"]
+mod group_words;
+use decimal_bytes::{canonical_decimal_bytes, decode_decimal_u64};
+use group_words::{append_group, append_words};
+
 const MAX_COORDINATES: usize = 24;
 const MAX_OPS: usize = 12;
 const MAX_PACKET_WORDS: usize = 256;
@@ -184,15 +193,16 @@ impl ReceiptProvider<ErrorRadius> for LeanVerifier {
 }
 
 fn canonical_nat(s: &str) -> bool {
-    !s.is_empty() && (s == "0" || !s.starts_with('0')) && s.bytes().all(|b| b.is_ascii_digit())
+    canonical_decimal_bytes(s.as_bytes())
 }
 fn read_u64(it: &mut impl Iterator<Item = impl AsRef<str>>) -> Result<u64> {
     let tok = it.next().ok_or("truncated certificate receipt")?;
     let s = tok.as_ref();
-    if !canonical_nat(s) {
-        return Err("noncanonical certificate integer");
+    match decode_decimal_u64(s.as_bytes()) {
+        Some(value) => Ok(value),
+        None if !canonical_nat(s) => Err("noncanonical certificate integer"),
+        None => Err("oversized certificate integer"),
     }
-    s.parse().map_err(|_| "oversized certificate integer")
 }
 fn parse_receipt(packet: &[u64], response: &[u8]) -> Result<CertificateReceipt<ErrorRadius>> {
     if response.len() > MAX_RECEIPT_BYTES {
@@ -357,22 +367,38 @@ impl CertifiedPlan {
         let (mut x, mut d) = (0, 0);
         for input in &self.inputs {
             let (tag, width) = shape_code(input.shape)?;
-            packet.extend([tag, width as u64, u64::from(input.active)]);
-            packet.extend(inputs[x..x + width].iter().map(|v| v.to_bits()));
+            let words: Vec<_> = inputs[x..x + width].iter().map(|v| v.to_bits()).collect();
             x += width;
-            if input.active {
-                packet.extend(direction[d..d + width].iter().map(|v| v.to_bits()));
+            let directions: Vec<_> = if input.active {
+                let words = direction[d..d + width]
+                    .iter()
+                    .map(|v| v.to_bits())
+                    .collect();
                 d += width;
+                words
+            } else {
+                Vec::new()
+            };
+            if !append_group(&mut packet, tag, input.active, &words, &directions) {
+                return Err("invalid certificate input group");
             }
         }
         for (shape, words) in &self.literals {
-            let (tag, width) = shape_code(*shape)?;
-            packet.extend([tag, width as u64, 0]);
-            packet.extend(words);
+            let (tag, _) = shape_code(*shape)?;
+            if !append_group(&mut packet, tag, false, words, &[]) {
+                return Err("invalid certificate literal group");
+            }
         }
-        packet.extend(self.ops.iter().flatten());
-        packet.push(observed.len() as u64);
-        packet.extend(observed);
+        for row in &self.ops {
+            if !append_words(&mut packet, row) {
+                return Err("certificate packet limit");
+            }
+        }
+        if !append_words(&mut packet, &[observed.len() as u64])
+            || !append_words(&mut packet, observed)
+        {
+            return Err("certificate packet limit");
+        }
         Ok(packet)
     }
 }
@@ -520,6 +546,118 @@ mod tests {
         }
         assert!(release(accept.as_bytes(), &[4, 3]).is_none());
         assert!(release(&vec![b'0'; MAX_RECEIPT_BYTES + 1], &w).is_none());
+    }
+
+    #[test]
+    fn decimal_decoder_matches_legacy_and_handles_boundaries() {
+        let check = |s: &str| {
+            let old = !s.is_empty()
+                && (s == "0" || !s.starts_with('0'))
+                && s.bytes().all(|b| b.is_ascii_digit());
+            assert_eq!(canonical_nat(s), old, "{s:?}");
+            assert_eq!(
+                decode_decimal_u64(s.as_bytes()),
+                if old { s.parse::<u64>().ok() } else { None },
+                "{s:?}"
+            );
+        };
+        for s in [
+            "",
+            "0",
+            "00",
+            "01",
+            "1",
+            "18446744073709551614",
+            "18446744073709551615",
+            "18446744073709551616",
+            "99999999999999999999",
+            "-1",
+            "+1",
+            "1e3",
+            " 1",
+            "1 ",
+            "1\n",
+            "1\r",
+            "1\0",
+            "１２",
+            "١٢",
+        ] {
+            check(s);
+        }
+        for a in 0..=127u8 {
+            for b in 0..=127u8 {
+                let bytes = [a, b];
+                check(std::str::from_utf8(&bytes).unwrap());
+            }
+        }
+        let mut state = 0x41c64e6du64;
+        for _ in 0..10_000 {
+            state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
+            let decimal = state.to_string();
+            check(&decimal);
+            check(&format!("{decimal}0"));
+            check(&format!("0{decimal}"));
+        }
+        // Radius fields must remain unbounded (only echoed words and counts
+        // are restricted to u64). Preserve a CRLF receipt and a long radius.
+        let radius = format!("1{}", "0".repeat(4000));
+        let line = format!("AXIOMAD-CERT-1 1 {} 1 1 {radius}\r\n", u64::MAX);
+        let r = parse_receipt(&[u64::MAX], line.as_bytes()).unwrap();
+        assert_eq!(r.echo, [u64::MAX]);
+        assert_eq!(r.radii[0].denominator(), radius);
+        assert!(parse_receipt(
+            &[u64::MAX],
+            b"AXIOMAD-CERT-1 1 18446744073709551616 1 0 1\n"
+        )
+        .is_err());
+        assert!(parse_receipt(&[1], b"AXIOMAD-CERT-1 1 1 1 0 \xff\n").is_err());
+    }
+
+    #[test]
+    fn bounded_group_serializer_matches_reference_layout() {
+        let values = [0, u64::MAX, (-0.0f64).to_bits(), 1];
+        for prefix_len in [0, 1, 200, 247, 252, 253, 254, 255, 256, 257] {
+            for n in 0..=25 {
+                for d in 0..=25 {
+                    for tag in [0, 1, 2, u64::MAX] {
+                        for active in [false, true] {
+                            let words: Vec<_> = (0..n).map(|i| values[i % values.len()]).collect();
+                            let directions: Vec<_> =
+                                (0..d).map(|i| values[(i + 1) % values.len()]).collect();
+                            let prefix = vec![42; prefix_len];
+                            let mut actual = prefix.clone();
+                            let valid = (1..=24).contains(&n)
+                                && (tag == 1 || (tag == 0 && n == 1))
+                                && d == if active { n } else { 0 }
+                                && prefix_len + 3 + n + d <= 256;
+                            let accepted =
+                                append_group(&mut actual, tag, active, &words, &directions);
+                            assert_eq!(accepted, valid);
+                            let mut expected = prefix;
+                            if valid {
+                                expected.extend([tag, n as u64, u64::from(active)]);
+                                expected.extend(&words);
+                                expected.extend(&directions);
+                            }
+                            assert_eq!(actual, expected);
+                        }
+                    }
+                }
+            }
+        }
+        for prefix_len in [0, 255, 256, 257] {
+            for n in [0, 1, 2, 255, 256, 257] {
+                let mut out = vec![42; prefix_len];
+                let mut expected = out.clone();
+                let words = vec![u64::MAX; n];
+                let fits = prefix_len + n <= 256;
+                if fits {
+                    expected.extend(&words);
+                }
+                assert_eq!(append_words(&mut out, &words), fits);
+                assert_eq!(out, expected);
+            }
+        }
     }
 
     #[test]

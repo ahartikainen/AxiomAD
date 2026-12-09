@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent round 82/83 wire proof audit (no production/lock changes).
+"""Independent wire proof audit (includes the production decoder source).
 
 With --snapshot-only, kernel-check the retained generated source without
 claiming fresh extraction. Otherwise require the pinned Charon/Aeneas/Rust
@@ -20,6 +20,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "research/verification/wire-refinement"
+WIRE_RUST = ROOT / "research/runtime/rust/src/v4_bulk/certified_wire"
+DECIMAL_SOURCE = WIRE_RUST / "candidate_decimal_bytes.rs"
+GROUP_SOURCE = WIRE_RUST / "group_words.rs"
 LEAN_PIN = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 CHARON_PIN = "e24d723784bbaf54f33165d3b50ef1fe056de168"
 AENEAS_PIN = "nightly-2026.12.07-7d2dc39"
@@ -30,6 +33,8 @@ MODULES = (
     ("NativePacketCodecRefinement", "AxiomADResearch.NativePacketCodecRefinement", 24),
     ("CandidateDecimalBytes", "candidate_decimal_bytes", 0),
     ("NativeDecimalCandidateProof", "AxiomADResearch.NativeDecimalCandidateProof", 9),
+    ("GroupWords", "group_words", 0),
+    ("NativeGroupWordsProof", "AxiomADResearch.NativeGroupWordsProof", 8),
 )
 
 
@@ -63,6 +68,11 @@ def check_source_binding() -> dict:
         records[key] = {"source": str(path.relative_to(ROOT)),
                         "source_sha256": digest(path.read_bytes()),
                         "copied_block_sha256": digest(block.encode())}
+    for key, path in (("production_decimal", DECIMAL_SOURCE), ("production_group_words", GROUP_SOURCE)):
+        records[key] = {"source": str(path.relative_to(ROOT)), "source_sha256": digest(path.read_bytes())}
+    caller = WIRE_RUST.parent / "certified.rs"
+    records["production_caller"] = {"source": str(caller.relative_to(ROOT)),
+                                    "source_sha256": digest(caller.read_bytes())}
     return records
 
 
@@ -167,7 +177,7 @@ def main() -> None:
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(dict.fromkeys(paths)), CARGO_NET_OFFLINE="true")
     report = {"status": "incomplete", "source_binding": check_source_binding(),
               "fresh_extraction": False, "versions": {}, "modules": {},
-              "production_integration": False, "strict_l4_promotions": 0}
+              "production_wire_sources": True, "strict_l4_promotions": 0}
     (output / "source-binding.json").write_text(json.dumps(report["source_binding"], indent=2) + "\n")
 
     def run(cmd, label, run_env=env):
@@ -196,6 +206,8 @@ def main() -> None:
         for p in SOURCES.iterdir():
             if p.suffix in {".lean", ".rs"}:
                 shutil.copyfile(p, build / p.name)
+        shutil.copyfile(DECIMAL_SOURCE, build / "candidate_decimal_bytes.rs")
+        shutil.copyfile(GROUP_SOURCE, build / "group_words.rs")
         if not args.snapshot_only:
             aeneas = args.aeneas.resolve()
             nightly = args.nightly.resolve()
@@ -205,13 +217,15 @@ def main() -> None:
             version([nightly / "bin/rustc", "--version"], "rustc-version", NIGHTLY_PIN, rust_env)
             version([aeneas / "charon", "version"], "charon-version", CHARON_PIN, rust_env)
             version([aeneas / "aeneas", "-version"], "aeneas-version", AENEAS_PIN)
-            run([aeneas / "charon", "rustc", "--preset", "aeneas", "--dest", build,
-                 "--error-on-warnings", "--", "--crate-type=lib", "--edition=2021", "candidate_decimal_bytes.rs"], "charon", rust_env)
-            (build / "CandidateDecimalBytes.lean").unlink()
-            run([aeneas / "aeneas", "-backend", "lean", "-abort-on-error", "-warnings-as-errors",
-                 "-dest", build, build / "candidate_decimal_bytes.llbc"], "aeneas")
-            if (build / "CandidateDecimalBytes.lean").read_bytes() != (SOURCES / "CandidateDecimalBytes.lean").read_bytes():
-                raise ValueError("Fresh extraction differs from retained snapshot")
+            for stem, module in (("candidate_decimal_bytes", "CandidateDecimalBytes"),
+                                 ("group_words", "GroupWords")):
+                run([aeneas / "charon", "rustc", "--preset", "aeneas", "--dest", build,
+                     "--error-on-warnings", "--", "--crate-type=lib", "--edition=2021", stem + ".rs"], stem + "-charon", rust_env)
+                (build / (module + ".lean")).unlink()
+                run([aeneas / "aeneas", "-backend", "lean", "-abort-on-error", "-warnings-as-errors",
+                     "-dest", build, build / (stem + ".llbc")], stem + "-aeneas")
+                if (build / (module + ".lean")).read_bytes() != (SOURCES / (module + ".lean")).read_bytes():
+                    raise ValueError(f"Fresh extraction differs from retained snapshot: {module}")
             report["fresh_extraction"] = True
         for name, namespace, expected_count in MODULES:
             file = build / (name + ".lean")
@@ -234,7 +248,7 @@ def main() -> None:
             report["modules"][name] = info
         report["target_theorems"] = sum(m["target_theorems"] for m in report["modules"].values())
         report["status"] = "passed"
-        print(f"PASS: {report['target_theorems']} target theorems; no unexpected axioms; production unchanged.")
+        print(f"PASS: {report['target_theorems']} target theorems; no unexpected axioms; production wire sources audited.")
     finally:
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 

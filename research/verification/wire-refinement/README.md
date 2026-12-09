@@ -1,8 +1,9 @@
-# Round 82-83: independent wire refinement experiments
+# Rounds 82-84: wire refinement and production integration
 
 Baseline: rounds 78-81 (`4876a0100abaff0022b61ec4101d064e9b90acad`
-original commit; replayed tree used for the audit). No production source,
-contract locks or maturity registry are changed.
+original commit; replayed tree used for the round 82-83 audit). Round 84
+integrates the byte-wise decoder and bounded word-level serializer into
+production Rust. The official theorem lock and maturity registry are unchanged.
 
 ## Results
 
@@ -18,22 +19,43 @@ contract locks or maturity registry are changed.
   `CandidateDecimalBytes.lean`. The total WP specification proves exact
   decimal accumulation and rejection of noncanonical strings or overflow.
 
-The original Rust `canonical_nat` extraction fails in the pinned Aeneas
-translator on Rust string pattern operations. The byte-wise replacement
-is a research candidate only, not a production replacement. The typed
-Rust request serializer, receipt transport, binary64 reinterpretation,
-and end-to-end certified caller correspondence remain open. No L4 promotion.
+* `NativeGroupWordsProof.lean`: eight named theorems about the extracted
+  `GroupWords.lean` implementation of `append_words`, `valid_group`,
+  `activity_word` and `append_group`. Total WP specifications prove exact
+  word order, capacity checks, validity iff acceptance, no mutation on
+  rejection, and decoding of the appended group by the independent
+  reference packet decoder.
 
-The four modules were compiled with Lean 4.36.0 and warningAsError. The
-independent audit inventories 306 declarations (174 theorem declarations
-including generated ones), 51 named proof targets, zero unsafe declarations
-and zero unexpected axioms. Four compiler-generated `._unsafe_rec` helpers
-for total recursive definitions are explicitly identified; their partial
-flags are retained in the report, and none is in the local dependency
-closure of a target theorem. Source copies are checked against the baseline
-text; this is not kernel-constant identity. The decimal extraction snapshot
-was reproduced byte-for-byte using the pinned tools. The existing Rust
-scope snapshot still matches. Full production CI was not rerun.
+The original Rust `canonical_nat` extraction failed on Rust string pattern
+operations. Round 84 moves the exact, previously audited decoder source
+into `research/runtime/rust/src/v4_bulk/certified_wire/`, without modifying
+its bytes; `certified.rs` uses it for bounded integer decoding and unbounded
+radius canonicality checks. The audit stages that same file under its
+original extraction name to preserve the generated snapshot and proofs.
+`group_words.rs` in the same directory is the actual bounded serializer
+used by the certified runtime for inputs, literals, operation rows and
+observed words. There is no separate research copy of either Rust helper.
+The round-84 caller scope lock records the reviewed source changes.
+
+The six modules compile with Lean 4.36.0 and warningAsError. The independent
+audit inventories 379 declarations and 59 named targets; both generated
+snapshots are re-extracted from their production sources. Four explicitly
+identified compiler-generated `._unsafe_rec` helpers for total recursive
+definitions remain allowed outside the target dependency closure. The
+copied Lean adapter and packet definitions are checked against the actual
+source text; this does not assert kernel-constant identity. The independent
+wire audit is included in the native-refinement CI workflow.
+
+The group proof establishes the integer-word serialization component, not
+whole typed descriptor refinement. Rust `Shape`/`Op` mapping, input slicing,
+`f64::to_bits`/`from_bits`, `u64::to_string`, UTF-8/field framing, conversion
+of arbitrary-precision radius strings into exact rationals, authentic
+verifier/process transport, and complete outer caller correspondence remain
+open trust boundaries. No new official contract registrations or L4
+promotions are made. The Rust regression suite exercises the actual
+integrated parser/serializer, including overflow, large radii and capacity
+edges. Successful receipt release still requires the existing authentic
+verifier premise.
 
 ## Reproduction
 
