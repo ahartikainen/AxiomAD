@@ -110,7 +110,17 @@ def main():
     p.add_argument("--bootstrap-wide-lock", action="store_true", help="Create only the new wide extension lock")
     p.add_argument("--v4", action="store_true", help="Audit the production integer V4 dispatch and local negation helpers")
     p.add_argument("--bootstrap-v4-lock", action="store_true", help="Create only the new V4 extension lock")
+    p.add_argument("--negation-graph", action="store_true", help="Audit the exact scalar negation/literal graph engine")
+    p.add_argument("--bootstrap-negation-graph-lock", action="store_true", help="Create only the new graph lock")
     args = p.parse_args()
+    if args.bootstrap_negation_graph_lock and not args.negation_graph:
+        p.error("--bootstrap-negation-graph-lock requires --negation-graph")
+    if args.negation_graph:
+        if not args.v4:
+            p.error("--negation-graph requires --v4")
+        from run_v4_negation_graph import LOCK as GRAPH_LOCK, audit_graph
+        if args.bootstrap_negation_graph_lock == GRAPH_LOCK.exists():
+            p.error("graph lock must exist for an ordinary audit and must not exist for bootstrap")
     if args.bootstrap_v4_lock and not args.v4:
         p.error("--bootstrap-v4-lock requires --v4")
     if args.v4:
@@ -276,6 +286,8 @@ def main():
             audit_wide(out, build, extract, audit_module, report, original, args.bootstrap_wide_lock)
         if args.v4:
             audit_v4(out, build, extract, audit_module, report, original, args.bootstrap_v4_lock)
+        if args.negation_graph:
+            audit_graph(out, build, extract, audit_module, report, original, args.bootstrap_negation_graph_lock)
         report.update(status="passed", target_theorems=len(TARGETS),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("RoundedArithmetic", PROOF)),
                       contract_lock_matches=True, unexpected_axioms=0)

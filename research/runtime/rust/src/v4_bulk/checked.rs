@@ -250,6 +250,8 @@ pub struct CheckedWorkspace<'a, const INTEGER: bool = false> {
     engine: Evaluation<'a, CheckedDual<INTEGER>>,
     gradient: Vec<f64>,
     product: Vec<f64>,
+    exact_words: Vec<u64>,
+    exact_directions: Vec<u64>,
 }
 impl Plan {
     pub fn checked_workspace(&self) -> Result<CheckedWorkspace<'_>> {
@@ -273,11 +275,72 @@ impl Plan {
             engine: self.evaluation(AdmittedBackend::SCALAR),
             gradient: vec![0.; self.stats.gradient_elements],
             product: vec![0.; self.stats.gradient_elements],
+            exact_words: if INTEGER && self.negation_graph.is_some() {
+                vec![0; self.stats.input_elements]
+            } else {
+                Vec::new()
+            },
+            exact_directions: if INTEGER && self.negation_graph.is_some() {
+                vec![0; self.stats.gradient_elements]
+            } else {
+                Vec::new()
+            },
         })
     }
 }
 impl<const INTEGER: bool> CheckedWorkspace<'_, INTEGER> {
+    /// Return the exact sparse graph result through the existing dense
+    /// workspace buffers. The typed adapter, allocation and f64 conversion
+    /// remain explicit implementation boundaries of the raw-word theorem.
+    fn exact_graph(&mut self, inputs: &[f64], direction: Option<&[f64]>) -> Result<Option<f64>> {
+        if !INTEGER {
+            return Ok(None);
+        }
+        let Some(plan) = self.engine.plan.negation_graph else {
+            return Ok(None);
+        };
+        if inputs.len() != self.exact_words.len() {
+            return Err("input count mismatch");
+        }
+        for (word, input) in self.exact_words.iter_mut().zip(inputs) {
+            *word = input.to_bits();
+        }
+        let dirs = if let Some(d) = direction {
+            if d.len() != self.exact_directions.len() {
+                return Err("direction count mismatch");
+            }
+            for (word, input) in self.exact_directions.iter_mut().zip(d) {
+                *word = input.to_bits();
+            }
+            Some(self.exact_directions.as_slice())
+        } else {
+            None
+        };
+        let result = crate::v4_negation_graph::evaluate(plan, &self.exact_words, dirs)
+            .ok_or("invalid exact negation graph request")?;
+        if result.active_count != self.gradient.len() || result.active_count != self.product.len() {
+            return Err("invalid exact negation gradient layout");
+        }
+        for (i, (g, h)) in self
+            .gradient
+            .iter_mut()
+            .zip(self.product.iter_mut())
+            .enumerate()
+        {
+            *g = f64::from_bits(
+                result
+                    .gradient_word(i)
+                    .ok_or("invalid exact gradient index")?,
+            );
+            *h = f64::from_bits(result.hvp_word(i).ok_or("invalid exact HVP index")?);
+        }
+        Ok(Some(f64::from_bits(result.value)))
+    }
+
     pub fn gradient(&mut self, inputs: &[f64]) -> Result<(f64, &[f64])> {
+        if let Some(value) = self.exact_graph(inputs, None)? {
+            return Ok((value, &self.gradient));
+        }
         let (value, g) = self.engine.evaluate(inputs, None)?;
         if !value.finite() || g.iter().any(|v| !v.finite()) {
             return Err("uncertified arithmetic result");
@@ -288,6 +351,9 @@ impl<const INTEGER: bool> CheckedWorkspace<'_, INTEGER> {
         Ok((value.value(), &self.gradient))
     }
     pub fn hvp(&mut self, inputs: &[f64], direction: &[f64]) -> Result<(f64, &[f64], &[f64])> {
+        if let Some(value) = self.exact_graph(inputs, Some(direction))? {
+            return Ok((value, &self.gradient, &self.product));
+        }
         let (value, g) = self.engine.evaluate(inputs, Some(direction))?;
         if !value.finite() || g.iter().any(|v| !v.finite()) {
             return Err("uncertified arithmetic result");

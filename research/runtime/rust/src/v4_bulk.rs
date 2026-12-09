@@ -726,6 +726,7 @@ pub struct Plan {
     stats: Stats,
     blocked_logit: bool,
     blocked_glm: bool,
+    negation_graph: Option<crate::v4_negation_graph::NegationPlan>,
 }
 /// Pack only score-caching instructions; inactive/grouped and unsupported
 /// widths continue to use their row-major representation.
@@ -765,6 +766,32 @@ fn store(data: &mut Vec<f64>, values: &[f64]) -> Result<Span> {
     data.extend_from_slice(values);
     Ok(s)
 }
+/// The typed adapter is intentionally small. Only scalar literal/negation
+/// graphs use the exact graph engine; every other plan keeps the arena path.
+fn prepare_negation_graph(
+    inputs: &[Input],
+    ops: &[Op<'_>],
+    output: usize,
+) -> Option<crate::v4_negation_graph::NegationPlan> {
+    use crate::v4_negation_graph::{self, NegationOp};
+    if inputs.iter().any(|i| i.shape != Shape::Scalar) {
+        return None;
+    }
+    let active: Vec<_> = inputs.iter().map(|i| i.active).collect();
+    let rows: Vec<_> = ops
+        .iter()
+        .map(|op| match op {
+            Op::Constant(Shape::Scalar, [w]) => Some(NegationOp::Literal(w.to_bits())),
+            Op::Special {
+                input,
+                function: SpecialFunction::Neg,
+            } => Some(NegationOp::Neg(*input)),
+            _ => None,
+        })
+        .collect::<Option<Vec<_>>>()?;
+    v4_negation_graph::prepare(&active, &rows, output)
+}
+
 impl Plan {
     pub fn prepare(inputs: &[Input], ops: &[Op<'_>], output: usize, reuse: bool) -> Result<Self> {
         Self::prepare_with_layout(inputs, ops, output, reuse).map(|(plan, _)| plan)
@@ -1075,6 +1102,7 @@ impl Plan {
                 stats,
                 blocked_logit: false,
                 blocked_glm: false,
+                negation_graph: prepare_negation_graph(inputs, ops, output),
             },
             LayoutCertificate {
                 primal: primal_entries,

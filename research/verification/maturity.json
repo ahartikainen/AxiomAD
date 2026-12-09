@@ -48,6 +48,28 @@
             "audit": "scripts/run_exact_negation.py",
             "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no trusted f64 conversion or external result provider in this scope.",
             "excluded": "Default V4 prepared/mixed/checked/certified graph execution, arbitrary graph contexts, inactive and vector lanes, FFI, hardware floats, SIMD and legacy callers. Whole-group native_l4.complete remains false."
+          },
+          "scalar_negation_literal_graph_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public v4_negation_graph::evaluate_graph raw-word scalar SSA descriptors, finite input/literal/direction words, chronological negation rows, scalar output, arbitrary active/inactive inputs and dead rows, within the existing 1,000,000 register resource bound. Exact validation and rejection of malformed raw requests.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_finite_admission": true,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeV4NegationGraphComplete.evaluate_graph_refinement"
+            ],
+            "rust_source": "research/runtime/rust/src/v4_negation_graph.rs",
+            "proof_lock": "research/verification/v4-negation-graph/contracts.lock.json",
+            "audit": "scripts/run_rounded_arithmetic.py --wide --v4 --negation-graph",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no f64 conversion or receipt required.",
+            "excluded": "Typed descriptor conversion, dense float workspace adapter, vector lanes, mixed-operation graph contexts, general arena execution, default and legacy callers, SIMD and FFI. The integer-checked V4 workspace calls this engine for the supported fragment, but the outer adapter is tested rather than formally refined."
           }
         },
         "evidence": [

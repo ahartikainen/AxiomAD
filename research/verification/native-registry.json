@@ -15,7 +15,8 @@
       "caller_status": "unproved",
       "callers": [
         "research/runtime/rust/src/structured/mod.rs",
-        "research/runtime/rust/src/v4_bulk.rs"
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_negation_graph.rs"
       ],
       "generated_symbol": "native_guards.bounded_add",
       "id": "native_guards.bounded_add",
@@ -41,7 +42,8 @@
         "research/runtime/rust/src/lib.rs",
         "research/runtime/rust/src/structured/first_order.rs",
         "research/runtime/rust/src/v4_arithmetic.rs",
-        "research/runtime/rust/src/v4_bulk/certified.rs"
+        "research/runtime/rust/src/v4_bulk/certified.rs",
+        "research/runtime/rust/src/v4_negation_graph.rs"
       ],
       "generated_symbol": "native_guards.finite_word",
       "id": "native_guards.finite_word",
@@ -861,6 +863,7 @@
         "research/runtime/rust/src/lib.rs",
         "research/runtime/rust/src/rounded_arithmetic.rs",
         "research/runtime/rust/src/v4_arithmetic.rs",
+        "research/runtime/rust/src/v4_negation_graph.rs",
         "research/runtime/rust/src/wide_rounded_arithmetic.rs"
       ],
       "generated_symbol": "native_guards.negate_word",

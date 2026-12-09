@@ -116,6 +116,10 @@ CODEGEN_PARTIAL_ALLOWED = {
 # declarations or extend the allowlist based on compiler output.
 CODEGEN_UNSAFE_ALLOWED = {
     "Descriptor": {"descriptor.Shape.ctorIdx._impl", "descriptor.ArithmeticOp.ctorIdx._impl"},
+    # The two enums in v4_negation_graph.rs generate these constructor-index
+    # implementations. The proof closure must not reach either helper.
+    "V4NegationGraph": {"native_guards.v4_negation_graph.NegationOp.ctorIdx._impl",
+                        "native_guards.v4_negation_graph.Leaf.ctorIdx._impl"},
 }
 
 

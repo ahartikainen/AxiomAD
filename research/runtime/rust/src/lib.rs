@@ -5,6 +5,9 @@ use std::collections::HashMap;
 mod native_guards;
 mod checked_scalar;
 mod v4_arithmetic;
+// Explicit Option matches in the extracted core avoid unsupported Try lowering.
+#[allow(clippy::question_mark)]
+pub mod v4_negation_graph;
 pub mod exact_negation;
 pub mod exact_arithmetic;
 pub mod exact_extended_arithmetic;

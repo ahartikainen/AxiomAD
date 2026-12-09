@@ -147,7 +147,7 @@ jobs:
           python3 scripts/run_rounded_arithmetic.py \
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
             --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/rounded-arithmetic" \
-            --timeout 600 --wide --v4
+            --timeout 600 --wide --v4 --negation-graph
           (cd research/runtime/rust && cargo +"$RUNTIME_RUST" build --locked --offline --release --example wide_rounding_probe)
           python3 scripts/check_wide_rounded_arithmetic.py research/runtime/rust/target/release/examples/wide_rounding_probe \
             --output "$RUNNER_TEMP/native-report/rounded-arithmetic/wide-integer-oracle.json"
