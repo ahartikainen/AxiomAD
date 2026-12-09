@@ -1105,6 +1105,33 @@
           "ad_trace_correspondence": false,
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
+        },
+        "verified_scoped_paths": {
+          "bounded_exact_fma_jet_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public exact_extended_arithmetic::exact_fma_jet over all raw u64 requests including explicit rejection; three active scalar inputs and directions; exact product and tangent products before exact addition.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactExtendedPolicy.fma_complete_refinement"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_extended_arithmetic.rs",
+            "proof_lock": "research/verification/exact-extended-arithmetic/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json",
+            "audit": "scripts/run_exact_arithmetic.py --extended",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no trusted f64 conversion or external result provider in this scope.",
+            "excluded": "General rounded AD execution, full finite-input admission, arbitrary V4 graphs, caller/dispatch, SIMD, FFI and hardware floating-point path. The exact-only policy may reject finite inputs. Whole-group native_l4.complete remains false."
+          }
         }
       },
       "certified_result_release": {
@@ -1199,6 +1226,33 @@
           "ad_trace_correspondence": false,
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
+        },
+        "verified_scoped_paths": {
+          "bounded_exact_sqrt_jet_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public exact_extended_arithmetic::exact_sqrt_jet over all raw u64 requests including explicit rejection; one active scalar input with its direction; strictly positive differentiability domain, exact square check and representable intermediate derivatives.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactExtendedPolicy.sqrt_complete_refinement"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_extended_arithmetic.rs",
+            "proof_lock": "research/verification/exact-extended-arithmetic/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json",
+            "audit": "scripts/run_exact_arithmetic.py --extended",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no trusted f64 conversion or external result provider in this scope.",
+            "excluded": "General rounded AD execution, full finite-input admission, arbitrary V4 graphs, caller/dispatch, SIMD, FFI and hardware floating-point path. The exact-only policy may reject finite inputs. Whole-group native_l4.complete remains false."
+          }
         }
       },
       "l3_evidence": {

@@ -857,6 +857,7 @@
       "callers": [
         "research/runtime/rust/src/checked_scalar.rs",
         "research/runtime/rust/src/exact_arithmetic.rs",
+        "research/runtime/rust/src/exact_extended_arithmetic.rs",
         "research/runtime/rust/src/lib.rs",
         "research/runtime/rust/src/rounded_arithmetic.rs",
         "research/runtime/rust/src/wide_rounded_arithmetic.rs"

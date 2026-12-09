@@ -176,7 +176,11 @@ def main():
     p.add_argument("--bootstrap-lock", action="store_true", help="Create a new lock only; never overwrite")
     p.add_argument("--bootstrap-policy-lock", action="store_true",
                    help="Create the missing round-92 policy lock after checking the round-91 lock; never overwrite")
+    p.add_argument("--extended", action="store_true", help="Audit the exact sqrt and FMA local jets")
+    p.add_argument("--bootstrap-extended-lock", action="store_true", help="Create the missing extension lock; never overwrite")
     args = p.parse_args()
+    if args.bootstrap_extended_lock and not args.extended:
+        p.error("--bootstrap-extended-lock requires --extended")
     if args.timeout <= 0 or args.memory_mib <= 0:
         p.error("timeout and memory must be positive")
     if args.bootstrap_lock and not args.bootstrap_policy_lock:
@@ -248,7 +252,7 @@ def main():
         path = build / (name + ".lean")
         source = path.read_text(encoding="utf-8")
         if source.startswith("-- THIS FILE WAS AUTOMATICALLY GENERATED"):
-            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
+            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards|ExactArithmetic)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
         else:
             source = "import ResearchAudit\nimport NativeIntegrity\n" + source
         source += "\n#auditResearch [" + ", ".join(targets) + "]\n"
@@ -358,6 +362,9 @@ def main():
             raise ValueError("exact arithmetic policy lock mismatch")
         report["contract_lock_matches"] = True
         report["policy_contract_lock_matches"] = True
+        if args.extended:
+            from run_exact_extended_arithmetic import audit_extended
+            audit_extended(out, build, extract, audit_module, report, original, args.bootstrap_extended_lock)
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
                       public_theorem_extra_premises=0, unexpected_axioms=0,
