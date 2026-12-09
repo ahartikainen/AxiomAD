@@ -702,3 +702,19 @@ propagation remain unproved. No complete L4 claim. See
 Fresh full audit: 379 contracts, 103 Rust bindings, 47 modules, 2,933 local
 declarations, zero unexpected axioms. All 364 earlier specification
 fingerprints and 97 algorithm bindings preserved.
+
+### Round 70: complete scoped executable references
+
+`DensityExpressionReference.lean` proves enclosure and seeded derivative
+semantics of an exact-rational interval expression evaluator.
+`ScalarDensityReference.lean` adds independently specified normalized scalar
+Cauchy, lognormal, logistic, Bernoulli-logit, Poisson-log, gamma and beta
+references, with value, first/mixed derivative enclosures and an absolute
+candidate acceptance test on admitted domains. `ExecutableOptimizationReference.lean`
+proves exact-rational eager scalar folding and ordered pure chunk/tail lane
+outcomes. These references do not establish native numerical or instruction
+correspondence. Fresh audit: 13/13 cases, 135 registered statements including
+25 new, 679 local declarations, zero unexpected axioms. Three generated unsafe
+declarations are reported; no handwritten unsafe code was added. All 39
+scoped maturity entries now reach L3. Prior native evidence is unchanged and
+hash matched; no native L4 promotions or fresh complete native audit.

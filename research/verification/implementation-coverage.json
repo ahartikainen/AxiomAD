@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "Round 67 scoped manual review of native dispatches, not a proof audit or full Stan census. Before/after refer to Round 66/67. Bounded indicates a callable finite-domain path; it does not imply formal native refinement or full overloads. Priority 1 next, 2 follow-up, 3 broader work.",
+  "policy": "Round 67 scoped manual review of native dispatches, not a proof audit or full Stan census. Before/after refer to Round 66/67. Bounded indicates a callable finite-domain path; it does not imply formal native refinement or full overloads. Priority 1 next, 2 follow-up, 3 broader work. Round 70 adds two previously unlisted optimization labels from the new reference case; their before/after are both existing scoped implementations, not new Rust implementations.",
   "groups": [
     {
       "group": "scalar elementary",
@@ -611,6 +611,36 @@
         "research/runtime/rust/src/v4_bulk.rs",
         "research/runtime/rust/src/v4_special.rs",
         "research/runtime/rust/tests/v4_bulk.rs"
+      ]
+    },
+    {
+      "group": "fixed-data folding",
+      "operations": [
+        "fixed_data_folding"
+      ],
+      "before": "available",
+      "after": "available",
+      "priority": 3,
+      "scope": "Existing V4 preparation-time immutable constant-origin folding with finite checks and retained failing or dynamic instructions. Round 70 adds an independent exact-rational eager scalar reference.",
+      "remaining": "Full native shaped rewrite, numerical correspondence, derivatives and observable failure preservation.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ]
+    },
+    {
+      "group": "pointwise SIMD lanes",
+      "operations": [
+        "simd_lanes"
+      ],
+      "before": "available",
+      "after": "available",
+      "priority": 3,
+      "scope": "Existing V4 scalar, runtime-admitted AVX2 and optional AVX-512 pointwise kernels with scalar tails. Round 70 adds a pure ordered lane-scheduling reference.",
+      "remaining": "ISA, pointer and arithmetic correspondence; mixed-mode execution and horizontal reduction refinement.",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/simd.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
       ]
     }
   ]

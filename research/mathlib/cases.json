@@ -7996,6 +7996,99 @@
         "hypergeometric_2F1"
       ],
       "scope": "Exact-rational acceptance of reported 2F1 value/argument first and second derivatives against certified mathematical series bounds. No general machine refinement."
+    },
+    {
+      "id": "round70-l3-density-expression",
+      "file": "cases/DensityExpressionReference.lean",
+      "theorems": [
+        "AxiomADResearch.DensityExpressionReference.point_sound",
+        "AxiomADResearch.DensityExpressionReference.at_point_sound",
+        "AxiomADResearch.DensityExpressionReference.bind_sound",
+        "AxiomADResearch.DensityExpressionReference.evaluate_sound",
+        "AxiomADResearch.DensityExpressionReference.diff_sound",
+        "AxiomADResearch.DensityExpressionReference.diff_valid",
+        "AxiomADResearch.DensityExpressionReference.mixed_diff_sound",
+        "AxiomADResearch.DensityExpressionReference.reference_jet_sound"
+      ],
+      "operations": [
+        "cauchy_lpdf",
+        "lognormal_lpdf",
+        "logistic_lpdf",
+        "bernoulli_logit_lpmf",
+        "poisson_log_lpmf",
+        "gamma_lpdf",
+        "beta_lpdf"
+      ],
+      "scope": "Exact rational expression interpreter with interval enclosures, symbolic first and mixed derivatives; differentiability and second-derivative premises explicit, gamma-family arguments must be exact rational points.",
+      "dependencies": [
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean"
+      ]
+    },
+    {
+      "id": "round70-l3-scalar-density",
+      "file": "cases/ScalarDensityReference.lean",
+      "theorems": [
+        "AxiomADResearch.ScalarDensityReference.support_sound",
+        "AxiomADResearch.ScalarDensityReference.formula_sound",
+        "AxiomADResearch.ScalarDensityReference.formula_two",
+        "AxiomADResearch.ScalarDensityReference.formula_valid",
+        "AxiomADResearch.ScalarDensityReference.reference_sound",
+        "AxiomADResearch.ScalarDensityReference.density_first",
+        "AxiomADResearch.ScalarDensityReference.density_mixed",
+        "AxiomADResearch.ScalarDensityReference.accept_sound"
+      ],
+      "operations": [
+        "cauchy_lpdf",
+        "lognormal_lpdf",
+        "logistic_lpdf",
+        "bernoulli_logit_lpmf",
+        "poisson_log_lpmf",
+        "gamma_lpdf",
+        "beta_lpdf"
+      ],
+      "scope": "Normalized scalar likelihoods and open-support domains; executable value, directional score and mixed Hessian reference and absolute acceptance gate. No native libm, vector, Stan propto or boundary refinement.",
+      "dependencies": [
+        "cases/SoftplusRewrite.lean",
+        "cases/SigmoidSharedExp.lean",
+        "cases/SpecialFunctionCertificate.lean",
+        "cases/BinaryRangeReduction.lean",
+        "cases/StableRangeCertificates.lean",
+        "cases/ElementaryRangeCertificates.lean",
+        "cases/GammaDerivativeCertificates.lean",
+        "cases/LogGammaCertificate.lean",
+        "cases/SignedIntervalCertificates.lean",
+        "cases/TrigRangeCertificates.lean",
+        "cases/DensityExpressionReference.lean"
+      ]
+    },
+    {
+      "id": "round70-l3-optimization",
+      "file": "cases/ExecutableOptimizationReference.lean",
+      "theorems": [
+        "AxiomADResearch.ExecutableOptimizationReference.fixed_eval",
+        "AxiomADResearch.ExecutableOptimizationReference.collapse_eval",
+        "AxiomADResearch.ExecutableOptimizationReference.fold_eval",
+        "AxiomADResearch.ExecutableOptimizationReference.fold_failure",
+        "AxiomADResearch.ExecutableOptimizationReference.fold_success",
+        "AxiomADResearch.ExecutableOptimizationReference.chunks_map",
+        "AxiomADResearch.ExecutableOptimizationReference.lanes_exact",
+        "AxiomADResearch.ExecutableOptimizationReference.lanes_length",
+        "AxiomADResearch.ExecutableOptimizationReference.lane_outcome_order"
+      ],
+      "operations": [
+        "fixed_data_folding",
+        "simd_lanes"
+      ],
+      "scope": "Exact rational eager scalar constant folding and pure pointwise chunk/tail lane scheduler. No native floating-point rewrite, pointer, SIMD instruction or horizontal reduction claim."
     }
   ]
 }

@@ -69,6 +69,51 @@ class MaturityRegistryTests(unittest.TestCase):
         self.assertTrue({'neg','square','exp','log','reciprocal','softplus','sigmoid',
                          'linear','add','mul','sum','gather','scatter','triangular-solve'} <= names)
 
+    def test_round70_l3_floor(self):
+        # Freeze the milestone, not the size of the registry: future entries
+        # may start below L3, but these scoped groups must not silently regress.
+        names = {'neg', 'square', 'exp', 'log', 'reciprocal', 'softplus',
+                 'sigmoid', 'linear', 'sum', 'gather', 'scatter',
+                 'triangular-solve', 'add', 'mul', 'sub', 'div', 'fma',
+                 'sqrt', 'normal_lpdf', 'cauchy_lpdf', 'lognormal_lpdf',
+                 'logistic_lpdf', 'float-cast', 'integer-arithmetic',
+                 'categorical-index', 'boolean-select', 'typed-ssa',
+                 'memory-arena', 'bernoulli_logit_lpmf', 'poisson_log_lpmf',
+                 'fixed_data_folding', 'simd_lanes', 'gamma_lpdf', 'beta_lpdf',
+                 'gamma-family', 'incomplete-gamma', 'incomplete-beta',
+                 'gaussian-cdf-inverse-erf', 'bessel-j-i-k'}
+        ops = {e['operation']: e for e in json.loads(
+            (ROOT / 'research/verification/maturity.json').read_text())['operations']}
+        self.assertTrue(names <= set(ops))
+        for name in names:
+            self.assertGreaterEqual(ops[name]['verified_reference_level'], 3, name)
+
+    def test_round70_l3_evidence(self):
+        cases = {c['id']: c for c in json.loads(
+            (ROOT / 'research/mathlib/cases.json').read_text())['cases']}
+        native = json.loads((ROOT / 'research/verification/native-registry.json').read_text())
+        native_theorems = {f"{m['namespace']}.{t}" for m in native['modules']
+                           for t in m.get('theorems', [])}
+        ops = {e['operation']: e for e in json.loads(
+            (ROOT / 'research/verification/maturity.json').read_text())['operations']}
+        promoted = {'sub', 'div', 'sqrt', 'cauchy_lpdf', 'lognormal_lpdf',
+                    'logistic_lpdf', 'bernoulli_logit_lpmf', 'poisson_log_lpmf',
+                    'gamma_lpdf', 'beta_lpdf', 'fixed_data_folding', 'simd_lanes'}
+        for name in promoted:
+            entry = ops[name]
+            self.assertGreaterEqual(entry['verified_reference_level'], 3, name)
+            evidence = entry['l3_evidence']
+            self.assertTrue(evidence['scope'] and evidence['theorems'], name)
+            if evidence['kind'] == 'native-certificate':
+                self.assertTrue(set(evidence['theorems']) <= native_theorems, name)
+            else:
+                self.assertEqual(evidence['kind'], 'reference')
+                self.assertTrue(evidence['cases'], name)
+                self.assertTrue(set(evidence['cases']) <= set(entry['research_cases']), name)
+                theorems = {t for c in evidence['cases'] for t in cases[c]['theorems']}
+                self.assertTrue(set(evidence['theorems']) <= theorems, name)
+                self.assertTrue(all(name in cases[c]['operations'] for c in evidence['cases']))
+
 
 if __name__ == '__main__':
     unittest.main()

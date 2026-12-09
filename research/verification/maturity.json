@@ -325,13 +325,13 @@
     },
     {
       "operation": "sub",
-      "verified_reference_level": 2,
+      "verified_reference_level": 3,
       "native_status": "Composed V3 operations; isolated native probe; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
       "research_cases": [
         "round46-float-format-certificate",
         "round48-bulk-vector-contracts"
       ],
-      "scope": "Finite rational certificate for the reported scalar operation; round48 exact-real local pullback contract",
+      "scope": "Finite rational certificate for the reported scalar operation; round48 exact-real local pullback contract; Round 68/69 executable finite-word candidate certificates and certificate-backed local derivatives, on successful admission only",
       "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
@@ -361,16 +361,26 @@
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
         }
+      },
+      "l3_evidence": {
+        "kind": "native-certificate",
+        "theorems": [
+          "AxiomADResearch.NativeBinary64OperationRounding.certify_scalar_word_nearest",
+          "AxiomADResearch.NativeCertifiedRounding.certified_step_nearest",
+          "AxiomADResearch.NativeScalarLocal.certified_local_parts",
+          "AxiomADResearch.NativeScalarLocal.certified_local_direction"
+        ],
+        "scope": "Previously audited Round 69 native certificate and checked local-jet contracts. No claim of whole-executor refinement or complete finite admission."
       }
     },
     {
       "operation": "div",
-      "verified_reference_level": 2,
+      "verified_reference_level": 3,
       "native_status": "Composed V3 operations; isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
       "research_cases": [
         "round46-float-format-certificate"
       ],
-      "scope": "Finite rational certificate for the reported scalar operation",
+      "scope": "Finite rational certificate for the reported scalar operation; Round 68/69 executable finite-word candidate certificates and certificate-backed local derivatives, on successful admission only",
       "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
@@ -400,6 +410,16 @@
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
         }
+      },
+      "l3_evidence": {
+        "kind": "native-certificate",
+        "theorems": [
+          "AxiomADResearch.NativeBinary64OperationRounding.certify_scalar_word_nearest",
+          "AxiomADResearch.NativeCertifiedRounding.certified_step_nearest",
+          "AxiomADResearch.NativeScalarLocal.certified_local_parts",
+          "AxiomADResearch.NativeScalarLocal.certified_local_direction"
+        ],
+        "scope": "Previously audited Round 69 native certificate and checked local-jet contracts. No claim of whole-executor refinement or complete finite admission."
       }
     },
     {
@@ -443,13 +463,13 @@
     },
     {
       "operation": "sqrt",
-      "verified_reference_level": 2,
+      "verified_reference_level": 3,
       "native_status": "Isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
       "research_cases": [
         "sqrt-jvp",
         "round30-adaptive-sqrt-intervals"
       ],
-      "scope": "Exact derivative and adaptive reference bounds; not native trace certificate",
+      "scope": "Historical exact derivative and adaptive reference bounds; Round 68/69 executable finite-word candidate certificates and certificate-backed local derivatives, on successful admission only",
       "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
@@ -478,6 +498,16 @@
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
         }
+      },
+      "l3_evidence": {
+        "kind": "native-certificate",
+        "theorems": [
+          "AxiomADResearch.NativeBinary64OperationRounding.certify_scalar_word_nearest",
+          "AxiomADResearch.NativeCertifiedRounding.certified_step_nearest",
+          "AxiomADResearch.NativeScalarLocal.certified_local_parts",
+          "AxiomADResearch.NativeScalarLocal.certified_local_direction"
+        ],
+        "scope": "Previously audited Round 69 native certificate and checked local-jet contracts. No claim of whole-executor refinement or complete finite admission."
       }
     },
     {
@@ -498,33 +528,117 @@
     },
     {
       "operation": "cauchy_lpdf",
-      "verified_reference_level": 0,
+      "verified_reference_level": 3,
       "native_status": "Composed importer support",
       "research_cases": [
-        "cauchy-kernel"
+        "cauchy-kernel",
+        "round70-l3-density-expression",
+        "round70-l3-scalar-density"
       ],
-      "scope": "Selected mathematical identity; not comprehensive coverage",
-      "remaining": "Native derivative, error and domain contracts"
+      "scope": "Selected mathematical identity; not comprehensive coverage; Round 70 normalized scalar log density, exact rational input and fixed derivative directions, open support, certified value/first/mixed derivative intervals on acceptance",
+      "remaining": "Native derivative, error and domain contracts; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference",
+      "l3_evidence": {
+        "kind": "reference",
+        "cases": [
+          "round70-l3-density-expression",
+          "round70-l3-scalar-density"
+        ],
+        "theorems": [
+          "AxiomADResearch.DensityExpressionReference.point_sound",
+          "AxiomADResearch.DensityExpressionReference.at_point_sound",
+          "AxiomADResearch.DensityExpressionReference.bind_sound",
+          "AxiomADResearch.DensityExpressionReference.evaluate_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_valid",
+          "AxiomADResearch.DensityExpressionReference.mixed_diff_sound",
+          "AxiomADResearch.DensityExpressionReference.reference_jet_sound",
+          "AxiomADResearch.ScalarDensityReference.support_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_two",
+          "AxiomADResearch.ScalarDensityReference.formula_valid",
+          "AxiomADResearch.ScalarDensityReference.reference_sound",
+          "AxiomADResearch.ScalarDensityReference.density_first",
+          "AxiomADResearch.ScalarDensityReference.density_mixed",
+          "AxiomADResearch.ScalarDensityReference.accept_sound"
+        ],
+        "scope": "Generic rational interval evaluator and normalized scalar density reference; fixed discrete data and derivative seeds. Special-function precision budgets may reject; native floating-point execution is not proved."
+      }
     },
     {
       "operation": "lognormal_lpdf",
-      "verified_reference_level": 0,
+      "verified_reference_level": 3,
       "native_status": "Composed importer support",
       "research_cases": [
-        "lognormal-transform"
+        "lognormal-transform",
+        "round70-l3-density-expression",
+        "round70-l3-scalar-density"
       ],
-      "scope": "Selected mathematical identity; not comprehensive coverage",
-      "remaining": "Native derivative, error and domain contracts"
+      "scope": "Selected mathematical identity; not comprehensive coverage; Round 70 normalized scalar log density, exact rational input and fixed derivative directions, open support, certified value/first/mixed derivative intervals on acceptance",
+      "remaining": "Native derivative, error and domain contracts; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference",
+      "l3_evidence": {
+        "kind": "reference",
+        "cases": [
+          "round70-l3-density-expression",
+          "round70-l3-scalar-density"
+        ],
+        "theorems": [
+          "AxiomADResearch.DensityExpressionReference.point_sound",
+          "AxiomADResearch.DensityExpressionReference.at_point_sound",
+          "AxiomADResearch.DensityExpressionReference.bind_sound",
+          "AxiomADResearch.DensityExpressionReference.evaluate_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_valid",
+          "AxiomADResearch.DensityExpressionReference.mixed_diff_sound",
+          "AxiomADResearch.DensityExpressionReference.reference_jet_sound",
+          "AxiomADResearch.ScalarDensityReference.support_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_two",
+          "AxiomADResearch.ScalarDensityReference.formula_valid",
+          "AxiomADResearch.ScalarDensityReference.reference_sound",
+          "AxiomADResearch.ScalarDensityReference.density_first",
+          "AxiomADResearch.ScalarDensityReference.density_mixed",
+          "AxiomADResearch.ScalarDensityReference.accept_sound"
+        ],
+        "scope": "Generic rational interval evaluator and normalized scalar density reference; fixed discrete data and derivative seeds. Special-function precision budgets may reject; native floating-point execution is not proved."
+      }
     },
     {
       "operation": "logistic_lpdf",
-      "verified_reference_level": 0,
+      "verified_reference_level": 3,
       "native_status": "Composed importer support",
       "research_cases": [
-        "logistic-stable-kernel"
+        "logistic-stable-kernel",
+        "round70-l3-density-expression",
+        "round70-l3-scalar-density"
       ],
-      "scope": "Selected mathematical identity; not comprehensive coverage",
-      "remaining": "Native derivative, error and domain contracts"
+      "scope": "Selected mathematical identity; not comprehensive coverage; Round 70 normalized scalar log density, exact rational input and fixed derivative directions, open support, certified value/first/mixed derivative intervals on acceptance",
+      "remaining": "Native derivative, error and domain contracts; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference",
+      "l3_evidence": {
+        "kind": "reference",
+        "cases": [
+          "round70-l3-density-expression",
+          "round70-l3-scalar-density"
+        ],
+        "theorems": [
+          "AxiomADResearch.DensityExpressionReference.point_sound",
+          "AxiomADResearch.DensityExpressionReference.at_point_sound",
+          "AxiomADResearch.DensityExpressionReference.bind_sound",
+          "AxiomADResearch.DensityExpressionReference.evaluate_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_valid",
+          "AxiomADResearch.DensityExpressionReference.mixed_diff_sound",
+          "AxiomADResearch.DensityExpressionReference.reference_jet_sound",
+          "AxiomADResearch.ScalarDensityReference.support_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_two",
+          "AxiomADResearch.ScalarDensityReference.formula_valid",
+          "AxiomADResearch.ScalarDensityReference.reference_sound",
+          "AxiomADResearch.ScalarDensityReference.density_first",
+          "AxiomADResearch.ScalarDensityReference.density_mixed",
+          "AxiomADResearch.ScalarDensityReference.accept_sound"
+        ],
+        "scope": "Generic rational interval evaluator and normalized scalar density reference; fixed discrete data and derivative seeds. Special-function precision budgets may reject; native floating-point execution is not proved."
+      }
     },
     {
       "operation": "float-cast",
@@ -599,70 +713,220 @@
     },
     {
       "operation": "bernoulli_logit_lpmf",
-      "verified_reference_level": 2,
+      "verified_reference_level": 3,
       "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; signed-margin and analytic curvature kernel tested; explicit opt-in SIMD polynomial, eight-row blocked prediction/score/HVP and repeated-row aggregation, sampled tests; opt-in packed compact storage and AVX2 binary32 local arithmetic with binary64 accumulation",
       "research_cases": [
         "round49-bulk-glm-contracts",
         "round51-bulk-optimization-contracts",
         "round52-logit-polynomial-contracts",
         "round53-blocked-reduction-contracts",
-        "round54-logit-range-contracts"
+        "round54-logit-range-contracts",
+        "round70-l3-density-expression",
+        "round70-l3-scalar-density"
       ],
-      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; round51 exact signed-margin identities and score derivative; exact-real exp/log polynomial truncation, score/curvature sensitivity, grouped likelihood derivative contracts",
-      "remaining": "Optional FloatSpec rounded exp/log1p, reciprocal, score and curvature bounds; native range admission, integer conversion, overflow, schedule and final margin/reduction errors remain open; automatic importer integration."
+      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; round51 exact signed-margin identities and score derivative; exact-real exp/log polynomial truncation, score/curvature sensitivity, grouped likelihood derivative contracts; Round 70 normalized scalar log density, exact rational input and fixed derivative directions, open support, certified value/first/mixed derivative intervals on acceptance",
+      "remaining": "Optional FloatSpec rounded exp/log1p, reciprocal, score and curvature bounds; native range admission, integer conversion, overflow, schedule and final margin/reduction errors remain open; automatic importer integration.; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference",
+      "l3_evidence": {
+        "kind": "reference",
+        "cases": [
+          "round70-l3-density-expression",
+          "round70-l3-scalar-density"
+        ],
+        "theorems": [
+          "AxiomADResearch.DensityExpressionReference.point_sound",
+          "AxiomADResearch.DensityExpressionReference.at_point_sound",
+          "AxiomADResearch.DensityExpressionReference.bind_sound",
+          "AxiomADResearch.DensityExpressionReference.evaluate_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_valid",
+          "AxiomADResearch.DensityExpressionReference.mixed_diff_sound",
+          "AxiomADResearch.DensityExpressionReference.reference_jet_sound",
+          "AxiomADResearch.ScalarDensityReference.support_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_two",
+          "AxiomADResearch.ScalarDensityReference.formula_valid",
+          "AxiomADResearch.ScalarDensityReference.reference_sound",
+          "AxiomADResearch.ScalarDensityReference.density_first",
+          "AxiomADResearch.ScalarDensityReference.density_mixed",
+          "AxiomADResearch.ScalarDensityReference.accept_sound"
+        ],
+        "scope": "Generic rational interval evaluator and normalized scalar density reference; fixed discrete data and derivative seeds. Special-function precision budgets may reject; native floating-point execution is not proved."
+      }
     },
     {
       "operation": "poisson_log_lpmf",
-      "verified_reference_level": 1,
+      "verified_reference_level": 3,
       "native_status": "Explicit V4 fixed-design fused gradient/HVP kernel; matched Stan tests; opt-in exact data row aggregation; opt-in blocked binary64 SIMD prediction and derivative accumulation, sampled composed graph and Stan tests; opt-in packed compact storage and AVX2 binary32 local arithmetic with binary64 accumulation",
       "research_cases": [
         "round49-bulk-glm-contracts",
-        "round52-logit-polynomial-contracts"
+        "round52-logit-polynomial-contracts",
+        "round70-l3-density-expression",
+        "round70-l3-scalar-density"
       ],
-      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; grouped exact-real value and derivative identities, integer total bound",
-      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; native grouping and floating-point reduction refinement"
+      "scope": "Exact-real lane target, score, score derivative and matrix transpose pullback; data-only constants omitted; grouped exact-real value and derivative identities, integer total bound; Round 70 normalized scalar log density, exact rational input and fixed derivative directions, open support, certified value/first/mixed derivative intervals on acceptance",
+      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; native grouping and floating-point reduction refinement; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference",
+      "l3_evidence": {
+        "kind": "reference",
+        "cases": [
+          "round70-l3-density-expression",
+          "round70-l3-scalar-density"
+        ],
+        "theorems": [
+          "AxiomADResearch.DensityExpressionReference.point_sound",
+          "AxiomADResearch.DensityExpressionReference.at_point_sound",
+          "AxiomADResearch.DensityExpressionReference.bind_sound",
+          "AxiomADResearch.DensityExpressionReference.evaluate_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_valid",
+          "AxiomADResearch.DensityExpressionReference.mixed_diff_sound",
+          "AxiomADResearch.DensityExpressionReference.reference_jet_sound",
+          "AxiomADResearch.ScalarDensityReference.support_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_two",
+          "AxiomADResearch.ScalarDensityReference.formula_valid",
+          "AxiomADResearch.ScalarDensityReference.reference_sound",
+          "AxiomADResearch.ScalarDensityReference.density_first",
+          "AxiomADResearch.ScalarDensityReference.density_mixed",
+          "AxiomADResearch.ScalarDensityReference.accept_sound"
+        ],
+        "scope": "Generic rational interval evaluator and normalized scalar density reference; fixed discrete data and derivative seeds. Special-function precision budgets may reject; native floating-point execution is not proved."
+      }
     },
     {
       "operation": "fixed_data_folding",
-      "verified_reference_level": 1,
+      "verified_reference_level": 3,
       "native_status": "Opt-in V4 optimizer evaluates finite immutable constant-origin subgraphs; tested for gradients and HVPs",
       "research_cases": [
-        "round51-bulk-optimization-contracts"
+        "round51-bulk-optimization-contracts",
+        "round70-l3-optimization"
       ],
-      "scope": "Scalar expression value and derivative preservation; native shaped optimizer tested separately",
-      "remaining": "Universal shaped rewrite, eager failure semantics and native floating-point refinement"
+      "scope": "Scalar expression value and derivative preservation; native shaped optimizer tested separately; Round 70 exact rational scalar eager constant folding, preserving values and failures",
+      "remaining": "Universal shaped rewrite, eager failure semantics and native floating-point refinement",
+      "l3_evidence": {
+        "kind": "reference",
+        "cases": [
+          "round70-l3-optimization"
+        ],
+        "theorems": [
+          "AxiomADResearch.ExecutableOptimizationReference.fixed_eval",
+          "AxiomADResearch.ExecutableOptimizationReference.collapse_eval",
+          "AxiomADResearch.ExecutableOptimizationReference.fold_eval",
+          "AxiomADResearch.ExecutableOptimizationReference.fold_failure",
+          "AxiomADResearch.ExecutableOptimizationReference.fold_success",
+          "AxiomADResearch.ExecutableOptimizationReference.chunks_map",
+          "AxiomADResearch.ExecutableOptimizationReference.lanes_exact",
+          "AxiomADResearch.ExecutableOptimizationReference.lanes_length",
+          "AxiomADResearch.ExecutableOptimizationReference.lane_outcome_order"
+        ],
+        "scope": "Exact rational eager scalar constant folding and pure pointwise chunk/tail lane scheduler. No native floating-point rewrite, pointer, SIMD instruction or horizontal reduction claim."
+      }
     },
     {
       "operation": "simd_lanes",
-      "verified_reference_level": 0,
+      "verified_reference_level": 3,
       "native_status": "V4 binary64 AVX2 and optional AVX-512 pointwise kernels and finite masks tested; packed compact GLMs with AVX2 binary32 directional jets and wide local reductions; CPU-gated half decoding",
       "research_cases": [
-        "round51-bulk-optimization-contracts"
+        "round51-bulk-optimization-contracts",
+        "round70-l3-optimization"
       ],
-      "scope": "Lane-list split and chunk bounds, no horizontal reassociation",
-      "remaining": "ISA-level correspondence, compiler and pointer refinement, general mixed-mode SIMD; full AVX-512 binary32 likelihood kernel"
+      "scope": "Lane-list split and chunk bounds, no horizontal reassociation; Round 70 pure pointwise ordered chunk/tail scheduling with positive width, including lane failures",
+      "remaining": "ISA-level correspondence, compiler and pointer refinement, general mixed-mode SIMD; full AVX-512 binary32 likelihood kernel",
+      "l3_evidence": {
+        "kind": "reference",
+        "cases": [
+          "round70-l3-optimization"
+        ],
+        "theorems": [
+          "AxiomADResearch.ExecutableOptimizationReference.fixed_eval",
+          "AxiomADResearch.ExecutableOptimizationReference.collapse_eval",
+          "AxiomADResearch.ExecutableOptimizationReference.fold_eval",
+          "AxiomADResearch.ExecutableOptimizationReference.fold_failure",
+          "AxiomADResearch.ExecutableOptimizationReference.fold_success",
+          "AxiomADResearch.ExecutableOptimizationReference.chunks_map",
+          "AxiomADResearch.ExecutableOptimizationReference.lanes_exact",
+          "AxiomADResearch.ExecutableOptimizationReference.lanes_length",
+          "AxiomADResearch.ExecutableOptimizationReference.lane_outcome_order"
+        ],
+        "scope": "Exact rational eager scalar constant folding and pure pointwise chunk/tail lane scheduler. No native floating-point rewrite, pointer, SIMD instruction or horizontal reduction claim."
+      }
     },
     {
       "operation": "gamma_lpdf",
-      "verified_reference_level": 1,
+      "verified_reference_level": 3,
       "native_status": "Experimental explicit V4 fixed-observation density operation, binary64 normalized value, analytic gradient and HVP; independent 100-digit comparisons; Round 57 active-observation three-coordinate point density also exposed through V4 Special",
       "research_cases": [
         "round56-density-sufficient-contracts",
-        "round57-point-density-contracts"
+        "round57-point-density-contracts",
+        "round70-l3-density-expression",
+        "round70-l3-scalar-density"
       ],
-      "scope": "Exact sufficient statistics and joint derivative formulas, score JVP with digamma derivative premises, recurrence and log-coordinate identities; point JVP and observation-score JVP",
-      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; vectorized varying parameters/data, importer and native scheduling refinement"
+      "scope": "Exact sufficient statistics and joint derivative formulas, score JVP with digamma derivative premises, recurrence and log-coordinate identities; point JVP and observation-score JVP; Round 70 normalized scalar log density, exact rational input and fixed derivative directions, open support, certified value/first/mixed derivative intervals on acceptance",
+      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; vectorized varying parameters/data, importer and native scheduling refinement; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference",
+      "l3_evidence": {
+        "kind": "reference",
+        "cases": [
+          "round70-l3-density-expression",
+          "round70-l3-scalar-density"
+        ],
+        "theorems": [
+          "AxiomADResearch.DensityExpressionReference.point_sound",
+          "AxiomADResearch.DensityExpressionReference.at_point_sound",
+          "AxiomADResearch.DensityExpressionReference.bind_sound",
+          "AxiomADResearch.DensityExpressionReference.evaluate_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_valid",
+          "AxiomADResearch.DensityExpressionReference.mixed_diff_sound",
+          "AxiomADResearch.DensityExpressionReference.reference_jet_sound",
+          "AxiomADResearch.ScalarDensityReference.support_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_two",
+          "AxiomADResearch.ScalarDensityReference.formula_valid",
+          "AxiomADResearch.ScalarDensityReference.reference_sound",
+          "AxiomADResearch.ScalarDensityReference.density_first",
+          "AxiomADResearch.ScalarDensityReference.density_mixed",
+          "AxiomADResearch.ScalarDensityReference.accept_sound"
+        ],
+        "scope": "Generic rational interval evaluator and normalized scalar density reference; fixed discrete data and derivative seeds. Special-function precision budgets may reject; native floating-point execution is not proved."
+      }
     },
     {
       "operation": "beta_lpdf",
-      "verified_reference_level": 1,
+      "verified_reference_level": 3,
       "native_status": "Experimental explicit V4 fixed-observation density operation, binary64 normalized value, analytic gradient and HVP; independent 100-digit comparisons; Round 57 active-observation three-coordinate point density also exposed through V4 Special",
       "research_cases": [
         "round56-density-sufficient-contracts",
-        "round57-point-density-contracts"
+        "round57-point-density-contracts",
+        "round70-l3-density-expression",
+        "round70-l3-scalar-density"
       ],
-      "scope": "Exact sufficient statistics and joint derivative formulas, score JVP with digamma derivative premises, recurrence and log-coordinate identities; point JVP and observation-score JVP",
-      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; vectorized varying parameters/data, importer and native scheduling refinement"
+      "scope": "Exact sufficient statistics and joint derivative formulas, score JVP with digamma derivative premises, recurrence and log-coordinate identities; point JVP and observation-score JVP; Round 70 normalized scalar log density, exact rational input and fixed derivative directions, open support, certified value/first/mixed derivative intervals on acceptance",
+      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; vectorized varying parameters/data, importer and native scheduling refinement; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference",
+      "l3_evidence": {
+        "kind": "reference",
+        "cases": [
+          "round70-l3-density-expression",
+          "round70-l3-scalar-density"
+        ],
+        "theorems": [
+          "AxiomADResearch.DensityExpressionReference.point_sound",
+          "AxiomADResearch.DensityExpressionReference.at_point_sound",
+          "AxiomADResearch.DensityExpressionReference.bind_sound",
+          "AxiomADResearch.DensityExpressionReference.evaluate_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_sound",
+          "AxiomADResearch.DensityExpressionReference.diff_valid",
+          "AxiomADResearch.DensityExpressionReference.mixed_diff_sound",
+          "AxiomADResearch.DensityExpressionReference.reference_jet_sound",
+          "AxiomADResearch.ScalarDensityReference.support_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_sound",
+          "AxiomADResearch.ScalarDensityReference.formula_two",
+          "AxiomADResearch.ScalarDensityReference.formula_valid",
+          "AxiomADResearch.ScalarDensityReference.reference_sound",
+          "AxiomADResearch.ScalarDensityReference.density_first",
+          "AxiomADResearch.ScalarDensityReference.density_mixed",
+          "AxiomADResearch.ScalarDensityReference.accept_sound"
+        ],
+        "scope": "Generic rational interval evaluator and normalized scalar density reference; fixed discrete data and derivative seeds. Special-function precision budgets may reject; native floating-point execution is not proved."
+      }
     },
     {
       "operation": "gamma-family",

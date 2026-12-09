@@ -306,3 +306,16 @@ See `research/verification/round69-certified-scalar-workspace.md`.
 Fresh full audit: 379 native contracts, 103 Rust bindings, 47 modules,
 2,933 local declarations and zero unexpected axioms; all 364 earlier
 fingerprints and 97 earlier bindings preserved.
+
+### Round 70: complete scoped L3 reference coverage
+
+All 39 registered maturity groups now have level-3 scoped reference evidence
+(previously 27). Three arithmetic groups reuse hash-matched Round 69
+certificate evidence; seven densities and two optimization groups have new
+executable exact-rational references. The fresh three-case dependency audit
+passed 13/13 cases, 135 registered statements, 679 local declarations and zero
+unexpected axioms. Twenty-five new ordinary theorem registrations bring the
+combined count to 2808. All 379 native registrations and 103 bindings remain
+unchanged; no complete L4 promotion. The 39-group milestone is enforced by
+CI consistency tests, not a claim about all 169 implementation-census labels.
+See `research/verification/round70-complete-l3-reference.md`.

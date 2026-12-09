@@ -23,6 +23,13 @@ on:
       - 'scripts/ResearchAudit.lean'
       - 'scripts/test_research_audit.py'
       - 'scripts/test_mathlib_research.py'
+      - 'scripts/test_float_trace.py'
+      - 'scripts/check_float_trace.py'
+      - 'scripts/test_implementation_inventory.py'
+      - 'scripts/build_implementation_inventory.py'
+      - 'research/verification/maturity.json'
+      - 'research/verification/native-registry.json'
+      - 'research/verification/implementation-coverage.json'
       - 'scripts/check_structured_fixture.py'
       - 'research/runtime/fixtures/structured*'
       - '.github/workflows/mathlib-research.yml'
@@ -41,6 +48,13 @@ on:
       - 'scripts/ResearchAudit.lean'
       - 'scripts/test_research_audit.py'
       - 'scripts/test_mathlib_research.py'
+      - 'scripts/test_float_trace.py'
+      - 'scripts/check_float_trace.py'
+      - 'scripts/test_implementation_inventory.py'
+      - 'scripts/build_implementation_inventory.py'
+      - 'research/verification/maturity.json'
+      - 'research/verification/native-registry.json'
+      - 'research/verification/implementation-coverage.json'
       - 'scripts/check_structured_fixture.py'
       - 'research/runtime/fixtures/structured*'
       - '.github/workflows/mathlib-research.yml'
@@ -80,6 +94,8 @@ jobs:
         run: |
           python3 scripts/test_mathlib_research.py
           python3 scripts/test_research_audit.py
+          python3 scripts/test_float_trace.py
+          python3 scripts/test_implementation_inventory.py
       - name: Checkout pinned Mathlib
         shell: bash
         run: |
