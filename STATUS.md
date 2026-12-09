@@ -319,3 +319,16 @@ combined count to 2808. All 379 native registrations and 103 bindings remain
 unchanged; no complete L4 promotion. The 39-group milestone is enforced by
 CI consistency tests, not a claim about all 169 implementation-census labels.
 See `research/verification/round70-complete-l3-reference.md`.
+
+### Round 71: signed raw arithmetic trace refinement
+
+The public raw-word trace checker validates all input words, prior register
+references and arithmetic result certificates. The signed real error bound
+and graph-wide error-radius recurrence are proved for all nine arithmetic
+opcodes, conditional on the recurrence and its domain margins. Actual AD
+trace correspondence and executable radius computation remain open; no
+whole-group L4 promotion. Rust 121/121 and strict Clippy passed. Fresh full
+native audit: 399 contracts, 107 Rust bindings, 51 modules, 3,211 local
+declarations and zero unexpected axioms. All 379 earlier fingerprints and
+103 earlier algorithm bindings preserved. See
+`research/verification/round71-signed-arithmetic-trace.md`.

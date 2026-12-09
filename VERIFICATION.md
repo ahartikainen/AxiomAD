@@ -718,3 +718,17 @@ correspondence. Fresh audit: 13/13 cases, 135 registered statements including
 declarations are reported; no handwritten unsafe code was added. All 39
 scoped maturity entries now reach L3. Prior native evidence is unchanged and
 hash matched; no native L4 promotions or fresh complete native audit.
+
+### Round 71: signed arithmetic and graph-radius theorem
+
+`NativeNearestError.lean` and `NativeSignedError.lean` establish signed local
+rounding error in real units. `NativeArithmeticTrace.lean` refines the public
+Rust raw-word checker, including all input and row scans. The
+`NativeTraceBudget.lean` composition theorem establishes bounds for every
+admitted register and exact denominator/root domains when the radius
+recurrence and margin conditions hold. It does not establish that the
+shaped AD workspace emits that exact derivative trace, nor does it refine
+an executable radius checker. All 39 scoped groups remain at L3; no complete
+L4 claim. Fresh full native audit: 399 contracts, 107 bindings, 51 modules,
+3,211 local declarations, no unexpected axioms. Earlier 379 contracts and
+103 bindings preserved. See `research/verification/round71-signed-arithmetic-trace.md`.

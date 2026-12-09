@@ -14,14 +14,14 @@
     {
       "operation": "neg",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; reference and admission contracts; V4 typed scalar reverse prototype with differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Exact sign-word/decoder refinement. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
+      "native_status": "V3 executor; reference and admission contracts; V4 typed scalar reverse prototype with differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Exact sign-word/decoder refinement. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem.",
       "research_cases": [
         "round32-native-unary-reference",
         "round32-native-unary-admission",
         "round47-typed-graph-reverse"
       ],
       "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46; whole typed scalar exact reverse transpose now proven",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, binding the actual value/gradient/HVP trace to AD semantics, and executable radius checking. Raw arithmetic graph error propagation is proved under the radius recurrence and domain margins. Checked path is sound on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -34,11 +34,14 @@
           "NativeCertifiedWord.checked_arithmetic_refines",
           "NativeCertifiedRounding.certified_step_nearest",
           "NativeScalarLocal.certified_local_parts",
-          "NativeScalarLocal.certified_local_direction"
+          "NativeScalarLocal.certified_local_direction",
+          "NativeSignedError.certified_step_signed_error",
+          "NativeArithmeticTrace.verify_arithmetic_trace_spec",
+          "NativeTraceBudget.verify_arithmetic_trace_budget"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
         "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "open: primitive and ordered local formulas proved; graph-wide exact-real value/gradient/HVP error bounds remain open",
+        "rounding_propagation": "Proved signed local half-upper-ULP error and graph-wide raw arithmetic radius propagation, conditional on the explicit recurrence and margins. Executable radius checker and actual AD trace correspondence remain open.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -50,19 +53,26 @@
           "complete_l4": false,
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
+        },
+        "raw_arithmetic_trace": {
+          "scope": "Finite raw u64 words, nonempty supplied input prefix, prior-register indices, at most 1,000,000 words, nine arithmetic opcodes.",
+          "native_admission_refined": true,
+          "graph_radius_theorem": true,
+          "executable_radius_checker": false,
+          "ad_trace_correspondence": false
         }
       }
     },
     {
       "operation": "square",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
+      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem.",
       "research_cases": [
         "round32-native-unary-reference",
         "round32-native-unary-admission"
       ],
       "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, binding the actual value/gradient/HVP trace to AD semantics, and executable radius checking. Raw arithmetic graph error propagation is proved under the radius recurrence and domain margins. Checked path is sound on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -73,11 +83,14 @@
           "NativeCertifiedWord.checked_arithmetic_refines",
           "NativeCertifiedRounding.certified_step_nearest",
           "NativeScalarLocal.certified_local_parts",
-          "NativeScalarLocal.certified_local_direction"
+          "NativeScalarLocal.certified_local_direction",
+          "NativeSignedError.certified_step_signed_error",
+          "NativeArithmeticTrace.verify_arithmetic_trace_spec",
+          "NativeTraceBudget.verify_arithmetic_trace_budget"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
         "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "open: primitive and ordered local formulas proved; graph-wide exact-real value/gradient/HVP error bounds remain open",
+        "rounding_propagation": "Proved signed local half-upper-ULP error and graph-wide raw arithmetic radius propagation, conditional on the explicit recurrence and margins. Executable radius checker and actual AD trace correspondence remain open.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -89,6 +102,13 @@
           "complete_l4": false,
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
+        },
+        "raw_arithmetic_trace": {
+          "scope": "Finite raw u64 words, nonempty supplied input prefix, prior-register indices, at most 1,000,000 words, nine arithmetic opcodes.",
+          "native_admission_refined": true,
+          "graph_radius_theorem": true,
+          "executable_radius_checker": false,
+          "ad_trace_correspondence": false
         }
       }
     },
@@ -117,13 +137,13 @@
     {
       "operation": "reciprocal",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
+      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem.",
       "research_cases": [
         "round32-native-unary-reference",
         "round32-native-unary-admission"
       ],
       "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, binding the actual value/gradient/HVP trace to AD semantics, and executable radius checking. Raw arithmetic graph error propagation is proved under the radius recurrence and domain margins. Checked path is sound on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -134,11 +154,14 @@
           "NativeCertifiedWord.checked_arithmetic_refines",
           "NativeCertifiedRounding.certified_step_nearest",
           "NativeScalarLocal.certified_local_parts",
-          "NativeScalarLocal.certified_local_direction"
+          "NativeScalarLocal.certified_local_direction",
+          "NativeSignedError.certified_step_signed_error",
+          "NativeArithmeticTrace.verify_arithmetic_trace_spec",
+          "NativeTraceBudget.verify_arithmetic_trace_budget"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
         "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "open: primitive and ordered local formulas proved; graph-wide exact-real value/gradient/HVP error bounds remain open",
+        "rounding_propagation": "Proved signed local half-upper-ULP error and graph-wide raw arithmetic radius propagation, conditional on the explicit recurrence and margins. Executable radius checker and actual AD trace correspondence remain open.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -150,6 +173,13 @@
           "complete_l4": false,
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
+        },
+        "raw_arithmetic_trace": {
+          "scope": "Finite raw u64 words, nonempty supplied input prefix, prior-register indices, at most 1,000,000 words, nine arithmetic opcodes.",
+          "native_admission_refined": true,
+          "graph_radius_theorem": true,
+          "executable_radius_checker": false,
+          "ad_trace_correspondence": false
         }
       }
     },
@@ -240,7 +270,7 @@
     {
       "operation": "add",
       "verified_reference_level": 3,
-      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
+      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem.",
       "research_cases": [
         "round46-certified-jet-arithmetic",
         "round46-typed-graph-derivatives",
@@ -249,7 +279,7 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Scalar reference mixed jets and reported-word error certificates; whole typed scalar exact reverse transpose now proven; round48 exact-real local pullback contract",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, binding the actual value/gradient/HVP trace to AD semantics, and executable radius checking. Raw arithmetic graph error propagation is proved under the radius recurrence and domain margins. Checked path is sound on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -261,11 +291,14 @@
           "NativeCertifiedWord.checked_arithmetic_refines",
           "NativeCertifiedRounding.certified_step_nearest",
           "NativeScalarLocal.certified_local_parts",
-          "NativeScalarLocal.certified_local_direction"
+          "NativeScalarLocal.certified_local_direction",
+          "NativeSignedError.certified_step_signed_error",
+          "NativeArithmeticTrace.verify_arithmetic_trace_spec",
+          "NativeTraceBudget.verify_arithmetic_trace_budget"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
         "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "open: primitive and ordered local formulas proved; graph-wide exact-real value/gradient/HVP error bounds remain open",
+        "rounding_propagation": "Proved signed local half-upper-ULP error and graph-wide raw arithmetic radius propagation, conditional on the explicit recurrence and margins. Executable radius checker and actual AD trace correspondence remain open.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -277,13 +310,20 @@
           "complete_l4": false,
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
+        },
+        "raw_arithmetic_trace": {
+          "scope": "Finite raw u64 words, nonempty supplied input prefix, prior-register indices, at most 1,000,000 words, nine arithmetic opcodes.",
+          "native_admission_refined": true,
+          "graph_radius_theorem": true,
+          "executable_radius_checker": false,
+          "ad_trace_correspondence": false
         }
       }
     },
     {
       "operation": "mul",
       "verified_reference_level": 3,
-      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
+      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem.",
       "research_cases": [
         "round46-certified-jet-arithmetic",
         "round46-typed-graph-derivatives",
@@ -292,7 +332,7 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Scalar reference mixed jets and reported-word error certificates; whole typed scalar exact reverse transpose now proven; round48 exact-real local pullback contract",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, binding the actual value/gradient/HVP trace to AD semantics, and executable radius checking. Raw arithmetic graph error propagation is proved under the radius recurrence and domain margins. Checked path is sound on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -304,11 +344,14 @@
           "NativeCertifiedWord.checked_arithmetic_refines",
           "NativeCertifiedRounding.certified_step_nearest",
           "NativeScalarLocal.certified_local_parts",
-          "NativeScalarLocal.certified_local_direction"
+          "NativeScalarLocal.certified_local_direction",
+          "NativeSignedError.certified_step_signed_error",
+          "NativeArithmeticTrace.verify_arithmetic_trace_spec",
+          "NativeTraceBudget.verify_arithmetic_trace_budget"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
         "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "open: primitive and ordered local formulas proved; graph-wide exact-real value/gradient/HVP error bounds remain open",
+        "rounding_propagation": "Proved signed local half-upper-ULP error and graph-wide raw arithmetic radius propagation, conditional on the explicit recurrence and margins. Executable radius checker and actual AD trace correspondence remain open.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -320,19 +363,26 @@
           "complete_l4": false,
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
+        },
+        "raw_arithmetic_trace": {
+          "scope": "Finite raw u64 words, nonempty supplied input prefix, prior-register indices, at most 1,000,000 words, nine arithmetic opcodes.",
+          "native_admission_refined": true,
+          "graph_radius_theorem": true,
+          "executable_radius_checker": false,
+          "ad_trace_correspondence": false
         }
       }
     },
     {
       "operation": "sub",
       "verified_reference_level": 3,
-      "native_status": "Composed V3 operations; isolated native probe; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
+      "native_status": "Composed V3 operations; isolated native probe; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem.",
       "research_cases": [
         "round46-float-format-certificate",
         "round48-bulk-vector-contracts"
       ],
       "scope": "Finite rational certificate for the reported scalar operation; round48 exact-real local pullback contract; Round 68/69 executable finite-word candidate certificates and certificate-backed local derivatives, on successful admission only",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, binding the actual value/gradient/HVP trace to AD semantics, and executable radius checking. Raw arithmetic graph error propagation is proved under the radius recurrence and domain margins. Checked path is sound on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -344,11 +394,14 @@
           "NativeCertifiedWord.checked_arithmetic_refines",
           "NativeCertifiedRounding.certified_step_nearest",
           "NativeScalarLocal.certified_local_parts",
-          "NativeScalarLocal.certified_local_direction"
+          "NativeScalarLocal.certified_local_direction",
+          "NativeSignedError.certified_step_signed_error",
+          "NativeArithmeticTrace.verify_arithmetic_trace_spec",
+          "NativeTraceBudget.verify_arithmetic_trace_budget"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
         "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "open: primitive and ordered local formulas proved; graph-wide exact-real value/gradient/HVP error bounds remain open",
+        "rounding_propagation": "Proved signed local half-upper-ULP error and graph-wide raw arithmetic radius propagation, conditional on the explicit recurrence and margins. Executable radius checker and actual AD trace correspondence remain open.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -360,6 +413,13 @@
           "complete_l4": false,
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
+        },
+        "raw_arithmetic_trace": {
+          "scope": "Finite raw u64 words, nonempty supplied input prefix, prior-register indices, at most 1,000,000 words, nine arithmetic opcodes.",
+          "native_admission_refined": true,
+          "graph_radius_theorem": true,
+          "executable_radius_checker": false,
+          "ad_trace_correspondence": false
         }
       },
       "l3_evidence": {
@@ -376,12 +436,12 @@
     {
       "operation": "div",
       "verified_reference_level": 3,
-      "native_status": "Composed V3 operations; isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
+      "native_status": "Composed V3 operations; isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem.",
       "research_cases": [
         "round46-float-format-certificate"
       ],
       "scope": "Finite rational certificate for the reported scalar operation; Round 68/69 executable finite-word candidate certificates and certificate-backed local derivatives, on successful admission only",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, binding the actual value/gradient/HVP trace to AD semantics, and executable radius checking. Raw arithmetic graph error propagation is proved under the radius recurrence and domain margins. Checked path is sound on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -393,11 +453,14 @@
           "NativeCertifiedWord.checked_arithmetic_refines",
           "NativeCertifiedRounding.certified_step_nearest",
           "NativeScalarLocal.certified_local_parts",
-          "NativeScalarLocal.certified_local_direction"
+          "NativeScalarLocal.certified_local_direction",
+          "NativeSignedError.certified_step_signed_error",
+          "NativeArithmeticTrace.verify_arithmetic_trace_spec",
+          "NativeTraceBudget.verify_arithmetic_trace_budget"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
         "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "open: primitive and ordered local formulas proved; graph-wide exact-real value/gradient/HVP error bounds remain open",
+        "rounding_propagation": "Proved signed local half-upper-ULP error and graph-wide raw arithmetic radius propagation, conditional on the explicit recurrence and margins. Executable radius checker and actual AD trace correspondence remain open.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -409,6 +472,13 @@
           "complete_l4": false,
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
+        },
+        "raw_arithmetic_trace": {
+          "scope": "Finite raw u64 words, nonempty supplied input prefix, prior-register indices, at most 1,000,000 words, nine arithmetic opcodes.",
+          "native_admission_refined": true,
+          "graph_radius_theorem": true,
+          "executable_radius_checker": false,
+          "ad_trace_correspondence": false
         }
       },
       "l3_evidence": {
@@ -425,13 +495,13 @@
     {
       "operation": "fma",
       "verified_reference_level": 3,
-      "native_status": "Experimental reduction and isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
+      "native_status": "Experimental reduction and isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem.",
       "research_cases": [
         "round38-ordered-dot-certificate",
         "round46-float-format-certificate"
       ],
       "scope": "Finite reported-word and ordered reduction certificates",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, binding the actual value/gradient/HVP trace to AD semantics, and executable radius checking. Raw arithmetic graph error propagation is proved under the radius recurrence and domain margins. Checked path is sound on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -442,11 +512,14 @@
           "NativeCertifiedWord.checked_arithmetic_refines",
           "NativeCertifiedRounding.certified_step_nearest",
           "NativeScalarLocal.certified_local_parts",
-          "NativeScalarLocal.certified_local_direction"
+          "NativeScalarLocal.certified_local_direction",
+          "NativeSignedError.certified_step_signed_error",
+          "NativeArithmeticTrace.verify_arithmetic_trace_spec",
+          "NativeTraceBudget.verify_arithmetic_trace_budget"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
         "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "open: primitive and ordered local formulas proved; graph-wide exact-real value/gradient/HVP error bounds remain open",
+        "rounding_propagation": "Proved signed local half-upper-ULP error and graph-wide raw arithmetic radius propagation, conditional on the explicit recurrence and margins. Executable radius checker and actual AD trace correspondence remain open.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -458,19 +531,26 @@
           "complete_l4": false,
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
+        },
+        "raw_arithmetic_trace": {
+          "scope": "Finite raw u64 words, nonempty supplied input prefix, prior-register indices, at most 1,000,000 words, nine arithmetic opcodes.",
+          "native_admission_refined": true,
+          "graph_radius_theorem": true,
+          "executable_radius_checker": false,
+          "ad_trace_correspondence": false
         }
       }
     },
     {
       "operation": "sqrt",
       "verified_reference_level": 3,
-      "native_status": "Isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance.",
+      "native_status": "Isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem.",
       "research_cases": [
         "sqrt-jvp",
         "round30-adaptive-sqrt-intervals"
       ],
       "scope": "Historical exact derivative and adaptive reference bounds; Round 68/69 executable finite-word candidate certificates and certificate-backed local derivatives, on successful admission only",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, machine representation boundary and graph-wide exact-real derivative/HVP error propagation. Checked path is sound locally on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, binding the actual value/gradient/HVP trace to AD semantics, and executable radius checking. Raw arithmetic graph error propagation is proved under the radius recurrence and domain margins. Checked path is sound on acceptance; add/sub/FMA alignment remains conservatively incomplete, nonfinite results excluded, default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -481,11 +561,14 @@
           "NativeCertifiedWord.checked_arithmetic_refines",
           "NativeCertifiedRounding.certified_step_nearest",
           "NativeScalarLocal.certified_local_parts",
-          "NativeScalarLocal.certified_local_direction"
+          "NativeScalarLocal.certified_local_direction",
+          "NativeSignedError.certified_step_signed_error",
+          "NativeArithmeticTrace.verify_arithmetic_trace_spec",
+          "NativeTraceBudget.verify_arithmetic_trace_budget"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
         "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "open: primitive and ordered local formulas proved; graph-wide exact-real value/gradient/HVP error bounds remain open",
+        "rounding_propagation": "Proved signed local half-upper-ULP error and graph-wide raw arithmetic radius propagation, conditional on the explicit recurrence and margins. Executable radius checker and actual AD trace correspondence remain open.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -497,6 +580,13 @@
           "complete_l4": false,
           "candidate_provider_assumption": "Total word return only, no rounding correctness.",
           "plan_semantics": "Prepared plan only; constant provenance and optimization rewrites are not certified."
+        },
+        "raw_arithmetic_trace": {
+          "scope": "Finite raw u64 words, nonempty supplied input prefix, prior-register indices, at most 1,000,000 words, nine arithmetic opcodes.",
+          "native_admission_refined": true,
+          "graph_radius_theorem": true,
+          "executable_radius_checker": false,
+          "ad_trace_correspondence": false
         }
       },
       "l3_evidence": {

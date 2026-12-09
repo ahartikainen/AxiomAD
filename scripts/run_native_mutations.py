@@ -15,7 +15,7 @@ import subprocess
 import sys
 import tempfile
 
-from native_integrity import ROOT, RUST, git, write
+from native_integrity import ROOT, RUST, git, write, load_registry
 
 GUARDS = RUST + "src/native_guards.rs"
 # (name, original, replacement, expected theorem, should pass)
@@ -83,8 +83,17 @@ MUTANTS = [
      "5 => (a.times(b),(b,a,zero),(zero,zero,zero,zero,zero,zero)),", "scalar_local_parts_spec", False),
     ("scalar-local-direction-cross", "scalar_dot2(zero,hab,hbb,d0,d1),zero))),",
      "scalar_dot2(zero,haa,hbb,d0,d1),zero))),", "scalar_local_direction_spec", False),
+    ("trace-wrong-third-operand", "certify_scalar_word(row.op, words[row.a], words[row.b], words[row.c], words[output])",
+     "certify_scalar_word(row.op, words[row.a], words[row.b], words[row.b], words[output])", "certify_trace_row_spec", False),
+    ("trace-ignore-nonfinite-input", "if !finite_word(words[i]) { return false; }",
+     "if finite_word(words[i]) { return false; }", "inputs_loop_spec", False),
+    ("trace-check-earlier-result", "if !certify_trace_row(words, inputs + j, rows[j]) { return false; }",
+     "if !certify_trace_row(words, inputs, rows[j]) { return false; }", "rows_loop_spec", False),
 ]
 THEOREM_MODULES = {
+    "certify_trace_row_spec": "NativeArithmeticTrace.lean",
+    "inputs_loop_spec": "NativeArithmeticTrace.lean",
+    "rows_loop_spec": "NativeArithmeticTrace.lean",
     "certified_step_spec": "NativeCertifiedWord.lean",
     "scalar_local_parts_spec": "NativeScalarLocal.lean",
     "scalar_local_direction_spec": "NativeScalarLocal.lean",
@@ -184,7 +193,12 @@ def main():
                 raise ValueError(f"mutation anchor changed: {name}; review the challenge")
             path.write_text(text.replace(old, new), encoding="utf-8")
             subprocess.run([sys.executable, "scripts/native_integrity.py", "refresh-scope"], cwd=checkout, check=True)
-            command = [sys.executable, "scripts/run_native_refinement.py", "--v4-only", "--timeout", str(args.timeout)]
+            target_module = THEOREM_MODULES.get(theorem, "NativeV4Admission.lean")
+            full_only = any(m["file"] == target_module and m.get("full_only")
+                            for m in load_registry()["modules"])
+            command = [sys.executable, "scripts/run_native_refinement.py", "--timeout", str(args.timeout)]
+            if not full_only:
+                command.append("--v4-only")
             for key in ("mathlib", "aeneas", "nightly"):
                 command += ["--" + key, str(getattr(args, key).resolve())]
             command += ["--output", str(out)]

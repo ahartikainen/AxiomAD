@@ -2545,3 +2545,56 @@ pub(crate) fn scalar_local_direction<T: ScalarArithmetic>(local:&ScalarLocal<T>,
         _ => None,
     }
 }
+
+/// One row of a raw binary64 arithmetic trace. Opcodes use CheckedScalarOp's
+/// stable discriminants. Every operand (including unused padding) must refer
+/// to a preceding word. The row's output is implicit in its position.
+#[derive(Clone, Copy)]
+pub struct ArithmeticTraceRow {
+    pub op: u8,
+    pub a: usize,
+    pub b: usize,
+    pub c: usize,
+}
+
+/// Verify one arithmetic row against the actual words in the trace.
+pub(crate) fn certify_trace_row(words: &[u64], output: usize, row: ArithmeticTraceRow) -> bool {
+    if output >= words.len() || row.a >= output || row.b >= output || row.c >= output {
+        return false;
+    }
+    certify_scalar_word(row.op, words[row.a], words[row.b], words[row.c], words[output])
+}
+
+/// Validate the supplied input prefix of a raw trace.
+pub(crate) fn trace_inputs_finite(words: &[u64], inputs: usize) -> bool {
+    if inputs > words.len() { return false; }
+    let mut i = 0;
+    while i < inputs {
+        if !finite_word(words[i]) { return false; }
+        i += 1;
+    }
+    true
+}
+
+/// Check every ordered arithmetic row after a validated size calculation.
+pub(crate) fn certify_trace_rows(words: &[u64], rows: &[ArithmeticTraceRow], inputs: usize) -> bool {
+    if inputs > words.len() || rows.len() != words.len() - inputs { return false; }
+    let mut j = 0;
+    while j < rows.len() {
+        if !certify_trace_row(words, inputs + j, rows[j]) { return false; }
+        j += 1;
+    }
+    true
+}
+
+/// Validate a complete finite straight-line arithmetic trace. `words` contains
+/// one or more supplied input words followed by exactly one result per row.
+/// Each result is checked independently of its producer. A false result means
+/// rejection (including conservative exponent-alignment refusal); no claim is
+/// made that the trace implements a particular high-level AD graph.
+pub fn verify_arithmetic_trace(words: &[u64], rows: &[ArithmeticTraceRow]) -> bool {
+    if rows.len() >= words.len() || words.len() > LIMIT { return false; }
+    let inputs = words.len() - rows.len();
+    if !trace_inputs_finite(words, inputs) { return false; }
+    certify_trace_rows(words, rows, inputs)
+}
