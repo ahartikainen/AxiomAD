@@ -24,6 +24,7 @@ jobs:
       - name: Test contract integrity and review scope
         run: |
           python3 scripts/test_native_integrity.py
+          python3 scripts/test_wire_refinement.py
           python3 scripts/native_integrity.py check-scope
       - name: Compare established contracts against PR base
         if: github.event_name == 'pull_request'

@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "baseline": "round 86",
+  "policy": "Strict whole-operation-group L4 requires all production callers and operation coverage; conditional certified result paths are recorded separately. No promotion on test evidence alone.",
+  "strict_l3_groups": 39,
+  "strict_l4_groups": 0,
+  "common_certified_blockers": [
+    "Outer public Op/SpecialFunction to admitted ArithmeticOp projection and literal ordinal assignment not extracted",
+    "Complete typed request construction (headers, input/direction slicing, final Rust text assembly) not extracted",
+    "Rust receipt iteration, arbitrary-precision radius assembly, executable deployment and OS transport correspondence remain premises",
+    "Rust f64 intrinsics remain trusted; mathematical bit-field interpretation is proved and raw result words retained",
+    "Legacy/default/native optimized callers and full operation domain coverage remain outside the certificate"
+  ],
+  "operations": [
+    {
+      "operation": "neg",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": "scalar negation",
+      "decision": "retain L3; common certified blockers apply"
+    },
+    {
+      "operation": "square",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": "scalar square",
+      "decision": "retain L3; common certified blockers apply"
+    },
+    {
+      "operation": "exp",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "log",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "reciprocal",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": "scalar reciprocal",
+      "decision": "retain L3; common certified blockers apply"
+    },
+    {
+      "operation": "softplus",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "sigmoid",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "linear",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": "scalar-vector scaling only (not the whole linear family)",
+      "decision": "retain L3; common certified blockers apply"
+    },
+    {
+      "operation": "sum",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": "ordered scalar/vector sum",
+      "decision": "retain L3; common certified blockers apply"
+    },
+    {
+      "operation": "gather",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "scatter",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "triangular-solve",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "add",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": "equal-shape addition",
+      "decision": "retain L3; common certified blockers apply"
+    },
+    {
+      "operation": "mul",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": "equal-shape multiplication",
+      "decision": "retain L3; common certified blockers apply"
+    },
+    {
+      "operation": "sub",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": "equal-shape subtraction",
+      "decision": "retain L3; common certified blockers apply"
+    },
+    {
+      "operation": "div",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": "two-lane special division",
+      "decision": "retain L3; common certified blockers apply"
+    },
+    {
+      "operation": "fma",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": "three-lane special fused multiply-add",
+      "decision": "retain L3; common certified blockers apply"
+    },
+    {
+      "operation": "sqrt",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": "scalar square root",
+      "decision": "retain L3; common certified blockers apply"
+    },
+    {
+      "operation": "normal_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "cauchy_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "lognormal_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "logistic_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "float-cast",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "integer-arithmetic",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "categorical-index",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "boolean-select",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "typed-ssa",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "memory-arena",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "bernoulli_logit_lpmf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "poisson_log_lpmf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "fixed_data_folding",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "simd_lanes",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "gamma_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "beta_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "gamma-family",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "incomplete-gamma",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "incomplete-beta",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "gaussian-cdf-inverse-erf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    },
+    {
+      "operation": "bessel-j-i-k",
+      "strict_l3": true,
+      "strict_l4": false,
+      "certified_scope": null,
+      "decision": "retain L3; no round-89 certified result path for this group; existing reference and native evidence unchanged"
+    }
+  ]
+}

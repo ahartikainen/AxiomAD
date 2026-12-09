@@ -1,4 +1,4 @@
-# Rounds 82-86: wire refinement and production integration
+# Rounds 82-89: wire refinement and production integration
 
 Baseline: rounds 78-81 (`4876a0100abaff0022b61ec4101d064e9b90acad`
 original commit; replayed tree used for the round 82-83 audit). Round 84
@@ -107,6 +107,57 @@ that the production bridge was skipped. CI retains the complete native
 verifier build and passes it to the full wire audit. The native installation
 also compiles and retains the actual `NativeCertifiedText` source/module
 needed by the executable adapter.
+
+
+## Rounds 87-89: descriptor, exact word semantics and composed release
+
+`descriptor.rs` is a new production extraction input. The original public
+`Shape` enum is now defined there and reexported at its existing public
+path; the admitted `ArithmeticOp` enum represents exactly the twelve wire
+operation tags (including literals and scale). The actual public `Op` and
+`SpecialFunction` projection to that subset still lives in `certified.rs`.
+`NativeDescriptorProof` proves four total WP specifications: shape encoding,
+operation row encoding, round trip through the actual Lean `parseOp`, and
+the value/gradient versus HVP split index. The index cast uses the explicit
+platform condition `Usize.max <= U64.max`.
+
+`NativePublicResultProof` proves 15 named theorems. In particular,
+`ieee_decode_wordRat` and `ieee_decode_real` establish that the independently
+specified IEEE binary64 rational decoder agrees exactly with the numerical
+certificate's word interpretation, for every finite word. `batch_point`
+converts the batch postcondition to an individual decoded rational bound
+with a nonnegative radius, and `batch_take`/`batch_drop` preserve it under
+ordered projections. `release_exact_packet_pointwise` strengthens the
+actual extracted release theorem to the specified request, rather than an
+existentially chosen packet. `release_partition` proves the ordered
+value/gradient prefix and HVP suffix bounds. `release_from_delivered_text`
+composes the production packet decoder, gate and text codec with the
+extracted Rust release function under explicit typed-packet and delivery
+premises. No native numerical evaluator correctness is assumed.
+
+Both public certified result types now expose `words()` alongside `radii()`.
+The HVP result retains exactly the released raw words; gradient keeps the
+same prefix as its radii. Float reconstruction is guarded by a finite-word
+check and bit round-trip check. These tests are not a formal model of Rust's
+floating-point intrinsics. No changes were made to native AD arithmetic or
+the existing official contract statements.
+
+The full wire audit now includes four fresh extraction inputs and 118 named
+targets. Lean generates two unsafe *executable* `ctorIdx._impl` helpers for
+the new Rust inductive descriptors. The audit permits only those two
+explicitly named helpers in `Descriptor`, checks their inductive parents,
+and rejects unsafe, partial or axiomatic declarations in any registered
+proof's dependency graph across all inventoried wire modules. This is not
+an exception for unsafe proof dependencies or unexpected axioms. The
+exception and cross-module rejection are regression-tested in CI.
+
+Round 89 records all 39 group decisions in `round89-l4-audit.json`. The
+official 567-contract / 112-binding registry and strict maturity levels are
+not promoted. The outer typed `Op`/`SpecialFunction` match, literal ordinal
+assignment, complete request assembly, byte-to-radius receipt assembly,
+Rust float intrinsics, and verifier deployment / OS transport authenticity
+are still explicit integration boundaries. The opt-in certificate does
+not cover all domains or the legacy and optimized native APIs.
 
 ## Reproduction
 

@@ -99,10 +99,13 @@ fn evaluate(
     let mut workspace = plan.workspace(verifier)?;
     if mode == 1 {
         let result = workspace.gradient(&values, tolerance)?;
-        let words = std::iter::once(result.value().to_bits())
+        let words: Vec<_> = std::iter::once(result.value().to_bits())
             .chain(result.gradient().iter().map(|x| x.to_bits()))
             .collect();
-        return Ok((words, result.radii().to_vec()));
+        if words != result.words() {
+            return Err("gradient word binding failed");
+        }
+        return Ok((result.words().to_vec(), result.radii().to_vec()));
     }
     if mode == 2 {
         // A rejected call may not poison a subsequent certified call.
@@ -116,7 +119,7 @@ fn evaluate(
         return Err("unknown mode");
     }
     let result = workspace.hvp(&values, &direction, tolerance)?;
-    let words = std::iter::once(result.value().to_bits())
+    let words: Vec<_> = std::iter::once(result.value().to_bits())
         .chain(
             result
                 .gradient()
@@ -125,7 +128,10 @@ fn evaluate(
                 .map(|x| x.to_bits()),
         )
         .collect();
-    Ok((words, result.radii().to_vec()))
+    if words != result.words() {
+        return Err("HVP word binding failed");
+    }
+    Ok((result.words().to_vec(), result.radii().to_vec()))
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let verifier = LeanVerifier::new(

@@ -39,7 +39,8 @@
       "callers": [
         "research/runtime/rust/src/checked_scalar.rs",
         "research/runtime/rust/src/lib.rs",
-        "research/runtime/rust/src/structured/first_order.rs"
+        "research/runtime/rust/src/structured/first_order.rs",
+        "research/runtime/rust/src/v4_bulk/certified.rs"
       ],
       "generated_symbol": "native_guards.finite_word",
       "id": "native_guards.finite_word",

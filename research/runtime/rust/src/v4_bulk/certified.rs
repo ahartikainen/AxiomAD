@@ -5,6 +5,7 @@
 //! The trusted installation (Lean, audited modules and adapter, operating
 //! system/process transport and f64 bit reinterpretation) must be controlled by
 //! the application. This is not a sandbox for an arbitrary verifier program.
+use super::certified_descriptor::{self, ArithmeticOp};
 use super::{CheckedWorkspace, Input, Op, Plan, Result, Shape, SpecialFunction};
 use crate::native_guards::{release_certified_words, CertificateReceipt, ReceiptProvider};
 use std::ffi::OsStr;
@@ -295,11 +296,25 @@ fn parse_receipt(packet: &[u64], response: &[u8]) -> Result<CertificateReceipt<E
 }
 
 fn shape_code(shape: Shape) -> Result<(u64, usize)> {
-    match shape {
-        Shape::Scalar => Ok((0, 1)),
-        Shape::Vector(n) if (1..=MAX_COORDINATES).contains(&n) => Ok((1, n)),
-        _ => Err("certificate shape limit"),
+    certified_descriptor::shape_code(shape).ok_or("certificate shape limit")
+}
+
+// The binary64 intrinsic is a trusted Rust/platform primitive; independently
+// check the finite exponent and round trip before accepting its word.
+fn checked_word(value: f64) -> Result<u64> {
+    let word = value.to_bits();
+    if !crate::native_guards::finite_word(word) || f64::from_bits(word).to_bits() != word {
+        return Err("invalid certificate binary64 word");
     }
+    Ok(word)
+}
+
+fn checked_float(word: u64) -> Result<f64> {
+    let value = f64::from_bits(word);
+    if checked_word(value)? != word {
+        return Err("certificate binary64 roundtrip failed");
+    }
+    Ok(value)
 }
 
 /// Owns both the actual native plan and the immutable PUBLIC request (before
@@ -332,37 +347,40 @@ impl CertifiedPlan {
         let mut literals = Vec::new();
         let mut rows = Vec::with_capacity(ops.len());
         for &op in ops {
-            let row = match op {
+            let arithmetic = match op {
                 Op::Constant(shape, values) => {
                     let (_, width) = shape_code(shape)?;
                     if width != values.len() || values.iter().any(|x| !x.is_finite()) {
                         return Err("invalid certificate literal");
                     }
                     total += width;
-                    let idx = literals.len() as u64;
-                    literals.push((shape, values.iter().map(|x| x.to_bits()).collect()));
-                    [0, idx, 0]
+                    let idx = literals.len();
+                    let words = values
+                        .iter()
+                        .copied()
+                        .map(checked_word)
+                        .collect::<Result<Vec<_>>>()?;
+                    literals.push((shape, words));
+                    ArithmeticOp::Literal(idx)
                 }
-                Op::Add(a, b) => [1, a as u64, b as u64],
-                Op::Sub(a, b) => [2, a as u64, b as u64],
-                Op::Mul(a, b) => [3, a as u64, b as u64],
-                Op::Scale(a, b) => [4, a as u64, b as u64],
-                Op::Sum(a) => [5, a as u64, 0],
-                Op::Special { input, function } => {
-                    let tag = match function {
-                        SpecialFunction::Neg => 6,
-                        SpecialFunction::Square => 7,
-                        SpecialFunction::Reciprocal => 8,
-                        SpecialFunction::Divide => 9,
-                        SpecialFunction::Sqrt => 10,
-                        SpecialFunction::Fma => 11,
-                        _ => return Err("operation outside graph certificate scope"),
-                    };
-                    [tag, input as u64, 0]
-                }
+                Op::Add(a, b) => ArithmeticOp::Add(a, b),
+                Op::Sub(a, b) => ArithmeticOp::Sub(a, b),
+                Op::Mul(a, b) => ArithmeticOp::Mul(a, b),
+                Op::Scale(a, b) => ArithmeticOp::Scale(a, b),
+                Op::Sum(a) => ArithmeticOp::Sum(a),
+                Op::Special { input, function } => match function {
+                    SpecialFunction::Neg => ArithmeticOp::Neg(input),
+                    SpecialFunction::Square => ArithmeticOp::Square(input),
+                    SpecialFunction::Reciprocal => ArithmeticOp::Reciprocal(input),
+                    SpecialFunction::Divide => ArithmeticOp::Divide(input),
+                    SpecialFunction::Sqrt => ArithmeticOp::Sqrt(input),
+                    SpecialFunction::Fma => ArithmeticOp::Fma(input),
+                    _ => return Err("operation outside graph certificate scope"),
+                },
                 _ => return Err("operation outside graph certificate scope"),
             };
-            rows.push(row);
+            let (tag, a, b) = certified_descriptor::op_code(arithmetic);
+            rows.push([tag, a, b]);
         }
         if total == 0 || total > MAX_COORDINATES {
             return Err("certificate coordinate limit");
@@ -415,13 +433,18 @@ impl CertifiedPlan {
         let (mut x, mut d) = (0, 0);
         for input in &self.inputs {
             let (tag, width) = shape_code(input.shape)?;
-            let words: Vec<_> = inputs[x..x + width].iter().map(|v| v.to_bits()).collect();
+            let words: Vec<_> = inputs[x..x + width]
+                .iter()
+                .copied()
+                .map(checked_word)
+                .collect::<Result<_>>()?;
             x += width;
             let directions: Vec<_> = if input.active {
                 let words = direction[d..d + width]
                     .iter()
-                    .map(|v| v.to_bits())
-                    .collect();
+                    .copied()
+                    .map(checked_word)
+                    .collect::<Result<_>>()?;
                 d += width;
                 words
             } else {
@@ -460,6 +483,7 @@ pub struct CertifiedHvp {
     gradient: Vec<f64>,
     product: Vec<f64>,
     radii: Vec<ErrorRadius>,
+    words: Vec<u64>,
 }
 impl CertifiedHvp {
     pub fn value(&self) -> f64 {
@@ -470,6 +494,10 @@ impl CertifiedHvp {
     }
     pub fn product(&self) -> &[f64] {
         &self.product
+    }
+    /// Exact admitted words in the same order as the radii.
+    pub fn words(&self) -> &[u64] {
+        &self.words
     }
     pub fn radii(&self) -> &[ErrorRadius] {
         &self.radii
@@ -482,6 +510,7 @@ pub struct CertifiedGradient {
     value: f64,
     gradient: Vec<f64>,
     radii: Vec<ErrorRadius>,
+    words: Vec<u64>,
 }
 impl CertifiedGradient {
     pub fn value(&self) -> f64 {
@@ -489,6 +518,10 @@ impl CertifiedGradient {
     }
     pub fn gradient(&self) -> &[f64] {
         &self.gradient
+    }
+    /// Exact admitted words in the same order as the radii.
+    pub fn words(&self) -> &[u64] {
+        &self.words
     }
     pub fn radii(&self) -> &[ErrorRadius] {
         &self.radii
@@ -516,9 +549,10 @@ impl CertifiedWorkspace<'_> {
         let (value, g, h) = self.native.hvp(inputs, direction)?;
         // Capture owned raw words once; the exact same vector is included in
         // the request and reconstructed into the result only after acceptance.
-        let observed: Vec<_> = std::iter::once(value.to_bits())
-            .chain(g.iter().chain(h).map(|x| x.to_bits()))
-            .collect();
+        let observed = std::iter::once(value)
+            .chain(g.iter().chain(h).copied())
+            .map(checked_word)
+            .collect::<Result<Vec<_>>>()?;
         let packet = self
             .descriptor
             .packet(inputs, direction, tolerance, &observed)?;
@@ -527,17 +561,22 @@ impl CertifiedWorkspace<'_> {
         let observed = result.observed;
         let radii = result.radii;
         let n = self.descriptor.active_elements;
+        let split = certified_descriptor::output_split(n, observed.len(), radii.len())
+            .ok_or("invalid certificate result layout")?;
         Ok(CertifiedHvp {
-            value: f64::from_bits(observed[0]),
-            gradient: observed[1..1 + n]
+            value: checked_float(observed[0])?,
+            gradient: observed[1..split]
                 .iter()
-                .map(|&w| f64::from_bits(w))
-                .collect(),
-            product: observed[1 + n..]
+                .copied()
+                .map(checked_float)
+                .collect::<Result<_>>()?,
+            product: observed[split..]
                 .iter()
-                .map(|&w| f64::from_bits(w))
-                .collect(),
+                .copied()
+                .map(checked_float)
+                .collect::<Result<_>>()?,
             radii,
+            words: observed,
         })
     }
     pub fn gradient(
@@ -548,10 +587,12 @@ impl CertifiedWorkspace<'_> {
         let direction = vec![0.; self.descriptor.active_elements];
         let mut result = self.hvp(inputs, &direction, tolerance)?;
         result.radii.truncate(1 + self.descriptor.active_elements);
+        result.words.truncate(1 + self.descriptor.active_elements);
         Ok(CertifiedGradient {
             value: result.value,
             gradient: result.gradient,
             radii: result.radii,
+            words: result.words,
         })
     }
 }
@@ -566,6 +607,56 @@ mod tests {
             parse_receipt(packet, self.0).ok()
         }
     }
+    #[test]
+    fn certified_binary64_words_roundtrip_and_reject_nonfinite() {
+        let mut words = vec![
+            0,
+            1,
+            (1 << 52) - 1,
+            1 << 52,
+            0x7fefffffffffffff,
+            0x8000000000000000,
+            0x8000000000000001,
+            0xffefffffffffffff,
+            0x7ff0000000000000,
+            0xfff0000000000000,
+            0x7ff8000000000001,
+            u64::MAX,
+        ];
+        let mut state = 0x8795b128a32d1d23u64;
+        for _ in 0..100_000 {
+            state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
+            words.push(state);
+        }
+        for word in words {
+            let x = f64::from_bits(word);
+            if x.is_finite() {
+                assert_eq!(checked_word(x), Ok(word));
+                assert_eq!(checked_float(word).unwrap().to_bits(), word);
+            } else {
+                assert!(checked_word(x).is_err());
+                assert!(checked_float(word).is_err());
+            }
+        }
+    }
+
+    #[test]
+    fn certified_output_split_rejects_mismatched_counts() {
+        for n in 0..=26 {
+            for w in 0..=51 {
+                for r in 0..=51 {
+                    let expected = if n <= 24 && w == 1 + 2 * n && w == r {
+                        Some(1 + n)
+                    } else {
+                        None
+                    };
+                    assert_eq!(certified_descriptor::output_split(n, w, r), expected);
+                }
+            }
+        }
+        assert_eq!(certified_descriptor::output_split(usize::MAX, 0, 0), None);
+    }
+
     #[test]
     fn receipt_parser_rejects_all_unbound_or_malformed_responses() {
         let p = [1, 2, 3, 4];

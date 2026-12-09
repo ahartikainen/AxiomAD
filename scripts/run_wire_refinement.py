@@ -24,6 +24,7 @@ WIRE_RUST = ROOT / "research/runtime/rust/src/v4_bulk/certified_wire"
 DECIMAL_SOURCE = WIRE_RUST / "candidate_decimal_bytes.rs"
 GROUP_SOURCE = WIRE_RUST / "group_words.rs"
 FRAMING_SOURCE = WIRE_RUST / "framing.rs"
+DESCRIPTOR_SOURCE = WIRE_RUST / "descriptor.rs"
 LEAN_PIN = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 CHARON_PIN = "e24d723784bbaf54f33165d3b50ef1fe056de168"
 AENEAS_PIN = "nightly-2026.12.07-7d2dc39"
@@ -45,6 +46,9 @@ MODULES = (
 PRODUCTION_MODULES = (
     ("NativeProductionPacketProof", "AxiomADResearch.NativeProductionPacketProof", 13),
     ("NativeProductionTextGateProof", "AxiomADResearch.NativeProductionTextGateProof", 2),
+    ("Descriptor", "descriptor", 0),
+    ("NativeDescriptorProof", "AxiomADResearch.NativeDescriptorProof", 4),
+    ("NativePublicResultProof", "AxiomADResearch.NativePublicResultProof", 15),
 )
 
 
@@ -82,8 +86,12 @@ def check_source_binding() -> dict:
                         "source_sha256": digest(path.read_bytes()),
                         "copied_block_sha256": digest(block.encode())}
     for key, path in (("production_decimal", DECIMAL_SOURCE), ("production_group_words", GROUP_SOURCE),
-                      ("production_framing", FRAMING_SOURCE), ("production_adapter", adapter)):
+                      ("production_framing", FRAMING_SOURCE), ("production_descriptor", DESCRIPTOR_SOURCE),
+                      ("production_adapter", adapter)):
         records[key] = {"source": str(path.relative_to(ROOT)), "source_sha256": digest(path.read_bytes())}
+    bulk = WIRE_RUST.parent.parent / "v4_bulk.rs"
+    records["production_public_types"] = {"source": str(bulk.relative_to(ROOT)),
+                                          "source_sha256": digest(bulk.read_bytes())}
     caller = WIRE_RUST.parent / "certified.rs"
     records["production_caller"] = {"source": str(caller.relative_to(ROOT)),
                                     "source_sha256": digest(caller.read_bytes())}
@@ -102,6 +110,31 @@ CODEGEN_PARTIAL_ALLOWED = {
 }
 
 
+# Lean generates these unsafe executable constructor-index implementations
+# for inductives. They are not axioms, and none may occur in the transitive
+# dependency graph of any registered proof target. Do not permit other unsafe
+# declarations or extend the allowlist based on compiler output.
+CODEGEN_UNSAFE_ALLOWED = {
+    "Descriptor": {"descriptor.Shape.ctorIdx._impl", "descriptor.ArithmeticOp.ctorIdx._impl"},
+}
+
+
+def check_proof_closure(modules: dict) -> None:
+    rows = {r["name"]: r for m in modules.values() for r in m["kernel_declarations"]}
+    pending = [n for m in modules.values() for n in m["axioms"]]
+    visited = set()
+    while pending:
+        name = pending.pop()
+        if name in visited:
+            continue
+        visited.add(name)
+        row = rows.get(name)
+        if row:
+            if row["unsafe"] or row["partial"] or row["kind"] == "axiom":
+                raise ValueError(f"Proof dependency reaches unsafe, partial or axiomatic declaration: {name}")
+            pending.extend(row["references"] + row["proof_references"])
+
+
 def audit_log(text: str, expected: list[str], module: str) -> dict:
     audit = re.findall(r"RESEARCH AUDIT: (\d+) declarations, (\d+) theorems, (\d+) unsafe declarations", text)
     if len(audit) != 1:
@@ -109,9 +142,16 @@ def audit_log(text: str, expected: list[str], module: str) -> dict:
     count, theorems, unsafe = map(int, audit[0])
     rows = [json.loads(line.split("NATIVE DECL: ", 1)[1])
             for line in text.splitlines() if "NATIVE DECL: " in line]
-    if count != len(rows) or unsafe or any(r["unsafe"] or r["kind"] == "axiom" for r in rows):
+    if count != len(rows) or any(r["kind"] == "axiom" for r in rows):
         raise ValueError("Incomplete, unsafe or axiomatic local declarations")
     by_name = {r["name"]: r for r in rows}
+    unsafe_names = {r["name"] for r in rows if r["unsafe"]}
+    if len(unsafe_names) != unsafe or not unsafe_names <= CODEGEN_UNSAFE_ALLOWED.get(module, set()):
+        raise ValueError(f"Unexpected unsafe declarations: {unsafe_names}")
+    for name in unsafe_names:
+        parent = by_name.get(name.removesuffix(".ctorIdx._impl"))
+        if not parent or parent["kind"] != "inductive" or parent["unsafe"] or parent["partial"]:
+            raise ValueError(f"Unsafe generated constructor index without safe inductive: {name}")
     partials = {r["name"] for r in rows if r["partial"]}
     if not partials <= CODEGEN_PARTIAL_ALLOWED.get(module, set()):
         raise ValueError(f"Unexpected partial declarations: {partials - CODEGEN_PARTIAL_ALLOWED.get(module, set())}")
@@ -126,8 +166,8 @@ def audit_log(text: str, expected: list[str], module: str) -> dict:
         if name in visited:
             continue
         visited.add(name)
-        if name in partials:
-            raise ValueError(f"Target theorem depends on partial helper: {name}")
+        if name in partials or name in unsafe_names:
+            raise ValueError(f"Target theorem depends on unsafe or partial helper: {name}")
         row = by_name.get(name)
         if row:
             pending.extend(row["references"] + row["proof_references"])
@@ -152,6 +192,7 @@ def audit_log(text: str, expected: list[str], module: str) -> dict:
     return {"declarations": count, "local_theorems": theorems,
             "target_theorems": len(expected), "unsafe": unsafe,
             "axioms": axioms, "compiler_generated_partial": sorted(partials),
+            "compiler_generated_unsafe": sorted(unsafe_names),
             "kernel_declarations": rows}
 
 
@@ -231,6 +272,7 @@ def main() -> None:
         shutil.copyfile(DECIMAL_SOURCE, build / "candidate_decimal_bytes.rs")
         shutil.copyfile(GROUP_SOURCE, build / "group_words.rs")
         shutil.copyfile(FRAMING_SOURCE, build / "framing.rs")
+        shutil.copyfile(DESCRIPTOR_SOURCE, build / "descriptor.rs")
         if not args.snapshot_only:
             aeneas = args.aeneas.resolve()
             nightly = args.nightly.resolve()
@@ -241,7 +283,8 @@ def main() -> None:
             version([aeneas / "charon", "version"], "charon-version", CHARON_PIN, rust_env)
             version([aeneas / "aeneas", "-version"], "aeneas-version", AENEAS_PIN)
             for stem, module in (("candidate_decimal_bytes", "CandidateDecimalBytes"),
-                                 ("group_words", "GroupWords"), ("framing", "Framing")):
+                                 ("group_words", "GroupWords"), ("framing", "Framing"),
+                                 ("descriptor", "Descriptor")):
                 run([aeneas / "charon", "rustc", "--preset", "aeneas", "--dest", build,
                      "--error-on-warnings", "--", "--crate-type=lib", "--edition=2021", stem + ".rs"], stem + "-charon", rust_env)
                 (build / (module + ".lean")).unlink()
@@ -254,7 +297,7 @@ def main() -> None:
         if args.native_build:
             # Rebuild the actual two production definitions from current
             # source, rather than trusting a stale decoder .olean.
-            for name in ("NativeCertifiedRequest", "NativeCertifiedGate"):
+            for name in ("NativeCertifiedRequest", "NativeCertifiedGate", "NativeReceiptBinding"):
                 src = ROOT / "research/verification" / (name + ".lean")
                 shutil.copyfile(src, build / src.name)
                 compile_lean(name)
@@ -278,6 +321,7 @@ def main() -> None:
             info = audit_log(log, names, name)
             info["source_sha256"] = digest((SOURCES / file.name).read_bytes())
             report["modules"][name] = info
+        check_proof_closure(report["modules"])
         report["production_packet_bridge"] = args.native_build is not None
         report["target_theorems"] = sum(m["target_theorems"] for m in report["modules"].values())
         report["status"] = "passed"

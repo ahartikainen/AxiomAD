@@ -4,6 +4,9 @@
 mod blocked32;
 mod checked;
 pub use checked::CheckedWorkspace;
+#[path = "v4_bulk/certified_wire/descriptor.rs"]
+mod certified_descriptor;
+pub use certified_descriptor::Shape;
 mod certified;
 pub use certified::{
     AbsoluteTolerance, CertifiedGradient, CertifiedHvp, CertifiedPlan, CertifiedWorkspace,
@@ -313,11 +316,6 @@ pub enum Family {
 }
 
 pub type Result<T> = std::result::Result<T, &'static str>;
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Shape {
-    Scalar,
-    Vector(usize),
-}
 impl Shape {
     fn width(self) -> Result<usize> {
         match self {
