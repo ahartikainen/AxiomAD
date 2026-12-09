@@ -4,6 +4,7 @@ use std::collections::HashMap;
 
 mod native_guards;
 mod checked_scalar;
+pub mod exact_negation;
 pub use checked_scalar::{checked_scalar, verify_scalar_candidate, CheckedScalarOp, ScalarCertificateError};
 pub use native_guards::{verify_arithmetic_trace, verify_bound_arithmetic_trace, ArithmeticTraceRow};
 use native_guards::LIMIT;

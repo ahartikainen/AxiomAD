@@ -25,12 +25,20 @@ jobs:
         run: |
           python3 scripts/test_native_integrity.py
           python3 scripts/test_wire_refinement.py
+          python3 scripts/test_float_trace.py
           python3 scripts/native_integrity.py check-scope
       - name: Compare established contracts against PR base
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: python3 scripts/native_integrity.py compare-base --base "$BASE_SHA"
+        run: |
+          set -euo pipefail
+          python3 scripts/native_integrity.py compare-base --base "$BASE_SHA"
+          lock=research/verification/exact-negation/contracts.lock.json
+          if git cat-file -e "$BASE_SHA:$lock" 2>/dev/null; then
+            git show "$BASE_SHA:$lock" > "$RUNNER_TEMP/exact-negation-base.lock.json"
+            cmp "$RUNNER_TEMP/exact-negation-base.lock.json" "$lock"
+          fi
 
   native-refinement:
     needs: proof-integrity
@@ -102,6 +110,14 @@ jobs:
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
             --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/wire" \
             --native-build "$RUNNER_TEMP/native-verifier" --timeout 600
+      - name: Exact raw-word negation L4 path audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/run_exact_negation.py \
+            --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
+            --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/exact-negation" \
+            --timeout 600 --mutations
       - name: Challenge extracted proofs with real Rust mutations
         shell: bash
         run: |

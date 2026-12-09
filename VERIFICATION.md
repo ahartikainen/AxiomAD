@@ -780,3 +780,16 @@ bounded. Strict whole-group L4 promotion is withheld. See
 Incremental audit: 4 freshly audited modules, 63 prior source-hash matched;
 567 registered contracts, 112 extracted Rust bindings, 4,646 declarations,
 zero unexpected axioms, 550 prior fingerprints and 110 bindings preserved.
+
+### Round 90: complete scoped native exact negation
+
+The direct public raw binary64 word API evaluates scalar negation and
+chains of successive negations with exact value, directional derivative,
+gradient and HVP. Total extracted-function proofs establish exact outputs
+for all finite input/direction words and every `u64` chain length, and
+explicit rejection of nonfinite words. No receipt or numerical provider
+premise is needed. This is a separate complete scoped L4 entry, not a
+promotion of the whole `neg` group or existing V4 graph callers. See
+`research/verification/exact-negation/README.md` for the precise scope and
+fresh audit command. The broader 39/39 reference L3 and 0/39 whole-group
+L4 counts remain unchanged.

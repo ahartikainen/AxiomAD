@@ -25,6 +25,31 @@
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
+        "verified_scoped_paths": {
+          "exact_scalar_negation_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Direct public exact_negation::{exact_negation_words, exact_negation_chain_words} raw binary64 word API; one active scalar input, one scalar output, identity or a chain of successive negations, all finite input/direction pairs, every u64 chain length; explicit rejection of nonfinite words.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_finite_admission": true,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactNegationProof.exact_negation_refinement",
+              "AxiomADResearch.NativeExactNegationProof.exact_chain_refinement"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_negation.rs",
+            "proof_lock": "research/verification/exact-negation/contracts.lock.json",
+            "audit": "scripts/run_exact_negation.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no trusted f64 conversion or external result provider in this scope.",
+            "excluded": "Default V4 prepared/mixed/checked/certified graph execution, arbitrary graph contexts, inactive and vector lanes, FFI, hardware floats, SIMD and legacy callers. Whole-group native_l4.complete remains false."
+          }
+        },
         "evidence": [
           "NativeNegateWord.negate_word_spec",
           "NativeBinary64Negation.negate_word_decode",

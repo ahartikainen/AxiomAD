@@ -1,0 +1,30 @@
+{
+  "contracts": {
+    "AxiomADResearch.NativeExactNegationProof.chain_deriv": "40b76da8554b17bb9889001d6639675780f4e3003acdb46d14558dcd922c942b",
+    "AxiomADResearch.NativeExactNegationProof.chain_hasDerivAt": "d9e27b071d199f0cd4bf799e0872c8f227b5989a27114988b0738f40767dfb99",
+    "AxiomADResearch.NativeExactNegationProof.chain_second": "750a5e5b469a4f214f99118688fbe9ec47ffa124521c56dd129cc29a73879768",
+    "AxiomADResearch.NativeExactNegationProof.chain_value": "18593a1ba09086036900095b75557d05ee133da11fbd9a31aa9026eb24edd938",
+    "AxiomADResearch.NativeExactNegationProof.chain_words_spec": "ea0f4130a326b057e38cb1800d84f1c988e64dae5fc5842bdeb531c6be1890da",
+    "AxiomADResearch.NativeExactNegationProof.decode_minus_one": "6e332258607ba90120df14a66d76dc3b5759afbe9b947b924deac2456c9668c5",
+    "AxiomADResearch.NativeExactNegationProof.decode_one": "7d04ef4f1ad582a076776c761572060876b1e551f7f9c2e3a272445ef2e717be",
+    "AxiomADResearch.NativeExactNegationProof.decode_zero": "7c559b4200c0ee090261d58088927d2cbcc8b565cffc55bb9440e74f9d7d5be4",
+    "AxiomADResearch.NativeExactNegationProof.exact_chain_refinement": "d5b52a1c0bef1a238d16ffff89968d702a52e595d11c3e0c761b86e4ceb8ad9d",
+    "AxiomADResearch.NativeExactNegationProof.exact_negation_refinement": "e8dd28742baa3346aa8440264452aa4741e0c56d480c0b0c857adb89bc1451c4",
+    "AxiomADResearch.NativeExactNegationProof.factor_cast": "2b2208af397950a832624660c99aadae66a5e409da3d4c48a2dba2eef2a6bf4d",
+    "AxiomADResearch.NativeExactNegationProof.factor_succ": "c8aa4b320c7ce2c9f3f8491f4233b9866f4cf0b083109ab307953cbffd701a98",
+    "AxiomADResearch.NativeExactNegationProof.finite_spec": "575f4871f02db4c0c16c44f4ddd82a8c77a6b615306ffaaf6280474f3a672aaa",
+    "AxiomADResearch.NativeExactNegationProof.flip_spec": "97c84609ffd911dee9601de5b95b6b79ac4771089c6f77ac2725a61909d4a890",
+    "AxiomADResearch.NativeExactNegationProof.rat_to_real": "4f7f554145afc26767bc0bc4d5ed07dc53297883d4439ed1d67416bede69f01d"
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "research/mathlib/cases/Binary64Certificate.lean": "2d4f09746468c64f92f52d3da7f1d2397fd9cf30d3b7149dc8b9c34656fc9850",
+    "research/runtime/rust/src/exact_negation.rs": "85db052c66585da32d4c08051457d4339676319fe0f3ccd99ccb91bd1e094499",
+    "research/runtime/rust/src/native_guards.rs": "deb7c95ec60724d4966422f67ef7803e5027f163fb4315bc4772533658b17533",
+    "research/verification/NativeBinary64Negation.lean": "ebf1292ccdcd0ff84b2cd76e7c896c0a59732549a785250fac43b029aad90493",
+    "research/verification/NativeBinary64Refinement.lean": "ab68247f6098bce425e81dd39380335e1e52e5213abdaecaff0fef84be4d0c5a",
+    "research/verification/NativeGuardsProof.lean": "a0b960e65cd22c7466babd82e11e4465e7d7c39d23c359e814e9fac3d5caa8c3",
+    "research/verification/NativeNegateWord.lean": "2bc7eca2d1429ca0d6d7406f183804d5521f233273b996e8efdd5ad7d6de1c2a",
+    "research/verification/exact-negation/ExactNegation.lean": "0eb3c99dd8fd7c79fb0a363273d2df44b5e2ed139258f1ce5feb439ea8b5fdf5"
+  }
+}

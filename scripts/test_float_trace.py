@@ -69,6 +69,22 @@ class MaturityRegistryTests(unittest.TestCase):
         self.assertTrue({'neg','square','exp','log','reciprocal','softplus','sigmoid',
                          'linear','add','mul','sum','gather','scatter','triangular-solve'} <= names)
 
+    def test_exact_negation_scope_is_separate_from_whole_group(self):
+        ops = {e['operation']: e for e in json.loads(
+            (ROOT / 'research/verification/maturity.json').read_text())['operations']}
+        native = ops['neg']['native_l4']
+        path = native['verified_scoped_paths']['exact_scalar_negation_words']
+        self.assertEqual(path['level'], 4)
+        self.assertTrue(path['complete'] and path['total_finite_admission'])
+        self.assertTrue(path['fail_closed_nonfinite'])
+        self.assertEqual(path['absolute_error'], 0)
+        self.assertFalse(native['complete'])
+        self.assertTrue((ROOT / path['rust_source']).is_file())
+        self.assertTrue((ROOT / path['audit']).is_file())
+        self.assertTrue((ROOT / path['proof_lock']).is_file())
+        lock = json.loads((ROOT / path['proof_lock']).read_text())
+        self.assertTrue(set(path['theorems']) <= set(lock['contracts']))
+
     def test_round70_l3_floor(self):
         # Freeze the milestone, not the size of the registry: future entries
         # may start below L3, but these scoped groups must not silently regress.
