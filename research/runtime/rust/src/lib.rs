@@ -7,6 +7,7 @@ mod checked_scalar;
 pub mod exact_negation;
 pub mod exact_arithmetic;
 pub mod rounded_arithmetic;
+pub mod wide_rounded_arithmetic;
 pub use checked_scalar::{checked_scalar, verify_scalar_candidate, CheckedScalarOp, ScalarCertificateError};
 pub use native_guards::{verify_arithmetic_trace, verify_bound_arithmetic_trace, ArithmeticTraceRow};
 use native_guards::LIMIT;

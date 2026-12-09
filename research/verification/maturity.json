@@ -498,7 +498,7 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Scalar reference mixed jets and reported-word error certificates; whole typed scalar exact reverse transpose now proven; round48 exact-real local pullback contract",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Existing V4 add/sub/FMA alignment remains conservatively incomplete; unrestricted independent raw-word primitive now proved; nonfinite results excluded; default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -615,7 +615,17 @@
         "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
         "finite_domain_complete": false,
         "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
-        "whole_group_l4": false
+        "whole_group_l4": false,
+        "wide_extension": {
+          "rust_symbol": "wide_rounded_arithmetic::wide_add_words",
+          "scope": "All finite binary64 input words; one correctly rounded result, including signed infinity on overflow. Nonfinite inputs rejected.",
+          "proof": "AxiomADResearch.NativeWideRoundedProof.wide_add_total",
+          "proof_lock": "research/verification/wide-rounded-arithmetic/contracts.lock.json",
+          "finite_domain_complete": true,
+          "total_extracted_execution": true,
+          "whole_group_l4": false,
+          "excluded": "AD jet execution and error propagation, V4 caller/dispatch, SIMD, FFI and hardware path. The earlier bounded provider and certificate gate are unchanged."
+        }
       }
     },
     {
@@ -759,7 +769,7 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Finite rational certificate for the reported scalar operation; round48 exact-real local pullback contract; Round 68/69 executable finite-word candidate certificates and certificate-backed local derivatives, on successful admission only",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Existing V4 add/sub/FMA alignment remains conservatively incomplete; unrestricted independent raw-word primitive now proved; nonfinite results excluded; default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -886,7 +896,17 @@
         "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
         "finite_domain_complete": false,
         "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
-        "whole_group_l4": false
+        "whole_group_l4": false,
+        "wide_extension": {
+          "rust_symbol": "wide_rounded_arithmetic::wide_sub_words",
+          "scope": "All finite binary64 input words; one correctly rounded result, including signed infinity on overflow. Nonfinite inputs rejected.",
+          "proof": "AxiomADResearch.NativeWideRoundedProof.wide_sub_total",
+          "proof_lock": "research/verification/wide-rounded-arithmetic/contracts.lock.json",
+          "finite_domain_complete": true,
+          "total_extracted_execution": true,
+          "whole_group_l4": false,
+          "excluded": "AD jet execution and error propagation, V4 caller/dispatch, SIMD, FFI and hardware path. The earlier bounded provider and certificate gate are unchanged."
+        }
       }
     },
     {
@@ -1036,7 +1056,7 @@
         "round46-float-format-certificate"
       ],
       "scope": "Finite reported-word and ordered reduction certificates",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified.",
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Existing V4 add/sub/FMA alignment remains conservatively incomplete; unrestricted independent raw-word primitive now proved; nonfinite results excluded; default hardware path unverified.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -1108,7 +1128,17 @@
         "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
         "finite_domain_complete": false,
         "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
-        "whole_group_l4": false
+        "whole_group_l4": false,
+        "wide_extension": {
+          "rust_symbol": "wide_rounded_arithmetic::wide_fma_words",
+          "scope": "All finite binary64 input words; one correctly rounded result, including signed infinity on overflow. Nonfinite inputs rejected.",
+          "proof": "AxiomADResearch.NativeWideRoundedProof.wide_fma_total",
+          "proof_lock": "research/verification/wide-rounded-arithmetic/contracts.lock.json",
+          "finite_domain_complete": true,
+          "total_extracted_execution": true,
+          "whole_group_l4": false,
+          "excluded": "AD jet execution and error propagation, V4 caller/dispatch, SIMD, FFI and hardware path. The earlier bounded provider and certificate gate are unchanged."
+        }
       }
     },
     {

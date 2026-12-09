@@ -1,0 +1,36 @@
+{
+  "contracts": {
+    "AxiomADResearch.NativeWideRoundedProof.close_difference_spec": "3311b7340e987f0465508e1caa6a2f97abe7c17d5b088988ec326ffc533e67a1",
+    "AxiomADResearch.NativeWideRoundedProof.compareCode_bound": "1764d11fd3eeb4ab5147239bb148297dec16a0f770ce8183bd29ae315c64ef81",
+    "AxiomADResearch.NativeWideRoundedProof.compareCode_difference": "f6163ea71aff1afbd2e55374a911291819ec2e0c5c916e03ccc1d9abb558531b",
+    "AxiomADResearch.NativeWideRoundedProof.compare_ordered_sum_spec": "ea392a38f1cddc81995c55173def1f7389d00f453d5c8125675753429cbebfc0",
+    "AxiomADResearch.NativeWideRoundedProof.compare_sum_spec": "57d820e56a96684b8c712cf96ba9559e103d0c7618b10c813e259a0bddff361f",
+    "AxiomADResearch.NativeWideRoundedProof.compare_twice_abs_spec": "9d60613cfd2e6649cbe2aa4fa1b05e7c48efe0b5482a1414d12854f9eea624bb",
+    "AxiomADResearch.NativeWideRoundedProof.finiteInput_flip": "8e94d65c86361959ec907268ed77ceb72f722129d337f83af0bb45f13af1da8a",
+    "AxiomADResearch.NativeWideRoundedProof.nearestPost_admits": "0540f9916433b1f13e4021dee379a0b2ec1355a4787617e0991d2e2a34d379c3",
+    "AxiomADResearch.NativeWideRoundedProof.parts_admission": "1613074764b1e56f52595586022398aa0dd0dd2ea931116b727bd6454df41658",
+    "AxiomADResearch.NativeWideRoundedProof.reverse_compare_spec": "2d55cfdfbb7e9e24ec313d0f34726da384f84c07a236ba0e166c099c07a85f23",
+    "AxiomADResearch.NativeWideRoundedProof.round_sum_loop_spec": "7580d80cc017c15d4f961e987e287b9e9c135684b1b001e41e3fde8503c20008",
+    "AxiomADResearch.NativeWideRoundedProof.round_sum_spec": "3d428a79488d500ab0a08befe54b8f059dddf0cef7d34ffe2d0dad185397e88b",
+    "AxiomADResearch.NativeWideRoundedProof.signed_sum_identity": "84ee2533d57b9331db36a03c62c43a43b6d3c47003c75c6bc2c928d69f561fac",
+    "AxiomADResearch.NativeWideRoundedProof.sumMag_abs": "6e1abbb15a7d08008df3f7d8b2715a5567899f94adb1c59dc3415b375ffaa9d2",
+    "AxiomADResearch.NativeWideRoundedProof.sumMag_signed": "3b43030677c27906406146f9a036fc477450ec9bcdea0aea6ed54d67d0af09fb",
+    "AxiomADResearch.NativeWideRoundedProof.sumNegative_zero": "63dc6af96fe588f5d87fb3290b655b2c17d80369c65440a9e3224ea8dc16542c",
+    "AxiomADResearch.NativeWideRoundedProof.sum_sign_spec": "e104deff5fbb6d1e8c7ca3625c1e83ffa6de33fcd98dea9897fec838ece0234d",
+    "AxiomADResearch.NativeWideRoundedProof.wide_add_admission": "28d468edeb1d80d32a53a6196468a145f9980355dfba56a8a4eb6dd09dcaf548",
+    "AxiomADResearch.NativeWideRoundedProof.wide_add_total": "602186245cd52043eb1b91d6f69e205631053f7110b437494cfad1fcbf10d857",
+    "AxiomADResearch.NativeWideRoundedProof.wide_add_words_spec": "d7c3d4dfc2cc834e9013992c7acceb2a912542b09b9574d4e136877e8f6f6dcc",
+    "AxiomADResearch.NativeWideRoundedProof.wide_fma_admission": "f9a9f83d6473c5b1ee2786a241d1eba9f77c6e0ab5c2c4160611c23a2f7d8d9d",
+    "AxiomADResearch.NativeWideRoundedProof.wide_fma_total": "9540b1b7def83a473e9ce7dd32fb858065d28c8e8ffecf1dd636aebed4501928",
+    "AxiomADResearch.NativeWideRoundedProof.wide_fma_words_spec": "3caa3f28fc264a0047687a5277719f51503360c845c6ffac081547064a2ae787",
+    "AxiomADResearch.NativeWideRoundedProof.wide_sub_total": "24804b3e7f1524ad3c9196366f18a6a16b2d1a03a38766c6c35c779227f020f9",
+    "AxiomADResearch.NativeWideRoundedProof.wide_sub_words_spec": "ca12c85854fa6a63c15bb998820384349587cd874368db5d680d80b95d6456d0"
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "research/runtime/rust/src/wide_rounded_arithmetic.rs": "5ddc5465f1d76570327cd895c42673a429e40dbfc06719d87e5f2d550f767bbb",
+    "research/verification/rounded-arithmetic/NativeRoundedArithmeticProof.lean": "d13fa8d4b6d1a48c8e8eff2926bd9ff2561cd161fb28c77c6e4c2860b3b95437",
+    "research/verification/rounded-arithmetic/contracts.lock.json": "ee1cb9639bc2a6637a4dd4d6e59b4d339c849e1e970f6b17110a4fc7963bc893",
+    "research/verification/wide-rounded-arithmetic/WideRoundedArithmetic.lean": "1abb22c22a98fa15b97a5c9f0c0a37e3f6bc13d3316ad9d124f5dfc4763646e3"
+  }
+}

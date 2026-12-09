@@ -106,7 +106,15 @@ def main():
     p.add_argument("--timeout", type=int, default=300)
     p.add_argument("--memory-mib", type=int, default=8192)
     p.add_argument("--bootstrap-lock", action="store_true", help="Create a new lock only; never overwrite")
+    p.add_argument("--wide", action="store_true", help="Also audit the unrestricted finite add/sub/FMA extension")
+    p.add_argument("--bootstrap-wide-lock", action="store_true", help="Create only the new wide extension lock")
     args = p.parse_args()
+    if args.bootstrap_wide_lock and not args.wide:
+        p.error("--bootstrap-wide-lock requires --wide")
+    if args.wide:
+        from run_wide_rounded_arithmetic import LOCK as WIDE_LOCK, audit_wide
+        if args.bootstrap_wide_lock == WIDE_LOCK.exists():
+            p.error("wide lock must exist for an ordinary audit and must not exist for bootstrap")
     if args.timeout <= 0 or args.memory_mib <= 0:
         p.error("timeout and memory must be positive")
     if args.bootstrap_lock and LOCK.exists():
@@ -254,6 +262,8 @@ def main():
             write(LOCK, observed)
         elif read(LOCK) != observed:
             raise ValueError("rounded arithmetic contract or dependency lock mismatch")
+        if args.wide:
+            audit_wide(out, build, extract, audit_module, report, original, args.bootstrap_wide_lock)
         report.update(status="passed", target_theorems=len(TARGETS),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("RoundedArithmetic", PROOF)),
                       contract_lock_matches=True, unexpected_axioms=0)

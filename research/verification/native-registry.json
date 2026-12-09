@@ -858,7 +858,8 @@
         "research/runtime/rust/src/checked_scalar.rs",
         "research/runtime/rust/src/exact_arithmetic.rs",
         "research/runtime/rust/src/lib.rs",
-        "research/runtime/rust/src/rounded_arithmetic.rs"
+        "research/runtime/rust/src/rounded_arithmetic.rs",
+        "research/runtime/rust/src/wide_rounded_arithmetic.rs"
       ],
       "generated_symbol": "native_guards.negate_word",
       "id": "native_guards.negate_word",
@@ -868,7 +869,9 @@
     },
     {
       "caller_status": "unproved",
-      "callers": [],
+      "callers": [
+        "research/runtime/rust/src/wide_rounded_arithmetic.rs"
+      ],
       "generated_symbol": "native_guards.exact_scale",
       "id": "native_guards.exact_scale",
       "rust_symbol": "exact_scale",
@@ -879,7 +882,8 @@
       "caller_status": "unproved",
       "callers": [
         "research/runtime/rust/src/exact_arithmetic.rs",
-        "research/runtime/rust/src/rounded_arithmetic.rs"
+        "research/runtime/rust/src/rounded_arithmetic.rs",
+        "research/runtime/rust/src/wide_rounded_arithmetic.rs"
       ],
       "generated_symbol": "native_guards.compare_scaled",
       "id": "native_guards.compare_scaled",
@@ -891,7 +895,8 @@
       "caller_status": "unproved",
       "callers": [
         "research/runtime/rust/src/exact_arithmetic.rs",
-        "research/runtime/rust/src/rounded_arithmetic.rs"
+        "research/runtime/rust/src/rounded_arithmetic.rs",
+        "research/runtime/rust/src/wide_rounded_arithmetic.rs"
       ],
       "generated_symbol": "native_guards.binary_parts",
       "id": "native_guards.binary_parts",
