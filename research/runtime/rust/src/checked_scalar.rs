@@ -1,7 +1,38 @@
 //! Opt-in finite binary64 arithmetic certificates. Candidate production is
 //! intentionally outside the integer-only checker. A rejection is an error,
 //! including otherwise correct results with an unsupported alignment gap.
-use crate::native_guards::{certify_scalar_word, finite_word};
+use crate::native_guards::{
+    certified_literal, certify_scalar_word, finite_word, CertifiedWord, WordCandidate,
+};
+
+/// The machine is a candidate provider, not a trusted numerical oracle.
+#[derive(Clone, Copy)]
+pub(crate) struct HardwareCandidate;
+impl WordCandidate for HardwareCandidate {
+    fn candidate(self, op: u8, a: u64, b: u64, c: u64) -> u64 {
+        let (a, b, c) = (f64::from_bits(a), f64::from_bits(b), f64::from_bits(c));
+        match op {
+            0 => crate::negate_f64(a),
+            1 => a * a,
+            2 => 1.0 / a,
+            3 => a + b,
+            4 => a - b,
+            5 => a * b,
+            6 => a / b,
+            7 => a.sqrt(),
+            8 => a.mul_add(b, c),
+            _ => f64::NAN,
+        }
+        .to_bits()
+    }
+}
+pub(crate) type CheckedWord = CertifiedWord<HardwareCandidate>;
+pub(crate) fn checked_literal(value: f64) -> CheckedWord {
+    certified_literal(HardwareCandidate, value.to_bits())
+}
+pub(crate) fn checked_value(value: CheckedWord) -> f64 {
+    value.word.map_or(f64::NAN, f64::from_bits)
+}
 
 /// Operation in the opt-in checked scalar API.
 #[repr(u8)]
@@ -69,17 +100,12 @@ pub fn checked_scalar(
     b: f64,
     c: f64,
 ) -> Result<f64, ScalarCertificateError> {
-    let candidate = match op {
-        CheckedScalarOp::Neg => crate::negate_f64(a),
-        CheckedScalarOp::Square => a * a,
-        CheckedScalarOp::Reciprocal => 1.0 / a,
-        CheckedScalarOp::Add => a + b,
-        CheckedScalarOp::Sub => a - b,
-        CheckedScalarOp::Mul => a * b,
-        CheckedScalarOp::Div => a / b,
-        CheckedScalarOp::Sqrt => a.sqrt(),
-        CheckedScalarOp::Fma => a.mul_add(b, c),
-    };
+    let candidate = f64::from_bits(HardwareCandidate.candidate(
+        op as u8,
+        a.to_bits(),
+        b.to_bits(),
+        c.to_bits(),
+    ));
     verify_scalar_candidate(
         op,
         a.to_bits(),

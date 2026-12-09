@@ -77,8 +77,17 @@ MUTANTS = [
     ("binary64-root-midpoint-scale", "check_scaled_interval(n, p, lo * lo, hi * hi, 2 * power, even)",
      "check_scaled_interval(n, p, lo * lo, hi * hi, power, even)", "check_root_cell_spec", False),
     ("binary64-fma-addend-scale", "power: c.power + 1074", "power: c.power + 1073", "certify_fused_spec", False),
+    ("certified-candidate-bypass", "if certify_scalar_word(op,a,b,c,out) { Some(out) } else { None }",
+     "if !certify_scalar_word(op,a,b,c,out) { Some(out) } else { None }", "certified_step_spec", False),
+    ("scalar-local-mixed-curvature", "5 => (a.times(b),(b,a,zero),(zero,one,zero,zero,zero,zero)),",
+     "5 => (a.times(b),(b,a,zero),(zero,zero,zero,zero,zero,zero)),", "scalar_local_parts_spec", False),
+    ("scalar-local-direction-cross", "scalar_dot2(zero,hab,hbb,d0,d1),zero))),",
+     "scalar_dot2(zero,haa,hbb,d0,d1),zero))),", "scalar_local_direction_spec", False),
 ]
 THEOREM_MODULES = {
+    "certified_step_spec": "NativeCertifiedWord.lean",
+    "scalar_local_parts_spec": "NativeScalarLocal.lean",
+    "scalar_local_direction_spec": "NativeScalarLocal.lean",
     "rounding_cell_spec": "NativeBinary64Cells.lean",
     "check_root_cell_spec": "NativeBinary64Cells.lean",
     "certify_fused_spec": "NativeBinary64Arithmetic.lean",

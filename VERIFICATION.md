@@ -687,3 +687,18 @@ AD/rounding-error theorem. Fresh native audit: 364 contracts, 97 Rust bindings,
 44 modules, 2,780 local declarations, zero unexpected axioms; all 310 prior
 fingerprints preserved. See `research/verification/round68-binary64-certificates.md`
 for the scope, oracle evidence and remaining work.
+
+### Round 69: certificate-backed arithmetic carrier and local jets
+
+`NativeCertifiedWord.lean`, `NativeScalarLocal.lean` and
+`NativeCertifiedRounding.lean` connect the actual Rust checked carrier and
+ordered local jets to the finite nearest-even certificate. The candidate
+provider premise requires total return only, not numerical correctness.
+The opt-in `Plan::checked_workspace()` calls those routines for shaped
+arithmetic value/gradient/HVP execution. Complete public dispatch, actual
+wrapper/access correspondence, representation boundary and graph-wide error
+propagation remain unproved. No complete L4 claim. See
+`research/verification/round69-certified-scalar-workspace.md`.
+Fresh full audit: 379 contracts, 103 Rust bindings, 47 modules, 2,933 local
+declarations, zero unexpected axioms. All 364 earlier specification
+fingerprints and 97 algorithm bindings preserved.

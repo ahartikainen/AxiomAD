@@ -2439,3 +2439,109 @@ pub(crate) fn certify_scalar_word(op: u8, a: u64, b: u64, c: u64, out: u64) -> b
     }
     false
 }
+
+/// The producer is untrusted with respect to numerical correctness. Its
+/// returned word is checked before it becomes a usable arithmetic value.
+pub(crate) trait WordCandidate: Copy {
+    fn candidate(self, op: u8, a: u64, b: u64, c: u64) -> u64;
+}
+
+/// A failed certificate is contagious. In particular a later operation
+/// cannot recover an uncertified value by multiplying it by zero.
+pub(crate) struct CertifiedWord<P: WordCandidate> {
+    pub(crate) word: Option<u64>,
+    pub(crate) provider: P,
+}
+
+impl<P: WordCandidate> Copy for CertifiedWord<P> {}
+impl<P: WordCandidate> Clone for CertifiedWord<P> {
+    fn clone(&self) -> Self { *self }
+}
+
+pub(crate) fn certified_literal<P: WordCandidate>(provider: P, word: u64) -> CertifiedWord<P> {
+    CertifiedWord { word: if finite_word(word) { Some(word) } else { None }, provider }
+}
+
+pub(crate) fn certified_step<P: WordCandidate>(provider: P, op: u8, a: Option<u64>, b: Option<u64>, c: Option<u64>) -> CertifiedWord<P> {
+    let (a,b,c) = match (a,b,c) {
+        (Some(a),Some(b),Some(c)) => (a,b,c),
+        _ => return CertifiedWord { word: None, provider },
+    };
+    let out = provider.candidate(op,a,b,c);
+    let word = if certify_scalar_word(op,a,b,c,out) { Some(out) } else { None };
+    CertifiedWord { word, provider }
+}
+
+impl<P: WordCandidate> ScalarArithmetic for CertifiedWord<P> {
+    fn plus(self, rhs: Self) -> Self {
+        certified_step(self.provider,3,self.word,rhs.word,Some(0))
+    }
+    fn minus(self, rhs: Self) -> Self {
+        certified_step(self.provider,4,self.word,rhs.word,Some(0))
+    }
+    fn times(self, rhs: Self) -> Self {
+        certified_step(self.provider,5,self.word,rhs.word,Some(0))
+    }
+    fn quotient(self, rhs: Self) -> Self {
+        certified_step(self.provider,6,self.word,rhs.word,Some(0))
+    }
+    fn opposite(self) -> Self {
+        certified_step(self.provider,0,self.word,Some(0),Some(0))
+    }
+}
+impl<P: WordCandidate> RootFma for CertifiedWord<P> {
+    fn root(self) -> Self {
+        certified_step(self.provider,7,self.word,Some(0),Some(0))
+    }
+    fn fused(self, b: Self, c: Self) -> Self {
+        certified_step(self.provider,8,self.word,b.word,c.word)
+    }
+}
+
+/// Normalized arithmetic value, local gradient and upper Hessian triangle.
+/// Unused coordinates are zero. Constants are explicit so both the regular
+/// and certificate-backed primitive types use the same formula kernels.
+pub(crate) struct ScalarLocal<T> {
+    pub(crate) value: T,
+    pub(crate) gradient: (T,T,T),
+    pub(crate) hessian: (T,T,T,T,T,T), // aa, ab, ac, bb, bc, cc
+}
+
+pub(crate) fn scalar_local_parts<T: RootFma>(op: u8, a: T, b: T, c: T, zero: T, one: T, two: T) -> Option<ScalarLocal<T>> {
+    let (v,g,h) = match op {
+        0 => (a.opposite(),(one.opposite(),zero,zero),(zero,zero,zero,zero,zero,zero)),
+        1 => { let (v,g,h) = square_parts(a,two); (v,(g,zero,zero),(h,zero,zero,zero,zero,zero)) },
+        2 => { let (v,g,h) = reciprocal_parts(a,one,two); (v,(g,zero,zero),(h,zero,zero,zero,zero,zero)) },
+        3 => (a.plus(b),(one,one,zero),(zero,zero,zero,zero,zero,zero)),
+        4 => (a.minus(b),(one,one.opposite(),zero),(zero,zero,zero,zero,zero,zero)),
+        5 => (a.times(b),(b,a,zero),(zero,one,zero,zero,zero,zero)),
+        6 => { let (v,ga,gb,hab,hbb) = div_parts(a,b,one,two); (v,(ga,gb,zero),(zero,hab,zero,hbb,zero,zero)) },
+        7 => { let (v,g,h) = sqrt_parts(a,one,two); (v,(g,zero,zero),(h,zero,zero,zero,zero,zero)) },
+        8 => (fma_value(a,b,c),(b,a,one),(zero,one,zero,zero,zero,zero)),
+        _ => return None,
+    };
+    Some(ScalarLocal {value:v, gradient:g, hessian:h})
+}
+
+#[inline]
+fn scalar_dot2<T: ScalarArithmetic>(zero:T, a:T, b:T, d0:T, d1:T) -> T {
+    zero.plus(a.times(d0)).plus(b.times(d1))
+}
+#[inline]
+fn scalar_dot3<T: ScalarArithmetic>(zero:T, a:T, b:T, c:T, d0:T, d1:T, d2:T) -> T {
+    scalar_dot2(zero,a,b,d0,d1).plus(c.times(d2))
+}
+/// The exact ordered directional value and local score schedule used by the
+/// certificate-backed shaped executor. No derivative of the rounded function
+/// is intended: these evaluate the underlying real derivative formulas.
+pub(crate) fn scalar_local_direction<T: ScalarArithmetic>(local:&ScalarLocal<T>, d:(T,T,T), zero:T, width:u8) -> Option<(T,(T,T,T))> {
+    let (a,b,c)=local.gradient;
+    let (haa,hab,hac,hbb,hbc,hcc)=local.hessian;
+    let (d0,d1,d2)=d;
+    match width {
+        1 => Some((a.times(d0),(haa.times(d0),zero,zero))),
+        2 => Some((scalar_dot2(zero,a,b,d0,d1),(scalar_dot2(zero,haa,hab,d0,d1),scalar_dot2(zero,hab,hbb,d0,d1),zero))),
+        3 => Some((scalar_dot3(zero,a,b,c,d0,d1,d2),(scalar_dot3(zero,haa,hab,hac,d0,d1,d2),scalar_dot3(zero,hab,hbb,hbc,d0,d1,d2),scalar_dot3(zero,hac,hbc,hcc,d0,d1,d2)))),
+        _ => None,
+    }
+}

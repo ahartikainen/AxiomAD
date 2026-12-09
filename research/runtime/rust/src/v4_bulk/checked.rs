@@ -1,0 +1,231 @@
+//! Opt-in certificate-backed shaped arithmetic workspace. Every arithmetic
+//! candidate is checked, and unsupported operations are rejected at creation.
+//! This path deliberately uses the scalar lane schedule, never SIMD/libm
+//! fallbacks. Full planner/executor correspondence is a separate proof goal.
+use super::{AdmittedBackend, Evaluation, Jet, Kind, Plan, Result, SpecialFunction};
+use crate::checked_scalar::{checked_literal, checked_value, CheckedWord};
+use crate::native_guards::{
+    jet_add, jet_div, jet_mul, jet_neg, jet_sub, positive_finite_word, scalar_local_direction,
+    scalar_local_parts,
+};
+use std::ops::{Add, AddAssign, Div, Mul, Neg, Sub};
+
+#[derive(Clone, Copy)]
+struct CheckedDual {
+    v: CheckedWord,
+    d: CheckedWord,
+}
+impl CheckedDual {
+    fn new(v: CheckedWord, d: CheckedWord) -> Self {
+        Self { v, d }
+    }
+    fn poison() -> Self {
+        Self::input(f64::NAN, f64::NAN)
+    }
+}
+impl_scalar_arithmetic!(CheckedDual, |x: CheckedDual| -x);
+impl Add for CheckedDual {
+    type Output = Self;
+    fn add(self, b: Self) -> Self {
+        let (v, d) = jet_add((self.v, self.d), (b.v, b.d));
+        Self::new(v, d)
+    }
+}
+impl Sub for CheckedDual {
+    type Output = Self;
+    fn sub(self, b: Self) -> Self {
+        let (v, d) = jet_sub((self.v, self.d), (b.v, b.d));
+        Self::new(v, d)
+    }
+}
+impl Mul for CheckedDual {
+    type Output = Self;
+    fn mul(self, b: Self) -> Self {
+        let (v, d) = jet_mul((self.v, self.d), (b.v, b.d));
+        Self::new(v, d)
+    }
+}
+impl Div for CheckedDual {
+    type Output = Self;
+    fn div(self, b: Self) -> Self {
+        let (v, d) = jet_div((self.v, self.d), (b.v, b.d));
+        Self::new(v, d)
+    }
+}
+impl Neg for CheckedDual {
+    type Output = Self;
+    fn neg(self) -> Self {
+        let (v, d) = jet_neg((self.v, self.d));
+        Self::new(v, d)
+    }
+}
+impl AddAssign for CheckedDual {
+    fn add_assign(&mut self, b: Self) {
+        *self = *self + b;
+    }
+}
+fn special_tag(f: SpecialFunction) -> Option<(u8, usize)> {
+    Some(match f {
+        SpecialFunction::Neg => (0, 1),
+        SpecialFunction::Square => (1, 1),
+        SpecialFunction::Reciprocal => (2, 1),
+        SpecialFunction::Divide => (6, 2),
+        SpecialFunction::Sqrt => (7, 1),
+        SpecialFunction::Fma => (8, 3),
+        _ => return None,
+    })
+}
+fn checked_special(
+    function: SpecialFunction,
+    x: &[CheckedDual],
+    score: Option<&mut [CheckedDual]>,
+) -> Result<CheckedDual> {
+    let (tag, width) = special_tag(function).ok_or("unsupported certified arithmetic operation")?;
+    if x.len() != width || x.iter().any(|v| !v.finite()) {
+        return Err("invalid certified arithmetic operands");
+    }
+    if tag == 7 && !x[0].v.word.is_some_and(positive_finite_word) {
+        return Err("sqrt jet requires positive finite input");
+    }
+    let z = checked_literal(0.);
+    let mut vals = [z; 3];
+    let mut ds = [z; 3];
+    for (i, v) in x.iter().enumerate() {
+        vals[i] = v.v;
+        ds[i] = v.d;
+    }
+    let local = scalar_local_parts(
+        tag,
+        vals[0],
+        vals[1],
+        vals[2],
+        z,
+        checked_literal(1.),
+        checked_literal(2.),
+    )
+    .ok_or("invalid certified arithmetic opcode")?;
+    let (tangent, (d0, d1, d2)) =
+        scalar_local_direction(&local, (ds[0], ds[1], ds[2]), z, width as u8)
+            .ok_or("invalid certified arithmetic arity")?;
+    let (g0, g1, g2) = local.gradient;
+    let (h00, h01, h02, h11, h12, h22) = local.hessian;
+    // Validate all coefficients even if the operation is inactive. This
+    // retains the existing scalar-jet finite-domain behavior.
+    if [
+        local.value,
+        g0,
+        g1,
+        g2,
+        h00,
+        h01,
+        h02,
+        h11,
+        h12,
+        h22,
+        tangent,
+        d0,
+        d1,
+        d2,
+    ]
+    .iter()
+    .any(|v| v.word.is_none())
+    {
+        return Err("uncertified scalar derivative");
+    }
+    if let Some(g) = score {
+        if g.len() != width {
+            return Err("invalid certified score width");
+        }
+        let gs = [g0, g1, g2];
+        let hs = [d0, d1, d2];
+        for (i, o) in g.iter_mut().enumerate() {
+            *o = CheckedDual::new(gs[i], hs[i]);
+        }
+    }
+    Ok(CheckedDual::new(local.value, tangent))
+}
+impl Jet for CheckedDual {
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    const DIRECTIONAL: bool = true;
+    fn c(v: f64) -> Self {
+        Self::input(v, 0.)
+    }
+    fn input(v: f64, d: f64) -> Self {
+        Self::new(checked_literal(v), checked_literal(d))
+    }
+    fn value(self) -> f64 {
+        checked_value(self.v)
+    }
+    fn tangent(self) -> f64 {
+        checked_value(self.d)
+    }
+    fn finite(self) -> bool {
+        self.v.word.is_some() && self.d.word.is_some()
+    }
+    // Unsupported functions fail closed if an accidental future dispatch
+    // bypasses the workspace whitelist.
+    fn exp(self) -> Self {
+        Self::poison()
+    }
+    fn bernoulli(self, _y: f64) -> (Self, Self) {
+        (Self::poison(), Self::poison())
+    }
+    fn grouped_bernoulli(self, _n: f64, _k: f64) -> (Self, Self) {
+        (Self::poison(), Self::poison())
+    }
+    fn certified_special(
+        function: SpecialFunction,
+        x: &[Self],
+        score: Option<&mut [Self]>,
+    ) -> Option<Result<Self>> {
+        Some(checked_special(function, x, score))
+    }
+}
+
+/// Reusable scalar-lane workspace for certificate-backed arithmetic and its
+/// gradients/HVPs. It rejects unsupported or uncertifiable computations.
+/// No claim is made for default hardware or SIMD execution.
+pub struct CheckedWorkspace<'a> {
+    engine: Evaluation<'a, CheckedDual>,
+    gradient: Vec<f64>,
+    product: Vec<f64>,
+}
+impl Plan {
+    pub fn checked_workspace(&self) -> Result<CheckedWorkspace<'_>> {
+        if !self.forward.iter().all(|s| match s.kind {
+            Kind::Constant(_) | Kind::Add | Kind::Sub | Kind::Mul | Kind::Scale | Kind::Sum => true,
+            Kind::Special { function, .. } => special_tag(function).is_some(),
+            _ => false,
+        }) {
+            return Err("plan contains operations outside certified arithmetic scope");
+        }
+        Ok(CheckedWorkspace {
+            engine: self.evaluation(AdmittedBackend::SCALAR),
+            gradient: vec![0.; self.stats.gradient_elements],
+            product: vec![0.; self.stats.gradient_elements],
+        })
+    }
+}
+impl CheckedWorkspace<'_> {
+    pub fn gradient(&mut self, inputs: &[f64]) -> Result<(f64, &[f64])> {
+        let (value, g) = self.engine.evaluate(inputs, None)?;
+        if !value.finite() || g.iter().any(|v| !v.finite()) {
+            return Err("uncertified arithmetic result");
+        }
+        for (o, &v) in self.gradient.iter_mut().zip(g) {
+            *o = v.value();
+        }
+        Ok((value.value(), &self.gradient))
+    }
+    pub fn hvp(&mut self, inputs: &[f64], direction: &[f64]) -> Result<(f64, &[f64], &[f64])> {
+        let (value, g) = self.engine.evaluate(inputs, Some(direction))?;
+        if !value.finite() || g.iter().any(|v| !v.finite()) {
+            return Err("uncertified arithmetic result");
+        }
+        for (i, &v) in g.iter().enumerate() {
+            self.gradient[i] = v.value();
+            self.product[i] = v.tangent();
+        }
+        Ok((value.value(), &self.gradient, &self.product))
+    }
+}

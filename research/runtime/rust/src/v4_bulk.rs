@@ -2,6 +2,8 @@
 //! remain independent references. Native precision modes are opt-in. No JIT,
 //! FFI or universal native proof is implied by the exact-real theorems.
 mod blocked32;
+mod checked;
+pub use checked::CheckedWorkspace;
 mod blocked_glm;
 mod half;
 pub use half::{BFloat16, Binary16};
@@ -71,6 +73,11 @@ trait Jet:
     fn grouped_bernoulli(self, n: f64, k: f64) -> (Self, Self);
     fn tangent(self) -> f64 {
         0.
+    }
+    /// A certificate-backed workspace supplies its own checked local jet.
+    /// None selects the historical numerical provider for other Jet types.
+    fn certified_special(_function: SpecialFunction, _x: &[Self], _score: Option<&mut [Self]>) -> Option<Result<Self>> {
+        None
     }
     #[inline]
     fn lanes<const OP: u8>(
@@ -1657,7 +1664,8 @@ fn joint_special<T: Jet, const N: usize>(
     }
     Ok(T::input(e.value, tangent))
 }
-fn special<T: Jet>(function: SpecialFunction, x: &[T], score: Option<&mut [T]>) -> Result<T> {
+fn special<T: Jet>(function: SpecialFunction, x: &[T], mut score: Option<&mut [T]>) -> Result<T> {
+    if let Some(result) = T::certified_special(function, x, score.as_deref_mut()) { return result; }
     if T::NARROW_INPUT {
         return Err("special function requires binary64 computation");
     }

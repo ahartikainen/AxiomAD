@@ -293,3 +293,16 @@ passed with no false acceptances. Add/sub/FMA may conservatively reject large
 exponent alignments; the ordinary V4 primitive instances and integrated
 value/gradient/HVP error bounds remain open. No whole-operation L4 promotion.
 See `research/verification/round68-binary64-certificates.md`.
+
+### Round 69: certificate-backed scalar workspace
+
+The opt-in shaped `Plan::checked_workspace()` evaluates the arithmetic-only
+plan through a certificate-backed word carrier, with checked value, gradient
+and HVP arithmetic, no unchecked numerical fallback, and explicit rejection.
+Extracted trait and local-jet contracts compose with the concrete raw-word
+nearest-even certificate. Rust 119/119 and strict Clippy passed. Complete
+caller/executor and exact-real error propagation remain open; no L4 promotion.
+See `research/verification/round69-certified-scalar-workspace.md`.
+Fresh full audit: 379 native contracts, 103 Rust bindings, 47 modules,
+2,933 local declarations and zero unexpected axioms; all 364 earlier
+fingerprints and 97 earlier bindings preserved.
