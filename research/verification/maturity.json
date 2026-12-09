@@ -607,6 +607,15 @@
           "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
+      },
+      "rounded_primitive_evidence": {
+        "rust_symbol": "rounded_add_words",
+        "scope": "bounded exact alignment, on acceptance",
+        "proof": "NativeRoundedArithmeticProof.rounded_add_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": false,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
       }
     },
     {
@@ -730,6 +739,15 @@
           "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
+      },
+      "rounded_primitive_evidence": {
+        "rust_symbol": "rounded_mul_words",
+        "scope": "all finite inputs",
+        "proof": "NativeRoundedArithmeticProof.rounded_mul_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": true,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
       }
     },
     {
@@ -860,6 +878,15 @@
           "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
+      },
+      "rounded_primitive_evidence": {
+        "rust_symbol": "rounded_sub_words",
+        "scope": "bounded exact alignment, on acceptance",
+        "proof": "NativeRoundedArithmeticProof.rounded_sub_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": false,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
       }
     },
     {
@@ -989,6 +1016,15 @@
           "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
+      },
+      "rounded_primitive_evidence": {
+        "rust_symbol": "rounded_div_words",
+        "scope": "finite inputs, nonzero divisor",
+        "proof": "NativeRoundedArithmeticProof.rounded_div_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": true,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
       }
     },
     {
@@ -1064,6 +1100,15 @@
           "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
+      },
+      "rounded_primitive_evidence": {
+        "rust_symbol": "rounded_fma_words",
+        "scope": "bounded exact alignment, on acceptance",
+        "proof": "NativeRoundedArithmeticProof.rounded_fma_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": false,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
       }
     },
     {
@@ -1149,6 +1194,15 @@
           "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
+      },
+      "rounded_primitive_evidence": {
+        "rust_symbol": "rounded_sqrt_words",
+        "scope": "finite nonnegative input, including -0",
+        "proof": "NativeRoundedArithmeticProof.rounded_sqrt_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": true,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
       }
     },
     {

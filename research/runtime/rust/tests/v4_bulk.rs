@@ -2672,6 +2672,38 @@ fn checked_scalar_arithmetic_value_gradient_and_hvp() {
 }
 
 #[test]
+fn integer_checked_workspace_matches_existing_schedule() {
+    use axiomad_v2::v4_special::SpecialFunction as F;
+    for reuse in [false, true] {
+        for (f, shape, input, direction) in [
+            (F::Neg, Shape::Scalar, vec![2.], vec![3.]),
+            (F::Square, Shape::Scalar, vec![3.], vec![2.]),
+            (F::Reciprocal, Shape::Scalar, vec![3.], vec![2.]),
+            (F::Sqrt, Shape::Scalar, vec![2.], vec![3.]),
+            (F::Divide, Shape::Vector(2), vec![7., 3.], vec![2., 4.]),
+            (F::Fma, Shape::Vector(3), vec![3., 5., 7.], vec![2., 4., 8.]),
+        ] {
+            let p = Plan::prepare(&[active(shape)], &[Op::Special { input: 0, function: f }], 1, reuse).unwrap();
+            let mut a = p.checked_workspace().unwrap();
+            let mut b = p.integer_checked_workspace().unwrap();
+            assert_eq!(a.hvp(&input, &direction).unwrap(), b.hvp(&input, &direction).unwrap());
+            assert_eq!(a.gradient(&input).unwrap(), b.gradient(&input).unwrap());
+        }
+        for op in [Op::Add(0,1), Op::Sub(0,1), Op::Mul(0,1)] {
+            let p = Plan::prepare(&[active(Shape::Scalar);2], &[op], 2, reuse).unwrap();
+            let mut a = p.checked_workspace().unwrap();
+            let mut b = p.integer_checked_workspace().unwrap();
+            assert_eq!(a.hvp(&[3.,4.], &[2.,5.]).unwrap(), b.hvp(&[3.,4.], &[2.,5.]).unwrap());
+        }
+    }
+    let p=Plan::prepare(&[active(Shape::Scalar);2], &[Op::Add(0,1)],2,true).unwrap();
+    let mut w=p.integer_checked_workspace().unwrap();
+    assert!(w.gradient(&[1.,f64::from_bits(1)]).is_err());
+    assert!(w.hvp(&[1.,2.], &[f64::NAN,0.]).is_err());
+    assert_eq!(w.gradient(&[1.,2.]).unwrap(),(3.,&[1.,1.][..]));
+}
+
+#[test]
 fn checked_workspace_fails_closed_and_recovers() {
     let p=Plan::prepare(&[active(Shape::Scalar);2], &[Op::Add(0,1)],2,true).unwrap();
     let mut w=p.checked_workspace().unwrap();

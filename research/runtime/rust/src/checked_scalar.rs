@@ -26,11 +26,37 @@ impl WordCandidate for HardwareCandidate {
         .to_bits()
     }
 }
-pub(crate) type CheckedWord = CertifiedWord<HardwareCandidate>;
-pub(crate) fn checked_literal(value: f64) -> CheckedWord {
-    certified_literal(HardwareCandidate, value.to_bits())
+/// The optional integer provider never calls floating-point arithmetic.
+/// A rejection is represented by a NaN sentinel, which the existing
+/// independent finite certificate gate must reject.
+#[derive(Clone, Copy)]
+pub(crate) struct WorkspaceCandidate<const INTEGER: bool>;
+impl<const INTEGER: bool> WordCandidate for WorkspaceCandidate<INTEGER> {
+    fn candidate(self, op: u8, a: u64, b: u64, c: u64) -> u64 {
+        if !INTEGER {
+            return HardwareCandidate.candidate(op, a, b, c);
+        }
+        use crate::rounded_arithmetic::*;
+        let result = match op {
+            0 => Some(crate::native_guards::negate_word(a)),
+            1 => rounded_mul_words(a, a),
+            2 => rounded_div_words(0x3ff0_0000_0000_0000, a),
+            3 => rounded_add_words(a, b),
+            4 => rounded_sub_words(a, b),
+            5 => rounded_mul_words(a, b),
+            6 => rounded_div_words(a, b),
+            7 => rounded_sqrt_words(a),
+            8 => rounded_fma_words(a, b, c),
+            _ => None,
+        };
+        result.unwrap_or(0x7ff8_0000_0000_0000)
+    }
 }
-pub(crate) fn checked_value(value: CheckedWord) -> f64 {
+pub(crate) type CheckedWord<const INTEGER: bool> = CertifiedWord<WorkspaceCandidate<INTEGER>>;
+pub(crate) fn checked_literal<const INTEGER: bool>(value: f64) -> CheckedWord<INTEGER> {
+    certified_literal(WorkspaceCandidate::<INTEGER>, value.to_bits())
+}
+pub(crate) fn checked_value<const INTEGER: bool>(value: CheckedWord<INTEGER>) -> f64 {
     value.word.map_or(f64::NAN, f64::from_bits)
 }
 

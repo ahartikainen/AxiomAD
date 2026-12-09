@@ -11,55 +11,71 @@ use crate::native_guards::{
 use std::ops::{Add, AddAssign, Div, Mul, Neg, Sub};
 
 #[derive(Clone, Copy)]
-struct CheckedDual {
-    v: CheckedWord,
-    d: CheckedWord,
+struct CheckedDual<const INTEGER: bool> {
+    v: CheckedWord<INTEGER>,
+    d: CheckedWord<INTEGER>,
 }
-impl CheckedDual {
-    fn new(v: CheckedWord, d: CheckedWord) -> Self {
+impl<const INTEGER: bool> CheckedDual<INTEGER> {
+    fn new(v: CheckedWord<INTEGER>, d: CheckedWord<INTEGER>) -> Self {
         Self { v, d }
     }
     fn poison() -> Self {
         Self::input(f64::NAN, f64::NAN)
     }
 }
-impl_scalar_arithmetic!(CheckedDual, |x: CheckedDual| -x);
-impl Add for CheckedDual {
+impl<const INTEGER: bool> crate::native_guards::ScalarArithmetic for CheckedDual<INTEGER> {
+    fn plus(self, b: Self) -> Self {
+        self + b
+    }
+    fn minus(self, b: Self) -> Self {
+        self - b
+    }
+    fn times(self, b: Self) -> Self {
+        self * b
+    }
+    fn quotient(self, b: Self) -> Self {
+        self / b
+    }
+    fn opposite(self) -> Self {
+        -self
+    }
+}
+impl<const INTEGER: bool> Add for CheckedDual<INTEGER> {
     type Output = Self;
     fn add(self, b: Self) -> Self {
         let (v, d) = jet_add((self.v, self.d), (b.v, b.d));
         Self::new(v, d)
     }
 }
-impl Sub for CheckedDual {
+impl<const INTEGER: bool> Sub for CheckedDual<INTEGER> {
     type Output = Self;
     fn sub(self, b: Self) -> Self {
         let (v, d) = jet_sub((self.v, self.d), (b.v, b.d));
         Self::new(v, d)
     }
 }
-impl Mul for CheckedDual {
+impl<const INTEGER: bool> Mul for CheckedDual<INTEGER> {
     type Output = Self;
     fn mul(self, b: Self) -> Self {
         let (v, d) = jet_mul((self.v, self.d), (b.v, b.d));
         Self::new(v, d)
     }
 }
-impl Div for CheckedDual {
+impl<const INTEGER: bool> Div for CheckedDual<INTEGER> {
     type Output = Self;
     fn div(self, b: Self) -> Self {
         let (v, d) = jet_div((self.v, self.d), (b.v, b.d));
         Self::new(v, d)
     }
 }
-impl Neg for CheckedDual {
+impl<const INTEGER: bool> Neg for CheckedDual<INTEGER> {
     type Output = Self;
     fn neg(self) -> Self {
         let (v, d) = jet_neg((self.v, self.d));
         Self::new(v, d)
     }
 }
-impl AddAssign for CheckedDual {
+impl<const INTEGER: bool> AddAssign for CheckedDual<INTEGER> {
     fn add_assign(&mut self, b: Self) {
         *self = *self + b;
     }
@@ -75,11 +91,11 @@ fn special_tag(f: SpecialFunction) -> Option<(u8, usize)> {
         _ => return None,
     })
 }
-fn checked_special(
+fn checked_special<const INTEGER: bool>(
     function: SpecialFunction,
-    x: &[CheckedDual],
-    score: Option<&mut [CheckedDual]>,
-) -> Result<CheckedDual> {
+    x: &[CheckedDual<INTEGER>],
+    score: Option<&mut [CheckedDual<INTEGER>]>,
+) -> Result<CheckedDual<INTEGER>> {
     let (tag, width) = special_tag(function).ok_or("unsupported certified arithmetic operation")?;
     if x.len() != width || x.iter().any(|v| !v.finite()) {
         return Err("invalid certified arithmetic operands");
@@ -144,7 +160,7 @@ fn checked_special(
     }
     Ok(CheckedDual::new(local.value, tangent))
 }
-impl Jet for CheckedDual {
+impl<const INTEGER: bool> Jet for CheckedDual<INTEGER> {
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     const DIRECTIONAL: bool = true;
     fn c(v: f64) -> Self {
@@ -185,13 +201,22 @@ impl Jet for CheckedDual {
 /// Reusable scalar-lane workspace for certificate-backed arithmetic and its
 /// gradients/HVPs. It rejects unsupported or uncertifiable computations.
 /// No claim is made for default hardware or SIMD execution.
-pub struct CheckedWorkspace<'a> {
-    engine: Evaluation<'a, CheckedDual>,
+pub struct CheckedWorkspace<'a, const INTEGER: bool = false> {
+    engine: Evaluation<'a, CheckedDual<INTEGER>>,
     gradient: Vec<f64>,
     product: Vec<f64>,
 }
 impl Plan {
     pub fn checked_workspace(&self) -> Result<CheckedWorkspace<'_>> {
+        self.checked_workspace_with::<false>()
+    }
+    /// Use the integer-only candidate generator inside the existing checked
+    /// scalar-lane V4 schedule. The independent certificate gate is retained.
+    /// This does not certify the complete graph error or planner correspondence.
+    pub fn integer_checked_workspace(&self) -> Result<CheckedWorkspace<'_, true>> {
+        self.checked_workspace_with::<true>()
+    }
+    fn checked_workspace_with<const INTEGER: bool>(&self) -> Result<CheckedWorkspace<'_, INTEGER>> {
         if !self.forward.iter().all(|s| match s.kind {
             Kind::Constant(_) | Kind::Add | Kind::Sub | Kind::Mul | Kind::Scale | Kind::Sum => true,
             Kind::Special { function, .. } => special_tag(function).is_some(),
@@ -206,7 +231,7 @@ impl Plan {
         })
     }
 }
-impl CheckedWorkspace<'_> {
+impl<const INTEGER: bool> CheckedWorkspace<'_, INTEGER> {
     pub fn gradient(&mut self, inputs: &[f64]) -> Result<(f64, &[f64])> {
         let (value, g) = self.engine.evaluate(inputs, None)?;
         if !value.finite() || g.iter().any(|v| !v.finite()) {

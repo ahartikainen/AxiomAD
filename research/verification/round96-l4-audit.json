@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "baseline": "round 92",
+  "strict_l3_groups": 39,
+  "strict_l4_groups": 0,
+  "complete_scoped_native_l4_paths": 7,
+  "new_l4_promotions": 0,
+  "common_blockers": [
+    "V4 candidate dispatch and whole graph schedule not formally refined",
+    "Rounded AD output error and whole group domains not fully proved",
+    "Add/sub/FMA bounded alignment can reject finite inputs",
+    "Default hardware, SIMD and other callers remain outside new proof"
+  ],
+  "operations": [
+    {
+      "operation": "neg",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [
+        "exact_scalar_negation_words"
+      ],
+      "rounded_primitive": null,
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified."
+    },
+    {
+      "operation": "square",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [
+        "bounded_exact_square_jet_words"
+      ],
+      "rounded_primitive": null,
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified."
+    },
+    {
+      "operation": "exp",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+    },
+    {
+      "operation": "log",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+    },
+    {
+      "operation": "reciprocal",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [
+        "bounded_exact_reciprocal_jet_words"
+      ],
+      "rounded_primitive": null,
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified."
+    },
+    {
+      "operation": "softplus",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+    },
+    {
+      "operation": "sigmoid",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Actual native numerical provider and domain/refinement proof, including exceptional values"
+    },
+    {
+      "operation": "linear",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement"
+    },
+    {
+      "operation": "sum",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; optional wide-reduction model is not native packet order refinement"
+    },
+    {
+      "operation": "gather",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence"
+    },
+    {
+      "operation": "scatter",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence"
+    },
+    {
+      "operation": "triangular-solve",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence"
+    },
+    {
+      "operation": "add",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [
+        "bounded_exact_add_jet_words"
+      ],
+      "rounded_primitive": {
+        "rust_symbol": "rounded_add_words",
+        "scope": "bounded exact alignment, on acceptance",
+        "proof": "NativeRoundedArithmeticProof.rounded_add_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": false,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
+      },
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified."
+    },
+    {
+      "operation": "mul",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [
+        "bounded_exact_mul_jet_words"
+      ],
+      "rounded_primitive": {
+        "rust_symbol": "rounded_mul_words",
+        "scope": "all finite inputs",
+        "proof": "NativeRoundedArithmeticProof.rounded_mul_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": true,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
+      },
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified."
+    },
+    {
+      "operation": "sub",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [
+        "bounded_exact_sub_jet_words"
+      ],
+      "rounded_primitive": {
+        "rust_symbol": "rounded_sub_words",
+        "scope": "bounded exact alignment, on acceptance",
+        "proof": "NativeRoundedArithmeticProof.rounded_sub_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": false,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
+      },
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified."
+    },
+    {
+      "operation": "div",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [
+        "bounded_exact_div_jet_words"
+      ],
+      "rounded_primitive": {
+        "rust_symbol": "rounded_div_words",
+        "scope": "finite inputs, nonzero divisor",
+        "proof": "NativeRoundedArithmeticProof.rounded_div_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": true,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
+      },
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified."
+    },
+    {
+      "operation": "fma",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": {
+        "rust_symbol": "rounded_fma_words",
+        "scope": "bounded exact alignment, on acceptance",
+        "proof": "NativeRoundedArithmeticProof.rounded_fma_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": false,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
+      },
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified."
+    },
+    {
+      "operation": "sqrt",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": {
+        "rust_symbol": "rounded_sqrt_words",
+        "scope": "finite nonnegative input, including -0",
+        "proof": "NativeRoundedArithmeticProof.rounded_sqrt_words_spec",
+        "proof_lock": "research/verification/rounded-arithmetic/contracts.lock.json",
+        "finite_domain_complete": true,
+        "v4_integration": "Opt-in integer candidate provider; caller correspondence not proved",
+        "whole_group_l4": false
+      },
+      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified."
+    },
+    {
+      "operation": "normal_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Native graph rewrite and outward rounding refinement; complete rounded value/gradient/HVP budget; native bulk schedule and transcendental error provider; Stan importer"
+    },
+    {
+      "operation": "cauchy_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Native derivative, error and domain contracts; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference"
+    },
+    {
+      "operation": "lognormal_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Native derivative, error and domain contracts; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference"
+    },
+    {
+      "operation": "logistic_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Native derivative, error and domain contracts; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference"
+    },
+    {
+      "operation": "float-cast",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Universal native bit conversion/widening and outward-enclosure correspondence; whole-graph error certification; native half arithmetic"
+    },
+    {
+      "operation": "integer-arithmetic",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Whole typed integer executor and int-to-real cast refinement; remaining integer operations"
+    },
+    {
+      "operation": "categorical-index",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Whole typed category storage/lookup and marginalization refinement"
+    },
+    {
+      "operation": "boolean-select",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Native conditional and parameter-dependent control semantics; Rust lowering and floating-point schedule correspondence"
+    },
+    {
+      "operation": "typed-ssa",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Unify discrete scalar and shaped real graphs, full native refinement, wire/importer, HVP and mixed precision"
+    },
+    {
+      "operation": "memory-arena",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Prove heap/free-list allocator and input lifetime-to-certificate completeness, scratch initialization and full caller correspondence; scalar multi-arena validator; actual graph event/value trace, checkpointing and mixed-type bulk"
+    },
+    {
+      "operation": "bernoulli_logit_lpmf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Optional FloatSpec rounded exp/log1p, reciprocal, score and curvature bounds; native range admission, integer conversion, overflow, schedule and final margin/reduction errors remain open; automatic importer integration.; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference"
+    },
+    {
+      "operation": "poisson_log_lpmf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Native floating-point error and schedule correspondence; automatic fusion and importer; native grouping and floating-point reduction refinement; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference"
+    },
+    {
+      "operation": "fixed_data_folding",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Universal shaped rewrite, eager failure semantics and native floating-point refinement"
+    },
+    {
+      "operation": "simd_lanes",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "ISA-level correspondence, compiler and pointer refinement, general mixed-mode SIMD; full AVX-512 binary32 likelihood kernel"
+    },
+    {
+      "operation": "gamma_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; vectorized varying parameters/data, importer and native scheduling refinement; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference"
+    },
+    {
+      "operation": "beta_lpdf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Native Stirling remainder/rounding and sufficient-statistics error certification; vectorized varying parameters/data, importer and native scheduling refinement; complete native correspondence, vectorization, boundary and Stan propto semantics remain outside this reference"
+    },
+    {
+      "operation": "gamma-family",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Native shifted Stirling truncation and rounding proofs, negative arguments/poles, value-only overflow handling"
+    },
+    {
+      "operation": "incomplete-gamma",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Joint active shape/rate native jets; series/fraction and log-tail rounding, certified convergence and dedicated gamma inverse reference"
+    },
+    {
+      "operation": "incomplete-beta",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Joint native shape jets; inverse active shapes; continued-fraction and root-refinement proof"
+    },
+    {
+      "operation": "gaussian-cdf-inverse-erf",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Native gamma-half numerical path refinement, full location/scale overloads, unrepresentable derivatives"
+    },
+    {
+      "operation": "bessel-j-i-k",
+      "strict_l3": true,
+      "strict_l4": false,
+      "previous_scoped_l4_paths": [],
+      "rounded_primitive": null,
+      "remaining": "Native truncation/quadrature/rounding certificates, scaling, wider domains and active order"
+    }
+  ]
+}
