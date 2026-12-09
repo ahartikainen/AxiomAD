@@ -5,6 +5,7 @@
     "research/runtime/rust/examples/float_trace.rs": "9d33a7ef4ee6e11a9d5239cafa27d183ec8235763fda83ecc9092357c6e8adff",
     "research/runtime/rust/examples/fused_normal_bench.rs": "a8624cfc226a63fe827dcc7d808d60de7e54c66cb02f8d2a8c12d53dd2041abc",
     "research/runtime/rust/examples/half_storage_trace.rs": "6c9c0fdffe68fc0a7254837d471521fe92f989ca18ed4f10c469a6d4e44797f1",
+    "research/runtime/rust/examples/observed_arithmetic.rs": "c989012548769e34f5119e2ae8e6e3efdf160729c622ff76cf2f2662e36940cb",
     "research/runtime/rust/examples/structured_bench.rs": "ec50849d015c89a33a03e3ea62ef40132d47b9f245cbee7c780e505cee729004",
     "research/runtime/rust/examples/structured_certificate_trace.rs": "949ee0d42b921d6c1dff88737bcfc8d46846040ee10eaab3c05cdce2e7c7ac15",
     "research/runtime/rust/examples/structured_next_bench.rs": "3ed55cd0483f1b535a35d47321bde60873f433409dda90de46b5fa5ccee038f6",

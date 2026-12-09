@@ -347,3 +347,19 @@ unexpected axioms; all 399 previous contracts and 107 bindings preserved.
 Rust 122/122, strict Clippy and the executable five-case budget fixture
 with 12 exact independent radius comparisons passed. See
 `research/verification/round72-executable-budget-trace-binding.md`.
+
+### Rounds 74--77: shared reference and observed native shaped budgets
+
+A proven direct shared-register forward/reverse compiler replaces tree
+expansion in the reference checker. Independently specified shaped
+arithmetic, constants, sums, scaling and local arithmetic are linked to
+scalar exact-real value/gradient/HVP semantics. The executable Lean batch
+checker composes the reference radius and observed binary64 distance.
+All 36 genuine shaped native test results passed both allocation policies;
+10 mutations were rejected, and 168 exact observed-output bounds were
+independently checked. Incremental audit: 550 contracts, 110 bindings,
+64 modules (7 fresh; 57 baseline source-hash matched), 4,334 declarations,
+zero unexpected axioms. The Rust production API is not yet integrated with
+this gate, and universal native schedule/caller correspondence is open.
+Strict maturity remains L3 39/39, L4 0/39. See
+`research/verification/round74-77-shared-shaped-output-budget.md`.

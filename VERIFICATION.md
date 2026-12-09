@@ -749,3 +749,19 @@ promotion. Fresh audit: 420 native contracts, 110 bindings, 54 modules,
 107 bindings preserved. Four pre-existing generated unsafe declarations
 remain in the dependency closure; the three new modules have none. See
 `research/verification/round72-executable-budget-trace-binding.md`.
+
+### Rounds 74--77: shared reference and shaped observed-output certificates
+
+The direct scalar tape compiler proves shared-register semantics and
+chronological allocation, equivalence to the old reference in exact-real
+arithmetic, and domain validity on acceptance. An independent shaped
+arithmetic model is refined to the scalar tape, including coordinate
+partials and HVPs. The batch gate certifies each observed native word
+against the exact reference with an independently specified tolerance,
+without assuming equal floating-point schedules. This is a separate
+on-acceptance guarantee, not a proof of all public Rust API calls or
+mandatory gate invocation. Fresh incremental audit: seven new modules,
+57 source-hash-matched baseline modules, 550 contracts, 110 bindings,
+4,334 declarations and zero unexpected axioms; all 476 prior contracts
+preserved. The native runtime is unchanged. No strict whole-group L4
+promotion. See `research/verification/round74-77-shared-shaped-output-budget.md`.

@@ -101,10 +101,11 @@ def dump(path, obj):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--sweep', action='store_true', help='Use the direct shared-register compiler')
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    adapter = ROOT / 'scripts/NativeGraphBudgetCheck.lean'
+    adapter = ROOT / ('scripts/NativeSweepBudgetCheck.lean' if args.sweep else 'scripts/NativeGraphBudgetCheck.lean')
 
     def run(mode, *paths):
         cmd = ['lean', '-j1', '-DwarningAsError=true', '--run', str(adapter), mode, *map(str, paths)]
@@ -117,6 +118,11 @@ def main():
     requests = [request([[op, 0, 1, 0]]) for op in range(9)]
     requests += [request([[5, 0, 0, 0], [8, 2, 1, 2]]), request([], 1),
                  request([[1, 0, 0, 0], [6, 2, 1, 0]]), request([[6, 1, 0, 1], [1, 2, 2, 2]])]
+    if args.sweep:
+        # Longer chains, fan-out and repeated register aliases.
+        requests += [request([[3, 0, 1, 0]] + [[5, i, 1, 0] for i in range(2, n+1)]) for n in (4, 8, 16, 24)]
+        requests += [request([[5, 0, 1, 0], [3, 2, 2, 0], [4, 3, 2, 0], [8, 4, 4, 3]]),
+                     request([[7, 0, 1, 0], [2, 2, 0, 0], [6, 1, 3, 0], [1, 4, 0, 0]])]
     rp = out / 'compile-requests.json'
     dump(rp, requests)
     programs = run('compile', rp)
