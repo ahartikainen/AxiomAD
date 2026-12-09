@@ -363,3 +363,20 @@ zero unexpected axioms. The Rust production API is not yet integrated with
 this gate, and universal native schedule/caller correspondence is open.
 Strict maturity remains L3 39/39, L4 0/39. See
 `research/verification/round74-77-shared-shaped-output-budget.md`.
+
+### Rounds 78--81: certified public arithmetic result API
+
+The opt-in `CertifiedPlan` and `CertifiedWorkspace` preserve and certify the
+public shaped request and captured native output words. The mandatory gate
+and exact returned-word binding of the extracted Rust release core are
+proved under explicit authentic-receipt premises. Canonical request and
+error-radius semantics are checked independently. The trusted deployment,
+Rust typed descriptor/serialization/bitcast boundary, and complete outer
+caller refinement remain open; the legacy API is unchanged. Strict group
+maturity remains L3 39/39, L4 0/39. See
+`research/verification/round78-81-certified-workspace.md`.
+Fresh incremental audit: 567 contracts, 112 Rust bindings, 67 modules,
+4,646 declarations and zero unexpected axioms. Rust 124/124 and strict
+Clippy passed; the test-only shared Lean relay certified all 42 valid
+fixtures, rejected 13 invalid/failure cases, and checked 182 independent
+exact-rational output bounds.

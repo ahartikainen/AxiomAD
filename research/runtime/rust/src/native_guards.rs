@@ -2641,3 +2641,52 @@ pub fn verify_bound_arithmetic_trace(
     if !trace_outputs_match(words, indices, outputs) { return false; }
     verify_arithmetic_trace(words, rows)
 }
+
+/// Bind an accepted receipt to every request word and the exact native
+/// result words that will be released. The verifier's semantic acceptance
+/// is a separate premise; this guard does not trust a radius count alone.
+pub(crate) fn certificate_receipt_matches(
+    packet: &[u64], echo: &[u64], observed: &[u64], radius_count: usize,
+) -> bool {
+    if packet.len() != echo.len() || observed.len() != radius_count
+        || observed.is_empty() || observed.len() >= packet.len() {
+        return false;
+    }
+    if !trace_prefix_matches(echo, packet) { return false; }
+    let start = packet.len() - observed.len();
+    let mut i = 0;
+    while i < observed.len() {
+        if packet[start + i] != observed[i] { return false; }
+        i += 1;
+    }
+    true
+}
+
+/// The provider boundary is explicit: receipt authenticity and the rational
+/// interpretation of R come from the trusted verifier, not the native AD.
+pub(crate) struct CertificateReceipt<R> {
+    pub echo: Vec<u64>,
+    pub radii: Vec<R>,
+}
+
+pub(crate) trait ReceiptProvider<R> {
+    fn certificate(&self, packet: &[u64]) -> Option<CertificateReceipt<R>>;
+}
+
+pub(crate) struct CertifiedWords<R> {
+    pub observed: Vec<u64>,
+    pub radii: Vec<R>,
+}
+
+/// The only release path. Call the provider first, reject absent or unbound
+/// receipts, then move (not recompute) the exact checked observed words out.
+#[allow(clippy::question_mark)] // Explicit Option match for Rust-to-Lean extraction.
+pub(crate) fn release_certified_words<R, P: ReceiptProvider<R>>(
+    provider: &P, packet: &[u64], observed: Vec<u64>,
+) -> Option<CertifiedWords<R>> {
+    let Some(receipt) = provider.certificate(packet) else { return None; };
+    if !certificate_receipt_matches(packet, &receipt.echo, &observed, receipt.radii.len()) {
+        return None;
+    }
+    Some(CertifiedWords { observed, radii: receipt.radii })
+}

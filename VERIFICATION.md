@@ -765,3 +765,18 @@ mandatory gate invocation. Fresh incremental audit: seven new modules,
 4,334 declarations and zero unexpected axioms; all 476 prior contracts
 preserved. The native runtime is unchanged. No strict whole-group L4
 promotion. See `research/verification/round74-77-shared-shaped-output-budget.md`.
+
+### Rounds 78--81: request, gate and native release
+
+`NativeCertifiedRequest`, `NativeCertifiedGate` and `NativeReceiptBinding`
+prove canonical public request binding, sound batch acceptance, and the
+freshly extracted Rust release function's mandatory receipt call and
+exact original output vector on successful release. Authentic receipt
+transport and exact radius decoding are explicit premises. No proof is
+claimed for the whole Rust public descriptor/packet/IO path or universal
+native schedule correctness. The certified API is opt-in and resource
+bounded. Strict whole-group L4 promotion is withheld. See
+`research/verification/round78-81-certified-workspace.md`.
+Incremental audit: 4 freshly audited modules, 63 prior source-hash matched;
+567 registered contracts, 112 extracted Rust bindings, 4,646 declarations,
+zero unexpected axioms, 550 prior fingerprints and 110 bindings preserved.

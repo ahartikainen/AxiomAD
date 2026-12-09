@@ -1121,6 +1121,26 @@
       "rust_symbol": "verify_bound_arithmetic_trace",
       "source": "research/runtime/rust/src/native_guards.rs",
       "theorem": "AxiomADResearch.NativeTraceBinding.verify_bound_arithmetic_trace_spec"
+    },
+    {
+      "caller_status": "unproved",
+      "callers": [],
+      "generated_symbol": "native_guards.certificate_receipt_matches",
+      "id": "native_guards.certificate_receipt_matches",
+      "rust_symbol": "certificate_receipt_matches",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeReceiptBinding.certificate_receipt_matches_spec"
+    },
+    {
+      "caller_status": "unproved",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk/certified.rs"
+      ],
+      "generated_symbol": "native_guards.release_certified_words",
+      "id": "native_guards.release_certified_words",
+      "rust_symbol": "release_certified_words",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "theorem": "AxiomADResearch.NativeReceiptBinding.release_certified_words_spec"
     }
   ],
   "conditional": [
@@ -2354,6 +2374,57 @@
         "certifyShapedObserved_spec",
         "compareBatch_sound",
         "certifyShapedBatch_spec"
+      ]
+    },
+    {
+      "dependencies": [
+        "NativeOutputBudget.lean"
+      ],
+      "file": "NativeCertifiedRequest.lean",
+      "full_only": true,
+      "kind": "native",
+      "namespace": "AxiomADResearch.NativeCertifiedRequest",
+      "theorems": [
+        "decode_exact",
+        "decode_unique",
+        "prepare_bound",
+        "bound_coordinates",
+        "coordinate_index_injective"
+      ]
+    },
+    {
+      "dependencies": [
+        "NativeCertifiedRequest.lean"
+      ],
+      "file": "NativeCertifiedGate.lean",
+      "full_only": true,
+      "kind": "native",
+      "namespace": "AxiomADResearch.NativeCertifiedGate",
+      "theorems": [
+        "admit_sound",
+        "batch_lengths",
+        "certifyPacket_sound",
+        "release_without_receipt",
+        "release_wrong_echo",
+        "release_certified"
+      ]
+    },
+    {
+      "dependencies": [
+        "NativeCertifiedGate.lean",
+        "NativeGuards.lean"
+      ],
+      "file": "NativeReceiptBinding.lean",
+      "full_only": true,
+      "kind": "native",
+      "namespace": "AxiomADResearch.NativeReceiptBinding",
+      "theorems": [
+        "certificate_receipt_matches_spec",
+        "suffix_matches_list",
+        "encoded_observed_suffix",
+        "native_release_spec",
+        "release_certified_words_spec",
+        "release_certified_words_rejected"
       ]
     }
   ],

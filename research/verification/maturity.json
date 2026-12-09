@@ -14,7 +14,7 @@
     {
       "operation": "neg",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; reference and admission contracts; V4 typed scalar reverse prototype with differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Exact sign-word/decoder refinement. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas.",
+      "native_status": "V3 executor; reference and admission contracts; V4 typed scalar reverse prototype with differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Exact sign-word/decoder refinement. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas. Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise.",
       "research_cases": [
         "round32-native-unary-reference",
         "round32-native-unary-admission",
@@ -42,11 +42,16 @@
           "NativeTraceBinding.certifyBoundBudget_program_spec",
           "NativeLocalReal.localReal_value",
           "NativeLocalReal.localReal_first",
-          "NativeLocalReal.localReal_second"
+          "NativeLocalReal.localReal_second",
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
-        "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "Proved signed half-upper-ULP error, whole raw trace radius propagation, and executable exact-rational checked radius computation in Lean. Bound trace verifies the fixed input/program/output contract. Actual AD graph-to-trace correspondence remains open.",
+        "caller_and_executor_correspondence": "The mandatory receipt invocation and exact-word release core are extracted and proved conditional on authentic transport. The full public Rust descriptor, caller, serialization, bit reinterpretation and verifier process boundary are not extracted.",
+        "rounding_propagation": "Independent shared reference AD graph, shape normalization, coordinate semantics, reference error bound and observed result error bound proved on acceptance. Native schedule equivalence is not assumed.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -68,12 +73,26 @@
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
         }
+      },
+      "certified_result_release": {
+        "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic on admitted domains, conditional on authentic receipt and exact public request transport.",
+        "mandatory_gate_implemented": true,
+        "extracted_release_core_verified": true,
+        "strict_group_l4": false,
+        "evidence": [
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
+        ],
+        "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
       }
     },
     {
       "operation": "square",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas.",
+      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas. Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise.",
       "research_cases": [
         "round32-native-unary-reference",
         "round32-native-unary-admission"
@@ -98,11 +117,16 @@
           "NativeTraceBinding.certifyBoundBudget_program_spec",
           "NativeLocalReal.localReal_value",
           "NativeLocalReal.localReal_first",
-          "NativeLocalReal.localReal_second"
+          "NativeLocalReal.localReal_second",
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
-        "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "Proved signed half-upper-ULP error, whole raw trace radius propagation, and executable exact-rational checked radius computation in Lean. Bound trace verifies the fixed input/program/output contract. Actual AD graph-to-trace correspondence remains open.",
+        "caller_and_executor_correspondence": "The mandatory receipt invocation and exact-word release core are extracted and proved conditional on authentic transport. The full public Rust descriptor, caller, serialization, bit reinterpretation and verifier process boundary are not extracted.",
+        "rounding_propagation": "Independent shared reference AD graph, shape normalization, coordinate semantics, reference error bound and observed result error bound proved on acceptance. Native schedule equivalence is not assumed.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -124,6 +148,20 @@
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
         }
+      },
+      "certified_result_release": {
+        "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic on admitted domains, conditional on authentic receipt and exact public request transport.",
+        "mandatory_gate_implemented": true,
+        "extracted_release_core_verified": true,
+        "strict_group_l4": false,
+        "evidence": [
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
+        ],
+        "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
       }
     },
     {
@@ -151,7 +189,7 @@
     {
       "operation": "reciprocal",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas.",
+      "native_status": "V3 executor; reference and admission contracts; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas. Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise.",
       "research_cases": [
         "round32-native-unary-reference",
         "round32-native-unary-admission"
@@ -176,11 +214,16 @@
           "NativeTraceBinding.certifyBoundBudget_program_spec",
           "NativeLocalReal.localReal_value",
           "NativeLocalReal.localReal_first",
-          "NativeLocalReal.localReal_second"
+          "NativeLocalReal.localReal_second",
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
-        "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "Proved signed half-upper-ULP error, whole raw trace radius propagation, and executable exact-rational checked radius computation in Lean. Bound trace verifies the fixed input/program/output contract. Actual AD graph-to-trace correspondence remains open.",
+        "caller_and_executor_correspondence": "The mandatory receipt invocation and exact-word release core are extracted and proved conditional on authentic transport. The full public Rust descriptor, caller, serialization, bit reinterpretation and verifier process boundary are not extracted.",
+        "rounding_propagation": "Independent shared reference AD graph, shape normalization, coordinate semantics, reference error bound and observed result error bound proved on acceptance. Native schedule equivalence is not assumed.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -202,6 +245,20 @@
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
         }
+      },
+      "certified_result_release": {
+        "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic on admitted domains, conditional on authentic receipt and exact public request transport.",
+        "mandatory_gate_implemented": true,
+        "extracted_release_core_verified": true,
+        "strict_group_l4": false,
+        "evidence": [
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
+        ],
+        "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
       }
     },
     {
@@ -237,12 +294,26 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Reference structured operations and tape admission, not full production lowering; round48 exact-real local pullback contract",
-      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement"
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement",
+      "certified_result_release": {
+        "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic, conditional on authentic receipt and exact public request transport. For linear, only literal and scalar-vector scale, not general linear algebra.",
+        "mandatory_gate_implemented": true,
+        "extracted_release_core_verified": true,
+        "strict_group_l4": false,
+        "evidence": [
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
+        ],
+        "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
+      }
     },
     {
       "operation": "sum",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests; compact packed GLMs have binary64 local accumulation for binary32 lane contributions",
+      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests; compact packed GLMs have binary64 local accumulation for binary32 lane contributions Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise.",
       "research_cases": [
         "round33-native-graph-jets",
         "round33-structured-graph-reference",
@@ -250,7 +321,21 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Reference structured operations and tape admission, not full production lowering; round48 exact-real local pullback contract",
-      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; optional wide-reduction model is not native packet order refinement"
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; optional wide-reduction model is not native packet order refinement",
+      "certified_result_release": {
+        "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic on admitted domains, conditional on authentic receipt and exact public request transport.",
+        "mandatory_gate_implemented": true,
+        "extracted_release_core_verified": true,
+        "strict_group_l4": false,
+        "evidence": [
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
+        ],
+        "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
+      }
     },
     {
       "operation": "gather",
@@ -291,7 +376,7 @@
     {
       "operation": "add",
       "verified_reference_level": 3,
-      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas.",
+      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas. Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise.",
       "research_cases": [
         "round46-certified-jet-arithmetic",
         "round46-typed-graph-derivatives",
@@ -320,11 +405,16 @@
           "NativeTraceBinding.certifyBoundBudget_program_spec",
           "NativeLocalReal.localReal_value",
           "NativeLocalReal.localReal_first",
-          "NativeLocalReal.localReal_second"
+          "NativeLocalReal.localReal_second",
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
-        "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "Proved signed half-upper-ULP error, whole raw trace radius propagation, and executable exact-rational checked radius computation in Lean. Bound trace verifies the fixed input/program/output contract. Actual AD graph-to-trace correspondence remains open.",
+        "caller_and_executor_correspondence": "The mandatory receipt invocation and exact-word release core are extracted and proved conditional on authentic transport. The full public Rust descriptor, caller, serialization, bit reinterpretation and verifier process boundary are not extracted.",
+        "rounding_propagation": "Independent shared reference AD graph, shape normalization, coordinate semantics, reference error bound and observed result error bound proved on acceptance. Native schedule equivalence is not assumed.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -346,12 +436,26 @@
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
         }
+      },
+      "certified_result_release": {
+        "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic on admitted domains, conditional on authentic receipt and exact public request transport.",
+        "mandatory_gate_implemented": true,
+        "extracted_release_core_verified": true,
+        "strict_group_l4": false,
+        "evidence": [
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
+        ],
+        "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
       }
     },
     {
       "operation": "mul",
       "verified_reference_level": 3,
-      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas.",
+      "native_status": "V3 executor and isolated f32/f64 probe; V4 typed scalar reverse prototype with differential tests; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas. Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise.",
       "research_cases": [
         "round46-certified-jet-arithmetic",
         "round46-typed-graph-derivatives",
@@ -380,11 +484,16 @@
           "NativeTraceBinding.certifyBoundBudget_program_spec",
           "NativeLocalReal.localReal_value",
           "NativeLocalReal.localReal_first",
-          "NativeLocalReal.localReal_second"
+          "NativeLocalReal.localReal_second",
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
-        "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "Proved signed half-upper-ULP error, whole raw trace radius propagation, and executable exact-rational checked radius computation in Lean. Bound trace verifies the fixed input/program/output contract. Actual AD graph-to-trace correspondence remains open.",
+        "caller_and_executor_correspondence": "The mandatory receipt invocation and exact-word release core are extracted and proved conditional on authentic transport. The full public Rust descriptor, caller, serialization, bit reinterpretation and verifier process boundary are not extracted.",
+        "rounding_propagation": "Independent shared reference AD graph, shape normalization, coordinate semantics, reference error bound and observed result error bound proved on acceptance. Native schedule equivalence is not assumed.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -406,12 +515,26 @@
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
         }
+      },
+      "certified_result_release": {
+        "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic on admitted domains, conditional on authentic receipt and exact public request transport.",
+        "mandatory_gate_implemented": true,
+        "extracted_release_core_verified": true,
+        "strict_group_l4": false,
+        "evidence": [
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
+        ],
+        "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
       }
     },
     {
       "operation": "sub",
       "verified_reference_level": 3,
-      "native_status": "Composed V3 operations; isolated native probe; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas.",
+      "native_status": "Composed V3 operations; isolated native probe; V4 bulk f64 shaped prototype and differential tests; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas. Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise.",
       "research_cases": [
         "round46-float-format-certificate",
         "round48-bulk-vector-contracts"
@@ -437,11 +560,16 @@
           "NativeTraceBinding.certifyBoundBudget_program_spec",
           "NativeLocalReal.localReal_value",
           "NativeLocalReal.localReal_first",
-          "NativeLocalReal.localReal_second"
+          "NativeLocalReal.localReal_second",
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
-        "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "Proved signed half-upper-ULP error, whole raw trace radius propagation, and executable exact-rational checked radius computation in Lean. Bound trace verifies the fixed input/program/output contract. Actual AD graph-to-trace correspondence remains open.",
+        "caller_and_executor_correspondence": "The mandatory receipt invocation and exact-word release core are extracted and proved conditional on authentic transport. The full public Rust descriptor, caller, serialization, bit reinterpretation and verifier process boundary are not extracted.",
+        "rounding_propagation": "Independent shared reference AD graph, shape normalization, coordinate semantics, reference error bound and observed result error bound proved on acceptance. Native schedule equivalence is not assumed.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -473,12 +601,26 @@
           "AxiomADResearch.NativeScalarLocal.certified_local_direction"
         ],
         "scope": "Previously audited Round 69 native certificate and checked local-jet contracts. No claim of whole-executor refinement or complete finite admission."
+      },
+      "certified_result_release": {
+        "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic on admitted domains, conditional on authentic receipt and exact public request transport.",
+        "mandatory_gate_implemented": true,
+        "extracted_release_core_verified": true,
+        "strict_group_l4": false,
+        "evidence": [
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
+        ],
+        "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
       }
     },
     {
       "operation": "div",
       "verified_reference_level": 3,
-      "native_status": "Composed V3 operations; isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas.",
+      "native_status": "Composed V3 operations; isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas. Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise.",
       "research_cases": [
         "round46-float-format-certificate"
       ],
@@ -503,11 +645,16 @@
           "NativeTraceBinding.certifyBoundBudget_program_spec",
           "NativeLocalReal.localReal_value",
           "NativeLocalReal.localReal_first",
-          "NativeLocalReal.localReal_second"
+          "NativeLocalReal.localReal_second",
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
-        "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "Proved signed half-upper-ULP error, whole raw trace radius propagation, and executable exact-rational checked radius computation in Lean. Bound trace verifies the fixed input/program/output contract. Actual AD graph-to-trace correspondence remains open.",
+        "caller_and_executor_correspondence": "The mandatory receipt invocation and exact-word release core are extracted and proved conditional on authentic transport. The full public Rust descriptor, caller, serialization, bit reinterpretation and verifier process boundary are not extracted.",
+        "rounding_propagation": "Independent shared reference AD graph, shape normalization, coordinate semantics, reference error bound and observed result error bound proved on acceptance. Native schedule equivalence is not assumed.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -539,12 +686,26 @@
           "AxiomADResearch.NativeScalarLocal.certified_local_direction"
         ],
         "scope": "Previously audited Round 69 native certificate and checked local-jet contracts. No claim of whole-executor refinement or complete finite admission."
+      },
+      "certified_result_release": {
+        "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic on admitted domains, conditional on authentic receipt and exact public request transport.",
+        "mandatory_gate_implemented": true,
+        "extracted_release_core_verified": true,
+        "strict_group_l4": false,
+        "evidence": [
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
+        ],
+        "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
       }
     },
     {
       "operation": "fma",
       "verified_reference_level": 3,
-      "native_status": "Experimental reduction and isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas.",
+      "native_status": "Experimental reduction and isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas. Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise.",
       "research_cases": [
         "round38-ordered-dot-certificate",
         "round46-float-format-certificate"
@@ -569,11 +730,16 @@
           "NativeTraceBinding.certifyBoundBudget_program_spec",
           "NativeLocalReal.localReal_value",
           "NativeLocalReal.localReal_first",
-          "NativeLocalReal.localReal_second"
+          "NativeLocalReal.localReal_second",
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
-        "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "Proved signed half-upper-ULP error, whole raw trace radius propagation, and executable exact-rational checked radius computation in Lean. Bound trace verifies the fixed input/program/output contract. Actual AD graph-to-trace correspondence remains open.",
+        "caller_and_executor_correspondence": "The mandatory receipt invocation and exact-word release core are extracted and proved conditional on authentic transport. The full public Rust descriptor, caller, serialization, bit reinterpretation and verifier process boundary are not extracted.",
+        "rounding_propagation": "Independent shared reference AD graph, shape normalization, coordinate semantics, reference error bound and observed result error bound proved on acceptance. Native schedule equivalence is not assumed.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -595,12 +761,26 @@
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
         }
+      },
+      "certified_result_release": {
+        "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic on admitted domains, conditional on authentic receipt and exact public request transport.",
+        "mandatory_gate_implemented": true,
+        "extracted_release_core_verified": true,
+        "strict_group_l4": false,
+        "evidence": [
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
+        ],
+        "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
       }
     },
     {
       "operation": "sqrt",
       "verified_reference_level": 3,
-      "native_status": "Isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas.",
+      "native_status": "Isolated native probe; Round 67 shared actual Rust scalar formula kernels and shaped binary64 value/gradient/HVP fixtures. Primitive correspondence remains an explicit premise. Round 68: extracted integer-only finite binary64 rounding certificate and opt-in checked primitive API. Round 69: opt-in Plan::checked_workspace() uses the certified word carrier in actual value, gradient and HVP evaluation; extracted local formulas compose with the checked trait instance. Round 71: signed binary64 error contracts, fully refined raw arithmetic trace admission and graph-wide error-radius recurrence theorem. Round 72: exact-rational executable radii, extracted fixed-program trace input/output binding, and exact-real first and second local derivative formulas. Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise.",
       "research_cases": [
         "sqrt-jvp",
         "round30-adaptive-sqrt-intervals"
@@ -625,11 +805,16 @@
           "NativeTraceBinding.certifyBoundBudget_program_spec",
           "NativeLocalReal.localReal_value",
           "NativeLocalReal.localReal_first",
-          "NativeLocalReal.localReal_second"
+          "NativeLocalReal.localReal_second",
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "primitive_correspondence": "Universal nearest-even finite candidate certificate and extracted fail-closed arithmetic carrier; candidate provider assumed total, not numerically correct. Default hardware path remains outside this proof.",
-        "caller_and_executor_correspondence": "partial: opt-in checked workspace uses existing extracted memory and arithmetic routines, but complete caller/dispatch/access correspondence and Rust bit reinterpretation boundary remain unproved",
-        "rounding_propagation": "Proved signed half-upper-ULP error, whole raw trace radius propagation, and executable exact-rational checked radius computation in Lean. Bound trace verifies the fixed input/program/output contract. Actual AD graph-to-trace correspondence remains open.",
+        "caller_and_executor_correspondence": "The mandatory receipt invocation and exact-word release core are extracted and proved conditional on authentic transport. The full public Rust descriptor, caller, serialization, bit reinterpretation and verifier process boundary are not extracted.",
+        "rounding_propagation": "Independent shared reference AD graph, shape normalization, coordinate semantics, reference error bound and observed result error bound proved on acceptance. Native schedule equivalence is not assumed.",
         "checked_primitive": {
           "scope": "Finite raw-word accepted candidates, independent of hardware rounding; opt-in checked_scalar API; bit reinterpretation is trusted.",
           "correct_rounding_on_acceptance": true,
@@ -661,6 +846,20 @@
           "AxiomADResearch.NativeScalarLocal.certified_local_direction"
         ],
         "scope": "Previously audited Round 69 native certificate and checked local-jet contracts. No claim of whole-executor refinement or complete finite admission."
+      },
+      "certified_result_release": {
+        "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic on admitted domains, conditional on authentic receipt and exact public request transport.",
+        "mandatory_gate_implemented": true,
+        "extracted_release_core_verified": true,
+        "strict_group_l4": false,
+        "evidence": [
+          "NativeCertifiedRequest.prepare_bound",
+          "NativeCertifiedGate.certifyPacket_sound",
+          "NativeReceiptBinding.certificate_receipt_matches_spec",
+          "NativeReceiptBinding.release_certified_words_spec",
+          "NativeReceiptBinding.release_certified_words_rejected"
+        ],
+        "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
       }
     },
     {

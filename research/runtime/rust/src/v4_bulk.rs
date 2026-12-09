@@ -4,6 +4,11 @@
 mod blocked32;
 mod checked;
 pub use checked::CheckedWorkspace;
+mod certified;
+pub use certified::{
+    AbsoluteTolerance, CertifiedGradient, CertifiedHvp, CertifiedPlan, CertifiedWorkspace,
+    ErrorRadius, LeanVerifier,
+};
 mod blocked_glm;
 mod half;
 pub use half::{BFloat16, Binary16};

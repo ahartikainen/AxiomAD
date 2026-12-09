@@ -6,6 +6,7 @@ or reuse generated AxiomAD definitions from another invocation.
 """
 
 import argparse
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
@@ -50,7 +51,13 @@ def main():
                         help="Bootstrap or append to the reviewed lock after a full successful audit")
     parser.add_argument("--budget-input", type=Path,
                         help="Execute the bound arithmetic budget JSON adapter after the full proof build")
+    parser.add_argument("--verifier-build", type=Path,
+                        help="Retain a full proof build in a new directory for the certified API")
+    parser.add_argument("--certified-probe", type=Path,
+                        help="Exercise the compiled certified_arithmetic Rust probe after the full proof build")
     args = parser.parse_args()
+    if args.v4_only and (args.verifier_build is not None or args.certified_probe is not None):
+        parser.error("the certified workspace requires the full native dependency build")
     if args.v4_only and args.budget_input is not None:
         parser.error("the budget adapter requires the full native dependency build")
     if args.v4_only and args.update_contract_lock:
@@ -99,7 +106,13 @@ def main():
             subprocess.run(command, cwd=cwd, env=run_env, stdout=file, stderr=subprocess.STDOUT,
                            check=True, timeout=args.timeout)
 
-    with tempfile.TemporaryDirectory(prefix="axiomad-refinement-") as temp:
+    retained = args.verifier_build.resolve() if args.verifier_build else None
+    if retained is not None:
+        # Never populate an existing or stale installation. Only a successful
+        # complete lock audit publishes verifier-installation.json.
+        retained.mkdir(parents=True, exist_ok=False)
+    build_context = nullcontext(str(retained)) if retained else tempfile.TemporaryDirectory(prefix="axiomad-refinement-")
+    with build_context as temp:
         build = Path(temp)
         env["LEAN_PATH"] = os.pathsep.join(map(str, [build, *libs]))
         rust_source = GUARDS.read_bytes()
@@ -157,6 +170,17 @@ def main():
             budget_evidence = {"adapter_sha256": digest(adapter.read_bytes()),
                                "input_sha256": digest(request.read_bytes()),
                                "result_sha256": digest((output / "budget-check.json").read_bytes())}
+        certified_evidence = None
+        if args.certified_probe is not None and all(r["status"] == "passed" for r in results):
+            adapter = ROOT / "scripts/NativeCertifiedWorkspace.lean"
+            lean = Path(version(["lean", "--print-prefix"], env)) / "bin/lean"
+            probe_env = dict(env, AXIOMAD_LEAN=str(lean), AXIOMAD_CERT_ADAPTER=str(adapter),
+                             AXIOMAD_CERT_TIMEOUT_MS="120000")
+            subprocess.run([os.environ.get("PYTHON", "python3"), str(ROOT / "scripts/check_certified_workspace.py"),
+                            str(output / "certified-fixtures"), str(args.certified_probe.resolve()), "--workers", "1"],
+                           env=probe_env, check=True, timeout=max(1800, args.timeout))
+            certified_evidence = read(output / "certified-fixtures/summary.json")
+            (source_dir / adapter.name).write_bytes(adapter.read_bytes())
     report = {"schema_version": 2, "axiomad_revision": revision(ROOT),
               "registry_sha256": digest(REGISTRY.read_bytes()), "rust_scope": scope,
               "working_tree_status": subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], text=True),
@@ -167,6 +191,8 @@ def main():
               "allowed_axioms": sorted(ALLOW), "cases": results}
     if budget_evidence is not None:
         report["budget_execution"] = budget_evidence
+    if certified_evidence is not None:
+        report["certified_workspace_execution"] = certified_evidence
     report["contract_integrity"] = "not_checked"
     code = 1
     if all(r["status"] == "passed" for r in results):
@@ -192,6 +218,16 @@ def main():
             report["contract_integrity"] = "failed"
             report["contract_error"] = str(exc)
             print(f"Contract integrity failed: {exc}", flush=True)
+    if code == 0 and retained is not None:
+        adapter = ROOT / "scripts/NativeCertifiedWorkspace.lean"
+        installed = retained / adapter.name
+        installed.write_bytes(adapter.read_bytes())
+        installation = {"lean": str(Path(version(["lean", "--print-prefix"], env)) / "bin/lean"),
+                        "adapter": str(installed), "adapter_sha256": digest(installed.read_bytes()),
+                        "lean_path": env["LEAN_PATH"], "contract_lock_sha256": report["contract_lock_sha256"],
+                        "revision": report["axiomad_revision"], "trust": "Local trusted pinned installation; do not modify."}
+        write(retained / "verifier-installation.json", installation)
+        write(output / "verifier-installation.json", installation)
     write(output / "results.json", report)
     return code
 
