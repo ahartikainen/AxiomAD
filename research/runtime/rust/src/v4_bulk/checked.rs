@@ -100,6 +100,25 @@ fn checked_special<const INTEGER: bool>(
     if x.len() != width || x.iter().any(|v| !v.finite()) {
         return Err("invalid certified arithmetic operands");
     }
+    // Exact local negation is shared by both checked scalar-lane workspaces.
+    // Do not call a floating-point candidate provider for this node.
+    if tag == 0 {
+        let (v, d, g, h) = crate::v4_arithmetic::negation_node_words(x[0].v.word, x[0].d.word)
+            .ok_or("invalid negation words")?;
+        let word = |w| {
+            crate::native_guards::certified_literal(
+                crate::checked_scalar::WorkspaceCandidate::<INTEGER>,
+                w,
+            )
+        };
+        if let Some(gout) = score {
+            if gout.len() != 1 {
+                return Err("invalid certified score width");
+            }
+            gout[0] = CheckedDual::new(word(g), word(h));
+        }
+        return Ok(CheckedDual::new(word(v), word(d)));
+    }
     if tag == 7 && !x[0].v.word.is_some_and(positive_finite_word) {
         return Err("sqrt jet requires positive finite input");
     }
@@ -188,6 +207,32 @@ impl<const INTEGER: bool> Jet for CheckedDual<INTEGER> {
     }
     fn grouped_bernoulli(self, _n: f64, _k: f64) -> (Self, Self) {
         (Self::poison(), Self::poison())
+    }
+    fn certified_negation_pull(out: &mut [Self], w: &[Self]) -> Option<Result<()>> {
+        if !INTEGER {
+            return None;
+        }
+        if out.len() != 1 || w.len() != 1 {
+            return Some(Err("invalid negation reverse width"));
+        }
+        match crate::v4_arithmetic::negation_pull_words(
+            out[0].v.word,
+            out[0].d.word,
+            w[0].v.word,
+            w[0].d.word,
+        ) {
+            Some((v, d)) => {
+                let word = |w| {
+                    crate::native_guards::certified_literal(
+                        crate::checked_scalar::WorkspaceCandidate::<INTEGER>,
+                        w,
+                    )
+                };
+                out[0] = Self::new(word(v), word(d));
+                Some(Ok(()))
+            }
+            None => Some(Err("uncertified negation pullback")),
+        }
     }
     fn certified_special(
         function: SpecialFunction,

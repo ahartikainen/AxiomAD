@@ -108,7 +108,17 @@ def main():
     p.add_argument("--bootstrap-lock", action="store_true", help="Create a new lock only; never overwrite")
     p.add_argument("--wide", action="store_true", help="Also audit the unrestricted finite add/sub/FMA extension")
     p.add_argument("--bootstrap-wide-lock", action="store_true", help="Create only the new wide extension lock")
+    p.add_argument("--v4", action="store_true", help="Audit the production integer V4 dispatch and local negation helpers")
+    p.add_argument("--bootstrap-v4-lock", action="store_true", help="Create only the new V4 extension lock")
     args = p.parse_args()
+    if args.bootstrap_v4_lock and not args.v4:
+        p.error("--bootstrap-v4-lock requires --v4")
+    if args.v4:
+        if not args.wide:
+            p.error("--v4 requires --wide")
+        from run_v4_arithmetic import LOCK as V4_LOCK, audit_v4
+        if args.bootstrap_v4_lock == V4_LOCK.exists():
+            p.error("V4 lock must exist for an ordinary audit and must not exist for bootstrap")
     if args.bootstrap_wide_lock and not args.wide:
         p.error("--bootstrap-wide-lock requires --wide")
     if args.wide:
@@ -180,7 +190,7 @@ def main():
         path = build / (name + ".lean")
         source = path.read_text(encoding="utf-8")
         if source.startswith("-- THIS FILE WAS AUTOMATICALLY GENERATED"):
-            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
+            source = re.sub(r"(?m)^public import ([A-Za-z0-9_.]+)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
         else:
             source = "import ResearchAudit\nimport NativeIntegrity\n" + source
         source += "\n#auditResearch [" + ", ".join(targets) + "]\n"
@@ -264,6 +274,8 @@ def main():
             raise ValueError("rounded arithmetic contract or dependency lock mismatch")
         if args.wide:
             audit_wide(out, build, extract, audit_module, report, original, args.bootstrap_wide_lock)
+        if args.v4:
+            audit_v4(out, build, extract, audit_module, report, original, args.bootstrap_v4_lock)
         report.update(status="passed", target_theorems=len(TARGETS),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("RoundedArithmetic", PROOF)),
                       contract_lock_matches=True, unexpected_axioms=0)

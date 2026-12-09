@@ -1,0 +1,39 @@
+{
+  "contracts": {
+    "AxiomADResearch.NativeV4ArithmeticProof.integer_candidate_spec": "9557026c8c6976cf2c1c49c09a253f8812bfca6ffe70006a596ee7fc70167afb",
+    "AxiomADResearch.NativeV4ArithmeticProof.negate_word_both": "d8016550fe908e64f43c3dc89938b5db62dc37fcc90b710b0ab0368af89663c2",
+    "AxiomADResearch.NativeV4NegationNode.decode_minus_one": "ba6c9ae67c21b8e2b9e2dfc9c316bdac20c9eb5cd9891b80a8e35348df720e98",
+    "AxiomADResearch.NativeV4NegationNode.decode_neg_zero": "ff2917525e976f2260afcff2d84b280a886db7e7824264d7baecd47459a1ed10",
+    "AxiomADResearch.NativeV4NegationNode.decode_one": "e31a95e1dd04d2472950b93e07d577b745bdecde870ed9b66421123eefa78a4f",
+    "AxiomADResearch.NativeV4NegationNode.decode_pos_zero": "ef8e122bb1470536336feee466b451cb9a8486ae96d8fba2e48e7ef88d5311db",
+    "AxiomADResearch.NativeV4NegationNode.negReal_deriv": "fd56ffd3d0b6ef94aeee68323bf9b68855ff90ce5423be9c5d0ffcdd1498e567",
+    "AxiomADResearch.NativeV4NegationNode.negReal_hasDerivAt": "fbde0b115876ff8571f8983dedbf1f34d666239075907c2fd752011bea6a6c45",
+    "AxiomADResearch.NativeV4NegationNode.negReal_second": "e44fdbb9437c67edafb9cf439e77ac36adbc14282fdeaa5aff7ffd20512e6102",
+    "AxiomADResearch.NativeV4NegationNode.negate_word_both": "35f4c4b1f1f2c684720ce630f9300e5c334c04b9f4e7ffb4a34c7468be1d1c24",
+    "AxiomADResearch.NativeV4NegationNode.negation_node_refinement": "a78944d413c4e9437b8a9db8d7d8c050c3f918b3feb5f9ff89cbabc13d0eb3ec",
+    "AxiomADResearch.NativeV4NegationNode.negation_node_spec": "899d996d2db6d5486aa5ce3a0c381c082f1a9d23cb6f8a137cb517f274395671",
+    "AxiomADResearch.NativeV4NegationNode.node_rat_to_real": "32f3d2cc87b5c6e744a5d9ead6029c3be980cb7bec1520f65f05f641b6f9a84f",
+    "AxiomADResearch.NativeV4NegationPull.finite_sub_accept_finite": "cf4fa095b5dae2837847c38dd90079b975a2698b36a425c247c2b8457b8c8ff1",
+    "AxiomADResearch.NativeV4NegationPull.finite_sub_word_spec": "671b6fc74a1fd11730eac69c8bc3df42f8d0aae995106cd3b63cccd997a755e5",
+    "AxiomADResearch.NativeV4NegationPull.negation_pull_spec": "e17239d086f5fd9a209b2b42e1c8a5ef88b5bb68390b340205cac667ab91a02d",
+    "AxiomADResearch.NativeV4NegationPull.pull_accepted_finite": "4cdd0605575c72056953ad6995ca593cec7997f197f83686ab619d33b607a166",
+    "AxiomADResearch.NativeV4NegationPull.pull_error_bound": "318988acbab9c8c1aa16c7bb0f6004734f92ab136ef0288d5d0950408cb887a1"
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "research/runtime/rust/src/checked_scalar.rs": "7c2c52ad229e485ff755c60fd393f88e3d4c8d8c796ac3a03ceb1f1c79e87328",
+    "research/runtime/rust/src/lib.rs": "da5319f4ca2c08ea9113c895819b4c72f9e91af5ef43a5ee6280c600b4bbf7fa",
+    "research/runtime/rust/src/native_guards.rs": "deb7c95ec60724d4966422f67ef7803e5027f163fb4315bc4772533658b17533",
+    "research/runtime/rust/src/rounded_arithmetic.rs": "fe9e8f1f3131ff08f59eb980b129590566d7c8f4b502ca694f15ffd8c12247b4",
+    "research/runtime/rust/src/v4_arithmetic.rs": "be0da7106c6387306b21565e48e8b107af166512e842f5b6c63be9cb9515f594",
+    "research/runtime/rust/src/v4_bulk.rs": "c422815d3a6724335324eccd490167f1ab44aa98211b59c65b53a127afdaf7c0",
+    "research/runtime/rust/src/v4_bulk/checked.rs": "232036a66e09ba6e6d7c430eb7f18724ecd4df06a25cad1ec213388804fef002",
+    "research/runtime/rust/src/wide_rounded_arithmetic.rs": "5ddc5465f1d76570327cd895c42673a429e40dbfc06719d87e5f2d550f767bbb",
+    "research/verification/rounded-arithmetic/contracts.lock.json": "ee1cb9639bc2a6637a4dd4d6e59b4d339c849e1e970f6b17110a4fc7963bc893",
+    "research/verification/v4-arithmetic/NativeV4ArithmeticProof.lean": "220cdf7a05123762ac2583b166008f6bae8e90664e6252e52267f499c853531f",
+    "research/verification/v4-arithmetic/NativeV4NegationNode.lean": "9d653d74dd3152ab6fd41b95a08eb2201e104546dd3a2f812cc1e08baeb399a0",
+    "research/verification/v4-arithmetic/NativeV4NegationPull.lean": "3b2ebfcf7b7c28cfd27c90fe9830b547c875b8628edebbe47f3afed4ba135164",
+    "research/verification/v4-arithmetic/V4Arithmetic.lean": "9336535dea2ab5a28848c93126bccd52423cd34917982920d5597cbd967e0859",
+    "research/verification/wide-rounded-arithmetic/contracts.lock.json": "57161410864f36ff8c51401537f02f1c749c828162017862b1515b2f6d8b8292"
+  }
+}

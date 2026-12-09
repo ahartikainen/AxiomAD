@@ -36,20 +36,7 @@ impl<const INTEGER: bool> WordCandidate for WorkspaceCandidate<INTEGER> {
         if !INTEGER {
             return HardwareCandidate.candidate(op, a, b, c);
         }
-        use crate::rounded_arithmetic::*;
-        let result = match op {
-            0 => Some(crate::native_guards::negate_word(a)),
-            1 => rounded_mul_words(a, a),
-            2 => rounded_div_words(0x3ff0_0000_0000_0000, a),
-            3 => rounded_add_words(a, b),
-            4 => rounded_sub_words(a, b),
-            5 => rounded_mul_words(a, b),
-            6 => rounded_div_words(a, b),
-            7 => rounded_sqrt_words(a),
-            8 => rounded_fma_words(a, b, c),
-            _ => None,
-        };
-        result.unwrap_or(0x7ff8_0000_0000_0000)
+        crate::v4_arithmetic::integer_candidate_words(op, a, b, c).unwrap_or(0x7ff8_0000_0000_0000)
     }
 }
 pub(crate) type CheckedWord<const INTEGER: bool> = CertifiedWord<WorkspaceCandidate<INTEGER>>;

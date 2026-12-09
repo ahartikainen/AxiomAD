@@ -21,7 +21,7 @@
         "round47-typed-graph-reverse"
       ],
       "scope": "Scoped scalar reference and admission; historical cases not rebuilt in round46; whole typed scalar exact reverse transpose now proven",
-      "remaining": "Complete public op-to-plan/dispatch/access correspondence, Rust bit reinterpretation boundary, and generation of the actual value/gradient/HVP arithmetic trace from the AD graph with proved output register mapping. Executable exact-rational checker and fixed-program numerical error bounds are proved on acceptance. Add/sub/FMA alignment remains conservatively incomplete; nonfinite results excluded; default hardware path unverified.",
+      "remaining": "Round 100 extracts and verifies the integer candidate dispatcher and direct negation local forward/reverse kernels. Public prepared-plan, caller, arena/seed/accumulation/output correspondence and schedule-wide error proof remain open. The integer candidate provider uses unrestricted add/sub/FMA; legacy independent finite admission checks for other nodes can still reject inputs. Default hardware path is not a full native refinement.",
       "native_l4": {
         "complete": false,
         "scope": "shaped V4 binary64 scalar path; no claim about optimized SIMD, older executors, or Stan lowering",
@@ -97,6 +97,25 @@
           "ad_trace_correspondence": false,
           "executable_radius_backend": "Lean exact rational reference; extracted Rust word admission and input/output binding; not integrated in shaped V4.",
           "fixed_program_binding": true
+        },
+        "v4_local_refinement": {
+          "round": 100,
+          "complete_group": false,
+          "scope": "Production integer-checked V4 scalar negation: finite raw-word forward jet and finite rounded two-coordinate reverse subtraction, with a local error recurrence. The separate integer candidate dispatch covers all nine arithmetic tags.",
+          "proof_lock": "research/verification/v4-arithmetic/contracts.lock.json",
+          "audit": "scripts/run_rounded_arithmetic.py --wide --v4",
+          "theorems": [
+            "AxiomADResearch.NativeV4ArithmeticProof.integer_candidate_spec",
+            "AxiomADResearch.NativeV4NegationNode.negation_node_refinement",
+            "AxiomADResearch.NativeV4NegationPull.negation_pull_spec",
+            "AxiomADResearch.NativeV4NegationPull.pull_error_bound"
+          ],
+          "remaining": [
+            "Typed public graph to prepared plan correspondence, including constant lowering and active coordinates.",
+            "Proof of the actual arena initialization, node/span dispatch, accumulation order and output reads.",
+            "Global error recurrence tied to the executed schedule and final public outputs.",
+            "Trusted float bit reinterpretation boundary; unsupported native paths remain outside the refinement."
+          ]
         }
       },
       "certified_result_release": {

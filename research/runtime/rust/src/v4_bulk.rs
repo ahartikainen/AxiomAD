@@ -87,6 +87,11 @@ trait Jet:
     fn certified_special(_function: SpecialFunction, _x: &[Self], _score: Option<&mut [Self]>) -> Option<Result<Self>> {
         None
     }
+    /// Optional exact local negation pullback. Only the integer-checked
+    /// carrier specializes this; historical numerical backends use axpy.
+    fn certified_negation_pull(_out: &mut [Self], _w: &[Self]) -> Option<Result<()>> {
+        None
+    }
     #[inline]
     fn lanes<const OP: u8>(
         backend: AdmittedBackend,
@@ -1996,6 +2001,13 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
                                 row_axpy(out, row, wi);
                             }
                         });
+                    }
+                    Kind::Special { function: SpecialFunction::Neg, score: Some(g) } => {
+                        if let Some(result) = T::certified_negation_pull(out, w) {
+                            result?;
+                        } else {
+                            axpy(out, g.get(&self.scores), w[0]);
+                        }
                     }
                     Kind::Normal { score: Some(g), .. }
                     | Kind::FixedDensity { score: Some(g), .. }

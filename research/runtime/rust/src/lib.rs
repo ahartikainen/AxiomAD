@@ -4,6 +4,7 @@ use std::collections::HashMap;
 
 mod native_guards;
 mod checked_scalar;
+mod v4_arithmetic;
 pub mod exact_negation;
 pub mod exact_arithmetic;
 pub mod exact_extended_arithmetic;

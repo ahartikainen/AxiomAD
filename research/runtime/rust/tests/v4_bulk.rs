@@ -2713,3 +2713,73 @@ fn checked_workspace_fails_closed_and_recovers() {
     let p=Plan::prepare(&[active(Shape::Scalar)], &[Op::Mul(0,0),Op::Add(1,1)],2,true).unwrap();
     assert_eq!(p.checked_workspace().unwrap().hvp(&[3.], &[4.]).unwrap(), (18.,&[12.][..],&[16.][..]));
 }
+
+#[test]
+fn integer_checked_negation_dag_active_order_and_reuse() {
+    use axiomad_v2::v4_special::SpecialFunction as F;
+    let inputs = [
+        Input { shape: Shape::Scalar, active: false },
+        active(Shape::Scalar),
+        active(Shape::Scalar),
+    ];
+    let literal = [-7.0];
+    let mut ops = vec![Op::Constant(Shape::Scalar, &literal)];
+    // Independent exact reference: every node is (source root, parity).
+    let mut ref_nodes = vec![(0usize, false), (1, false), (2, false), (3, false)];
+    let mut state = 0x9182_7374_1234_5678u64;
+    for i in 0..96 {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        let parent = if i % 3 == 0 { ref_nodes.len()-1 } else { state as usize % ref_nodes.len() };
+        ops.push(Op::Special { input: parent, function: F::Neg });
+        let (root, odd) = ref_nodes[parent];
+        ref_nodes.push((root, !odd));
+    }
+    let direction = [-f64::MAX, f64::from_bits(1)];
+    for reuse in [false, true] {
+        for (output, &(root, odd)) in ref_nodes.iter().enumerate() {
+            let p = Plan::prepare(&inputs, &ops, output, reuse).unwrap();
+            let mut workspace = p.integer_checked_workspace().unwrap();
+            let mut gradient = [0., 0.];
+            if root == 1 || root == 2 {
+                gradient[root-1] = if odd { -1. } else { 1. };
+            }
+            for values in [[-0., f64::MAX, f64::from_bits(1)], [3., -0., -f64::MAX]] {
+                let a = if root == 3 { literal[0] } else { values[root] };
+                let expected = if odd { -a } else { a };
+                let (v,g,h) = workspace.hvp(&values,&direction).unwrap();
+                assert_eq!(v.to_bits(),expected.to_bits());
+                assert_eq!(g,&gradient);
+                assert_eq!(h,&[0.,0.]);
+                assert!(workspace.hvp(&values,&[f64::NAN,0.]).is_err());
+                let (v,g) = workspace.gradient(&values).unwrap();
+                assert_eq!(v.to_bits(),expected.to_bits());
+                assert_eq!(g,&gradient);
+            }
+        }
+    }
+}
+
+#[test]
+fn integer_checked_negation_mixed_graph_pullback() {
+    use axiomad_v2::v4_special::SpecialFunction as F;
+    // f(x,y) = (-x)*y + (-(-x))*x = x^2-xy.
+    let ops = [
+        Op::Special { input: 0, function: F::Neg },
+        Op::Mul(2,1),
+        Op::Special { input: 2, function: F::Neg },
+        Op::Mul(4,0),
+        Op::Add(3,5),
+    ];
+    for reuse in [false,true] {
+        let p = Plan::prepare(&[active(Shape::Scalar);2], &ops, 6, reuse).unwrap();
+        let mut w = p.integer_checked_workspace().unwrap();
+        for (x,y,dx,dy) in [(3.,5.,2.,-7.), (-4.,2.,-3.,8.), (0.,0.,1.,2.)] {
+            let (v,g,h) = w.hvp(&[x,y],&[dx,dy]).unwrap();
+            assert_eq!(v,x*x-x*y);
+            assert_eq!(g,&[2.*x-y,-x]);
+            assert_eq!(h,&[2.*dx-dy,-dx]);
+        }
+    }
+}
