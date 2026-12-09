@@ -26,7 +26,10 @@ VERIFY = ROOT / "research/verification"
 SOURCES = VERIFY / "exact-arithmetic"
 RUST = ROOT / "research/runtime/rust/src"
 LOCK = SOURCES / "contracts.lock.json"
-PROOFS = ("NativeExactArithmeticProof", "NativeExactArithmeticCalculus", "NativeExactArithmeticAdmission")
+BASE_PROOFS = ("NativeExactArithmeticProof", "NativeExactArithmeticCalculus", "NativeExactArithmeticAdmission")
+POLICY_PROOF = "NativeExactArithmeticPolicyUnique"
+POLICY_LOCK = SOURCES / "policy-contracts.lock.json"
+PROOFS = (*BASE_PROOFS, POLICY_PROOF)
 TARGETS = {
     'NativeExactArithmeticProof': (
         'ratioAt_strictMono',
@@ -96,6 +99,42 @@ TARGETS = {
         'div_policy_spec',
         'div_full_refinement',
     ),
+    POLICY_PROOF: (
+        'parts_functional',
+        'ratio_functional',
+        'coefficient_rejection_conflict',
+        'coefficient_functional',
+        'aligned_functional',
+        'sum_functional',
+        'pair_functional',
+        'mul_functional',
+        'div_functional',
+        'add_functional',
+        'sub_functional',
+        'rbind_functional',
+        'negbind_functional',
+        'return_functional',
+        'square_jet_functional',
+        'add_jet_functional',
+        'sub_jet_functional',
+        'mul_jet_functional',
+        'reciprocal_jet_functional',
+        'div_jet_functional',
+        'result_policy_iff',
+        'policy_exists_unique',
+        'rejection_iff',
+        'complete_policy_refinement',
+        'add_primitive_complete',
+        'sub_primitive_complete',
+        'mul_primitive_complete',
+        'div_primitive_complete',
+        'add_complete_refinement',
+        'sub_complete_refinement',
+        'mul_complete_refinement',
+        'square_complete_refinement',
+        'reciprocal_complete_refinement',
+        'div_complete_refinement',
+    ),
 }
 DEPENDENCIES = (
     ROOT / "research/mathlib/cases/Binary64Certificate.lean",
@@ -135,9 +174,17 @@ def main():
     p.add_argument("--timeout", type=int, default=300)
     p.add_argument("--memory-mib", type=int, default=8192)
     p.add_argument("--bootstrap-lock", action="store_true", help="Create a new lock only; never overwrite")
+    p.add_argument("--bootstrap-policy-lock", action="store_true",
+                   help="Create the missing round-92 policy lock after checking the round-91 lock; never overwrite")
     args = p.parse_args()
     if args.timeout <= 0 or args.memory_mib <= 0:
         p.error("timeout and memory must be positive")
+    if args.bootstrap_lock and not args.bootstrap_policy_lock:
+        p.error("creating both missing locks requires --bootstrap-policy-lock")
+    if args.bootstrap_policy_lock and POLICY_LOCK.exists():
+        p.error("refusing to overwrite an existing policy lock")
+    if not args.bootstrap_policy_lock and not POLICY_LOCK.is_file():
+        p.error("missing reviewed exact arithmetic policy lock")
     if args.bootstrap_lock and LOCK.exists():
         p.error("refusing to overwrite an existing lock")
     if not args.bootstrap_lock and not LOCK.is_file():
@@ -277,7 +324,7 @@ def main():
                     (json.loads(line.split("PREMISES: ", 1)[1]) for line in text.splitlines() if "PREMISES: " in line)}
         for proof in PROOFS:
             for name in TARGETS[proof]:
-                if name.endswith("_refinement") and premises.get("AxiomADResearch." + proof + "." + name) != []:
+                if (name.endswith("_refinement") or name.endswith("_primitive_complete")) and name != "complete_policy_refinement" and premises.get("AxiomADResearch." + proof + "." + name) != []:
                     raise ValueError(f"public theorem has an extra premise: {name}")
         rows = {r["name"]: dict(r, module=name + ".lean") for name, m in report["modules"].items()
                 for r in m["kernel_declarations"]}
@@ -287,7 +334,12 @@ def main():
         sources = [RUST / "native_guards.rs", RUST / "exact_arithmetic.rs", SOURCES / "ExactArithmetic.lean", *DEPENDENCIES]
         observed = {"schema_version": 1,
                     "source_sha256": {str(x.relative_to(ROOT)): digest(x.read_bytes()) for x in sources},
-                    "contracts": {n: v["sha256"] for n, v in fps.items()}}
+                    "contracts": {n: v["sha256"] for n, v in fps.items()
+                                  if not n.startswith("AxiomADResearch." + POLICY_PROOF + ".")}}
+        policy_observed = {"schema_version": 1,
+                           "round91_lock_sha256": digest(LOCK.read_bytes()) if LOCK.exists() else None,
+                           "contracts": {n: v["sha256"] for n, v in fps.items()
+                                         if n.startswith("AxiomADResearch." + POLICY_PROOF + ".")}}
         report["contract_fingerprints"] = observed
         if not args.bootstrap_lock and read(LOCK) != observed:
             raise ValueError("exact arithmetic contract or dependency lock mismatch")
@@ -296,11 +348,22 @@ def main():
             if LOCK.exists():
                 raise ValueError("refusing to overwrite an existing lock")
             write(LOCK, observed)
+        policy_observed["round91_lock_sha256"] = digest(LOCK.read_bytes())
+        report["policy_contract_fingerprints"] = policy_observed
+        if args.bootstrap_policy_lock:
+            if POLICY_LOCK.exists():
+                raise ValueError("refusing to overwrite an existing policy lock")
+            write(POLICY_LOCK, policy_observed)
+        elif read(POLICY_LOCK) != policy_observed:
+            raise ValueError("exact arithmetic policy lock mismatch")
         report["contract_lock_matches"] = True
+        report["policy_contract_lock_matches"] = True
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
-                      public_theorem_extra_premises=0, unexpected_axioms=0)
-        print("PASS: exact local arithmetic; zero error on acceptance, no full-domain admission claim.", flush=True)
+                      public_theorem_extra_premises=0, unexpected_axioms=0,
+                      complete_bounded_exact_policy_paths=6,
+                      complete_bounded_exact_policy_primitives=4)
+        print("PASS: exact local arithmetic; total unique bounded admission policy, zero error on acceptance; no general rounded or whole-group admission claim.", flush=True)
     finally:
         (out / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 

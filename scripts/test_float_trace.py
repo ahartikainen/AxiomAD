@@ -3,6 +3,7 @@
 
 from fractions import Fraction
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -84,6 +85,28 @@ class MaturityRegistryTests(unittest.TestCase):
         self.assertTrue((ROOT / path['proof_lock']).is_file())
         lock = json.loads((ROOT / path['proof_lock']).read_text())
         self.assertTrue(set(path['theorems']) <= set(lock['contracts']))
+
+    def test_round92_scoped_exact_policy(self):
+        ops = {e['operation']: e for e in json.loads(
+            (ROOT / 'research/verification/maturity.json').read_text())['operations']}
+        operations = {'add', 'sub', 'mul', 'square', 'reciprocal', 'div'}
+        for name in operations:
+            native = ops[name]['native_l4']
+            path = native['verified_scoped_paths'][f'bounded_exact_{name}_jet_words']
+            self.assertEqual(path['level'], 4)
+            self.assertTrue(path['complete'] and path['complete_policy_admission'])
+            self.assertTrue(path['total_machine_word_policy'] and path['fail_closed_nonfinite'])
+            self.assertFalse(path['total_finite_admission'])
+            self.assertFalse(native['complete'])
+            self.assertEqual(path['absolute_error'], 0)
+            self.assertTrue((ROOT / path['rust_source']).is_file())
+            self.assertTrue((ROOT / path['audit']).is_file())
+            lock = json.loads((ROOT / path['proof_lock']).read_text())
+            base = (ROOT / path['dependency_proof_lock']).read_bytes()
+            self.assertEqual(lock['round91_lock_sha256'], hashlib.sha256(base).hexdigest())
+            self.assertEqual(len(json.loads(base)['contracts']), 62)
+            self.assertEqual(len(lock['contracts']), 34)
+            self.assertTrue(set(path['theorems']) <= set(lock['contracts']))
 
     def test_round70_l3_floor(self):
         # Freeze the milestone, not the size of the registry: future entries

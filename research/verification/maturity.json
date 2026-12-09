@@ -174,8 +174,8 @@
           "fixed_program_binding": true
         },
         "exact_local_refinement": {
-          "status": "proved_exact_admission_policy",
-          "scope": "Public exact_arithmetic::exact_square_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "status": "complete_bounded_exact_policy_refinement",
+          "scope": "Public exact_arithmetic::exact_square_jet, all raw u64 inputs including explicit rejection; one active scalar input and its direction. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
           "absolute_error_on_acceptance": 0,
           "total_extracted_execution": true,
           "complete_finite_admission": false,
@@ -184,7 +184,38 @@
           "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
           "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
           "audit": "scripts/run_exact_arithmetic.py",
-          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path.",
+          "complete_policy_admission": true,
+          "policy_unique": true,
+          "complete_policy_proof": "AxiomADResearch.NativeExactArithmeticPolicyUnique.square_complete_refinement",
+          "policy_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json"
+        },
+        "verified_scoped_paths": {
+          "bounded_exact_square_jet_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public exact_arithmetic::exact_square_jet, all raw u64 inputs including explicit rejection; one active scalar input and its direction. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactArithmeticPolicyUnique.square_complete_refinement"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+            "proof_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no trusted f64 conversion or external result provider in this scope.",
+            "excluded": "General rounded execution, full finite-input admission, arbitrary V4 graphs, caller/dispatch, SIMD, FFI and hardware floating-point path. The exact-only policy can reject unrepresentable or coefficient-overflow intermediates even for finite inputs. Whole-group native_l4.complete remains false."
+          }
         }
       },
       "certified_result_release": {
@@ -284,8 +315,8 @@
           "fixed_program_binding": true
         },
         "exact_local_refinement": {
-          "status": "proved_exact_admission_policy",
-          "scope": "Public exact_arithmetic::exact_reciprocal_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "status": "complete_bounded_exact_policy_refinement",
+          "scope": "Public exact_arithmetic::exact_reciprocal_jet, all raw u64 inputs including explicit rejection; one active scalar input and its direction. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
           "absolute_error_on_acceptance": 0,
           "total_extracted_execution": true,
           "complete_finite_admission": false,
@@ -294,7 +325,38 @@
           "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
           "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
           "audit": "scripts/run_exact_arithmetic.py",
-          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path.",
+          "complete_policy_admission": true,
+          "policy_unique": true,
+          "complete_policy_proof": "AxiomADResearch.NativeExactArithmeticPolicyUnique.reciprocal_complete_refinement",
+          "policy_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json"
+        },
+        "verified_scoped_paths": {
+          "bounded_exact_reciprocal_jet_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public exact_arithmetic::exact_reciprocal_jet, all raw u64 inputs including explicit rejection; one active scalar input and its direction. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactArithmeticPolicyUnique.reciprocal_complete_refinement"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+            "proof_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no trusted f64 conversion or external result provider in this scope.",
+            "excluded": "General rounded execution, full finite-input admission, arbitrary V4 graphs, caller/dispatch, SIMD, FFI and hardware floating-point path. The exact-only policy can reject unrepresentable or coefficient-overflow intermediates even for finite inputs. Whole-group native_l4.complete remains false."
+          }
         }
       },
       "certified_result_release": {
@@ -488,8 +550,8 @@
           "fixed_program_binding": true
         },
         "exact_local_refinement": {
-          "status": "proved_exact_admission_policy",
-          "scope": "Public exact_arithmetic::exact_add_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "status": "complete_bounded_exact_policy_refinement",
+          "scope": "Public exact_arithmetic::exact_add_jet, all raw u64 inputs including explicit rejection; two active scalar inputs and their directions. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
           "absolute_error_on_acceptance": 0,
           "total_extracted_execution": true,
           "complete_finite_admission": false,
@@ -498,7 +560,38 @@
           "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
           "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
           "audit": "scripts/run_exact_arithmetic.py",
-          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path.",
+          "complete_policy_admission": true,
+          "policy_unique": true,
+          "complete_policy_proof": "AxiomADResearch.NativeExactArithmeticPolicyUnique.add_complete_refinement",
+          "policy_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json"
+        },
+        "verified_scoped_paths": {
+          "bounded_exact_add_jet_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public exact_arithmetic::exact_add_jet, all raw u64 inputs including explicit rejection; two active scalar inputs and their directions. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactArithmeticPolicyUnique.add_complete_refinement"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+            "proof_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no trusted f64 conversion or external result provider in this scope.",
+            "excluded": "General rounded execution, full finite-input admission, arbitrary V4 graphs, caller/dispatch, SIMD, FFI and hardware floating-point path. The exact-only policy can reject unrepresentable or coefficient-overflow intermediates even for finite inputs. Whole-group native_l4.complete remains false."
+          }
         }
       },
       "certified_result_release": {
@@ -580,8 +673,8 @@
           "fixed_program_binding": true
         },
         "exact_local_refinement": {
-          "status": "proved_exact_admission_policy",
-          "scope": "Public exact_arithmetic::exact_mul_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "status": "complete_bounded_exact_policy_refinement",
+          "scope": "Public exact_arithmetic::exact_mul_jet, all raw u64 inputs including explicit rejection; two active scalar inputs and their directions. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
           "absolute_error_on_acceptance": 0,
           "total_extracted_execution": true,
           "complete_finite_admission": false,
@@ -590,7 +683,38 @@
           "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
           "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
           "audit": "scripts/run_exact_arithmetic.py",
-          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path.",
+          "complete_policy_admission": true,
+          "policy_unique": true,
+          "complete_policy_proof": "AxiomADResearch.NativeExactArithmeticPolicyUnique.mul_complete_refinement",
+          "policy_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json"
+        },
+        "verified_scoped_paths": {
+          "bounded_exact_mul_jet_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public exact_arithmetic::exact_mul_jet, all raw u64 inputs including explicit rejection; two active scalar inputs and their directions. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactArithmeticPolicyUnique.mul_complete_refinement"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+            "proof_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no trusted f64 conversion or external result provider in this scope.",
+            "excluded": "General rounded execution, full finite-input admission, arbitrary V4 graphs, caller/dispatch, SIMD, FFI and hardware floating-point path. The exact-only policy can reject unrepresentable or coefficient-overflow intermediates even for finite inputs. Whole-group native_l4.complete remains false."
+          }
         }
       },
       "certified_result_release": {
@@ -669,8 +793,8 @@
           "fixed_program_binding": true
         },
         "exact_local_refinement": {
-          "status": "proved_exact_admission_policy",
-          "scope": "Public exact_arithmetic::exact_sub_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "status": "complete_bounded_exact_policy_refinement",
+          "scope": "Public exact_arithmetic::exact_sub_jet, all raw u64 inputs including explicit rejection; two active scalar inputs and their directions. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
           "absolute_error_on_acceptance": 0,
           "total_extracted_execution": true,
           "complete_finite_admission": false,
@@ -679,7 +803,38 @@
           "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
           "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
           "audit": "scripts/run_exact_arithmetic.py",
-          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path.",
+          "complete_policy_admission": true,
+          "policy_unique": true,
+          "complete_policy_proof": "AxiomADResearch.NativeExactArithmeticPolicyUnique.sub_complete_refinement",
+          "policy_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json"
+        },
+        "verified_scoped_paths": {
+          "bounded_exact_sub_jet_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public exact_arithmetic::exact_sub_jet, all raw u64 inputs including explicit rejection; two active scalar inputs and their directions. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactArithmeticPolicyUnique.sub_complete_refinement"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+            "proof_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no trusted f64 conversion or external result provider in this scope.",
+            "excluded": "General rounded execution, full finite-input admission, arbitrary V4 graphs, caller/dispatch, SIMD, FFI and hardware floating-point path. The exact-only policy can reject unrepresentable or coefficient-overflow intermediates even for finite inputs. Whole-group native_l4.complete remains false."
+          }
         }
       },
       "l3_evidence": {
@@ -767,8 +922,8 @@
           "fixed_program_binding": true
         },
         "exact_local_refinement": {
-          "status": "proved_exact_admission_policy",
-          "scope": "Public exact_arithmetic::exact_div_jet, finite raw binary64 words, local scalar operation with one or two active inputs and corresponding direction words.",
+          "status": "complete_bounded_exact_policy_refinement",
+          "scope": "Public exact_arithmetic::exact_div_jet, all raw u64 inputs including explicit rejection; two active scalar inputs and their directions. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
           "absolute_error_on_acceptance": 0,
           "total_extracted_execution": true,
           "complete_finite_admission": false,
@@ -777,7 +932,38 @@
           "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
           "proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
           "audit": "scripts/run_exact_arithmetic.py",
-          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path."
+          "excluded": "General rounded execution, arbitrary V4 graph, caller/dispatch, SIMD, FFI and hardware floating-point path.",
+          "complete_policy_admission": true,
+          "policy_unique": true,
+          "complete_policy_proof": "AxiomADResearch.NativeExactArithmeticPolicyUnique.div_complete_refinement",
+          "policy_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json"
+        },
+        "verified_scoped_paths": {
+          "bounded_exact_div_jet_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public exact_arithmetic::exact_div_jet, all raw u64 inputs including explicit rejection; two active scalar inputs and their directions. The unchanged round-91 bounded exact-intermediate policy is the admission domain.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactArithmeticPolicyUnique.div_complete_refinement"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_arithmetic.rs",
+            "proof_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-arithmetic/contracts.lock.json",
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no trusted f64 conversion or external result provider in this scope.",
+            "excluded": "General rounded execution, full finite-input admission, arbitrary V4 graphs, caller/dispatch, SIMD, FFI and hardware floating-point path. The exact-only policy can reject unrepresentable or coefficient-overflow intermediates even for finite inputs. Whole-group native_l4.complete remains false."
+          }
         }
       },
       "l3_evidence": {

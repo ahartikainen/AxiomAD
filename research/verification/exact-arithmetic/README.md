@@ -1,4 +1,4 @@
-# Round 91: candidate-free exact scalar arithmetic
+# Rounds 91-92: candidate-free exact scalar arithmetic
 
 This research runtime API uses raw binary64 words and integer arithmetic.
 `exact_arithmetic::{exact_add_words, exact_sub_words, exact_mul_words,
@@ -24,8 +24,17 @@ directional derivative, partial gradient and HVP coordinates as raw words.
   rational matching and sequential intermediate checks. The six full-refinement
   theorems prove both this policy and the classical numerical postcondition.
   The policy includes rejection for coefficient overflow and unrepresentable
-  intermediates. A separate global uniqueness proof for this relational policy
-  is not part of this round.
+  intermediates. Round 92 proves the global functionality of this same
+  relational policy without changing its definitions.
+* The 34 new policy theorems prove that the independent specification has
+  exactly one result (including `None`) for every machine-word request.
+  The four primitive and six jet completion theorems establish
+  `CompletePolicyRefinement`: the extracted result is `ok r` **if and only
+  if** the original policy admits `r`, rejection is equivalent to there
+  being no admitted successful result, and every policy result satisfies
+  the numerical postcondition. The ten public completion theorems have
+  no additional propositional premises. Thus there is no arbitrary
+  rejection or arbitrary word choice within the pre-existing policy.
 * The API may reject whenever an intermediate is not exactly representable.
   The existing 128-bit sum alignment can conservatively reject wide gaps.
   These are not general round-to-nearest kernels. No complete finite-domain
@@ -35,7 +44,13 @@ directional derivative, partial gradient and HVP coordinates as raw words.
 * The actual V4 prepared/mixed/checked/certified graph, hardware floating
   point, SIMD, FFI, and legacy caller boundaries are not proved by these
   local jet theorems. No whole-operation-group L4 promotion is made.
-  The complete scoped negation API remains separately recorded.
+  The complete scoped negation API remains separately recorded. Round 92
+  records six additional complete scoped L4 **bounded exact-policy** jet
+  paths. This classification means complete native refinement of the
+  existing explicit `Option` contract over all machine words, not complete
+  admission of all finite inputs. It does not change the whole-group L4
+  criterion. The four primitive completion theorems are also locked;
+  primitives are not counted as separate AD paths.
 
 No numerical candidate, floating-point operation, external process or
 receipt transport is required in the exact arithmetic functions. The
@@ -75,4 +90,6 @@ this avoids redefining the older locked symbols. The proof closure is
 compiled from source, audited for axioms, unsafe and partial dependencies,
 and compared with the reviewed contract lock. The old native registry
 bindings and theorem lock remain unchanged; four lexical caller inventories
-are updated to include the new Rust module. The new lock is separate.
+were updated in round 91 to include the Rust module. The round-92 lock
+is separate, binds the original round-91 lock by SHA-256, and preserves
+all 62 earlier theorem fingerprints. Normal audit checks both locks.
