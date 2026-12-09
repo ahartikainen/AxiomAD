@@ -1,11 +1,14 @@
-# AxiomAD: experimental unified Rust API (rounds 102–104)
+# AxiomAD: experimental unified Rust API (rounds 102–107)
 
 The `axiomad` crate exposes a single owned, shape-checked real SSA graph, a
 compiler facade and reusable workspaces. It depends only on the existing local
 `axiomad-v2-research` crate. **It does not introduce another AD engine.** The
-existing proof-bound Rust sources, Lean files and contract locks are unchanged.
-The facade, its lowering and coordinate mapping are tested, not formally
-refined; no whole-operation L4 promotions are claimed.
+existing native engines now expose reusable forward-only and general seeded
+interfaces. The mathematical proof sources, extracted kernels and theorem
+fingerprints are unchanged. Caller/source inventories were explicitly updated
+for the four changed native files; this is a source review, not a new proof.
+The new facade, planner admission and traversal adapters are tested, not
+formally refined; no L4 promotions are claimed.
 
 ## Quick start
 
@@ -63,8 +66,10 @@ fn main() -> axiomad::Result<()> {
   occupy their derivative coordinates. Constants never appear in these arrays.
 - `Scalar` and `Vector(1)` are distinct. No implicit broadcasting occurs.
   `scale(scalar, x)` and `broadcast(scalar, width)` are explicit operations.
-- Each plan selects one output node (scalar or, for V3, vector). Arbitrary
-  multiple-output packing and arbitrary-rank tensors are future work.
+- Each ordinary plan selects one scalar or vector output node, on V3 or V4.
+  The Lean-backed certified path remains scalar-only. A width-one vector is
+  not a scalar objective. Packing distinct output nodes and arbitrary-rank
+  tensors remain future work.
 - The builder validates shapes, finite constants, indices, graph ownership
   and bounded resources; every backend still enforces its own tighter limits.
   All graph nodes, including dead branches, must be supported. Evaluation is
@@ -86,10 +91,10 @@ assert_eq!(r.product, vec![2.]);
 
 | Backend/policy | Output | Derivative interface |
 |---|---|---|
-| `StructuredV3 / Fast` (default) | Scalar/vector | Value, JVP, VJP; scalar gradient and HVP |
-| `BulkV4 / Fast` | Scalar | Value, gradient, HVP |
-| `BulkV4 / Checked` | Scalar | Value, gradient, HVP; existing local arithmetic checks |
-| `BulkV4 / IntegerChecked` | Scalar | Value, gradient, HVP; verified integer candidates plus local checks |
+| `StructuredV3 / Fast` (default) | Scalar/vector | Value, JVP, VJP, Jacobian; scalar gradient, HVP, Hessian |
+| `BulkV4 / Fast` | Scalar/vector | Same ordinary methods; native arena traversal |
+| `BulkV4 / Checked` | Scalar/vector | Same ordinary methods; existing local arithmetic checks |
+| `BulkV4 / IntegerChecked` | Scalar/vector | Same ordinary methods; verified integer candidates plus local checks |
 | `BulkV4 / Certified` | Scalar | Original certificate gradient/HVP result types; explicit Lean verifier and tolerance |
 
 `Fast` does not mean unchecked acceptance of nonfinite inputs. V3 uses the
@@ -127,23 +132,66 @@ cargo run --quiet --locked --offline --manifest-path research/runtime/axiomad/Ca
 
 Plans own their data and are `Send + Sync`. One workspace per caller/thread is
 recommended; results are owned copies and survive subsequent calls or failures.
-V3 reverse and mixed calls reuse their native buffers. The V4 fast gradient
-and mixed arenas are allocated lazily on the corresponding first call. The
-first facade does not guarantee allocation-free public evaluation: result
-vectors allocate, and V3's existing forward/JVP function builds its own
-workspace. `value()` is a convenience call, not yet a dedicated primal-only
-kernel: V3 runs its forward dual path and V4 runs its gradient path, so a
-nonfinite derivative may also reject an otherwise finite value. V4 still lacks
-a general JVP/VJP public interface here.
+V3 primal, forward dual, reverse and mixed calls reuse native buffers. V4
+fast arenas are allocated lazily on first use; the checked workspace retains
+its dual storage. Public results are owned copies, so the public interface
+is not allocation-free. V4 retains the existing reverse-aware arena layout
+in forward-only calls; a smaller primal-only storage plan is future work.
+
+`value()` executes no reverse traversal. V3 uses the existing first-order
+scalar forward kernel without slopes. For the facade's arithmetic operations,
+V4 fast uses value-only kernels, and checked policies apply the original
+certificate gate only to value words. For example, sqrt(0) is admitted for
+values but not for derivatives. Other native special/statistical kernels may
+retain derivative-domain checks or score computation. VJP/JVP still have
+conservative derivative checks, especially in the checked local jet carrier.
+The older native scalar-only `Plan::prepare` remains available; the facade
+uses the opt-in `Plan::prepare_general` for ordinary scalar/vector outputs.
+V4 reverse seeding writes the full output adjoint span in one sweep. It does
+not evaluate one projected scalar graph per lane. The original scalar HVP and
+gradient methods retain their unit seed and exact negation specialization.
+New seeded methods use the general arena path, so signed-zero and last-bit
+rounding behavior may differ from those specialized methods.
+
+## Dense derivatives
+
+```rust
+use axiomad::prelude::*;
+let mut g = Graph::new();
+let x = g.variable(Shape::Vector(3))?;
+let y = g.mul(x, x)?;
+let s = g.sum(y)?;
+let p = g.compile_with(y, CompileOptions::bulk(ExecutionPolicy::Fast))?;
+let mut w = p.workspace()?;
+let j = w.jacobian(&[1., 2., 3.])?;
+assert_eq!(j.shape(), (3, 3));
+assert_eq!(j.as_slice(), &[2.,0.,0., 0.,4.,0., 0.,0.,6.]);
+let p = g.compile(s)?;
+let h = p.workspace()?.hessian(&[1., 2., 3.])?;
+assert_eq!(h.as_slice(), &[2.,0.,0., 0.,2.,0., 0.,0.,2.]);
+# Ok::<(), axiomad::Error>(())
+```
+
+Both matrices are owned `DenseMatrix` values in row-major order. Jacobian
+shape is `(output_len, active_len)`; Hessian shape is `(active_len, active_len)`
+and requires a scalar objective. Jacobians use the smaller of the two basis
+sweep counts (forward JVP columns or reverse VJP rows); Hessians use one HVP
+per active coordinate. No finite differences or post-hoc symmetrization.
+The hard limits are 1,000,000 matrix entries and 4,096 sweeps; use JVP/VJP/HVP
+for larger problems. An empty active axis returns an appropriately shaped
+empty matrix after primal validation. Any failed sweep rejects the entire
+matrix. Dense derivatives are numerical, not independently certified global
+error bounds.
 
 ## Next implementation milestones
 
-1. Dedicated primal and reusable forward/JVP execution; add a general V4
-   seed/output interface without copying the executor.
-2. General vector and multiple outputs, dense Jacobian/Hessian helpers with
-   resource limits, common scalar elementary operations.
-3. Typed discrete values and the existing typed V4 adapter, followed by tensor
-   shapes, broadcasting and matrix operations.
-4. Extend proof scope to the new typed graph validation, lowering, coordinate
-   mapping and public result adapters. Keep the existing proof maturity ledger
+1. Complete ordinary elementary scalar functions and ergonomic binary/ternary
+   arithmetic builders (round 108).
+2. Align backend operation support and explicitly document capability and
+   numerical-domain differences (round 109).
+3. Benchmark primal, seeded derivatives, dense matrices and memory reuse
+   (round 110). General multiple-output packing and batching are follow-ups.
+4. Typed discrete values, tensor shapes, broadcasting and matrix operations.
+5. Extend proof scope to the new typed graph validation, lowering, general
+   output seeding and public result adapters. Keep the proof maturity ledger
    separate from implementation capability and tests.

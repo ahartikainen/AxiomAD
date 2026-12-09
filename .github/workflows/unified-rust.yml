@@ -40,6 +40,8 @@ jobs:
         run: cargo +${{ matrix.rust }} test --locked --offline --manifest-path research/runtime/axiomad/Cargo.toml
       - name: Test public example
         run: cargo +${{ matrix.rust }} run --locked --offline --manifest-path research/runtime/axiomad/Cargo.toml --example basic
+      - name: Test general differentiation example
+        run: cargo +${{ matrix.rust }} run --locked --offline --manifest-path research/runtime/axiomad/Cargo.toml --example dense
       - name: Generated operation registry
         if: matrix.os == 'ubuntu-24.04' && matrix.rust == 'stable'
         shell: bash

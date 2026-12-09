@@ -1,4 +1,4 @@
-//! Lowering and dispatch adapters. Neither legacy evaluator is modified.
+//! Lowering and dispatch adapters for the existing native evaluators.
 use crate::graph::{Graph, Op};
 use crate::{
     finite, length, width, Backend, CompileOptions, Error, ExecutionPolicy, Method, Operation,
@@ -71,8 +71,8 @@ impl Plan {
             });
         }
         let output_shape = graph.nodes[output].shape;
-        if options.backend == Backend::BulkV4 && output_shape != Shape::Scalar {
-            return Err(Error::Shape("V4 requires a scalar output"));
+        if options.policy == ExecutionPolicy::Certified && output_shape != Shape::Scalar {
+            return Err(Error::Shape("certified execution requires a scalar output"));
         }
         let mut inputs = Vec::new();
         let mut input_len = 0;
@@ -139,12 +139,11 @@ impl Plan {
     pub fn supports(&self, method: Method) -> bool {
         use Method::*;
         match &self.inner {
-            Compiled::Structured { .. } => match method {
-                Value | Jvp | Vjp => true,
-                Gradient | Hvp => self.output_shape == Shape::Scalar,
+            Compiled::Structured { .. } | Compiled::Bulk(_) => match method {
+                Value | Jvp | Vjp | Jacobian => true,
+                Gradient | Hvp | Hessian => self.output_shape == Shape::Scalar,
                 _ => false,
             },
-            Compiled::Bulk(_) => matches!(method, Value | Gradient | Hvp),
             Compiled::Certified(_) => matches!(method, CertifiedGradient | CertifiedHvp),
         }
     }
@@ -158,6 +157,7 @@ impl Plan {
                 Engine::Structured(Box::new(StructuredWorkspace {
                     plan,
                     ws: v3::Workspace::default(),
+                    primal: v3::GradientWorkspace::default(),
                     flat,
                     dirs,
                     zero_seed,
@@ -192,7 +192,7 @@ impl Plan {
             _ => Err(Error::UnsupportedMethod(Method::CertifiedHvp)),
         }
     }
-    fn validate(&self, method: Method, inputs: &[f64]) -> Result<()> {
+    pub(crate) fn validate(&self, method: Method, inputs: &[f64]) -> Result<()> {
         if !self.supports(method) {
             return Err(Error::UnsupportedMethod(method));
         }
@@ -426,8 +426,8 @@ fn lower_v4(graph: &Graph, output: usize, options: CompileOptions) -> Result<Com
             .map_err(v4_error)?;
         Ok(Compiled::Certified(Box::new(plan)))
     } else {
-        let plan =
-            v4::Plan::prepare(&inputs, &ops, map[output], options.reuse_arena).map_err(v4_error)?;
+        let plan = v4::Plan::prepare_general(&inputs, &ops, map[output], options.reuse_arena)
+            .map_err(v4_error)?;
         Ok(Compiled::Bulk(Box::new(plan)))
     }
 }
@@ -476,6 +476,7 @@ struct FastWorkspace<'a> {
 struct StructuredWorkspace<'a> {
     plan: &'a v3::Prepared,
     ws: v3::Workspace,
+    primal: v3::GradientWorkspace,
     flat: Vec<f64>,
     dirs: Vec<f64>,
     zero_seed: Vec<f64>,
@@ -490,12 +491,22 @@ impl StructuredWorkspace<'_> {
             }
         }
     }
-    fn forward(&self) -> Result<ValueJvp> {
+    fn value(&mut self) -> Result<Vec<f64>> {
+        Ok(self
+            .plan
+            .value_with_workspace(&mut self.primal, &[], &self.flat)
+            .map_err(v3_error)?
+            .to_vec())
+    }
+    fn forward(&mut self) -> Result<ValueJvp> {
         let (value, tangent) = self
             .plan
-            .value_and_jvp(&[], &self.flat, &[], &self.dirs)
+            .value_and_jvp_with_workspace(&mut self.ws, &[], &self.flat, &[], &self.dirs)
             .map_err(v3_error)?;
-        Ok(ValueJvp { value, tangent })
+        Ok(ValueJvp {
+            value: value.to_vec(),
+            tangent: tangent.to_vec(),
+        })
     }
     fn reverse(&mut self, seed: &[f64]) -> Result<&axiomad_v2::Output> {
         self.plan
@@ -516,16 +527,25 @@ impl Workspace<'_> {
     pub fn plan(&self) -> &Plan {
         self.plan
     }
-    /// Convenience value API. V3 runs its forward dual evaluator; V4 currently
-    /// performs a gradient evaluation. A derivative failure can reject a value.
+    /// Forward-only value API. No reverse traversal; ordinary arithmetic
+    /// special nodes use value-only primitives. Checked lane arithmetic
+    /// operates on value words; other special kernels may still require
+    /// their conservative local derivative-domain checks.
     pub fn value(&mut self, inputs: &[f64]) -> Result<Vec<f64>> {
         self.plan.validate(Method::Value, inputs)?;
         match &mut self.engine {
             Engine::Structured(s) => {
-                s.bind(inputs, &self.plan.active_indices, None);
-                Ok(s.forward()?.value)
+                s.flat[..inputs.len()].copy_from_slice(inputs);
+                s.value()
             }
-            _ => Ok(vec![self.value_and_grad(inputs)?.value]),
+            Engine::Fast(s) => Ok(s
+                .gradient
+                .get_or_insert_with(|| s.plan.workspace())
+                .value(inputs)
+                .map_err(v4_error)?
+                .to_vec()),
+            Engine::Checked(s) => Ok(s.value(inputs).map_err(v4_error)?.to_vec()),
+            Engine::IntegerChecked(s) => Ok(s.value(inputs).map_err(v4_error)?.to_vec()),
         }
     }
     pub fn value_and_grad(&mut self, inputs: &[f64]) -> Result<ValueGradient> {
@@ -567,7 +587,31 @@ impl Workspace<'_> {
                 s.bind(inputs, &self.plan.active_indices, Some(direction));
                 s.forward()
             }
-            _ => Err(Error::UnsupportedMethod(Method::Jvp)),
+            Engine::Fast(s) => {
+                let (v, d) = s
+                    .mixed
+                    .get_or_insert_with(|| s.plan.mixed_workspace())
+                    .jvp(inputs, direction)
+                    .map_err(v4_error)?;
+                Ok(ValueJvp {
+                    value: v.to_vec(),
+                    tangent: d.to_vec(),
+                })
+            }
+            Engine::Checked(s) => {
+                let (v, d) = s.jvp(inputs, direction).map_err(v4_error)?;
+                Ok(ValueJvp {
+                    value: v.to_vec(),
+                    tangent: d.to_vec(),
+                })
+            }
+            Engine::IntegerChecked(s) => {
+                let (v, d) = s.jvp(inputs, direction).map_err(v4_error)?;
+                Ok(ValueJvp {
+                    value: v.to_vec(),
+                    tangent: d.to_vec(),
+                })
+            }
         }
     }
     /// Arbitrary output cotangent, including vector outputs. Returns J^T seed.
@@ -584,7 +628,31 @@ impl Workspace<'_> {
                     gradient: self.plan.project(&r.input_gradient),
                 })
             }
-            _ => Err(Error::UnsupportedMethod(Method::Vjp)),
+            Engine::Fast(s) => {
+                let (v, g) = s
+                    .gradient
+                    .get_or_insert_with(|| s.plan.workspace())
+                    .vjp(inputs, seed)
+                    .map_err(v4_error)?;
+                Ok(ValueVjp {
+                    value: v.to_vec(),
+                    gradient: g.to_vec(),
+                })
+            }
+            Engine::Checked(s) => {
+                let (v, g) = s.vjp(inputs, seed).map_err(v4_error)?;
+                Ok(ValueVjp {
+                    value: v.to_vec(),
+                    gradient: g.to_vec(),
+                })
+            }
+            Engine::IntegerChecked(s) => {
+                let (v, g) = s.vjp(inputs, seed).map_err(v4_error)?;
+                Ok(ValueVjp {
+                    value: v.to_vec(),
+                    gradient: g.to_vec(),
+                })
+            }
         }
     }
     /// Hessian-vector product of a scalar objective, in compact active order.

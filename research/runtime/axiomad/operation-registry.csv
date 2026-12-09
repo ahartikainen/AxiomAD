@@ -8,7 +8,7 @@ scale,true,true,true,true,true,false,"scalar times scalar or vector",unassessed
 neg,true,true,true,true,true,true,"elementwise in V3; scalar in V4",unassessed
 square,true,true,true,true,true,true,"elementwise in V3; scalar in V4",unassessed
 reciprocal,true,true,true,true,true,true,"elementwise in V3; scalar in V4",unassessed
-sqrt,false,true,true,true,true,true,"positive scalar",unassessed
+sqrt,false,true,true,true,true,true,"nonnegative scalar value; positive derivative domain",unassessed
 exp,true,false,false,false,false,false,"elementwise",unassessed
 log,true,false,false,false,false,false,"elementwise positive input",unassessed
 sigmoid,true,false,false,false,false,false,"elementwise",unassessed

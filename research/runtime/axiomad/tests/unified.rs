@@ -129,8 +129,13 @@ fn vector_outputs_and_seeded_derivatives() {
         Err(Error::UnsupportedMethod(Method::Hvp))
     );
     assert!(w.vjp(&input, &[1.]).is_err());
+    // V4 still rejects this particular graph because its Square operation
+    // is scalar-only, not because vector outputs are unsupported.
     assert!(g
         .compile_with(z, CompileOptions::bulk(Policy::Fast))
+        .is_err());
+    assert!(g
+        .compile_with(z, CompileOptions::bulk(Policy::Certified))
         .is_err());
 }
 
@@ -537,6 +542,9 @@ fn generated_scalar_dags_match_dense_hessian_oracle() {
             near(r.value, expect.v);
             close(&r.gradient, &expect.g);
             close(&r.product, &expected_h);
+            close(w.jacobian(&inputs).unwrap().as_slice(), &expect.g);
+            let dense: Vec<f64> = expect.h.into_iter().flatten().collect();
+            close(w.hessian(&inputs).unwrap().as_slice(), &dense);
             if p.supports(Method::Jvp) {
                 close(
                     &w.jvp(&inputs, &direction).unwrap().tangent,

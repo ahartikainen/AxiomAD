@@ -5,6 +5,7 @@
 //! for the precise scope of existing native proofs.
 #![forbid(unsafe_code)]
 
+mod dense;
 mod graph;
 mod plan;
 mod registry;
@@ -13,6 +14,7 @@ pub use axiomad_v2::v4_bulk::{
     AbsoluteTolerance, CertifiedGradient, CertifiedHvp, CertifiedWorkspace, ErrorRadius,
     LeanVerifier, Shape,
 };
+pub use dense::{DenseMatrix, MAX_DENSE_ENTRIES, MAX_DENSE_SWEEPS};
 pub use graph::{Graph, NodeId};
 pub use plan::{Hvp, InputLayout, Plan, ValueGradient, ValueJvp, ValueVjp, Workspace};
 pub use registry::{Backend, CompileOptions, ExecutionPolicy, Method, Operation, OperationInfo};

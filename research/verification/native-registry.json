@@ -723,6 +723,7 @@
     {
       "caller_status": "unproved",
       "callers": [
+        "research/runtime/rust/src/v4_bulk/checked.rs",
         "research/runtime/rust/src/v4_bulk/simd.rs"
       ],
       "generated_symbol": "native_guards.lane_value",
@@ -1036,7 +1037,9 @@
     },
     {
       "caller_status": "unproved",
-      "callers": [],
+      "callers": [
+        "research/runtime/rust/src/v4_bulk/checked.rs"
+      ],
       "generated_symbol": "native_guards.certified_step",
       "id": "native_guards.certified_step",
       "rust_symbol": "certified_step",

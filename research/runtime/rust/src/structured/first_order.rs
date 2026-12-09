@@ -119,7 +119,7 @@ fn scalar_unary(u: Unary, a: f64, need_slope: bool) -> EvalResult<(f64, f64)> {
                 return Err("reciprocal of zero".into());
             }
             let v = 1. / a;
-            (v, -v * v)
+            (v, if need_slope { -v * v } else { 0. })
         }
         Unary::Softplus | Unary::Sigmoid => {
             let e = (-a.abs()).exp();
@@ -132,7 +132,7 @@ fn scalar_unary(u: Unary, a: f64, need_slope: bool) -> EvalResult<(f64, f64)> {
             if u == Unary::Softplus {
                 (a.max(0.) + e.ln_1p(), p)
             } else {
-                (p, p * q)
+                (p, if need_slope { p * q } else { 0. })
             }
         }
     };
@@ -159,34 +159,35 @@ pub(super) fn activity(n: usize, ops: &[Instruction]) -> Vec<bool> {
 }
 
 impl Prepared {
-    /// Value and parameter gradient for scalar outputs. Guard checks for all
-    /// primal instructions remain enabled even when a register is inactive.
-    /// Its finite domain can be wider than the full HVP domain (no curvature).
-    pub fn gradient_with_workspace<'w>(
+    /// Shared primal evaluator. With slopes disabled it neither initializes
+    /// adjoints nor evaluates local derivatives, even for active parameters.
+    fn forward_scalar_values(
         &self,
-        w: &'w mut GradientWorkspace,
+        w: &mut GradientWorkspace,
         params: &[f64],
         inputs: &[f64],
-    ) -> EvalResult<(f64, &'w [f64])> {
-        if self.output_size() != 1
-            || params.len() != self.params.len()
+        need_slopes: bool,
+    ) -> EvalResult<()> {
+        if params.len() != self.params.len()
             || inputs.len() != self.shapes.iter().sum::<usize>()
         {
-            return Err("gradient shape mismatch".into());
+            return Err("primal shape mismatch".into());
         }
         for &v in params.iter().chain(inputs) {
             finite(v)?;
         }
         w.values.resize_with(self.widths.len(), Vec::new);
         w.slopes.resize_with(self.widths.len(), Vec::new);
-        w.adj.resize_with(self.widths.len(), Vec::new);
-        w.seen.resize(self.widths.len(), false);
-        w.seen.fill(false);
+        if need_slopes {
+            w.adj.resize_with(self.widths.len(), Vec::new);
+            w.seen.resize(self.widths.len(), false);
+            w.seen.fill(false);
+            w.coeff_adj.resize(self.nodes.len(), 0.);
+            w.coeff_adj.fill(0.);
+            w.coeff_seen.resize(self.nodes.len(), false);
+            w.coeff_seen.fill(false);
+        }
         w.coeff.clear();
-        w.coeff_adj.resize(self.nodes.len(), 0.);
-        w.coeff_adj.fill(0.);
-        w.coeff_seen.resize(self.nodes.len(), false);
-        w.coeff_seen.fill(false);
         for node in &self.nodes {
             let v = match *node {
                 Node::Const(x) => f64::from_bits(x),
@@ -249,7 +250,7 @@ impl Prepared {
                 Instruction::Unary(a, u) => {
                     let s = &mut w.slopes[r];
                     let input = &before[*a];
-                    let active = self.param_active[*a];
+                    let active = need_slopes && self.param_active[*a];
                     s.clear();
                     match u {
                         Unary::Neg => {
@@ -315,6 +316,37 @@ impl Prepared {
                 Instruction::Solve(a, t) => t.forward_scalar(&before[*a], &w.coeff, y)?,
             }
         }
+        Ok(())
+    }
+
+    /// Primal-only evaluation of scalar or vector outputs using reusable
+    /// scalar buffers. All instructions, including dead branches, are checked.
+    pub fn value_with_workspace<'w>(
+        &self,
+        w: &'w mut GradientWorkspace,
+        params: &[f64],
+        inputs: &[f64],
+    ) -> EvalResult<&'w [f64]> {
+        self.forward_scalar_values(w, params, inputs, false)?;
+        Ok(&w.values[self.output])
+    }
+
+    /// Value and parameter gradient for scalar outputs. Guard checks for all
+    /// primal instructions remain enabled even when a register is inactive.
+    /// Its finite domain can be wider than the full HVP domain (no curvature).
+    pub fn gradient_with_workspace<'w>(
+        &self,
+        w: &'w mut GradientWorkspace,
+        params: &[f64],
+        inputs: &[f64],
+    ) -> EvalResult<(f64, &'w [f64])> {
+        if self.output_size() != 1
+            || params.len() != self.params.len()
+            || inputs.len() != self.shapes.iter().sum::<usize>()
+        {
+            return Err("gradient shape mismatch".into());
+        }
+        self.forward_scalar_values(w, params, inputs, true)?;
         let value = w.values[self.output][0];
         if self.param_active[self.output] {
             w.adj[self.output].clear();

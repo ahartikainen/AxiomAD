@@ -12,7 +12,7 @@ operates over exact commutative rings, including `Int` and `Rat`. Native Rust
 research has since expanded substantially; the experimental public crate is
 not yet a released Rust/Python package or a general Stan/PyMC importer.
 
-## Unified Rust API (rounds 102–104)
+## Unified Rust API (rounds 102–107)
 
 The new [`axiomad` crate](research/runtime/axiomad/README.md) provides one
 shape-checked graph builder, reusable execution plans and workspaces over the
@@ -20,8 +20,9 @@ existing V3 and V4 backends. It supports explicit fast, checked, integer-checked
 and certified policies within the underlying backend capabilities. The
 [generated operation registry](research/runtime/axiomad/operation-registry.csv)
 tracks implementation availability separately from formal maturity. The facade
-is tested, not a new formally verified executor; existing proof sources and
-locks are unchanged.
+and the new scalar/vector JVP, VJP, Jacobian and scalar Hessian paths are
+tested, not newly formally verified. Existing theorem fingerprints and
+proof sources are unchanged; native caller/source inventories were updated.
 
 ```sh
 cargo test --locked --offline --manifest-path research/runtime/axiomad/Cargo.toml

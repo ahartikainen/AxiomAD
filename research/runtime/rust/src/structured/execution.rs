@@ -420,6 +420,23 @@ impl Prepared {
             }
         }
     }
+    /// Forward dual evaluation retaining reusable tape buffers. Unlike the
+    /// checkpoint-oriented convenience method, this keeps all tape slots warm.
+    pub fn value_and_jvp_with_workspace<'w>(
+        &self,
+        ws: &'w mut Workspace,
+        params: &[f64],
+        inputs: &[f64],
+        direction: &[f64],
+        input_direction: &[f64],
+    ) -> EvalResult<(&'w [f64], &'w [f64])> {
+        ws.init(self, params, inputs, direction, input_direction)?;
+        for i in 0..self.ops.len() {
+            ws.eval(self, i, Kernel::Auto)?;
+        }
+        ws.save_output(self);
+        Ok((&ws.output.value, &ws.output.jvp))
+    }
     pub fn value_and_jvp(
         &self,
         params: &[f64],

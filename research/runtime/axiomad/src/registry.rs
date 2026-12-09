@@ -5,7 +5,7 @@ pub enum Backend {
     /// Existing ordered V3 shaped executor with arbitrary output cotangents.
     #[default]
     StructuredV3,
-    /// Existing V4 shaped arena executor with a scalar output.
+    /// Existing V4 shaped arena executor with scalar or vector output.
     BulkV4,
 }
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -56,6 +56,8 @@ pub enum Method {
     Jvp,
     Vjp,
     Hvp,
+    Jacobian,
+    Hessian,
     CertifiedGradient,
     CertifiedHvp,
 }
@@ -99,7 +101,7 @@ registry! {
     Neg => ("neg", true, true, true, true, "elementwise in V3; scalar in V4"),
     Square => ("square", true, true, true, true, "elementwise in V3; scalar in V4"),
     Reciprocal => ("reciprocal", true, true, true, true, "elementwise in V3; scalar in V4"),
-    Sqrt => ("sqrt", false, true, true, true, "positive scalar"),
+    Sqrt => ("sqrt", false, true, true, true, "nonnegative scalar value; positive derivative domain"),
     Exp => ("exp", true, false, false, false, "elementwise"),
     Log => ("log", true, false, false, false, "elementwise positive input"),
     Sigmoid => ("sigmoid", true, false, false, false, "elementwise"),

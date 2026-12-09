@@ -82,6 +82,22 @@ trait Jet:
     fn tangent(self) -> f64 {
         0.
     }
+    /// Value-only reduction and forward lanes. A derivative-carrying backend
+    /// can avoid numerical work on zero tangents in the primal-only path.
+    fn primal_plus(self, b: Self) -> Self {
+        self + b
+    }
+    fn forward_lanes<const OP: u8>(
+        backend: AdmittedBackend, out: &mut [Self], a: &[Self], b: &[Self], w: Self,
+        _primal_only: bool,
+    ) {
+        Self::lanes::<OP>(backend, out, a, b, w);
+    }
+    /// Optional value-only primitive. Absence retains the existing local jet
+    /// domain, which is deliberately conservative for other special functions.
+    fn primal_special(_function: SpecialFunction, _x: &[Self]) -> Option<Result<Self>> {
+        None
+    }
     /// A certificate-backed workspace supplies its own checked local jet.
     /// None selects the historical numerical provider for other Jet types.
     fn certified_special(_function: SpecialFunction, _x: &[Self], _score: Option<&mut [Self]>) -> Option<Result<Self>> {
@@ -117,6 +133,18 @@ impl<T: Jet> AdjointValue for T {
     }
 }
 impl Jet for f64 {
+    fn primal_special(function: SpecialFunction, x: &[Self]) -> Option<Result<Self>> {
+        let v = match function {
+            SpecialFunction::Neg => -x[0],
+            SpecialFunction::Square => x[0] * x[0],
+            SpecialFunction::Reciprocal => 1. / x[0],
+            SpecialFunction::Sqrt => x[0].sqrt(),
+            SpecialFunction::Divide => x[0] / x[1],
+            SpecialFunction::Fma => x[0].mul_add(x[1], x[2]),
+            _ => return None,
+        };
+        Some(if v.is_finite() { Ok(v) } else { Err("nonfinite arithmetic") })
+    }
     #[inline]
     fn c(v: f64) -> Self {
         v
@@ -722,6 +750,7 @@ pub struct Plan {
     init: Vec<Init>,
     data: Vec<f64>,
     output: Span,
+    output_shape: Shape,
     output_adj: Option<Span>,
     stats: Stats,
     blocked_logit: bool,
@@ -802,7 +831,7 @@ impl Plan {
         output: usize,
         reuse: bool,
     ) -> Result<(Self, LayoutCertificate)> {
-        Self::prepare_internal(inputs, ops, output, reuse, None)
+        Self::prepare_internal(inputs, ops, output, reuse, None, false)
     }
     /// Opt-in aggregation of bit-identical fixed predictor rows for Bernoulli
     /// and Poisson GLMs. Exact-real targets are preserved up to fixed data
@@ -816,7 +845,7 @@ impl Plan {
     ) -> Result<(Self, Vec<GroupAttempt>)> {
         let baseline = Self::prepare(inputs, ops, output, reuse)?;
         let mut report = Vec::new();
-        let (plan, _) = Self::prepare_internal(inputs, ops, output, reuse, Some(&mut report))?;
+        let (plan, _) = Self::prepare_internal(inputs, ops, output, reuse, Some(&mut report), false)?;
         Ok((
             if report.iter().any(|r| r.applied) {
                 plan
@@ -826,12 +855,24 @@ impl Plan {
             report,
         ))
     }
+    /// Opt-in general output plan. Uses the same shape, lifetime and arena
+    /// validation as scalar preparation. Legacy prepare stays scalar-only.
+    pub fn prepare_general(inputs: &[Input], ops: &[Op<'_>], output: usize, reuse: bool) -> Result<Self> {
+        Self::prepare_internal(inputs, ops, output, reuse, None, true).map(|(plan, _)| plan)
+    }
+    pub fn output_shape(&self) -> Shape {
+        self.output_shape
+    }
+    pub fn output_len(&self) -> usize {
+        self.output.len
+    }
     fn prepare_internal(
         inputs: &[Input],
         ops: &[Op<'_>],
         output: usize,
         reuse: bool,
         mut grouping: Option<&mut Vec<GroupAttempt>>,
+        general_output: bool,
     ) -> Result<(Self, LayoutCertificate)> {
         let n = bounded_add(inputs.len(), ops.len()).ok_or("register resource limit")?;
         if !prior_reference(n, output) {
@@ -865,7 +906,7 @@ impl Plan {
         if !propagate_activity(&mut active, &activity_rows, inputs.len()) {
             return Err("invalid graph activity");
         }
-        if shapes[output] != Shape::Scalar {
+        if !general_output && shapes[output] != Shape::Scalar {
             return Err("output must be scalar");
         }
         // Forward event = register number, seed/output read = n,
@@ -1098,11 +1139,16 @@ impl Plan {
                 init,
                 data,
                 output: p[output].unwrap(),
+                output_shape: shapes[output],
                 output_adj: a[output],
                 stats,
                 blocked_logit: false,
                 blocked_glm: false,
-                negation_graph: prepare_negation_graph(inputs, ops, output),
+                negation_graph: if shapes[output] == Shape::Scalar {
+                    prepare_negation_graph(inputs, ops, output)
+                } else {
+                    None
+                },
             },
             LayoutCertificate {
                 primal: primal_entries,
@@ -1194,6 +1240,8 @@ impl Plan {
             engine: self.evaluation(AdmittedBackend::SCALAR),
             gradient: vec![0.; self.stats.gradient_elements],
             product: vec![0.; self.stats.gradient_elements],
+            values: Vec::new(),
+            tangents: Vec::new(),
         }
     }
 }
@@ -1202,6 +1250,8 @@ pub struct MixedWorkspace<'a> {
     engine: Evaluation<'a, Dual>,
     gradient: Vec<f64>,
     product: Vec<f64>,
+    values: Vec<f64>,
+    tangents: Vec<f64>,
 }
 struct Evaluation<'a, T: Jet, D = f64> {
     plan: &'a Plan,
@@ -1223,11 +1273,33 @@ impl Workspace<'_> {
     pub fn gradient(&mut self, inputs: &[f64]) -> Result<(f64, &[f64])> {
         self.0.evaluate(inputs, None)
     }
+    /// Eager primal traversal, with no reverse execution or scalar derivative seed.
+    pub fn value(&mut self, inputs: &[f64]) -> Result<&[f64]> {
+        self.0.forward(inputs, None, false)?;
+        Ok(self.0.plan.output.get(&self.0.primal))
+    }
+    /// One reverse sweep seeded by all output coordinates, in lane order.
+    pub fn vjp(&mut self, inputs: &[f64], seed: &[f64]) -> Result<(&[f64], &[f64])> {
+        self.0.evaluate_seeded(inputs, seed)?;
+        Ok((self.0.plan.output.get(&self.0.primal), &self.0.gradient))
+    }
 }
 impl MixedWorkspace<'_> {
     pub fn buffer_bytes(&self) -> usize {
         self.engine.buffer_bytes()
-            + (self.gradient.capacity() + self.product.capacity()) * size_of::<f64>()
+            + (self.gradient.capacity() + self.product.capacity()
+                + self.values.capacity() + self.tangents.capacity()) * size_of::<f64>()
+    }
+    /// One forward dual sweep; no reverse traversal. Result buffers are reused.
+    pub fn jvp(&mut self, inputs: &[f64], direction: &[f64]) -> Result<(&[f64], &[f64])> {
+        self.engine.forward(inputs, Some(direction), false)?;
+        self.values.clear();
+        self.tangents.clear();
+        for d in self.engine.plan.output.get(&self.engine.primal) {
+            self.values.push(d.v);
+            self.tangents.push(d.d);
+        }
+        Ok((&self.values, &self.tangents))
     }
     /// Direction follows the active-input gradient ordering; inactive inputs
     /// have exactly zero tangent. Returns value, gradient and H*v.
@@ -1779,7 +1851,25 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
     /// Eager primal evaluation; unreachable reverse work is pruned. Failed
     /// calls publish no result, and all reused adjoints are reinitialized.
     fn evaluate(&mut self, inputs: &[f64], direction: Option<&[f64]>) -> Result<(T, &[T])> {
+        if self.plan.output_shape != Shape::Scalar {
+            return Err("scalar objective required");
+        }
+        self.forward(inputs, direction, true)?;
+        let value = self.plan.output.get(&self.primal)[0];
+        self.reverse(None)?;
+        Ok((value, &self.gradient))
+    }
+    fn evaluate_seeded(&mut self, inputs: &[f64], seed: &[f64]) -> Result<()> {
+        if seed.len() != self.plan.output.len {
+            return Err("seed count mismatch");
+        }
+        check(seed)?;
+        self.forward(inputs, None, true)?;
+        self.reverse(Some(seed))
+    }
+    fn forward(&mut self, inputs: &[f64], direction: Option<&[f64]>, reverse: bool) -> Result<()> {
         let p = self.plan;
+        let primal_only = !reverse && direction.is_none();
         if inputs.len() != p.stats.input_elements {
             return Err("input count mismatch");
         }
@@ -1817,20 +1907,26 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
                 Kind::Add | Kind::Sub | Kind::Mul => {
                     let (x, y) = (src(s.a), src(s.b));
                     match s.kind {
-                        Kind::Add => T::lanes::<{ simd::ADD }>(self.backend, out, x, y, T::c(0.)),
-                        Kind::Sub => T::lanes::<{ simd::SUB }>(self.backend, out, x, y, T::c(0.)),
-                        _ => T::lanes::<{ simd::MUL }>(self.backend, out, x, y, T::c(0.)),
+                        Kind::Add => T::forward_lanes::<{ simd::ADD }>(self.backend, out, x, y, T::c(0.), primal_only),
+                        Kind::Sub => T::forward_lanes::<{ simd::SUB }>(self.backend, out, x, y, T::c(0.), primal_only),
+                        _ => T::forward_lanes::<{ simd::MUL }>(self.backend, out, x, y, T::c(0.), primal_only),
                     }
                 }
                 Kind::Scale => {
                     let w = src(s.a)[0];
                     let x = src(s.b);
-                    T::lanes::<{ simd::SCALE }>(self.backend, out, x, x, w);
+                    T::forward_lanes::<{ simd::SCALE }>(self.backend, out, x, x, w, primal_only);
                 }
                 Kind::Softmax => {
                     softmax(src(s.a), out)?;
                 }
-                Kind::Sum => out[0] = src(s.a).iter().copied().fold(T::c(-0.0), |a, b| a + b),
+                Kind::Sum => {
+                    out[0] = if primal_only {
+                        src(s.a).iter().copied().fold(T::c(-0.0), T::primal_plus)
+                    } else {
+                        src(s.a).iter().copied().fold(T::c(-0.0), |a, b| a + b)
+                    }
+                }
                 Kind::Norm => {
                     let x = src(s.a);
                     out[0] = T::c(-0.5) * dot(x, x);
@@ -1887,8 +1983,21 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
                     out[0] = fixed_density(density, coordinates, src(s.a), g)?;
                 }
                 Kind::Special { function, score } => {
-                    let g = score.map(|g| g.get_mut(&mut self.scores));
-                    out[0] = special(function, src(s.a), g)?;
+                    let x = src(s.a);
+                    // Do not request score or curvature storage in a forward-only
+                    // call. Use a value-only kernel when this carrier provides one.
+                    let v = if primal_only {
+                        T::primal_special(function, x)
+                    } else {
+                        None
+                    };
+                    out[0] = match v {
+                        Some(value) => value?,
+                        None => {
+                            let g = score.filter(|_| reverse).map(|g| g.get_mut(&mut self.scores));
+                            special(function, x, g)?
+                        }
+                    };
                 }
                 Kind::GroupedGlm {
                     family,
@@ -1969,11 +2078,25 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
             }
             check_backend(self.backend, out)?;
         }
-        let value = p.output.get(&self.primal)[0];
+        Ok(())
+    }
+    fn reverse(&mut self, seed: Option<&[f64]>) -> Result<()> {
+        let p = self.plan;
         let mut next = 0;
         next = initialize_due(&mut self.adjoint, &p.init, next, p.stats.registers, T::c(0.))
             .ok_or("invalid adjoint initialization")?;
-        if !seed_adjoint(&mut self.adjoint, p.output_adj, T::c(1.)) {
+        if let Some(seed) = seed {
+            // General seed uses the planner's full output adjoint span. The
+            // scalar seed helper and its existing contract are unchanged.
+            if let Some(span) = p.output_adj {
+                if span.len != seed.len() {
+                    return Err("invalid output adjoint seed width");
+                }
+                for (cell, &w) in span.get_mut(&mut self.adjoint).iter_mut().zip(seed) {
+                    *cell = T::c(w);
+                }
+            }
+        } else if !seed_adjoint(&mut self.adjoint, p.output_adj, T::c(1.)) {
             return Err("invalid output adjoint seed");
         }
         for b in &p.backward {
@@ -2056,6 +2179,6 @@ impl<T: Jet, D: FixedData> Evaluation<'_, T, D> {
         if !export_gradient(&mut self.gradient, &self.adjoint, &p.inputs, T::c(0.)) {
             return Err("invalid gradient export");
         }
-        Ok((value, &self.gradient))
+        Ok(())
     }
 }

@@ -234,6 +234,41 @@ impl<const INTEGER: bool> Jet for CheckedDual<INTEGER> {
             None => Some(Err("uncertified negation pullback")),
         }
     }
+    fn primal_plus(self, b: Self) -> Self {
+        let v = crate::native_guards::ScalarArithmetic::plus(self.v, b.v);
+        Self::new(v, checked_literal(0.))
+    }
+    fn forward_lanes<const OP: u8>(
+        backend: AdmittedBackend, out: &mut [Self], a: &[Self], b: &[Self], w: Self,
+        primal_only: bool,
+    ) {
+        if !primal_only {
+            Self::lanes::<OP>(backend, out, a, b, w);
+            return;
+        }
+        let zero = checked_literal(0.);
+        for ((o, x), y) in out.iter_mut().zip(a).zip(b) {
+            let v = crate::native_guards::lane_value(OP, o.v, x.v, y.v, w.v)
+                .expect("invalid scalar lane opcode");
+            *o = Self::new(v, zero);
+        }
+    }
+    fn primal_special(function: SpecialFunction, x: &[Self]) -> Option<Result<Self>> {
+        let (tag, width) = special_tag(function)?;
+        if x.len() != width || x.iter().any(|v| !v.finite()) {
+            return Some(Err("invalid certified arithmetic operands"));
+        }
+        let v = crate::native_guards::certified_step(
+            crate::checked_scalar::WorkspaceCandidate::<INTEGER>, tag,
+            x[0].v.word, x.get(1).map_or(Some(0), |x| x.v.word),
+            x.get(2).map_or(Some(0), |x| x.v.word),
+        );
+        Some(if v.word.is_some() {
+            Ok(Self::new(v, checked_literal(0.)))
+        } else {
+            Err("uncertified primal arithmetic")
+        })
+    }
     fn certified_special(
         function: SpecialFunction,
         x: &[Self],
@@ -250,6 +285,8 @@ pub struct CheckedWorkspace<'a, const INTEGER: bool = false> {
     engine: Evaluation<'a, CheckedDual<INTEGER>>,
     gradient: Vec<f64>,
     product: Vec<f64>,
+    values: Vec<f64>,
+    tangents: Vec<f64>,
     exact_words: Vec<u64>,
     exact_directions: Vec<u64>,
 }
@@ -275,6 +312,8 @@ impl Plan {
             engine: self.evaluation(AdmittedBackend::SCALAR),
             gradient: vec![0.; self.stats.gradient_elements],
             product: vec![0.; self.stats.gradient_elements],
+            values: Vec::new(),
+            tangents: Vec::new(),
             exact_words: if INTEGER && self.negation_graph.is_some() {
                 vec![0; self.stats.input_elements]
             } else {
@@ -335,6 +374,38 @@ impl<const INTEGER: bool> CheckedWorkspace<'_, INTEGER> {
             *h = f64::from_bits(result.hvp_word(i).ok_or("invalid exact HVP index")?);
         }
         Ok(Some(f64::from_bits(result.value)))
+    }
+
+    /// Checked forward-only execution. Local special primitives do not
+    /// request derivatives; lane arithmetic uses only the checked value word.
+    /// Storage retains the existing dual carrier for workspace reuse.
+    pub fn value(&mut self, inputs: &[f64]) -> Result<&[f64]> {
+        self.engine.forward(inputs, None, false)?;
+        self.values.clear();
+        self.values.extend(self.engine.plan.output.get(&self.engine.primal).iter().map(|x| x.value()));
+        Ok(&self.values)
+    }
+    pub fn jvp(&mut self, inputs: &[f64], direction: &[f64]) -> Result<(&[f64], &[f64])> {
+        self.engine.forward(inputs, Some(direction), false)?;
+        self.values.clear();
+        self.tangents.clear();
+        for x in self.engine.plan.output.get(&self.engine.primal) {
+            self.values.push(x.value());
+            self.tangents.push(x.tangent());
+        }
+        Ok((&self.values, &self.tangents))
+    }
+    pub fn vjp(&mut self, inputs: &[f64], seed: &[f64]) -> Result<(&[f64], &[f64])> {
+        self.engine.evaluate_seeded(inputs, seed)?;
+        if self.engine.gradient.iter().any(|v| !v.finite()) {
+            return Err("uncertified arithmetic result");
+        }
+        self.values.clear();
+        self.values.extend(self.engine.plan.output.get(&self.engine.primal).iter().map(|x| x.value()));
+        for (out, x) in self.gradient.iter_mut().zip(&self.engine.gradient) {
+            *out = x.value();
+        }
+        Ok((&self.values, &self.gradient))
     }
 
     pub fn gradient(&mut self, inputs: &[f64]) -> Result<(f64, &[f64])> {
