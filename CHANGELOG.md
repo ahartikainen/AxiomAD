@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Rounds 111–112: exact shared-coordinate matrix-vector pullback and
+  fixed-seed HVP; independent classical VJP/HVP calculus and complete
+  native coordinate admission/refinement.
+
 - Round 110: exact row-major matrix-vector output-coordinate and JVP API,
   with shared active vector, checked shape and scoped native refinement.
 

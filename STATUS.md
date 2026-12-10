@@ -443,3 +443,35 @@ covers one output coordinate at a time; it does not cover atomic vector
 materialization, transpose action, shared-vector VJP or HVP, rounded
 arithmetic, or V3/V4 integration. Whole-group maturity stays L3 39/39,
 L4 0/39. See `research/verification/exact-matvec/README.md`.
+
+### Rounds 111–112: exact matrix-vector transpose action, VJP and HVP
+
+The new `exact_matvec_pullback` direct raw-word API evaluates a coordinate
+of `A^T v` or `v x^T` and its fixed-cotangent directional derivative in
+one allocation-free kernel. The strided column traversal has checked
+rectangular extent, machine multiplication/addition and slice bounds,
+strict loop termination and complete local admission/rejection. The
+independent real scalar objective `v^T A x` proves the coordinate VJP and
+adjoint identity. Round 112 differentiates its actual classical partial
+functions (`deriv`) and proves that the second result word equals the
+HVP coordinate `dA^T v` or `v dx^T`; Hessian symmetry also follows. The
+four public native refinement theorems have no external premises. The
+local policy requires exact primal and directional prefixes; unread
+coordinates, caller shape association, atomic whole-matrix/vector
+admission, nonlinear downstream seed directions, rounded arithmetic and
+V3/V4/FFI/SIMD lowering remain outside these scopes.
+
+Fresh extraction preserved 264 earlier declaration blocks and added 6.
+All 24 VJP and 9 HVP targets passed the strict kernel/dependency audit
+with no unexpected axioms, unsafe or partial declarations. The 150
+previous exact arithmetic/sum/dot/matvec fingerprints were checked using
+the Round 110 clean compiled inventory, and both new locks reproduced
+from the new audited inventory. Rust 160/160, strict Clippy and 39 Python
+integrity tests passed, including 256 independent dyadic matrix cases
+(4,063 coordinate comparisons, gradient-difference checks and 256
+forward/reverse adjoint identities). The new modules were freshly
+compiled against the previous clean dependency build; full clean CI was
+not rerun. Two new scoped L4 contracts over the same native kernel;
+whole-group maturity remains L3 39/39, L4 0/39. See
+`research/verification/exact-matvec-pullback/README.md` and
+`research/verification/exact-matvec-hvp/README.md`.

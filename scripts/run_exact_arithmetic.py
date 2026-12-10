@@ -184,7 +184,19 @@ def main():
     p.add_argument("--bootstrap-dot-lock", action="store_true", help="Create the missing dot lock; never overwrite")
     p.add_argument("--matvec", action="store_true", help="Audit the exact matrix-vector output coordinate and JVP")
     p.add_argument("--bootstrap-matvec-lock", action="store_true", help="Create the missing matvec lock; never overwrite")
+    p.add_argument("--pullback", action="store_true", help="Audit fixed-seed exact matrix-vector pullback coordinates")
+    p.add_argument("--bootstrap-pullback-lock", action="store_true", help="Create the missing pullback lock; never overwrite")
+    p.add_argument("--matvec-hvp", action="store_true", help="Audit fixed-seed exact matrix-vector HVP coordinates")
+    p.add_argument("--bootstrap-matvec-hvp-lock", action="store_true", help="Create the missing matvec HVP lock; never overwrite")
     args = p.parse_args()
+    if args.matvec_hvp and not args.pullback:
+        p.error("--matvec-hvp requires --pullback")
+    if args.pullback and not args.matvec:
+        p.error("--pullback requires --matvec")
+    if args.bootstrap_pullback_lock and not args.pullback:
+        p.error("--bootstrap-pullback-lock requires --pullback")
+    if args.bootstrap_matvec_hvp_lock and not args.matvec_hvp:
+        p.error("--bootstrap-matvec-hvp-lock requires --matvec-hvp")
     if args.matvec and not args.dot:
         p.error("--matvec requires --dot")
     if args.bootstrap_matvec_lock and not args.matvec:
@@ -268,7 +280,7 @@ def main():
         path = build / (name + ".lean")
         source = path.read_text(encoding="utf-8")
         if source.startswith("-- THIS FILE WAS AUTOMATICALLY GENERATED"):
-            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards|ExactArithmetic|ExactSum|ExactDot)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
+            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards|ExactArithmetic|ExactSum|ExactDot|ExactMatvec)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
         else:
             source = "import ResearchAudit\nimport NativeIntegrity\n" + source
         source += "\n#auditResearch [" + ", ".join(targets) + "]\n"
@@ -390,6 +402,12 @@ def main():
         if args.matvec:
             from run_exact_matvec import audit_matvec
             audit_matvec(out, build, extract, audit_module, report, original, args.bootstrap_matvec_lock)
+        if args.pullback:
+            from run_exact_matvec_pullback import audit_pullback
+            audit_pullback(out, build, extract, audit_module, report, original, args.bootstrap_pullback_lock)
+        if args.matvec_hvp:
+            from run_exact_matvec_pullback import audit_hvp
+            audit_hvp(build, audit_module, report, args.bootstrap_matvec_hvp_lock)
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
                       public_theorem_extra_premises=0, unexpected_axioms=0,

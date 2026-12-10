@@ -440,7 +440,7 @@
     {
       "operation": "linear",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests. Round 109 adds candidate-free exact_dot raw-word bilinear AD with complete scoped native refinement. Round 110 adds the exact row-major matrix-vector output-coordinate and JVP path with shared vector and checked rectangular extent.",
+      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests. Round 109 adds candidate-free exact_dot raw-word bilinear AD with complete scoped native refinement. Round 110 adds the exact row-major matrix-vector output-coordinate and JVP path with shared vector and checked rectangular extent. Rounds 111–112 add exact matrix-vector transpose/outer-product pullback and fixed-seed HVP coordinate kernels and classical native refinement.",
       "research_cases": [
         "round33-native-graph-jets",
         "round33-structured-graph-reference",
@@ -448,7 +448,7 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Reference structured operations and tape admission, not full production lowering; round48 exact-real local pullback contract",
-      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; matrix/tensor operators, full finite-input admission and shaped graph composition remain open.",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; matrix/tensor operators, full finite-input admission and shaped graph composition remain open. Atomic materialization and admission of the entire matvec value/JVP/VJP/HVP, seed-direction propagation for nonlinear graph composition, rounded execution and caller/shape association remain open.",
       "certified_result_release": {
         "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic, conditional on authentic receipt and exact public request transport. For linear, only literal and scalar-vector scale, not general linear algebra.",
         "mandatory_gate_implemented": true,
@@ -465,7 +465,7 @@
       },
       "native_l4": {
         "complete": false,
-        "scope": "Ordered exact raw-word bilinear dot product and matrix-vector output coordinates; not general structured or shaped linear execution.",
+        "scope": "Ordered exact raw-word bilinear dot product, row-major matrix-vector output/JVP and fixed-seed pullback/HVP coordinates; not general structured or shaped linear execution.",
         "verified_scoped_paths": {
           "bounded_exact_ordered_dot_jet_words": {
             "level": 4,
@@ -524,6 +524,68 @@
             ],
             "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external candidate or hardware floating-point evaluation.",
             "excluded": "Other rows may independently reject; no whole-matrix admission, vector materialization, transpose action, shared-vector VJP or HVP, general rounded reductions, V3/V4 lowering, graph composition, SIMD or FFI. Whole-group native_l4.complete remains false."
+          },
+          "bounded_exact_matvec_pullback_words": {
+            "level": 4,
+            "complete": true,
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external candidate or hardware floating-point evaluation.",
+            "rust_source": "research/runtime/rust/src/exact_matvec_pullback.rs",
+            "excluded": "Local coordinate admission only (including exact direction arithmetic); untouched words may be nonfinite and are extended by zero in the mathematical model. Fixed cotangent; no active seed direction, actual caller shape/extent association, atomic whole-matrix/vector materialization, general rounded reductions, V3/V4 lowering, graph composition, SIMD or FFI. Whole-group native_l4.complete remains false.",
+            "scope": "Public exact_matvec_pullback::{exact_matvec_pullback_x, exact_matvec_pullback_a}; one shared-vector A^T v coordinate or one matrix v x^T coordinate of the fixed-seed scalar objective v^T A x. Checked declared rectangular extent, index bounds, ordered column products and accumulation; gradient is returned together with a directional word.",
+            "exact_outputs": [
+              "VJP coordinate"
+            ],
+            "theorems": [
+              "AxiomADResearch.NativeExactMatvecPullbackProof.column_complete",
+              "AxiomADResearch.NativeExactMatvecPullbackProof.matrix_complete",
+              "AxiomADResearch.NativeExactMatvecPullbackCalculus.adjoint_identity"
+            ],
+            "proof_lock": "research/verification/exact-matvec-pullback/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-matvec/contracts.lock.json",
+            "audit_arguments": [
+              "--sum",
+              "--dot",
+              "--matvec",
+              "--pullback"
+            ]
+          },
+          "bounded_exact_matvec_fixed_seed_hvp_words": {
+            "level": 4,
+            "complete": true,
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external candidate or hardware floating-point evaluation.",
+            "rust_source": "research/runtime/rust/src/exact_matvec_pullback.rs",
+            "excluded": "Local coordinate admission only (including exact direction arithmetic); untouched words may be nonfinite and are extended by zero in the mathematical model. Fixed cotangent; no active seed direction, actual caller shape/extent association, atomic whole-matrix/vector materialization, general rounded reductions, V3/V4 lowering, graph composition, SIMD or FFI. Whole-group native_l4.complete remains false.",
+            "scope": "Same native exact_matvec_pullback coordinate results; independent classical differentiation of partial derivatives of v^T A x along joint matrix/vector directions with v fixed. Second word equals dA^T v or v dx^T; no dense Hessian. Includes the VJP guarantee.",
+            "exact_outputs": [
+              "VJP coordinate",
+              "HVP coordinate"
+            ],
+            "theorems": [
+              "AxiomADResearch.NativeExactMatvecHvpProof.column_hvp_complete",
+              "AxiomADResearch.NativeExactMatvecHvpProof.matrix_hvp_complete",
+              "AxiomADResearch.NativeExactMatvecHvpCalculus.hvp_symmetric"
+            ],
+            "proof_lock": "research/verification/exact-matvec-hvp/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-matvec-pullback/contracts.lock.json",
+            "audit_arguments": [
+              "--sum",
+              "--dot",
+              "--matvec",
+              "--pullback",
+              "--matvec-hvp"
+            ]
           }
         }
       }
