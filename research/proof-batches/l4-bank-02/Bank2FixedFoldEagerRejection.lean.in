@@ -9,7 +9,6 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 set_option linter.unnecessarySeqFocus false
-open scoped BigOperators
 
 
 theorem fixed_fold_eager_rejection {A B C : Type} (a : Option A) (b : Option B) (f : A → B → Option C) (h : a=none ∨ b=none) : (a.bind (fun x => b.bind (f x)))=none := by

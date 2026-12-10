@@ -22,7 +22,7 @@ set_option linter.unnecessarySeqFocus false
 open scoped BigOperators
 
 
-theorem series_tail_jet (v d h ve de he ev ed eh : ℝ) (hv : |v-ve| ≤ ev) (hd : |d-de| ≤ ed) (hh : |h-he| ≤ eh) (a b c : ℝ) : |(a*v+b*d+c*h)-(a*ve+b*de+c*he)| ≤ |a|*ev+|b|*ed+|c|*eh := by
+theorem series_tail_jet (v d h ve de he ev ed eh : ℝ) (hv : |v-ve| ≤ ev) (hd : |d-de| ≤ ed) (hh : |h-he| ≤ eh) (a b c : ℝ) : |(a*v+b*d+c*h)-(a*ve+b*de+c*he)| ≤ |a| *ev+|b| *ed+|c| *eh := by
   {{PROOF}}
 
 end AxiomADBatch.L4Bank2

@@ -22,7 +22,7 @@ set_option linter.unnecessarySeqFocus false
 open scoped BigOperators
 
 
-theorem reciprocal_curvature_error (u v e : ℝ) (h : |u-v| ≤ e) : |2*u^3-2*v^3| ≤ 2*e*(|u|^2+|u|*|v|+|v|^2) := by
+theorem reciprocal_curvature_error (u v e : ℝ) (h : |u-v| ≤ e) : |2*u^3-2*v^3| ≤ 2*e*(|u|^2+|u| *|v|+|v|^2) := by
   {{PROOF}}
 
 end AxiomADBatch.L4Bank2

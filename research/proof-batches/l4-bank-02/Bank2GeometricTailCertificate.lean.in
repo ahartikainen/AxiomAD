@@ -22,7 +22,7 @@ set_option linter.unnecessarySeqFocus false
 open scoped BigOperators
 
 
-theorem geometric_tail_certificate (tail first q : ℝ) (hq : q < 1) (ht : |tail|*(1-q) ≤ first) : |tail| ≤ first/(1-q) := by
+theorem geometric_tail_certificate (tail first q : ℝ) (hq : q < 1) (ht : |tail| *(1-q) ≤ first) : |tail| ≤ first/(1-q) := by
   {{PROOF}}
 
 end AxiomADBatch.L4Bank2

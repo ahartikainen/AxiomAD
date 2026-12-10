@@ -22,7 +22,7 @@ set_option linter.unnecessarySeqFocus false
 open scoped BigOperators
 
 
-theorem bessel_recurrence_error (c p q p0 q0 ep eq : ℝ) (hp : |p-p0| ≤ ep) (hq : |q-q0| ≤ eq) : |(c*p-q)-(c*p0-q0)| ≤ |c|*ep+eq := by
+theorem bessel_recurrence_error (c p q p0 q0 ep eq : ℝ) (hp : |p-p0| ≤ ep) (hq : |q-q0| ≤ eq) : |(c*p-q)-(c*p0-q0)| ≤ |c| *ep+eq := by
   {{PROOF}}
 
 end AxiomADBatch.L4Bank2

@@ -1,1 +1,1 @@
-research/proof-batches/l4-bank-next-02.json
+research/proof-batches/l4-bank-next-03.json

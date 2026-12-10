@@ -1,10 +1,4 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Nat.Basic
 import BankPackedUpperRowStart
 
 /-! 156-structured-layout: Upper diagonal begins each packed row. Exploratory obligation, not a native L4 certificate. -/
@@ -16,7 +10,6 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 set_option linter.unnecessarySeqFocus false
-open scoped BigOperators
 
 
 theorem packed_upper_diagonal (n i : Nat) : upperOffset n i+(i-i) = upperOffset n i := by

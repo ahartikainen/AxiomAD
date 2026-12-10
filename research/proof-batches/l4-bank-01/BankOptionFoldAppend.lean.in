@@ -1,10 +1,4 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.List.Basic
 
 /-! 151-option-traversal: Sequential policy composition preserves rejection and evaluation order. Exploratory obligation, not a native L4 certificate. -/
 namespace AxiomADBatch.L4Bank1
@@ -15,11 +9,13 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 set_option linter.unnecessarySeqFocus false
-open scoped BigOperators
 
-def runOption {S A : Type} (step : S -> A -> Option S) (s : S) : List A -> Option S
- | [] => some s
- | a::xs => (step s a).bind (fun t => runOption step t xs)
+noncomputable def runOption {S A : Type} (step : S -> A -> Option S) (s : S) (xs : List A) : Option S :=
+  List.rec (motive := fun _ => S → Option S) some
+    (fun a _ rec t => (step t a).bind rec) xs s
+theorem runOption_nil {S A : Type} (step : S → A → Option S) (s : S) : runOption step s [] = some s := rfl
+theorem runOption_cons {S A : Type} (step : S → A → Option S) (s : S) (a : A) (xs : List A) : runOption step s (a :: xs) = (step s a).bind (fun t => runOption step t xs) := rfl
+
 theorem option_fold_append {S A : Type} (step : S -> A -> Option S) (s : S) (xs ys : List A) : runOption step s (xs++ys) = (runOption step s xs).bind (fun t => runOption step t ys) := by
   {{PROOF}}
 

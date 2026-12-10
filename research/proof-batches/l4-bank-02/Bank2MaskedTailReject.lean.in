@@ -9,7 +9,6 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 set_option linter.unnecessarySeqFocus false
-open scoped BigOperators
 
 
 theorem masked_tail_reject (base lane size : Nat) (hb : base ≤ size) (hm : size-base ≤ lane) : size ≤ base+lane := by

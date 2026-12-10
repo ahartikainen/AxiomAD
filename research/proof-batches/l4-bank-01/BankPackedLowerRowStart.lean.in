@@ -1,10 +1,4 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Nat.Basic
 
 /-! 156-structured-layout: Exact packed lower-triangular row size recurrence used by Triangle::new. Exploratory obligation, not a native L4 certificate. -/
 namespace AxiomADBatch.L4Bank1
@@ -15,11 +9,8 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 set_option linter.unnecessarySeqFocus false
-open scoped BigOperators
 
-def lowerOffset : Nat -> Nat
- | 0 => 0
- | i+1 => lowerOffset i+(i+1)
+def lowerOffset (i : Nat) : Nat := Nat.rec 0 (fun j acc => acc+(j+1)) i
 theorem packed_lower_row_start (i : Nat) : lowerOffset (i+1) = lowerOffset i+(i+1) := by
   {{PROOF}}
 

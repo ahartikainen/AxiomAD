@@ -9,7 +9,6 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 set_option linter.unnecessarySeqFocus false
-open scoped BigOperators
 
 
 theorem column_major_injective (rows i j i2 j2 : Nat) (hr : 0 < rows) (hi : i < rows) (hi2 : i2 < rows) (h : j*rows+i=j2*rows+i2) : i=i2 ∧ j=j2 := by

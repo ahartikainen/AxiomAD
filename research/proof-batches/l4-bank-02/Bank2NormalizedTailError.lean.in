@@ -22,7 +22,7 @@ set_option linter.unnecessarySeqFocus false
 open scoped BigOperators
 
 
-theorem normalized_tail_error (a b x y ea eb : ℝ) (hb : 0 < b) (hy : 0 < y) (ha : |a-x| ≤ ea) (he : |b-y| ≤ eb) : |a/b-x/y| ≤ ea/b+|x|*eb/(b*y) := by
+theorem normalized_tail_error (a b x y ea eb : ℝ) (hb : 0 < b) (hy : 0 < y) (ha : |a-x| ≤ ea) (he : |b-y| ≤ eb) : |a/b-x/y| ≤ ea/b+|x| *eb/(b*y) := by
   {{PROOF}}
 
 end AxiomADBatch.L4Bank2

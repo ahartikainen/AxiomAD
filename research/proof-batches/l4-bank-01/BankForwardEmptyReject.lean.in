@@ -9,8 +9,7 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 set_option linter.unnecessarySeqFocus false
-open scoped BigOperators
-open AxiomADResearch AxiomADBatch.L4Wave1
+open AxiomADResearch
 open Aeneas Aeneas.Std Result ControlFlow native_guards
 open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
 

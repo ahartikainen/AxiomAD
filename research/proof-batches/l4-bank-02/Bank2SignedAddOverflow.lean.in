@@ -9,7 +9,6 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 set_option linter.unnecessarySeqFocus false
-open scoped BigOperators
 
 
 theorem signed_add_overflow (x y lo hi : Int) : ¬ (lo ≤ x+y ∧ x+y ≤ hi) ↔ x+y<lo ∨ hi<x+y := by

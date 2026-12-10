@@ -1,10 +1,4 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.List.Basic
 import BankOptionFoldAppend
 
 /-! 151-option-traversal: Reverse sweep preserves adjoint array length. Exploratory obligation, not a native L4 certificate. -/
@@ -16,7 +10,6 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 set_option linter.unnecessarySeqFocus false
-open scoped BigOperators
 
 
 theorem option_fold_length_preserve {S A : Type} (step : S -> A -> Option S) (size : S -> Nat) (s t : S) (xs : List A) (hstep : forall s a t, step s a = some t -> size t = size s) (h : runOption step s xs = some t) : size t = size s := by

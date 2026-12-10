@@ -9,7 +9,6 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 set_option linter.unnecessarySeqFocus false
-open scoped BigOperators
 
 
 theorem signed_saturate_bounds (x y lo hi : Int) (h : lo ≤ hi) : lo ≤ max lo (min hi (x+y)) ∧ max lo (min hi (x+y)) ≤ hi := by

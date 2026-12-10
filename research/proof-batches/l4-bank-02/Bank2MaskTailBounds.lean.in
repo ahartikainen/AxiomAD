@@ -9,7 +9,6 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 set_option linter.unnecessarySeqFocus false
-open scoped BigOperators
 
 
 theorem mask_tail_bounds (base lane width size : Nat) (hl : lane<width) (hb : base ≤ size) (hm : lane<size-base) : base+lane<size := by

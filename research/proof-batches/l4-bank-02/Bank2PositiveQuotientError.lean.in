@@ -22,7 +22,7 @@ set_option linter.unnecessarySeqFocus false
 open scoped BigOperators
 
 
-theorem positive_quotient_error (a b x y ea eb d : ℝ) (hd : 0 < d) (hb : d ≤ b) (hy : d ≤ y) (hae : |a-x| ≤ ea) (hbe : |b-y| ≤ eb) : |a/b-x/y| ≤ ea/d + |x|*eb/(d*d) := by
+theorem positive_quotient_error (a b x y ea eb d : ℝ) (hd : 0 < d) (hb : d ≤ b) (hy : d ≤ y) (hae : |a-x| ≤ ea) (hbe : |b-y| ≤ eb) : |a/b-x/y| ≤ ea/d + |x| *eb/(d*d) := by
   {{PROOF}}
 
 end AxiomADBatch.L4Bank2
