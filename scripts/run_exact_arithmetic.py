@@ -178,7 +178,11 @@ def main():
                    help="Create the missing round-92 policy lock after checking the round-91 lock; never overwrite")
     p.add_argument("--extended", action="store_true", help="Audit the exact sqrt and FMA local jets")
     p.add_argument("--bootstrap-extended-lock", action="store_true", help="Create the missing extension lock; never overwrite")
+    p.add_argument("--sum", action="store_true", help="Audit the exact ordered sum and AD jet")
+    p.add_argument("--bootstrap-sum-lock", action="store_true", help="Create the missing sum lock; never overwrite")
     args = p.parse_args()
+    if args.bootstrap_sum_lock and not args.sum:
+        p.error("--bootstrap-sum-lock requires --sum")
     if args.bootstrap_extended_lock and not args.extended:
         p.error("--bootstrap-extended-lock requires --extended")
     if args.timeout <= 0 or args.memory_mib <= 0:
@@ -365,6 +369,9 @@ def main():
         if args.extended:
             from run_exact_extended_arithmetic import audit_extended
             audit_extended(out, build, extract, audit_module, report, original, args.bootstrap_extended_lock)
+        if args.sum:
+            from run_exact_sum import audit_sum
+            audit_sum(out, build, extract, audit_module, report, original, args.bootstrap_sum_lock)
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
                       public_theorem_extra_premises=0, unexpected_axioms=0,

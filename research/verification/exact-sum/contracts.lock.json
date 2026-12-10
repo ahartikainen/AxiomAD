@@ -1,0 +1,37 @@
+{
+  "contracts": {
+    "AxiomADResearch.NativeExactSumCalculus.model_derivative": "2580122e091f1dffab55a8032dd0e55721573464d48ba934968ecda8703e6ff9",
+    "AxiomADResearch.NativeExactSumCalculus.model_hvp": "bec399f982039633614a103fc9e7237c5202b903bccc18e2272152900b8c9af4",
+    "AxiomADResearch.NativeExactSumCalculus.model_jvp": "87d3e121b9a821586347c61090670f434cf2fdc89946d0cd3dcc8546e81a21d6",
+    "AxiomADResearch.NativeExactSumCalculus.model_partial": "ef344529642ccbbae68d55baa9b6c55c05058268762e86f1b98a6fb04e661da5",
+    "AxiomADResearch.NativeExactSumProof.decodedPrefix_sum": "89daf26adea56f0ee2b48abef023cade5177ebcf0460a1daf4ccd298d582ba6b",
+    "AxiomADResearch.NativeExactSumProof.decoded_real_sum": "a0c34e7a8e491c3f3bc5b8b07d6296b7a645a7e3ef13daac78e777f51df7bc53",
+    "AxiomADResearch.NativeExactSumProof.gradient_word_spec": "ada5d215214fdf9f809899f2530fda134719c8bca948822fcaf3643472c59b53",
+    "AxiomADResearch.NativeExactSumProof.hvp_word_spec": "5ebb069f13ee1de0bda1567dd12468cc101dc38931f3aec68e59d1ab57905081",
+    "AxiomADResearch.NativeExactSumProof.jet_functional": "39a0e6b01dab9cd8fbfb7a64e461e2642e658fca307729271dd4eec512f8a61d",
+    "AxiomADResearch.NativeExactSumProof.jet_policy_value": "10ab8d40018a24d4a23044d2a3a0bd70807d9609d6f711a73d23b0d79adf0603",
+    "AxiomADResearch.NativeExactSumProof.prefix_failure_extend": "c1c4ccec38406559080b70a04c519fa48aa428c24d9ce0c20777ef46f74c6d5d",
+    "AxiomADResearch.NativeExactSumProof.prefix_functional": "2431d54e2348e161f4ab8156f48eb41f277e2a15ad5095adacf3573cff983644",
+    "AxiomADResearch.NativeExactSumProof.prefix_value": "a0c501e09f48aa5f66070de45ce74f892110d7d1d1b963bfdedac09be151a0d3",
+    "AxiomADResearch.NativeExactSumProof.sum_jet_complete": "e8eb509d3143a23be8443602c014e36c9055ccb4bab950957f386d01a9c37c2c",
+    "AxiomADResearch.NativeExactSumProof.sum_jet_policy": "c1650221e155dc14c454ae42583ad141a021389b6e026b7134be7af08a5f845c",
+    "AxiomADResearch.NativeExactSumProof.sum_words_complete": "ee0bb26b461d1403baeabeaa1b1f4236a871ef81d7ff7035c58fff00d2d8c555",
+    "AxiomADResearch.NativeExactSumProof.sum_words_policy": "d33ca9c2ff01d7afe2b1e54323171c8a25f3b184d2be6e655ed73b32ab3a98ea"
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "research/runtime/rust/src/exact_arithmetic.rs": "8dd6619987b96c02dea28cf2649346444e606d595674583d19a738237c0af00a",
+    "research/runtime/rust/src/exact_sum.rs": "279ba131acce57a2fa090455515a968e1a86b6d8f64074a185dd17a3b2b676d9",
+    "research/runtime/rust/src/native_guards.rs": "deb7c95ec60724d4966422f67ef7803e5027f163fb4315bc4772533658b17533",
+    "research/verification/exact-arithmetic/ExactArithmetic.lean": "ed5fd8ca4285d02602d9b5da441923d70862dd9cf3f35301bcfd9c39ad00f372",
+    "research/verification/exact-arithmetic/NativeExactArithmeticAdmission.lean": "e9adb70a5cc819612cb6b448f21708be1bd3fab818cc4e6ad22f08cbff40bb6f",
+    "research/verification/exact-arithmetic/NativeExactArithmeticCalculus.lean": "d75c7694b52179de6eee8ba7e6d15b507db533ea768ad7f730233c6ea1a209e2",
+    "research/verification/exact-arithmetic/NativeExactArithmeticPolicyUnique.lean": "05a6e33039c43e49d7b6808df45df0e02df532646d33e6d9c0159b1390d7b431",
+    "research/verification/exact-arithmetic/NativeExactArithmeticProof.lean": "d4a122eaf6006d74347be9b24a4c61552ff802bc40b2e4b80992b84188f5c5d5",
+    "research/verification/exact-arithmetic/contracts.lock.json": "771711eec50e8e5157f9667f4ab632ae3ec514cce91ef5dcf5cf5228cbe85d0d",
+    "research/verification/exact-arithmetic/policy-contracts.lock.json": "0087593bc5ce75251f974631a6ec67da5ccb4758ca35878325db084a7b52bcdd",
+    "research/verification/exact-sum/ExactSum.lean": "fa57e4448bb413a93d488e72884b13a6affb6960207322331ec7a3a234b0117d",
+    "research/verification/exact-sum/NativeExactSumCalculus.lean": "26b2d62fb307417f27561ba717bdba5bc95d0623ff77ada8d2cea08d21622e7e",
+    "research/verification/exact-sum/NativeExactSumProof.lean": "6b0cd37cdde511c4de3e2e1d51a39f0ad6ea0044892670e3651eff4dd1935826"
+  }
+}

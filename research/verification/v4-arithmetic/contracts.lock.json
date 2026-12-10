@@ -22,7 +22,7 @@
   "schema_version": 1,
   "source_sha256": {
     "research/runtime/rust/src/checked_scalar.rs": "7c2c52ad229e485ff755c60fd393f88e3d4c8d8c796ac3a03ceb1f1c79e87328",
-    "research/runtime/rust/src/lib.rs": "1a7fc18581a860d1248221ad96e70339327da7f538a46397883f99770f338e0a",
+    "research/runtime/rust/src/lib.rs": "cca6785cd70fe6d24b1ebbefa65df69d6e7bdd277a977c8b25d05fb9fee2150e",
     "research/runtime/rust/src/native_guards.rs": "deb7c95ec60724d4966422f67ef7803e5027f163fb4315bc4772533658b17533",
     "research/runtime/rust/src/rounded_arithmetic.rs": "fe9e8f1f3131ff08f59eb980b129590566d7c8f4b502ca694f15ffd8c12247b4",
     "research/runtime/rust/src/v4_arithmetic.rs": "be0da7106c6387306b21565e48e8b107af166512e842f5b6c63be9cb9515f594",

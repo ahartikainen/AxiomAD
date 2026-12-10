@@ -380,3 +380,17 @@ Fresh incremental audit: 567 contracts, 112 Rust bindings, 67 modules,
 Clippy passed; the test-only shared Lean relay certified all 42 valid
 fixtures, rejected 13 invalid/failure cases, and checked 182 independent
 exact-rational output bounds.
+
+
+### Round 108: exact ordered sum local AD
+
+The new direct `exact_sum` raw-word API adds an arbitrary-length ordered
+reduction, exact JVP and coordinate gradient/HVP getters. The extracted
+loop terminates and refines a total functional prefix policy, and the
+independent real finite sum and its derivatives agree on acceptance.
+The 17 target theorems compiled, and the focused kernel audit checked
+all new targets without unexpected axioms or extra public premises;
+all 96 existing exact arithmetic fingerprints were preserved. Rust
+150/150 and strict Clippy passed. One new scoped L4 path; the whole-group
+milestone remains L3 39/39, L4 0/39. The combined clean CI audit remains
+required. See `research/verification/exact-sum/README.md`.

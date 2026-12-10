@@ -467,7 +467,7 @@
     {
       "operation": "sum",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests; compact packed GLMs have binary64 local accumulation for binary32 lane contributions Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise.",
+      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests; compact packed GLMs have binary64 local accumulation for binary32 lane contributions Rounds 78--81: independent public request codec, shaped certificate gate, opt-in certified result API, and extracted exact-word release proof under explicit trusted receipt premise. Round 108 adds the candidate-free exact_sum raw-word ordered reduction and local AD jet with complete scoped native refinement.",
       "research_cases": [
         "round33-native-graph-jets",
         "round33-structured-graph-reference",
@@ -475,7 +475,7 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Reference structured operations and tape admission, not full production lowering; round48 exact-real local pullback contract",
-      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; optional wide-reduction model is not native packet order refinement",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; optional wide-reduction model is not native packet order refinement; general rounded sums, V3/V4 shaped lowering and whole-graph schedule correspondence remain open.",
       "certified_result_release": {
         "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic on admitted domains, conditional on authentic receipt and exact public request transport.",
         "mandatory_gate_implemented": true,
@@ -489,6 +489,43 @@
           "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
+      },
+      "native_l4": {
+        "complete": false,
+        "scope": "Ordered exact raw-word local reduction; not the V3/V4 shaped executor or a general rounded reduction.",
+        "verified_scoped_paths": {
+          "bounded_exact_ordered_sum_jet_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public exact_sum::{exact_sum_words, exact_sum_jet, SumJet::gradient_word, SumJet::hvp_word}; arbitrary machine-addressable input slices, equal-length independent active directions, fixed ordered positive-zero seed and bounded exact-add admission at every prefix. Explicit rejection of mismatched lengths, inadmissible prefixes and invalid getter indices.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactSumProof.sum_words_complete",
+              "AxiomADResearch.NativeExactSumProof.sum_jet_complete",
+              "AxiomADResearch.NativeExactSumProof.gradient_word_spec",
+              "AxiomADResearch.NativeExactSumProof.hvp_word_spec"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_sum.rs",
+            "proof_lock": "research/verification/exact-sum/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-arithmetic/policy-contracts.lock.json",
+            "audit": "scripts/run_exact_arithmetic.py",
+            "audit_arguments": [
+              "--sum"
+            ],
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external result candidate, hardware floating-point evaluation or trusted conversion.",
+            "excluded": "General rounded or reassociated reductions, full finite-input admission, mixed active/constant lanes, arbitrary graphs, V3/V4 lowering and schedule, FFI and SIMD. Getter correctness as a calculus contract applies to jets returned by the admitted request, not arbitrary manually constructed SumJet values. Whole-group native_l4.complete remains false."
+          }
+        }
       }
     },
     {

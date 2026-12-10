@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Round 108: candidate-free exact ordered sum AD with scoped native refinement,
+  locked admission and classical calculus proofs for value, JVP, gradient and HVP.
+
 - Matrix-free exact polynomial weighted HVP and scalar value/gradient/HVP APIs.
 - Classical real-calculus bridge for the dual-valued array reverse sweep.
 - Research contracts for exact rank-one recognition, computable-input error

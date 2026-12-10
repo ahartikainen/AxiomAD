@@ -108,6 +108,26 @@ class MaturityRegistryTests(unittest.TestCase):
             self.assertEqual(len(lock['contracts']), 34)
             self.assertTrue(set(path['theorems']) <= set(lock['contracts']))
 
+    def test_round108_exact_ordered_sum_scope(self):
+        ops = {e['operation']: e for e in json.loads(
+            (ROOT / 'research/verification/maturity.json').read_text())['operations']}
+        native = ops['sum']['native_l4']
+        path = native['verified_scoped_paths']['bounded_exact_ordered_sum_jet_words']
+        self.assertEqual(path['level'], 4)
+        self.assertFalse(native['complete'])
+        self.assertTrue(path['complete'] and path['complete_policy_admission'])
+        self.assertTrue(path['total_machine_word_policy'] and path['fail_closed_nonfinite'])
+        self.assertFalse(path['total_finite_admission'])
+        self.assertEqual(path['absolute_error'], 0)
+        self.assertEqual(path['audit_arguments'], ['--sum'])
+        lock = json.loads((ROOT / path['proof_lock']).read_text())
+        self.assertEqual(len(lock['contracts']), 17)
+        self.assertTrue(set(path['theorems']) <= set(lock['contracts']))
+        for name, digest in lock['source_sha256'].items():
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+        self.assertTrue((ROOT / path['rust_source']).is_file())
+        self.assertTrue((ROOT / path['audit']).is_file())
+
     def test_round70_l3_floor(self):
         # Freeze the milestone, not the size of the registry: future entries
         # may start below L3, but these scoped groups must not silently regress.
