@@ -214,6 +214,9 @@ def main():
     p.add_argument("--bootstrap-ssa-extended-classical-lock", action="store_true", help="Create the missing extended classical lock; never overwrite")
     p.add_argument("--matvec-ssa-extended", action="store_true", help="Audit nine-operator matrix wrapper policy")
     p.add_argument("--bootstrap-matvec-ssa-extended-lock", action="store_true")
+    p.add_argument("--matvec-ssa-extended-classical", action="store_true", help="Audit complete classical nine-operator matrix SSA AD")
+    p.add_argument("--bootstrap-matvec-ssa-extended-classical-lock", action="store_true",
+                   help="Create the missing extended matrix classical lock; never overwrite")
     p.add_argument("--rounded-ssa", action="store_true", help="Check rounded SSA extraction and independent interval calculus")
     p.add_argument("--bootstrap-rounded-ssa-lock", action="store_true")
     args = p.parse_args()
@@ -230,6 +233,10 @@ def main():
             p.error(f"bootstrap lock requires --{name.replace('_', '-')}")
     if args.matvec_ssa_extended and not (args.matvec_ssa_classical and args.ssa_extended_classical):
         p.error("--matvec-ssa-extended requires both classical SSA branches")
+    if args.matvec_ssa_extended_classical and not args.matvec_ssa_extended:
+        p.error("--matvec-ssa-extended-classical requires --matvec-ssa-extended")
+    if args.bootstrap_matvec_ssa_extended_classical_lock and not args.matvec_ssa_extended_classical:
+        p.error("--bootstrap-matvec-ssa-extended-classical-lock requires --matvec-ssa-extended-classical")
     if args.rounded_ssa and not args.matvec_ssa_extended:
         p.error("--rounded-ssa requires --matvec-ssa-extended")
     if args.bootstrap_matvec_ssa_extended_lock and not args.matvec_ssa_extended:
@@ -528,6 +535,9 @@ def main():
             reviewed = check_extraction(out, extract, original, args.rounded_ssa)
             audit_new(build, audit_module, report, reviewed, args.rounded_ssa,
                       args.bootstrap_matvec_ssa_extended_lock, args.bootstrap_rounded_ssa_lock)
+        if args.matvec_ssa_extended_classical:
+            from run_exact_matvec_ssa_extended_classical import audit_classical
+            audit_classical(build, audit_module, report, args.bootstrap_matvec_ssa_extended_classical_lock)
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
                       public_theorem_extra_premises=0, unexpected_axioms=0,

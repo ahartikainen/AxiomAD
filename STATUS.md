@@ -658,3 +658,12 @@ semantics, not yet numerical endpoint decoding or interval enclosure. Round
 141 and the remaining rounded classical AD milestones (143–150) are still
 open. No L4 maturity entries are promoted. See
 `research/verification/rounded-ssa-endpoints/README.md`.
+
+## Round 141 progress: extended matrix classical correspondence
+
+The complete classical nine-operator matrix-vector SSA proof and opt-in audit
+runner are available in `exact-matvec-ssa-extended-classical`. All 12 named
+proof targets passed a diagnostic Lean 4.36.0 kernel audit with unchanged
+sources in a combined-module build. The standard module-layout dependency
+fingerprint audit and new contract lock remain outstanding. No scoped L4
+promotion, default CI change or Rust algorithm change is made in this patch.
