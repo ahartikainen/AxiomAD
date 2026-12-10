@@ -440,7 +440,7 @@
     {
       "operation": "linear",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests. Round 109 adds candidate-free exact_dot raw-word bilinear AD with complete scoped native refinement. Round 110 adds the exact row-major matrix-vector output-coordinate and JVP path with shared vector and checked rectangular extent. Rounds 111–112 add exact matrix-vector transpose/outer-product pullback and fixed-seed HVP coordinate kernels and classical native refinement. Rounds 113–115 add bounded atomic whole-array fixed-seed matrix-vector AD, two-row arithmetic graph value/JVP and active-cotangent directional pullback coordinates. Round 116 adds exact active-seed atomic whole-array native refinement.",
+      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests. Round 109 adds candidate-free exact_dot raw-word bilinear AD with complete scoped native refinement. Round 110 adds the exact row-major matrix-vector output-coordinate and JVP path with shared vector and checked rectangular extent. Rounds 111–112 add exact matrix-vector transpose/outer-product pullback and fixed-seed HVP coordinate kernels and classical native refinement. Rounds 113–115 add bounded atomic whole-array fixed-seed matrix-vector AD, two-row arithmetic graph value/JVP and active-cotangent directional pullback coordinates. Round 116 adds exact active-seed atomic whole-array native refinement. Rounds 126–127 complete scoped exact nonlinear matrix SSA classical gradient/HVP refinement.",
       "research_cases": [
         "round33-native-graph-jets",
         "round33-structured-graph-reference",
@@ -448,7 +448,7 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Reference structured operations and tape admission, not full production lowering; round48 exact-real local pullback contract",
-      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; matrix/tensor operators, full finite-input admission, arbitrary shaped graph composition, downstream seed provenance, rounded execution and caller/shape association remain open.",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; matrix/tensor operators, full finite-input admission, arbitrary shaped graph composition, general downstream seed provenance beyond the locked add/sub/mul graph, rounded execution and caller/shape association remain open.",
       "certified_result_release": {
         "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic, conditional on authentic receipt and exact public request transport. For linear, only literal and scalar-vector scale, not general linear algebra.",
         "mandatory_gate_implemented": true,
@@ -723,6 +723,49 @@
               "--matvec-active-all"
             ],
             "excluded": "No proof of downstream seed provenance, arbitrary nonlinear objective HVP, general rounded arithmetic, V3/V4 lowering, SIMD, FFI or allocation failure. Nonfinite rejection applies to read words; unread words are zero-extended. Cap 1,048,576 output pairs. Whole-group native_l4.complete remains false."
+          },
+          "bounded_exact_matvec_ssa_ad_words": {
+            "level": 4,
+            "complete": true,
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external candidate or hardware floating-point evaluation.",
+            "scope": "Public exact_matvec_ssa::exact_matvec_ssa_ad; rectangular row-major all-active A and x, downstream chronological add/sub/mul SSA with shared references and final scalar objective. Complete ordered exact policy admission/rejection and classical composed value, JVP, gradient and HVP along joint input directions. Output pairs ordered objective, vector, row-major matrix. Cap 1,048,576 positions/pairs.",
+            "exact_outputs": [
+              "objective value",
+              "objective JVP",
+              "shared-vector gradient/HVP",
+              "row-major matrix gradient/HVP"
+            ],
+            "theorems": [
+              "AxiomADResearch.NativeExactMatvecSsaClassicalProof.classical_complete"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_matvec_ssa.rs",
+            "proof_lock": "research/verification/exact-matvec-ssa-classical/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-matvec-ssa/contracts.lock.json",
+            "audit_arguments": [
+              "--sum",
+              "--dot",
+              "--matvec",
+              "--pullback",
+              "--matvec-hvp",
+              "--matvec-all",
+              "--matvec-graph",
+              "--matvec-dynamic",
+              "--matvec-active-all",
+              "--ssa-forward",
+              "--ssa-reverse",
+              "--ssa-seeds",
+              "--ssa-transpose",
+              "--ssa-classical",
+              "--matvec-ssa-wrapper",
+              "--matvec-ssa-classical"
+            ],
+            "excluded": "No general rounded arithmetic, extended opcodes, arbitrary shaped graph composition, inactive inputs, multiple independently selected outputs, V3/V4 lowering, SIMD, FFI or allocation failure. Nonfinite rejection applies to words actually read. Whole-group native_l4.complete remains false."
           }
         }
       }
@@ -1808,7 +1851,7 @@
     {
       "operation": "typed-ssa",
       "verified_reference_level": 3,
-      "native_status": "Round 59: V4 scalar and bulk admission, reference bounds, real-only input activity and reverse-event helper refinement; differential tests Round 117 adds complete scoped exact chronological scalar SSA value/JVP refinement; rounds 118-120 add tested experimental reverse and nonlinear matrix-vector SSA implementations. Rounds 121-123 and 125 lock the reverse traversal, real adjoint recurrence, transpose identity, and native wrapper admission/IO policy. Round 124 completes scoped exact scalar SSA classical gradient/HVP refinement.",
+      "native_status": "Round 59: V4 scalar and bulk admission, reference bounds, real-only input activity and reverse-event helper refinement; differential tests Round 117 adds complete scoped exact chronological scalar SSA value/JVP refinement; rounds 118-120 add tested experimental reverse and nonlinear matrix-vector SSA implementations. Rounds 121-123 and 125 lock the reverse traversal, real adjoint recurrence, transpose identity, and native wrapper admission/IO policy. Round 124 completes scoped exact scalar SSA classical gradient/HVP refinement. Rounds 128–130 add an experimental extracted extended nine-operator scalar SSA implementation.",
       "research_cases": [
         "round46-typed-scalar-graph",
         "round46-typed-graph-admission",
@@ -1816,7 +1859,7 @@
         "round47-typed-graph-reverse"
       ],
       "scope": "Typed scalar execution and fixed-discrete derivative semantics; whole typed scalar exact reverse transpose now proven",
-      "remaining": "Unify discrete scalar and shaped real graphs, full native refinement, wire/importer, HVP and mixed precision; end-to-end composed matrix-objective derivative correspondence remains open",
+      "remaining": "Unify discrete scalar and shaped real graphs, full native refinement, wire/importer, HVP and mixed precision; extended unary/binary/ternary SSA graph refinement remains open",
       "native_l4": {
         "complete": false,
         "scope": "Bounded direct exact raw-word scalar SSA forward and reverse trace for add/sub/mul; not full typed or shaped execution.",

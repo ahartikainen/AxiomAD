@@ -20,6 +20,7 @@ pub mod exact_matvec_graph;
 pub mod exact_matvec_dynamic;
 pub mod exact_matvec_active_all;
 pub mod exact_ssa;
+pub mod exact_ssa_extended;
 pub mod exact_matvec_ssa;
 pub mod exact_extended_arithmetic;
 pub mod rounded_arithmetic;

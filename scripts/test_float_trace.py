@@ -340,6 +340,55 @@ class MaturityRegistryTests(unittest.TestCase):
         for name, digest in lock['source_sha256'].items():
             self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
 
+    def test_round126_127_matvec_ssa_classical_scope(self):
+        from run_exact_matvec_ssa_classical import STAGE
+        lock = json.loads((ROOT / 'research/verification/exact-matvec-ssa-classical/contracts.lock.json').read_text())
+        self.assertEqual(len(lock['contracts']), 16)
+        self.assertEqual(set(lock['contracts']), {
+            'AxiomADResearch.' + module + '.' + theorem
+            for module, names in STAGE[4].items() for theorem in names})
+        for dependency in ('exact-matvec-ssa', 'exact-ssa-classical'):
+            self.assertIn(f'research/verification/{dependency}/contracts.lock.json', lock['source_sha256'])
+        for name, digest in lock['source_sha256'].items():
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+        ops = json.loads((ROOT / 'research/verification/maturity.json').read_text())['operations']
+        native = next(e for e in ops if e['operation'] == 'linear')['native_l4']
+        path = native['verified_scoped_paths']['bounded_exact_matvec_ssa_ad_words']
+        self.assertFalse(native['complete'])
+        self.assertEqual(path['level'], 4)
+        self.assertTrue(path['complete'] and path['complete_policy_admission'])
+        self.assertEqual(path['absolute_error'], 0)
+        self.assertTrue(set(path['theorems']) <= set(lock['contracts']))
+        self.assertEqual(path['audit_arguments'][-2:], ['--matvec-ssa-wrapper', '--matvec-ssa-classical'])
+
+    def test_round128_130_experimental_extended_extraction(self):
+        from run_exact_ssa_extended import SOURCES, SNAPSHOTS, split_blocks
+        header, blocks = split_blocks((SOURCES / 'ExactSsaExtended.lean').read_text())
+        self.assertEqual(len(blocks), 40)
+        self.assertEqual(sum('::exact_ssa_extended::' in key for key in blocks), 31)
+        self.assertEqual(sum('::exact_negation::' in key for key in blocks), 9)
+        self.assertIn('public import ExactMatvecSsa', header)
+        self.assertIn('public import ExactExtendedArithmetic', header)
+        for directory, module in SNAPSHOTS:
+            _, previous = split_blocks((ROOT / 'research/verification' / directory / (module + '.lean')).read_text())
+            self.assertFalse(previous.keys() & blocks.keys())
+        ops = json.loads((ROOT / 'research/verification/maturity.json').read_text())['operations']
+        for e in ops:
+            for path in e.get('native_l4', {}).get('verified_scoped_paths', {}).values():
+                self.assertNotIn('exact_ssa_extended.rs', path['rust_source'])
+
+    def test_round128_130_ordered_edge_lock(self):
+        from run_exact_ssa_extended import SOURCES, STAGE
+        lock = json.loads((SOURCES / 'contracts.lock.json').read_text())
+        self.assertEqual(len(lock['contracts']), 8)
+        self.assertEqual(set(lock['contracts']), {
+            'AxiomADResearch.' + module + '.' + theorem
+            for module, names in STAGE[4].items() for theorem in names})
+        for dependency in ('exact-ssa-reverse', 'exact-negation', 'exact-extended-arithmetic'):
+            self.assertIn(f'research/verification/{dependency}/contracts.lock.json', lock['source_sha256'])
+        for name, digest in lock['source_sha256'].items():
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+
     def test_round70_l3_floor(self):
         # Freeze the milestone, not the size of the registry: future entries
         # may start below L3, but these scoped groups must not silently regress.

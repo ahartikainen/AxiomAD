@@ -1,4 +1,4 @@
-# Rounds 118-120: experimental exact reverse SSA and integrated matrix-vector AD
+# Rounds 118–127: exact reverse SSA and integrated matrix-vector AD
 
 The Rust implementation `exact_ssa_ad` returns an atomic forward/reverse
 trace over chronological scalar add/sub/mul instructions, and
@@ -19,15 +19,15 @@ scalar SSA gradient/HVP refinement. Round 125 locks
 `wrapper_complete` proves unique acceptance/rejection of the full native
 call chain under the independent row, SSA, seed, active-array and export
 policies, including checked shape arithmetic and output length. The
-seed words and their order are preserved by the I/O loops. These policies
-are not yet an end-to-end classical derivative/HVP proof for the composed
-matrix objective. No new scoped maturity promotion is assigned here.
+seed words and their order are preserved by the I/O loops.
+Rounds 126–127 establish the end-to-end classical derivative/HVP proof
+for the composed matrix objective; see `../exact-matvec-ssa-classical/README.md`.
 The reviewed `ExactMatvecSsa.lean` snapshot is included in the lock.
 Audit with `--matvec-ssa-wrapper` after `--ssa-reverse --ssa-seeds` and
 the preceding forward SSA flags.
 The existing typed and structured engines are unchanged. General rounded
 arithmetic, additional opcodes, multiple outputs, inactive inputs, V3/V4
-lowering and heap failure are outside this experimental path.
+lowering and heap failure are outside this scoped exact path.
 
 `cargo test --offline --test exact_ssa` exercises malformed shape/index/
 opcode, exact-admission rejection and independent i128 forward-mode

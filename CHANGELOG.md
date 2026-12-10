@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Rounds 126–127: scoped L4 classical integrated matrix-vector SSA
+  value/JVP/gradient/HVP, including the nonlinear input path, shared row
+  cotangents and exact atomic admission. Two dependency branches locked.
+- Rounds 128–130: experimental exact scalar SSA for all nine arithmetic
+  operators (including unary, binary and ternary local jets), tested
+  forward/reverse differentiation, reviewed native extraction and eight
+  locked supporting ordered edge-policy theorems. Extended graph-level
+  formal refinement remains open.
+
 - Rounds 121–125: locked shared reverse SSA traversal, real
   adjoint curves and directional adjoints, global chronological transpose
   identity, classical scalar SSA gradient/HVP refinement (scoped L4), and

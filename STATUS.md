@@ -548,10 +548,42 @@ row construction, downstream seed extraction, export and complete
 composition of its native admission policies. Round 124 locks 13 targets for the independent classical coordinate
 gradient/HVP bridge and `classical_complete`. The composed matrix-objective
 chain rule remains open.
-The wrapper proof does not claim that its composed policy is the full
-classical matrix-objective HVP. Round 124 adds one scoped L4 public scalar SSA path; the other four locks
+At the end of Round 125 the wrapper proof did not yet establish the full
+classical matrix-objective HVP (closed in Rounds 126–127 below). Round 124
+adds one scoped L4 public scalar SSA path; the other four locks
 are supporting proof obligations. No whole-group promotion is assigned. The Rust algorithms are
 unchanged. All 168 Rust tests, strict Clippy and fresh extraction
 comparison of all 315 reviewed declaration blocks passed. The new
 modules were freshly compiled/audited using the previously audited
 dependency build; full clean CI was not rerun.
+
+
+## Rounds 126–130: classical matrix SSA and extended arithmetic
+
+Baseline: `2fdf59b`. Rounds 126–127 complete the independent classical
+matrix-objective chain rule and `classical_complete` refinement. All 16
+new target theorems passed the strict kernel audit; both the wrapper and
+classical scalar SSA dependency branches are source/fingerprint locked.
+The API `exact_matvec_ssa_ad` now has scoped L4 for its exact ordered
+admission and value/JVP/gradient/HVP output, including nonlinear matrix
+input paths. There is no whole-group promotion.
+
+Rounds 128–130 add a separate experimental `exact_ssa_extended_ad`
+public API. Its unary, binary and ternary local jets reuse exact negation,
+square, reciprocal, division, FMA, sqrt and add/sub/mul primitives. Local
+coefficients and their directional derivatives are stored, and one shared
+ordered reverse sweep accumulates all edges, including repeated indices.
+The extended graph path is not a full native AD refinement yet. Fresh
+extraction preserves 337 earlier declaration blocks and adds 40 (9 nested
+negation and 31 extended SSA). The reviewed generated Lean module compiles and passes its strict audit.
+Eight additional target theorems lock the independent ordered edge
+policy, including bounds, unique acceptance/rejection and preservation
+of vector length for a single edge. The public extended graph-level
+contract is still open; this is a supporting proof, not another L4 path.
+All 171 Rust tests and strict Clippy passed, including 512 independent
+mixed-operator forward-reference cases. Exact admission is conservative;
+only finite exact intermediates in the prescribed order are accepted.
+The cap bounds logical tape positions, not total allocation overhead or
+runtime. General rounded execution, extended classical graph proofs,
+V3/V4 correspondence and full clean CI remain open. See
+`research/verification/exact-{matvec-ssa-classical,ssa-extended}/README.md`.

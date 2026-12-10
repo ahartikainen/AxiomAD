@@ -197,21 +197,35 @@ def main():
                               ("ssa-seeds", "exact real adjoint curve correspondence"),
                               ("ssa-transpose", "real chronological SSA transpose identity"),
                               ("ssa-classical", "classical exact scalar SSA gradient and HVP"),
-                              ("matvec-ssa-wrapper", "exact matrix SSA wrapper policy")):
+                              ("matvec-ssa-wrapper", "exact matrix SSA wrapper policy"),
+                              ("matvec-ssa-classical", "classical exact integrated matrix SSA AD")):
         p.add_argument("--" + flag, action="store_true", help="Audit " + description)
         p.add_argument("--bootstrap-" + flag + "-lock", action="store_true",
                        help="Create the missing lock; never overwrite")
+    p.add_argument("--ssa-extended-extraction", action="store_true",
+                   help="Check the experimental nine-operator SSA extraction")
+    p.add_argument("--ssa-extended-edges", action="store_true", help="Audit the ordered unary/binary/ternary edge policy")
+    p.add_argument("--bootstrap-ssa-extended-edges-lock", action="store_true", help="Create the missing extended edge lock; never overwrite")
     args = p.parse_args()
     for name, parent in (("matvec_all", "matvec_hvp"), ("matvec_graph", "matvec_all"),
                          ("matvec_dynamic", "matvec_graph"), ("matvec_active_all", "matvec_dynamic"),
                          ("ssa_forward", "matvec_active_all"), ("ssa_reverse", "ssa_forward"),
                          ("ssa_seeds", "ssa_reverse"), ("ssa_transpose", "ssa_seeds"),
                          ("ssa_classical", "ssa_transpose"),
-                         ("matvec_ssa_wrapper", "ssa_seeds")):
+                         ("matvec_ssa_wrapper", "ssa_seeds"),
+                         ("matvec_ssa_classical", "matvec_ssa_wrapper")):
         if getattr(args, name) and not getattr(args, parent):
             p.error(f"--{name.replace('_', '-')} requires --{parent.replace('_', '-')}")
         if getattr(args, "bootstrap_" + name + "_lock") and not getattr(args, name):
             p.error(f"bootstrap lock requires --{name.replace('_', '-')}")
+    if args.ssa_extended_extraction and not (args.ssa_forward and args.extended):
+        p.error("--ssa-extended-extraction requires --ssa-forward and --extended")
+    if args.ssa_extended_edges and not (args.ssa_extended_extraction and args.ssa_reverse):
+        p.error("--ssa-extended-edges requires --ssa-extended-extraction and --ssa-reverse")
+    if args.bootstrap_ssa_extended_edges_lock and not args.ssa_extended_edges:
+        p.error("--bootstrap-ssa-extended-edges-lock requires --ssa-extended-edges")
+    if args.matvec_ssa_classical and not args.ssa_classical:
+        p.error("--matvec-ssa-classical requires --ssa-classical")
     if args.matvec_hvp and not args.pullback:
         p.error("--matvec-hvp requires --pullback")
     if args.pullback and not args.matvec:
@@ -303,7 +317,7 @@ def main():
         path = build / (name + ".lean")
         source = path.read_text(encoding="utf-8")
         if source.startswith("-- THIS FILE WAS AUTOMATICALLY GENERATED"):
-            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards|ExactArithmetic|ExactSum|ExactDot|ExactMatvec|ExactMatvecPullback|ExactMatvecAll|ExactMatvecGraph|ExactMatvecDynamic|ExactMatvecActiveAll|ExactSsa)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
+            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards|ExactArithmetic|ExactSum|ExactDot|ExactMatvec|ExactMatvecPullback|ExactMatvecAll|ExactMatvecGraph|ExactMatvecDynamic|ExactMatvecActiveAll|ExactSsa|ExactMatvecSsa|ExactExtendedArithmetic)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
         else:
             source = "import ResearchAudit\nimport NativeIntegrity\n" + source
         source += "\n#auditResearch [" + ", ".join(targets) + "]\n"
@@ -452,6 +466,24 @@ def main():
         if args.matvec_ssa_wrapper:
             from run_exact_ssa_post import audit_matvec_ssa_wrapper
             audit_matvec_ssa_wrapper(build, audit_module, report, args.bootstrap_matvec_ssa_wrapper_lock)
+        if args.matvec_ssa_classical:
+            from run_exact_matvec_ssa_classical import audit_matvec_ssa_classical
+            audit_matvec_ssa_classical(build, audit_module, report, args.bootstrap_matvec_ssa_classical_lock)
+        if args.ssa_extended_extraction:
+            from run_exact_ssa_extended import check_extraction
+            source, old_count, new_count = check_extraction(out, extract, original)
+            # The wrapper extraction is reviewed but its generated module is
+            # not compiled unless a later proof requires it.
+            if "ExactMatvecSsa" not in report["modules"]:
+                shutil.copyfile(VERIFY / "exact-matvec-ssa/ExactMatvecSsa.lean", build / "ExactMatvecSsa.lean")
+                audit_module("ExactMatvecSsa", [])
+            (build / "ExactSsaExtended.lean").write_text(source, encoding="utf-8")
+            audit_module("ExactSsaExtended", [])
+            report["ssa_extended_extraction"] = {"status": "extraction_only", "old_blocks_unchanged": old_count,
+                                                 "new_blocks": new_count, "whole_group_l4_promotions": 0}
+        if args.ssa_extended_edges:
+            from run_exact_ssa_extended import audit_edges
+            audit_edges(build, audit_module, report, args.bootstrap_ssa_extended_edges_lock)
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
                       public_theorem_extra_premises=0, unexpected_axioms=0,

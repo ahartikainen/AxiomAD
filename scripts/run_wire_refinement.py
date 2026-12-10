@@ -120,6 +120,9 @@ CODEGEN_UNSAFE_ALLOWED = {
     # implementations. The proof closure must not reach either helper.
     "V4NegationGraph": {"native_guards.v4_negation_graph.NegationOp.ctorIdx._impl",
                         "native_guards.v4_negation_graph.Leaf.ctorIdx._impl"},
+    # The reviewed nine-variant Instruction enum generates a constructor
+    # index implementation. It must not be in any target proof closure.
+    "ExactSsaExtended": {"native_guards.exact_ssa_extended.Instruction.ctorIdx._impl"},
 }
 
 
