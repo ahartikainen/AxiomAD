@@ -190,13 +190,16 @@ def main():
     p.add_argument("--bootstrap-matvec-hvp-lock", action="store_true", help="Create the missing matvec HVP lock; never overwrite")
     for flag, description in (("matvec-all", "atomic whole-array fixed-seed AD"),
                               ("matvec-graph", "two-row arithmetic composition"),
-                              ("matvec-dynamic", "active-seed directional pullback")):
+                              ("matvec-dynamic", "active-seed directional pullback"),
+                              ("matvec-active-all", "atomic active-seed matrix-vector AD"),
+                              ("ssa-forward", "exact chronological scalar SSA value and JVP")):
         p.add_argument("--" + flag, action="store_true", help="Audit " + description)
         p.add_argument("--bootstrap-" + flag + "-lock", action="store_true",
                        help="Create the missing lock; never overwrite")
     args = p.parse_args()
     for name, parent in (("matvec_all", "matvec_hvp"), ("matvec_graph", "matvec_all"),
-                         ("matvec_dynamic", "matvec_graph")):
+                         ("matvec_dynamic", "matvec_graph"), ("matvec_active_all", "matvec_dynamic"),
+                         ("ssa_forward", "matvec_active_all")):
         if getattr(args, name) and not getattr(args, parent):
             p.error(f"--{name.replace('_', '-')} requires --{parent.replace('_', '-')}")
         if getattr(args, "bootstrap_" + name + "_lock") and not getattr(args, name):
@@ -292,7 +295,7 @@ def main():
         path = build / (name + ".lean")
         source = path.read_text(encoding="utf-8")
         if source.startswith("-- THIS FILE WAS AUTOMATICALLY GENERATED"):
-            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards|ExactArithmetic|ExactSum|ExactDot|ExactMatvec|ExactMatvecPullback|ExactMatvecAll|ExactMatvecGraph)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
+            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards|ExactArithmetic|ExactSum|ExactDot|ExactMatvec|ExactMatvecPullback|ExactMatvecAll|ExactMatvecGraph|ExactMatvecDynamic|ExactMatvecActiveAll|ExactSsa)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
         else:
             source = "import ResearchAudit\nimport NativeIntegrity\n" + source
         source += "\n#auditResearch [" + ", ".join(targets) + "]\n"
@@ -426,6 +429,12 @@ def main():
             through = sum(getattr(args, name) for name in names)
             bootstrap = tuple(name for name in names if getattr(args, "bootstrap_" + name + "_lock"))
             audit_composition(out, build, extract, audit_module, report, original, through, bootstrap)
+        if args.matvec_active_all:
+            from run_exact_ssa import audit_ssa
+            names = ("matvec_active_all", "ssa_forward")
+            through = sum(getattr(args, name) for name in names)
+            bootstrap = tuple(name for name in names if getattr(args, "bootstrap_" + name + "_lock"))
+            audit_ssa(out, build, extract, audit_module, report, original, through, bootstrap)
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
                       public_theorem_extra_premises=0, unexpected_axioms=0,

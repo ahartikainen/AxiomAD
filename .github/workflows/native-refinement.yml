@@ -137,7 +137,7 @@ jobs:
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
             --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/exact-arithmetic" \
             --timeout 600 --extended --sum --dot --matvec --pullback --matvec-hvp \
-            --matvec-all --matvec-graph --matvec-dynamic
+            --matvec-all --matvec-graph --matvec-dynamic --matvec-active-all --ssa-forward
           (cd research/runtime/rust && cargo +"$RUNTIME_RUST" build --locked --offline --example exact_arithmetic)
           python3 scripts/check_exact_arithmetic.py research/runtime/rust/target/debug/examples/exact_arithmetic \
             --output "$RUNNER_TEMP/native-report/exact-arithmetic/rational-oracle.json"

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Rounds 116-120: scoped L4 atomic active-cotangent matrix-vector arrays and
+  exact chronological scalar SSA forward value/JVP; experimental tested
+  shared reverse sweep, nonlinear seed generation and integrated
+  matrix-vector SSA HVP implementation (formal reverse/wrapper proofs open).
+
 - Rounds 113–115: atomic bounded whole-array exact matrix-vector AD,
   two-row arithmetic graph value/JVP refinement, and active-cotangent
   coordinate pullback/directional refinement.

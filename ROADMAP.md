@@ -106,3 +106,20 @@ active-cotangent coordinate directional pullbacks. Extend next to:
 
 Retain distinct scope locks and do not infer whole-group L4 from these
 local refinements.
+
+## After rounds 116-120
+
+Rounds 116 and 117 close bounded atomic active-seed materialization and
+exact scalar forward SSA value/JVP. The three following implementation
+stages are experimental until their formal obligations are discharged:
+
+1. Round 118: prove reverse step, repeated-operand accumulation,
+   descending sweep admission/termination and atomic forward/reverse policy.
+2. Round 119: connect that reverse recurrence and its directional
+   derivative to the classical scalar SSA gradient/HVP (including dead
+   nodes, repeated operands and shared inputs).
+3. Round 120: prove row-leaf construction, seed extraction, shape guards
+   and output assembly for the nonlinear matrix-vector wrapper; combine
+   the classical seed provenance with the round 116 coordinate contracts.
+4. Round 121 onward: only after these, general rounded execution contracts,
+   wider opcodes, multiple outputs, and public V3/V4 correspondence.

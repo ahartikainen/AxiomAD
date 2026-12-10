@@ -52,7 +52,7 @@ def split_blocks(text):
     return parts[0], mapping
 
 
-def split_combined(original, combined, through=3):
+def split_combined(original, combined, through=3, stages=STAGES):
     """Preserve every old declaration and partition only the new extension."""
     header, old = split_blocks(original)
     for directory, module in (*BASE, (PULLBACK.name, "ExactMatvecPullback")):
@@ -67,7 +67,7 @@ def split_combined(original, combined, through=3):
     result = []
     prev = "ExactMatvecPullback"
     old_count = len(old)
-    for _, _, module, rust, _, _ in STAGES[:through]:
+    for _, _, module, rust, _, _ in stages[:through]:
         selected = [k for k in new if k in extra and f"::{rust}::" in k]
         if not selected:
             raise ValueError(f"missing generated module: {module}")

@@ -808,3 +808,19 @@ calculus for differentiable seed curves. Seed provenance, arbitrary
 SSA/DAG reverse schedules, active-seed whole-array materialization,
 rounded arithmetic and V3/V4 lowering remain open. See the three
 `research/verification/exact-matvec-{all,graph,dynamic}/README.md` files.
+
+### Rounds 116-120: active-seed arrays and exact SSA
+
+`exact_matvec_active_all` has complete scoped native refinement for the
+whole active-seed output, including each classical coordinate guarantee.
+`exact_ssa_forward` has complete scoped native refinement for a
+chronological nonempty tape of up to 1,048,576 positions, with all-active
+leaves and add/sub/mul: every accepted pair matches the independent
+real-curve value and classical directional derivative. Both use exact
+ordered rejection policies and independent locked proofs. The new
+`exact_ssa_ad` and `exact_matvec_ssa_ad` reverse/HVP paths have native
+implementations, generated extraction snapshots and independent numerical
+regression tests, not complete native proofs. Reverse policy, classical
+adjoint correspondence, seed provenance and integrated HVP composition
+remain formal obligations. There is no general rounded or whole-group L4
+claim. See the `exact-ssa` and `exact-matvec-ssa` verification directories.

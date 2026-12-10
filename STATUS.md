@@ -506,3 +506,30 @@ late atomic failure and output-cap rejection. Three new scoped L4 paths;
 39/39 reference L3 and 0/39 whole-group L4. Fresh compilation of the new
 modules reused the previously audited dependencies; full clean CI was
 not rerun. See `research/verification/exact-matvec-{all,graph,dynamic}/README.md`.
+
+## Rounds 116-120: exact SSA and active-cotangent arrays
+
+Baseline: round 115 (`5309e38`). Round 116 adds the bounded atomic
+active-cotangent array path, with 10 locked targets and complete native
+admission and classical coordinate postconditions. Round 117 adds the
+bounded chronological scalar SSA forward trace (add/sub/mul, all-active
+leaves, shared indices), with 17 locked targets for unique admission,
+termination, index bounds and independent classical value/JVP at every
+position. Both are scoped L4, not whole-group promotions.
+
+Rounds 118-120 implement the ordered descending reverse sweep, nonlinear
+cotangent/directional-cotangent generation, and integrated exact scalar
+objective over active A*x rows. They remain experimental native paths:
+strict Lean correspondence of the shared reverse traversal and classical
+adjoint/HVP, seed provenance and wrapper composition is not complete.
+No unfinished proof is added to the audited build. Fresh extraction
+preserved all 282 prior declaration blocks and added 33 (5/18/10).
+All 168 Rust tests and strict Clippy passed, including 1,024 random
+scalar SSA and 256 nonlinear matrix-vector differential cases using an
+independent integer forward reference. The two new locks were established
+with freshly compiled modules and the previously audited dependencies;
+full clean repository CI was not run. The exact ordered policy rejects
+inexact prefixes, even if a different arithmetic order would admit them.
+The resource caps bound logical output/tape positions; allocation failure
+is outside the model. General rounded execution and V3/V4 correspondence
+remain open. See `research/verification/exact-{matvec-active-all,ssa,matvec-ssa}/README.md`.
