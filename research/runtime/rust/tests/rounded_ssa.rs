@@ -199,3 +199,60 @@ fn every_local_opcode_value_jvp_gradient_and_directional_gradient() {
         contains(adj[3].1, 0.);
     }
 }
+
+#[test]
+fn shared_graph_and_repeated_edges_enclose_all_reverse_positions() {
+    // Let p=x*(y+1), b=p^2+p*y, f=b*(x+1). The third input is unused.
+    // Differentiate these real expressions independently of the sweep order.
+    let x = [w(2., 0.5), w(3., -1.), w(5., 4.)];
+    let code = [Fma(0, 1, 0), Square(3), Mul(3, 1), Add(4, 5), Fma(6, 0, 6)];
+    let (trace, adj) = rounded_ssa_ad(&x, &code).unwrap();
+    assert_eq!(rounded_ssa_forward(&x, &code).unwrap(), trace);
+    let expected_trace = [
+        (2., 0.5),
+        (3., -1.),
+        (5., 4.),
+        (8., 0.),
+        (64., 0.),
+        (24., -8.),
+        (88., -8.),
+        (264., 20.),
+    ];
+    let expected_adj = [
+        (316., -39.),
+        (138., 45.5),
+        (0., 0.),
+        (57., 6.5),
+        (3., 0.5),
+        (3., 0.5),
+        (3., 0.5),
+        (1., 0.),
+    ];
+    assert_eq!(trace.len(), expected_trace.len());
+    assert_eq!(adj.len(), expected_adj.len());
+    for (p, expected) in trace.iter().zip(expected_trace) {
+        contains(p.0, expected.0);
+        contains(p.1, expected.1);
+    }
+    for (p, expected) in adj.iter().zip(expected_adj) {
+        contains(p.0, expected.0);
+        contains(p.1, expected.1);
+    }
+}
+
+#[test]
+fn graph_final_input_seed_and_chronological_rejection() {
+    let x = [w(-2., 7.), w(4., -3.)];
+    let (trace, adj) = rounded_ssa_ad(&x, &[]).unwrap();
+    assert_eq!(trace.len(), 2);
+    contains(trace[1].0, 4.);
+    contains(trace[1].1, -3.);
+    contains(adj[0].0, 0.);
+    contains(adj[0].1, 0.);
+    contains(adj[1].0, 1.);
+    contains(adj[1].1, 0.);
+    assert!(rounded_ssa_ad(&[], &[]).is_none());
+    // An instruction may not refer to itself or any future position.
+    assert!(rounded_ssa_ad(&x, &[Add(0, 2)]).is_none());
+    assert!(rounded_ssa_ad(&x, &[Neg(0), Fma(0, 2, 4)]).is_none());
+}

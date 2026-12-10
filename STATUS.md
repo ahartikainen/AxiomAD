@@ -747,3 +747,18 @@ formula-level result, not a classical AD graph theorem or complete admission
 policy. No L4 maturity entries change. Forward/reverse graph enclosures,
 classical rounded AD error contracts and the round 141 standard-layout audit
 remain open. See `research/verification/rounded-ssa-local/README.md`.
+
+## Round 149: native rounded forward and reverse SSA graph enclosures
+
+Twenty-four named Lean targets prove the native input admission, chronological
+forward traversal, final-output adjoint seed, ordered reverse accumulation
+and both public rounded SSA APIs. Accepted traces and all adjoint/directional
+adjoint pairs enclose the corresponding independent exact real recurrence,
+including shared subgraphs, repeated operand occurrences, valid chronological
+indices and admitted local domains. The reference prefix is stable, and every
+saved real derivative edge points to an earlier position. The graph audit
+extends the local-jet lock with 19 unchanged native traversal declarations.
+No runtime algorithm or existing proof contract is changed. No L4 maturity
+entries are promoted: the classical derivative and quantitative numerical
+error contract remains round 150; round 141's standard-layout audit also
+remains open. See `research/verification/rounded-ssa-graph/README.md`.
