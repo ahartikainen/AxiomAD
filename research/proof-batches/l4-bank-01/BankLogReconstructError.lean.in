@@ -1,0 +1,29 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Wave1ErrorRoundCompose
+import Wave1ErrorAdd
+
+/-! 157-polynomial-provider: Log reconstruction error includes approximation, constant and final addition. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+open AxiomADBatch.L4Wave1
+
+
+theorem log_reconstruct_error (out p r c chat ep ec er : ℝ) (k : ℤ) (hp : abs (p-Real.log r) ≤ ep) (hc : abs (chat-c) ≤ ec) (hr : abs (out-((k:ℝ)*chat+p)) ≤ er) : abs (out-((k:ℝ)*c+Real.log r)) ≤ er+(abs (k:ℝ)*ec+ep) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

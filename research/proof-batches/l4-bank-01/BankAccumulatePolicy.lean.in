@@ -1,0 +1,27 @@
+import NativeRoundedReverse
+import Wave1PairAddPolicy
+import Wave1PairMulPolicy
+
+/-! 151-native-graph-policy: Actual extracted reverse accumulation exact output and rejection versus independent list reference. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+open AxiomADResearch AxiomADBatch.L4Wave1
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+
+noncomputable def accumulateListRef (adj : List Pair) (edge : rounded_ssa.Edge) (seed : Pair) : Option (List Pair) := do
+  let p ← adj[edge.target.val]?
+  let contribution ← pairMulRef seed edge.coefficient
+  let v ← pairAddRef p contribution
+  some (adj.set edge.target.val v)
+theorem accumulate_policy (adj : Tape) (edge : rounded_ssa.Edge) (seed : Pair) : rounded_ssa.accumulate adj edge seed ⦃ r => r.map (fun v => v.val) = accumulateListRef adj.val edge seed ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

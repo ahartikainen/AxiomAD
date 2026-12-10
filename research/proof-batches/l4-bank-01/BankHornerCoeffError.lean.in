@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import BankHornerInitialError
+
+/-! 157-polynomial-provider: Full Horner coefficient error bound using absolute reduced argument. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem horner_coeff_error (x z t : ℝ) (cs : List (ℝ × ℝ)) : abs (hornerEval x (cs.map Prod.fst) z-hornerEval x (cs.map Prod.snd) t) ≤ hornerEval (abs x) (cs.map (fun p => abs (p.1-p.2))) (abs (z-t)) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

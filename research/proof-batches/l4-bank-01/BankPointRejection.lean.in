@@ -1,0 +1,22 @@
+import NativeRoundedReverse
+import BankPointPolicy
+
+/-! 151-native-graph-policy: Point rejection iff the source word is nonfinite. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+open AxiomADResearch AxiomADBatch.L4Wave1
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+
+
+theorem point_rejection (w : U64) : pointRef w = none ↔ Not (RoundedWordOrder.finite w.bv) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

@@ -1,0 +1,26 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Wave1ErrorRoundCompose
+
+/-! 157-polynomial-provider: Reduced argument error includes integer multiple of uncertainty in ln2 or other constant. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+open AxiomADBatch.L4Wave1
+
+
+theorem range_reduction_error (x c chat rhat e_c e_r : ℝ) (k : ℤ) (hc : abs (chat-c) ≤ e_c) (hr : abs (rhat-(x-(k:ℝ)*chat)) ≤ e_r) : abs (rhat-(x-(k:ℝ)*c)) ≤ e_r+abs (k:ℝ)*e_c := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

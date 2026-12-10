@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import BankFiniteSumEnclosure
+
+/-! 152-interval-structured: Lift certified scalar multiplication enclosures to a full dot product. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem dot_product_enclosure {n : Nat} (l u a b : Fin n -> ℝ) (h : forall i, l i ≤ a i*b i ∧ a i*b i ≤ u i) : (∑ i, l i) ≤ (∑ i, a i*b i) ∧ (∑ i, a i*b i) ≤ (∑ i, u i) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

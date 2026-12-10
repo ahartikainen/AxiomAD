@@ -1,0 +1,29 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import BankExpPositiveScaleError
+import Wave1ErrorRoundCompose
+
+/-! 157-polynomial-provider: Compose certified approximation and rounded reconstruction, no hardware exp assumption. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+open AxiomADBatch.L4Wave1
+
+
+theorem exp_approx_composition (out p r scale ep er : ℝ) (hs : 0 ≤ scale) (hp : abs (p-Real.exp r) ≤ ep) (hr : abs (out-scale*p) ≤ er) : abs (out-scale*Real.exp r) ≤ er+scale*ep := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

@@ -1,0 +1,24 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! 152-ordered-contractions: End-to-end ordered rounding error sums one local error per actual addition. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem rounded_fold_error (xs : List (ℝ × ℝ)) (step : ℝ -> ℝ -> ℝ) (z t ez : ℝ) (hz : abs (z-t) ≤ ez) (hstep : forall a x e, (x,e) ∈ xs -> abs (step a x-(a+x)) ≤ e) : abs (xs.foldl (fun a p => step a p.1) z-(t+(xs.map Prod.fst).sum)) ≤ ez+(xs.map Prod.snd).sum := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

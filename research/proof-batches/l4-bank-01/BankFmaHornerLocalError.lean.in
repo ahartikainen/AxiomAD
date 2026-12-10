@@ -1,0 +1,27 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Wave1ErrorFma
+import Wave1ErrorRoundCompose
+
+/-! 157-polynomial-provider: Actual one-rounding FMA Horner local error budget. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+open AxiomADBatch.L4Wave1
+
+
+theorem fma_horner_local_error (out a x c t y d ea ex ec er : ℝ) (ha : abs (a-t) ≤ ea) (hx : abs (x-y) ≤ ex) (hc : abs (c-d) ≤ ec) (hr : abs (out-(a*x+c)) ≤ er) : abs (out-(t*y+d)) ≤ er+(abs a*ex+abs y*ea+ec) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

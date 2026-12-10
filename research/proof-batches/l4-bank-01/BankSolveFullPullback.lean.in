@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import BankSolveAdjointIdentity
+
+/-! 154-triangular-system: Derive both RHS and matrix coefficient gradients from the implicit linear system. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem solve_full_pullback {n : Nat} (a da : Fin n -> Fin n -> ℝ) (x dx db w lam : Fin n -> ℝ) (h : forall i, (∑ j, a i j*dx j)=db i-(∑ j, da i j*x j)) (ht : forall j, (∑ i, a i j*lam i)=w j) : (∑ j, w j*dx j)=(∑ i, lam i*db i)+(∑ i, ∑ j, (-lam i*x j)*da i j) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

@@ -1,0 +1,24 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! 152-ordered-contractions: Exact chronological dual dot recurrence, both value and JVP. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem ordered_dot_jet (xs : List ((ℝ × ℝ) × (ℝ × ℝ))) (z : ℝ × ℝ) : xs.foldl (fun a p => (a.1+p.1.1*p.2.1,a.2+(p.1.2*p.2.1+p.1.1*p.2.2))) z = (z.1+(xs.map (fun p => p.1.1*p.2.1)).sum,z.2+(xs.map (fun p => p.1.2*p.2.1+p.1.1*p.2.2)).sum) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

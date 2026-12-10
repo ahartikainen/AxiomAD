@@ -1,0 +1,24 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! 154-structured-adjoint: Reverse of two gather stages composes scatter-adds without dropping duplicate paths. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem scatter_composition {m n k : Nat} (f : Fin m -> Fin n) (g : Fin n -> Fin k) (w : Fin m -> ℝ) (j : Fin k) : (∑ a : Fin n, if g a=j then (∑ i : Fin m, if f i=a then w i else 0) else 0) = ∑ i : Fin m, if g (f i)=j then w i else 0 := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

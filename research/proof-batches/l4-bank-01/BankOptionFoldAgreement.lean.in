@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import BankOptionFoldAppend
+
+/-! 151-option-traversal: Both acceptance and rejection refine stepwise independent reference, with related successful states. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem option_fold_agreement {S T A : Type} (step : S -> A -> Option S) (ref : T -> A -> Option T) (rel : S -> T -> Prop) (s : S) (t : T) (xs : List A) (hs : rel s t) (hstep : forall s t a, rel s t -> (match step s a,ref t a with | none,none => True | some u,some v => rel u v | _,_ => False)) : (match runOption step s xs,runOption ref t xs with | none,none => True | some u,some v => rel u v | _,_ => False) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

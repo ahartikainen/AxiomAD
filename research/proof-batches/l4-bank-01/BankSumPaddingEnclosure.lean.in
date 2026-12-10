@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import BankFiniteSumEnclosure
+
+/-! 152-interval-structured: Outward-rounded sum endpoints preserve the exact contraction enclosure. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem sum_padding_enclosure {n : Nat} (lo hi x : Fin n -> ℝ) (l u : ℝ) (h : forall i, lo i ≤ x i ∧ x i ≤ hi i) (hl : l ≤ (∑ i, lo i)) (hu : (∑ i, hi i) ≤ u) : l ≤ (∑ i, x i) ∧ (∑ i, x i) ≤ u := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

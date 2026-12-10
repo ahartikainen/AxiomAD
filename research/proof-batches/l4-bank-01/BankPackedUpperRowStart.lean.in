@@ -1,0 +1,26 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! 156-structured-layout: Upper triangle row length n-i, including final empty row. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+def upperOffset (n : Nat) : Nat -> Nat
+ | 0 => 0
+ | i+1 => upperOffset n i+(n-i)
+theorem packed_upper_row_start (n i : Nat) : upperOffset n (i+1) = upperOffset n i+(n-i) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

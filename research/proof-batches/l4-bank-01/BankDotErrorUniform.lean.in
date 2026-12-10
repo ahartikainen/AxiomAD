@@ -1,0 +1,26 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Wave1ErrorDotReduction
+
+/-! 152-ordered-contractions: Dimension-dependent dot-product error budget including operand uncertainty. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+open AxiomADBatch.L4Wave1
+
+
+theorem dot_error_uniform {n : Nat} (out : ℝ) (p a b x y : Fin n -> ℝ) (A Y ea eb er es : ℝ) (hA : forall i, abs (a i) ≤ A) (hY : forall i, abs (y i) ≤ Y) (hea : 0 ≤ ea) (heb : 0 ≤ eb) (hs : abs (out-(∑ i, p i)) ≤ es) (hr : forall i, abs (p i-a i*b i) ≤ er) (ha : forall i, abs (a i-x i) ≤ ea) (hb : forall i, abs (b i-y i) ≤ eb) : abs (out-(∑ i, x i*y i)) ≤ es+(n : ℝ)*(er+(A*eb+Y*ea)) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

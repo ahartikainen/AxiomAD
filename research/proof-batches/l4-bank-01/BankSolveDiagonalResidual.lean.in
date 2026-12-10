@@ -1,0 +1,24 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! 154-triangular-system: A posteriori diagonal solve error from residual and certified pivot separation. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem solve_diagonal_residual (diag x xhat rhs eps delta : ℝ) (hd : 0 < delta) (ha : delta ≤ abs diag) (hx : diag*x=rhs) (hr : abs (diag*xhat-rhs) ≤ eps) : abs (xhat-x) ≤ eps/delta := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

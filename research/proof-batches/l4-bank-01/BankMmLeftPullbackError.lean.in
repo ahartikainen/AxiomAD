@@ -1,0 +1,26 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Wave1ErrorDotReduction
+
+/-! 152-rounded-matrix-errors: Left transpose cotangent componentwise rounded reduction bound. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+open AxiomADBatch.L4Wave1
+
+
+theorem mm_left_pullback_error {m n k : Nat} (out : Fin m -> Fin n -> ℝ) (p er : Fin m -> Fin n -> Fin k -> ℝ) (w u ew : Fin m -> Fin k -> ℝ) (b y eb : Fin n -> Fin k -> ℝ) (es : Fin m -> Fin n -> ℝ) (hs : forall i q, abs (out i q-(∑ j, p i q j)) ≤ es i q) (hr : forall i q j, abs (p i q j-w i j*b q j) ≤ er i q j) (hw : forall i j, abs (w i j-u i j) ≤ ew i j) (hb : forall q j, abs (b q j-y q j) ≤ eb q j) : forall i q, abs (out i q-(∑ j, u i j*y q j)) ≤ es i q+∑ j, (er i q j+(abs (w i j)*eb q j+abs (y q j)*ew i j)) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

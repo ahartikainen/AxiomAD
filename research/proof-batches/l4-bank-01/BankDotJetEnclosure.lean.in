@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import BankFiniteSumEnclosure
+
+/-! 152-interval-structured: Enclose both terms of the directional product contraction. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem dot_jet_enclosure {n : Nat} (a da b db l1 u1 l2 u2 : Fin n -> ℝ) (h1 : forall i, l1 i ≤ da i*b i ∧ da i*b i ≤ u1 i) (h2 : forall i, l2 i ≤ a i*db i ∧ a i*db i ≤ u2 i) : (∑ i, (l1 i+l2 i)) ≤ (∑ i, (da i*b i+a i*db i)) ∧ (∑ i, (da i*b i+a i*db i)) ≤ (∑ i, (u1 i+u2 i)) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

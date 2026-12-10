@@ -1,0 +1,24 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! 153-matrix-matrix-jets: Empty batch of output rows returns zero right cotangents. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem mm_zero_height_right_gradient {n k : Nat} (a : Fin 0 -> Fin n -> ℝ) (w : Fin 0 -> Fin k -> ℝ) (q : Fin n) (j : Fin k) : (∑ i, a i q*w i j) = 0 := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

@@ -1,0 +1,26 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+/-! 157-polynomial-provider: Exact exp range reduction before integer power-of-two implementation. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem exp_range_reduction (x r : ℝ) (k : ℤ) (h : x=(k:ℝ)*Real.log 2+r) : Real.exp x = Real.exp ((k:ℝ)*Real.log 2)*Real.exp r := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1

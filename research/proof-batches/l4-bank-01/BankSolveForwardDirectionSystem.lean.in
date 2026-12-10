@@ -1,0 +1,24 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! 154-triangular-system: Differentiate A x=b for JVP. Exploratory obligation, not a native L4 certificate. -/
+namespace AxiomADBatch.L4Bank1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem solve_forward_direction_system {n : Nat} (a da : Fin n -> Fin n -> ℝ) (x dx db : Fin n -> ℝ) (h : forall i, (∑ j, (da i j*x j+a i j*dx j))=db i) : forall i, (∑ j, a i j*dx j)=db i-(∑ j, da i j*x j) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank1
