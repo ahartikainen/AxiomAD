@@ -22,7 +22,7 @@ theorem error_dot_matvec {m n : ℕ} (out : Fin m → ℝ) (p a x er ea : Fin m 
  (b y eb : Fin n → ℝ) (es : Fin m → ℝ)
  (hs : ∀ j, |out j-(∑ i, p j i)| ≤ es j) (hr : ∀ j i, |p j i-a j i*b i| ≤ er j i)
  (ha : ∀ j i, |a j i-x j i| ≤ ea j i) (hb : ∀ i, |b i-y i| ≤ eb i) :
- ∀ j, |out j-(∑ i, x j i*y i)| ≤ es j+∑ i, (er j i+(|a j i|*eb i+|y i|*ea j i)) := by
+ ∀ j, |out j-(∑ i, x j i*y i)| ≤ es j+∑ i, (er j i+(|a j i| * eb i+|y i| * ea j i)) := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

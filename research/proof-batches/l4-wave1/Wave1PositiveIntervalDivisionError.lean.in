@@ -18,7 +18,7 @@ set_option linter.unusedVariables false
 open scoped BigOperators
 
 theorem positive_interval_division_error (a b x y el : ℝ) (hl : 0<el) (hb : el≤b) (hy : el≤y) :
- |a/b-x/y| ≤ |a|*(|b-y|/(el*el))+|y⁻¹|*|a-x| := by
+ |a/b-x/y| ≤ |a| * (|b-y|/(el*el))+|y⁻¹| * |a-x| := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

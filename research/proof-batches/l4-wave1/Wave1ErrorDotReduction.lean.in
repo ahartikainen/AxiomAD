@@ -21,7 +21,7 @@ open scoped BigOperators
 theorem error_dot_reduction {n : ℕ} (out : ℝ) (p a b x y er ea eb : Fin n → ℝ) (es : ℝ)
  (hs : |out-(∑ i, p i)| ≤ es) (hr : ∀ i, |p i-a i*b i| ≤ er i)
  (ha : ∀ i, |a i-x i| ≤ ea i) (hb : ∀ i, |b i-y i| ≤ eb i) :
- |out-(∑ i, x i*y i)| ≤ es+∑ i, (er i+(|a i|*eb i+|y i|*ea i)) := by
+ |out-(∑ i, x i*y i)| ≤ es+∑ i, (er i+(|a i| * eb i+|y i| * ea i)) := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

@@ -18,7 +18,7 @@ set_option linter.unusedVariables false
 open scoped BigOperators
 
 theorem broadcast_hvp {m : ℕ} (s ds : Fin m → ℝ) (t : ℝ) :
- (∑ i, s i+t*ds i)=(∑ i, s i)+t*(∑ i, ds i) := by
+ (∑ i, (s i+t*ds i))=(∑ i, s i)+t*(∑ i, ds i) := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

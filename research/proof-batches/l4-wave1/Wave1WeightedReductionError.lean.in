@@ -19,7 +19,7 @@ set_option linter.unusedVariables false
 open scoped BigOperators
 
 theorem weighted_reduction_error {n : ℕ} (a b w e : Fin n → ℝ) (h : ∀ i, |a i-b i|≤e i) :
- |(∑ i, w i*a i)-(∑ i, w i*b i)|≤∑ i, |w i|*e i := by
+ |(∑ i, w i*a i)-(∑ i, w i*b i)|≤∑ i, |w i| * e i := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

@@ -18,7 +18,7 @@ set_option linter.unusedVariables false
 open scoped BigOperators
 
 theorem error_rounded_fma (out a b c x y z er ea eb ec : ℝ) (hr : |out-(a*b+c)| ≤ er) (ha : |a-x| ≤ ea) (hb : |b-y| ≤ eb) (hc : |c-z| ≤ ec) :
- |out-(x*y+z)| ≤ er+(|a|*eb+|y|*ea+ec) := by
+ |out-(x*y+z)| ≤ er+(|a| * eb+|y| * ea+ec) := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

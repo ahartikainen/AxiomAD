@@ -35,6 +35,10 @@
       "timeout_seconds": 480,
       "candidates": [
         {
+          "id": "retry1",
+          "tactics": "have ordered : ∀ a b : Nat, a < b → nearestExtended x a → nearestExtended x b → False := by\n  intro a b hab ha hb\n  have hAB : (indexMagnitude a : ℝ) < (indexMagnitude b : ℝ) := by exact_mod_cast index_strictMono hab\n  have h₁ := (ha.2.2 b hb.2.1).1\n  have h₂ := (hb.2.2 a ha.2.1).1\n  have he : |x - (indexMagnitude a : ℝ)| = |x - (indexMagnitude b : ℝ)| := le_antisymm h₁ h₂\n  have hevenA : a % 2 = 0 := by\n    by_contra hn\n    exact (ne_of_lt ((ha.2.2 b hb.2.1).2 (ne_of_gt hab) hn)) he\n  have hevenB : b % 2 = 0 := by\n    by_contra hn\n    exact (ne_of_lt ((hb.2.2 a ha.2.1).2 (ne_of_lt hab) hn)) he.symm\n  have hmid : a+1 < b := by omega\n  have hm₁ : (indexMagnitude a : ℝ) < (indexMagnitude (a+1) : ℝ) := by exact_mod_cast index_strictMono (show a < a+1 by omega)\n  have hm₂ : (indexMagnitude (a+1) : ℝ) < (indexMagnitude b : ℝ) := by exact_mod_cast index_strictMono hmid\n  have hs : (x - (indexMagnitude a : ℝ))^2 = (x - (indexMagnitude b : ℝ))^2 := by\n    rw [← sq_abs (x - (indexMagnitude a : ℝ)), ← sq_abs (x - (indexMagnitude b : ℝ)), he]\n  have hfactor : ((indexMagnitude b : ℝ)-(indexMagnitude a : ℝ)) * (2*x-(indexMagnitude a : ℝ)-(indexMagnitude b : ℝ)) = 0 := by nlinarith only [hs]\n  have hx : 2*x = (indexMagnitude a : ℝ)+(indexMagnitude b : ℝ) := by\n    rcases mul_eq_zero.mp hfactor with h | h\n    · linarith\n    · linarith\n  have hxa : 0 ≤ x - (indexMagnitude a : ℝ) := by linarith\n  have hcloser : |x - (indexMagnitude (a+1) : ℝ)| < |x - (indexMagnitude a : ℝ)| := by\n    rw [abs_of_nonneg hxa, abs_lt]\n    constructor <;> linarith\n  have hj : a+1 ≤ infinityIndex := le_trans (Nat.le_of_lt hmid) hb.2.1\n  exact (not_lt_of_ge ((ha.2.2 (a+1) hj).1)) hcloser\nrcases lt_trichotomy k l with h | h | h\n· exact False.elim (ordered k l h hk hl)\n· exact h\n· exact False.elim (ordered l k h hl hk)"
+        },
+        {
           "id": "designed",
           "tactics": "have ordered : ∀ a b : Nat, a < b → nearestExtended x a → nearestExtended x b → False := by\n  intro a b hab ha hb\n  have hAB : (indexMagnitude a : ℝ) < (indexMagnitude b : ℝ) := by exact_mod_cast index_strictMono hab\n  have h₁ := (ha.2.2 b hb.2.1).1\n  have h₂ := (hb.2.2 a ha.2.1).1\n  have he : |x - (indexMagnitude a : ℝ)| = |x - (indexMagnitude b : ℝ)| := le_antisymm h₁ h₂\n  have hevenA : a % 2 = 0 := by\n    by_contra hn\n    exact (ne_of_lt ((ha.2.2 b hb.2.1).2 (ne_of_gt hab) hn)) he\n  have hevenB : b % 2 = 0 := by\n    by_contra hn\n    exact (ne_of_lt ((hb.2.2 a ha.2.1).2 (ne_of_lt hab) hn)) he.symm\n  have hmid : a+1 < b := by omega\n  have hm₁ : (indexMagnitude a : ℝ) < (indexMagnitude (a+1) : ℝ) := by exact_mod_cast index_strictMono (show a < a+1 by omega)\n  have hm₂ : (indexMagnitude (a+1) : ℝ) < (indexMagnitude b : ℝ) := by exact_mod_cast index_strictMono hmid\n  have hs : (x - (indexMagnitude a : ℝ))^2 = (x - (indexMagnitude b : ℝ))^2 := by\n    rw [← sq_abs (x - (indexMagnitude a : ℝ)), ← sq_abs (x - (indexMagnitude b : ℝ)), he]\n  have hfactor : ((indexMagnitude b : ℝ)-(indexMagnitude a : ℝ)) * (2*x-(indexMagnitude a : ℝ)-(indexMagnitude b : ℝ)) = 0 := by nlinarith only [hs]\n  have hx : 2*x = (indexMagnitude a : ℝ)+(indexMagnitude b : ℝ) := by\n    rcases mul_eq_zero.mp hfactor with h | h\n    · linarith\n    · linarith\n  have hxa : 0 ≤ x - (indexMagnitude a : ℝ) := by linarith\n  have hcloser : |x - (indexMagnitude (a+1) : ℝ)| < |x - (indexMagnitude a : ℝ)| := by\n    rw [abs_of_nonneg hxa, abs_lt]\n    constructor <;> linarith\n  exact (not_lt_of_ge ((ha.2.2 (a+1) (by omega)).1)) hcloser\nrcases lt_trichotomy k l with h | h | h\n· exact False.elim (ordered k l h hk hl)\n· exact h\n· exact False.elim (ordered l k h hl hk)"
         }
@@ -179,6 +183,10 @@
       ],
       "timeout_seconds": 480,
       "candidates": [
+        {
+          "id": "retry1",
+          "tactics": "unfold selectPolicy\nrw [dite_eq_left (show ∃ r, P r from ⟨a,h⟩)]\nexact hu a _ h (Classical.choose_spec ⟨a,h⟩)"
+        },
         {
           "id": "designed",
           "tactics": "unfold selectPolicy\nrw [dif_pos (show ∃ r, P r from ⟨a,h⟩)]\nexact hu a _ h (Classical.choose_spec ⟨a,h⟩)"
@@ -1017,6 +1025,10 @@
       "timeout_seconds": 180,
       "candidates": [
         {
+          "id": "retry1",
+          "tactics": "rw [show (a-b)-(x-y) = (a-x)+(-(b-y)) by ring]\nexact (abs_add_le ..).trans (by simpa only [abs_neg] using add_le_add ha hb)"
+        },
+        {
           "id": "designed",
           "tactics": "rw [show (a-b)-(x-y) = (a-x)+(-(b-y)) by ring]\nexact (abs_add_le ..).trans (by simpa using add_le_add ha hb)"
         }
@@ -1033,6 +1045,10 @@
       "depends_on": [],
       "timeout_seconds": 180,
       "candidates": [
+        {
+          "id": "retry1",
+          "tactics": "rw [show a*b-x*y = a*(b-y)+(a-x)*y by ring]\ncalc\n  _ ≤ |a*(b-y)|+|(a-x)*y| := abs_add_le ..\n  _ ≤ _ := by\n    rw [abs_mul, abs_mul]\n    have h : |a-x| * |y| ≤ ea * |y| := mul_le_mul_of_nonneg_right ha (abs_nonneg _)\n    exact add_le_add (mul_le_mul_of_nonneg_left hb (abs_nonneg _)) (by simpa only [mul_comm ea |y|] using h)"
+        },
         {
           "id": "designed",
           "tactics": "rw [show a*b-x*y = a*(b-y)+(a-x)*y by ring]\ncalc\n  _ ≤ |a*(b-y)|+|(a-x)*y| := abs_add_le ..\n  _ ≤ _ := by\n    rw [abs_mul, abs_mul]\n    exact add_le_add (mul_le_mul_of_nonneg_left hb (abs_nonneg _)) (mul_le_mul_of_nonneg_right ha (abs_nonneg _))"
@@ -1354,6 +1370,10 @@
       ],
       "timeout_seconds": 180,
       "candidates": [
+        {
+          "id": "retry1",
+          "tactics": "simp only [Finset.sum_add_distrib, add_mul]\nrw [matvec_vjp_x D s v, matvec_vjp_x A ds v]\ncongr 1 <;> (apply Finset.sum_congr rfl; intro i hi; congr 1; apply Finset.sum_congr rfl; intro j hj; ring)"
+        },
         {
           "id": "designed",
           "tactics": "simp only [Finset.sum_add_distrib, add_mul]\nrw [← matvec_vjp_x D s v, ← matvec_vjp_x A ds v]\ncongr 2 <;> (apply Finset.sum_congr rfl; intro i hi; ring)"
@@ -2143,6 +2163,10 @@
       "timeout_seconds": 180,
       "candidates": [
         {
+          "id": "retry1",
+          "tactics": "have ha0 : 0<a := hl.trans_le ha\nhave hb0 : 0<b := hl.trans_le hb\nrw [show a⁻¹-b⁻¹ = (b-a)/(a*b) by field_simp [ne_of_gt ha0, ne_of_gt hb0], abs_div, abs_of_pos (mul_pos ha0 hb0), abs_sub_comm]\nexact div_le_div_of_nonneg_left (abs_nonneg _) (mul_pos hl hl) (mul_le_mul ha hb hl.le ha0.le)"
+        },
+        {
           "id": "designed",
           "tactics": "have ha0 : 0<a := hl.trans_le ha\nhave hb0 : 0<b := hl.trans_le hb\nrw [show a⁻¹-b⁻¹ = (b-a)/(a*b) by field_simp; ring, abs_div, abs_of_pos (mul_pos ha0 hb0), abs_sub_comm]\nexact div_le_div_of_nonneg_left (abs_nonneg _) (mul_pos hl hl) (mul_le_mul ha hb hl.le ha0.le)"
         }
@@ -2268,6 +2292,10 @@
       "depends_on": [],
       "timeout_seconds": 180,
       "candidates": [
+        {
+          "id": "retry1",
+          "tactics": "rw [show p*(1-p)-q*(1-q) = (p-q)*(1-p-q) by ring,abs_mul]\nhave h : |1-p-q|≤1 := by rw [abs_le]; constructor <;> linarith\ncalc\n  _ ≤ |p-q| * 1 := mul_le_mul_of_nonneg_left h (abs_nonneg _)\n  _ ≤ e := by simpa using he"
+        },
         {
           "id": "designed",
           "tactics": "rw [show p*(1-p)-q*(1-q) = (p-q)*(1-p-q) by ring,abs_mul]\nhave h : |1-p-q|≤1 := by rw [abs_le]; constructor <;> linarith\ncalc\n  _ ≤ |p-q|*1 := mul_le_mul_of_nonneg_left h (abs_nonneg _)\n  _ ≤ e := by simpa using he"

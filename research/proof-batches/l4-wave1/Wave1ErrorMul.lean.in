@@ -16,7 +16,7 @@ set_option linter.unusedVariables false
 open scoped BigOperators
 
 theorem error_mul (a b x y ea eb : ℝ) (ha : |a-x| ≤ ea) (hb : |b-y| ≤ eb) :
-  |a*b-x*y| ≤ |a|*eb+|y|*ea := by
+  |a*b-x*y| ≤ |a| * eb+|y| * ea := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1
