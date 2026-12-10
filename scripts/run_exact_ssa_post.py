@@ -22,7 +22,25 @@ STAGES = (
             "ad_policy_value", "ad_complete",
         ),
     }, ("NativeExactSsaSeedProof.ad_complete",)),
+    ("ssa_transpose", "exact-ssa-transpose", None, "exact_ssa", {
+        "NativeExactSsaTransposeCalculus": (
+            "set_get", "pairing_update", "edge_pair", "step_pairing", "reverse_curve_length",
+            "initial_pairing", "reverse_pairing", "basis_pairing",
+        ),
+    }, ()),
 )
+
+
+MATRIX_STAGE = ("matvec_ssa_wrapper", "exact-matvec-ssa", "ExactMatvecSsa", "exact_matvec_ssa", {
+    "NativeExactMatvecSsaIOProof": (
+        "word_roundtrip", "nat_row_functional", "nat_row_spec", "leaves_functional",
+        "leaves_spec", "seed_spec", "export_spec",
+    ),
+    "NativeExactMatvecSsaWrapperProof": (
+        "export_functional", "seed_functional", "wrapper_functional", "wrapper_policy",
+        "wrapper_policy_value", "wrapper_complete",
+    ),
+}, ("NativeExactMatvecSsaWrapperProof.wrapper_complete",))
 
 
 def audit_ssa_post(build, audit_module, report, through=1, bootstrap=()):
@@ -46,3 +64,25 @@ def audit_ssa_post(build, audit_module, report, through=1, bootstrap=()):
                         "contract_fingerprints": observed, "whole_group_l4_promotions": 0}
         dep = lock
         print("PASS: reverse SSA stage " + name, flush=True)
+
+
+def audit_matvec_ssa_wrapper(build, audit_module, report, bootstrap=False):
+    """Independent branch: verify the native wrapper policy, not classical AD."""
+    reverse_lock = VERIFY / "exact-ssa-reverse" / "contracts.lock.json"
+    seed_lock = VERIFY / "exact-ssa-seeds" / "contracts.lock.json"
+    if report.get("ssa_seeds", {}).get("status") != "passed":
+        raise ValueError("wrapper audit requires the exact SSA seed audit")
+    if stage_contracts(report["modules"], STAGES[1], reverse_lock) != read(seed_lock):
+        raise ValueError("wrapper dependency seed lock mismatch")
+    if report.get("matvec_ssa", {}).get("status") != "extraction_only":
+        raise ValueError("wrapper audit requires fresh matched wrapper extraction")
+    name, directory, module, _, targets, public = MATRIX_STAGE
+    path = VERIFY / directory
+    (build / (module + ".lean")).write_text((path / (module + ".lean")).read_text(encoding="utf-8"), encoding="utf-8")
+    audit_module(module, [])
+    audit_targets(build, audit_module, path, targets, ["AxiomADResearch." + n for n in public])
+    observed = stage_contracts(report["modules"], MATRIX_STAGE, seed_lock)
+    check_lock(path / "contracts.lock.json", observed, bootstrap)
+    report[name] = {"status": "passed", "target_theorems": sum(map(len, targets.values())),
+                    "contract_fingerprints": observed, "whole_group_l4_promotions": 0}
+    print("PASS: exact matrix SSA wrapper policy (not classical AD)", flush=True)

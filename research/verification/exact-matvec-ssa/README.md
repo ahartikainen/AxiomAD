@@ -12,10 +12,18 @@ exactly; failure of any stage rejects the complete result. Dead operations
 are still evaluated, so their arithmetic can cause rejection. Limits bound
 logical tape/output sizes, not all allocation or runtime costs.
 
-The `ExactMatvecSsa.lean` snapshot is freshly extracted native code, NOT a
-proof of its integrated gradient/HVP semantics. The reverse traversal,
-classical gradient bridge, downstream seed provenance and wrapper
-refinement remain open. No scope promotion is justified by tests alone.
+Rounds 121–123 establish exact reverse execution, real adjoint-curve
+correspondence and the global real transpose identity. Round 125 locks
+`NativeExactMatvecSsaIOProof` and `NativeExactMatvecSsaWrapperProof`:
+`wrapper_complete` proves unique acceptance/rejection of the full native
+call chain under the independent row, SSA, seed, active-array and export
+policies, including checked shape arithmetic and output length. The
+seed words and their order are preserved by the I/O loops. These policies
+are not yet an end-to-end classical derivative/HVP proof for the composed
+matrix objective. No new scoped maturity promotion is assigned here.
+The reviewed `ExactMatvecSsa.lean` snapshot is included in the lock.
+Audit with `--matvec-ssa-wrapper` after `--ssa-reverse --ssa-seeds` and
+the preceding forward SSA flags.
 The existing typed and structured engines are unchanged. General rounded
 arithmetic, additional opcodes, multiple outputs, inactive inputs, V3/V4
 lowering and heap failure are outside this experimental path.

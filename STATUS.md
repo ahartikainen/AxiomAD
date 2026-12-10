@@ -533,3 +533,25 @@ inexact prefixes, even if a different arithmetic order would admit them.
 The resource caps bound logical output/tape positions; allocation failure
 is outside the model. General rounded execution and V3/V4 correspondence
 remain open. See `research/verification/exact-{matvec-active-all,ssa,matvec-ssa}/README.md`.
+
+
+## Rounds 121–125: reverse SSA proof continuation
+
+Baseline: `8251972`. This batch deliberately closes earlier 118–120
+proof obligations before starting rounded arithmetic. Round 121 locks
+18 targets for the actual shared reverse traversal and unique ordered
+admission/rejection. Round 122 locks 11 targets for independent real
+adjoint curves and their line derivatives. Round 123 locks 8 targets
+for the global shrinking-prefix transpose identity, including repeated
+operand edges. Round 125 locks 13 targets for the matrix SSA wrapper's
+row construction, downstream seed extraction, export and complete
+composition of its native admission policies. The classical coordinate
+gradient/HVP bridge (Round 124) and composed matrix-objective chain rule
+remain open unless explicitly recorded in a subsequent completion note.
+The wrapper proof does not claim that its composed policy is the full
+classical matrix-objective HVP. No whole-group or scoped L4 promotion
+is assigned to these four continuation locks. The Rust algorithms are
+unchanged. All 168 Rust tests, strict Clippy and fresh extraction
+comparison of all 315 reviewed declaration blocks passed. The new
+modules were freshly compiled/audited using the previously audited
+dependency build; full clean CI was not rerun.

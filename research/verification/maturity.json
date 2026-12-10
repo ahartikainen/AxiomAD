@@ -1808,7 +1808,7 @@
     {
       "operation": "typed-ssa",
       "verified_reference_level": 3,
-      "native_status": "Round 59: V4 scalar and bulk admission, reference bounds, real-only input activity and reverse-event helper refinement; differential tests Round 117 adds complete scoped exact chronological scalar SSA value/JVP refinement; rounds 118-120 add tested experimental reverse and nonlinear matrix-vector SSA implementations.",
+      "native_status": "Round 59: V4 scalar and bulk admission, reference bounds, real-only input activity and reverse-event helper refinement; differential tests Round 117 adds complete scoped exact chronological scalar SSA value/JVP refinement; rounds 118-120 add tested experimental reverse and nonlinear matrix-vector SSA implementations. Rounds 121-123 and 125 lock the reverse traversal, real adjoint recurrence, transpose identity, and native wrapper admission/IO policy.",
       "research_cases": [
         "round46-typed-scalar-graph",
         "round46-typed-graph-admission",
@@ -1816,7 +1816,7 @@
         "round47-typed-graph-reverse"
       ],
       "scope": "Typed scalar execution and fixed-discrete derivative semantics; whole typed scalar exact reverse transpose now proven",
-      "remaining": "Unify discrete scalar and shaped real graphs, full native refinement, wire/importer, HVP and mixed precision; reverse exact SSA recurrence refinement and classical gradient/HVP correspondence, downstream seed provenance and wrapper composition remain open",
+      "remaining": "Unify discrete scalar and shaped real graphs, full native refinement, wire/importer, HVP and mixed precision; classical gradient/HVP bridge from the locked real reverse recurrence and end-to-end composed matrix-objective derivative correspondence remain open",
       "native_l4": {
         "complete": false,
         "scope": "Bounded direct exact raw-word scalar SSA forward trace only; not full typed or shaped execution.",

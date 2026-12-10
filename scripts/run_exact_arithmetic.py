@@ -194,7 +194,9 @@ def main():
                               ("matvec-active-all", "atomic active-seed matrix-vector AD"),
                               ("ssa-forward", "exact chronological scalar SSA value and JVP"),
                               ("ssa-reverse", "exact shared reverse recurrence"),
-                              ("ssa-seeds", "exact real adjoint curve correspondence")):
+                              ("ssa-seeds", "exact real adjoint curve correspondence"),
+                              ("ssa-transpose", "real chronological SSA transpose identity"),
+                              ("matvec-ssa-wrapper", "exact matrix SSA wrapper policy")):
         p.add_argument("--" + flag, action="store_true", help="Audit " + description)
         p.add_argument("--bootstrap-" + flag + "-lock", action="store_true",
                        help="Create the missing lock; never overwrite")
@@ -202,7 +204,8 @@ def main():
     for name, parent in (("matvec_all", "matvec_hvp"), ("matvec_graph", "matvec_all"),
                          ("matvec_dynamic", "matvec_graph"), ("matvec_active_all", "matvec_dynamic"),
                          ("ssa_forward", "matvec_active_all"), ("ssa_reverse", "ssa_forward"),
-                         ("ssa_seeds", "ssa_reverse")):
+                         ("ssa_seeds", "ssa_reverse"), ("ssa_transpose", "ssa_seeds"),
+                         ("matvec_ssa_wrapper", "ssa_seeds")):
         if getattr(args, name) and not getattr(args, parent):
             p.error(f"--{name.replace('_', '-')} requires --{parent.replace('_', '-')}")
         if getattr(args, "bootstrap_" + name + "_lock") and not getattr(args, name):
@@ -440,10 +443,13 @@ def main():
             audit_ssa(out, build, extract, audit_module, report, original, through, bootstrap)
         if args.ssa_reverse:
             from run_exact_ssa_post import audit_ssa_post
-            names = ("ssa_reverse", "ssa_seeds")
+            names = ("ssa_reverse", "ssa_seeds", "ssa_transpose")
             through = sum(getattr(args, name) for name in names)
             bootstrap = tuple(name for name in names if getattr(args, "bootstrap_" + name + "_lock"))
             audit_ssa_post(build, audit_module, report, through, bootstrap)
+        if args.matvec_ssa_wrapper:
+            from run_exact_ssa_post import audit_matvec_ssa_wrapper
+            audit_matvec_ssa_wrapper(build, audit_module, report, args.bootstrap_matvec_ssa_wrapper_lock)
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
                       public_theorem_extra_premises=0, unexpected_axioms=0,
