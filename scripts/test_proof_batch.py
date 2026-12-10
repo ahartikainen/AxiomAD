@@ -100,10 +100,10 @@ class BatchTests(unittest.TestCase):
                 batch.check_json_gates(p, root, root, root)
 
 
-def make_artifact(path, *, run=100, attempt=1, shard=0, expected=2, marker=True, status='passed', pad=0):
+def make_artifact(path, *, run=100, attempt=1, shard=0, expected=2, marker=True, status='passed', pad=0, commit='abc'):
     pid = 'p' + str(shard)
-    plan = {'batch_id': 'batch', 'commit': 'abc', 'shards': [{'index': i, 'problems': ['p' + str(i)]} for i in range(expected)]}
-    summary = {'batch_id': 'batch', 'commit': 'abc', 'run_id': str(run), 'run_attempt': str(attempt),
+    plan = {'batch_id': 'batch', 'commit': commit, 'shards': [{'index': i, 'problems': ['p' + str(i)]} for i in range(expected)]}
+    summary = {'batch_id': 'batch', 'commit': commit, 'run_id': str(run), 'run_attempt': str(attempt),
                'shard': shard, 'shards': expected, 'status': status,
                'problems': {pid: {'status': 'proved' if status == 'passed' else 'failed', 'attempts': [{'id': 'a'}]}}}
     raw = json.dumps(summary).encode()
@@ -124,6 +124,21 @@ def metadata(path, aid=11, run=100, attempt=1, shard=0):
 
 
 class ArtifactTests(unittest.TestCase):
+    def test_commit_label_sanitization_and_run_isolation(self):
+        commit = '0123456789abcdef' * 2 + '01234567'
+        self.assertEqual(artifacts.artifact_label('Fix: L4 / \u00c4\u00e4 & \u03bb / <test> \n', commit), 'axiomad-proof-batch-fix-l4-aa-test--0123456789ab')
+        self.assertEqual(artifacts.artifact_label('!!!', commit), 'axiomad-proof-batch-commit--0123456789ab')
+        prefix = artifacts.artifact_prefix('A' * 100, commit, 100, 1)
+        self.assertIn('a' * 64 + '--', prefix)
+        self.assertEqual(artifacts.BATCH_NAME.fullmatch(prefix + '-s3').groups(), ('100', '1', '3'))
+        self.assertEqual(artifacts.COMBINED_NAME.fullmatch(prefix + '-combined').groups(), ('100', '1'))
+        self.assertNotEqual(prefix, artifacts.artifact_prefix('A'*100, commit, 100, 2))
+        self.assertNotEqual(prefix, artifacts.artifact_prefix('A'*100, commit, 101, 1))
+        self.assertEqual(artifacts.require_artifact_prefix(prefix, commit, 100, 1), prefix)
+        with self.assertRaises(ValueError):
+            artifacts.require_artifact_prefix(prefix, commit, 100, 2)
+        self.assertEqual(artifacts.require_artifact_prefix(None, commit, 100, 2), 'axiomad-proof-batch-100-2')
+
     def test_split_reassemble_and_detect_damage(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp); path = root / 'first.zip'; out = root / 'bundle'; out.mkdir()
@@ -205,8 +220,10 @@ class ArtifactTests(unittest.TestCase):
 
 
 class CollectorTests(unittest.TestCase):
-    def make_case(self, root, *, missing=False, setup_failed=False):
-        plan = {'batch_id': 'batch', 'commit': 'abc', 'shards': [{'index': i, 'problems': ['p' + str(i)]} for i in range(2)]}
+    def make_case(self, root, *, missing=False, setup_failed=False, named=False):
+        commit = "a" * 40 if named else "abc"
+        prefix = artifacts.artifact_prefix("Fix: L4 / proof bank", commit, 100, 1) if named else "axiomad-proof-batch-100-1"
+        plan = {'batch_id': 'batch', 'commit': commit, 'shards': [{'index': i, 'problems': ['p' + str(i)]} for i in range(2)]}
         # Old shard artifacts need not include selected; real plans always do.
         plan['selected'] = ['p0', 'p1']
         plan_path = root / 'plan.json'
@@ -216,10 +233,10 @@ class CollectorTests(unittest.TestCase):
             path = root / f'{shard}.zip'
             if setup_failed and shard == 1:
                 with zipfile.ZipFile(path, 'x') as z:
-                    z.writestr('workflow-status.json', json.dumps({'run_id': '100', 'run_attempt': '1', 'commit': 'abc', 'shard': 1, 'batch_status': 'setup_failed_or_not_run'}))
+                    z.writestr('workflow-status.json', json.dumps({'run_id': '100', 'run_attempt': '1', 'commit': commit, 'shard': 1, 'batch_status': 'setup_failed_or_not_run'}))
             else:
                 # Preserve a failed proof shard as well as a successful shard.
-                make_artifact(path, shard=shard, marker=shard == 0, status='passed' if shard == 0 else 'incomplete')
+                make_artifact(path, shard=shard, marker=shard == 0, status='passed' if shard == 0 else 'incomplete', commit=commit)
                 # Add the exact plan and a measured attempt to the fixture.
                 with zipfile.ZipFile(path) as old:
                     data = {n: old.read(n) for n in old.namelist()}
@@ -238,12 +255,12 @@ class CollectorTests(unittest.TestCase):
                     for n, b in data.items():
                         z.writestr(n, b)
             paths[11+shard] = path
-            md.append(metadata(path, aid=11+shard, shard=shard))
+            md.append({**metadata(path, aid=11+shard, shard=shard), "name": f"{prefix}-s{shard}"})
         # A second attempt and another run may both be present in API results;
         # neither is a cleanup target for this attempt.
         md.extend([metadata(paths[11], aid=99, attempt=2), metadata(paths[11], aid=98, run=200)])
         out = root / 'collected'
-        info = {'id': 100, 'run_attempt': 1, 'head_sha': 'abc', 'status': 'in_progress', 'run_started_at': '2026-12-10T00:00:00Z'}
+        info = {'id': 100, 'run_attempt': 1, 'head_sha': commit, 'status': 'in_progress', 'run_started_at': '2026-12-10T00:00:00Z'}
         jobs = [{'id': 1001, 'run_id': 100, 'name': 'Solve shard 0', 'status': 'completed', 'conclusion': 'success',
                  'started_at': '2026-12-10T00:00:02Z', 'completed_at': '2026-12-10T00:00:12Z',
                  'steps': [{'name': 'proof', 'started_at': '2026-12-10T00:00:05Z', 'completed_at': '2026-12-10T00:00:08Z'}]}]
@@ -258,15 +275,30 @@ class CollectorTests(unittest.TestCase):
         def download(repo, aid, path):
             path.write_bytes(paths[aid].read_bytes())
         with patch.object(artifacts, 'gh_json', side_effect=api), patch.object(artifacts, 'gh_download', side_effect=download):
-            collection = collector.collect_run('owner/repo', 100, 1, plan_path, out, limit=1024)
+            collection = collector.collect_run('owner/repo', 100, 1, plan_path, out, limit=1024, name_prefix=prefix if named else None)
         # Simulate the uploaded, downloadable outer ZIP.
         uploaded = root / 'published.zip'
         with zipfile.ZipFile(uploaded, 'x', compression=zipfile.ZIP_STORED) as z:
             for f in out.iterdir():
                 z.write(f, f.name)
         paths[80] = uploaded
-        md.append({**metadata(uploaded, aid=80), 'name': 'axiomad-proof-batch-100-1-combined'})
+        md.append({**metadata(uploaded, aid=80), 'name': f'{prefix}-combined'})
         return out, collection, uploaded, api, download
+
+    def test_named_collection_and_cleanup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out, collection, uploaded, api, download = self.make_case(root, named=True)
+            prefix = artifacts.artifact_prefix('Fix: L4 / proof bank', 'a' * 40, 100, 1)
+            self.assertEqual(collection['artifact_prefix'], prefix)
+            md = api('artifacts/80')
+            row = artifacts.record_artifact(uploaded, repo='owner/repo', metadata=md, run=100)
+            self.assertEqual(row['name'], prefix + '-combined')
+            with self.assertRaisesRegex(ValueError, 'label differs'):
+                artifacts.record_artifact(uploaded, repo='owner/repo', metadata={**md, 'name': md['name'].replace('a'*12, 'b'*12)}, run=100)
+            with patch.object(artifacts, 'gh_json', side_effect=api), patch.object(artifacts, 'gh_download', side_effect=download), patch.object(artifacts.subprocess, 'run') as command:
+                self.assertTrue(collector.finalize('owner/repo', 100, 1, out, 80, batch.file_sha(uploaded), delete_shards=True, ledger=root/'ledger.json'))
+                self.assertEqual([c.args[0][-1] for c in command.call_args_list], ['repos/owner/repo/actions/artifacts/11', 'repos/owner/repo/actions/artifacts/12'])
 
     def test_collection_timing_and_complete_failed_proof_cleanup(self):
         with tempfile.TemporaryDirectory() as tmp:

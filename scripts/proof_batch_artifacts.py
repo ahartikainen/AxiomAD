@@ -15,16 +15,47 @@ import re
 import shutil
 import subprocess
 import tempfile
+import unicodedata
 import zipfile
 
 from proof_batch import PASS, file_sha, now, write_json
 
 REPO = re.compile(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\Z')
-BATCH_NAME = re.compile(r'axiomad-proof-batch-(\d+)-(\d+)-s(\d+)\Z')
-COMBINED_NAME = re.compile(r'axiomad-proof-batch-(\d+)-(\d+)-combined\Z')
+# The optional subject/hash label is descriptive; legacy artifacts remain valid.
+BATCH_PREFIX = r'axiomad-proof-batch-(?:[a-z0-9]+(?:-[a-z0-9]+)*--[0-9a-f]{12}--)?'
+BATCH_NAME = re.compile(BATCH_PREFIX + r'(\d+)-(\d+)-s(\d+)\Z')
+COMBINED_NAME = re.compile(BATCH_PREFIX + r'(\d+)-(\d+)-combined\Z')
 ROUND141_NAME = re.compile(r'round141-standard-(\d+)-(\d+)\Z')
 BUFFER = 1024 * 1024
 MAX_JSON = 64 * 1024 * 1024
+
+
+def artifact_label(subject, commit):
+    """Filesystem-safe readable label for the checked-out Git commit."""
+    if not re.fullmatch(r'[0-9a-f]{40}', commit):
+        raise ValueError('artifact label requires the full checked-out Git SHA')
+    ascii_subject = unicodedata.normalize('NFKD', subject).encode('ascii', 'ignore').decode('ascii')
+    slug = re.sub(r'[^a-z0-9]+', '-', ascii_subject.lower()).strip('-')[:64].rstrip('-')
+    return f'axiomad-proof-batch-{slug or "commit"}--{commit[:12]}'
+
+
+def artifact_prefix(subject, commit, run, attempt):
+    if run < 1 or attempt < 1:
+        raise ValueError('invalid artifact run or attempt')
+    return f'{artifact_label(subject, commit)}--{run}-{attempt}'
+
+
+def require_artifact_prefix(prefix, commit, run, attempt):
+    """Bind the descriptive prefix to the actual commit and run, including old names."""
+    legacy = f'axiomad-proof-batch-{run}-{attempt}'
+    if prefix is None or prefix == legacy:
+        return legacy
+    parsed = COMBINED_NAME.fullmatch(prefix + '-combined')
+    if (parsed is None or not re.fullmatch(r'[0-9a-f]{40}', commit)
+            or not prefix.endswith(f'--{commit[:12]}--{run}-{attempt}')
+            or len(prefix.split('--')[0].removeprefix('axiomad-proof-batch-')) > 64):
+        raise ValueError('artifact label differs from commit/run/attempt')
+    return prefix
 
 
 def require_repo(repo):
@@ -142,6 +173,8 @@ def record_artifact(path, *, repo=None, metadata=None, run=None):
             raise ValueError(f'artifact evidence/run mismatch: {name}')
         if BATCH_NAME.fullmatch(name) and int(status.get('shard', -1)) != int(parsed[3]):
             raise ValueError(f'artifact evidence/shard mismatch: {name}')
+        if (BATCH_NAME.fullmatch(name) or COMBINED_NAME.fullmatch(name)) and '--' in name:
+            require_artifact_prefix(name.rsplit('-', 1)[0], status.get('commit', ''), run, int(parsed[2]))
         row.update(repository=repo, artifact_id=int(metadata['id']), run_id=run,
                    name=name, remote_digest=expected, remote_created_at=metadata.get('created_at'),
                    remote_size=metadata.get('size_in_bytes'), run_attempt=int(parsed[2]))
@@ -510,6 +543,7 @@ def clean_local(manifest_path, *, execute=False, sent=False):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     s = p.add_subparsers(dest='command', required=True)
+    s.add_parser('name-label', help='label artifacts from the checked-out Git commit subject')
     c = s.add_parser('collect', help='download completed Actions runs through gh')
     c.add_argument('--repo', required=True); c.add_argument('--run', type=int, action='append', required=True)
     c.add_argument('--out', type=Path, required=True); c.add_argument('--include-round141', action='store_true')
@@ -529,7 +563,11 @@ def main():
             q.add_argument('--artifact-id', type=int, action='append', help='Optional subset of verified receipt IDs')
     args = p.parse_args()
     try:
-        if args.command in ('collect', 'pack'):
+        if args.command == 'name-label':
+            commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+            subject = subprocess.check_output(['git', 'show', '-s', '--format=%s', 'HEAD'], encoding='utf-8', errors='replace').strip()
+            print(artifact_label(subject, commit))
+        elif args.command in ('collect', 'pack'):
             limit = args.max_part_mb * 1_000_000
             if not 1 <= args.max_part_mb <= 150:
                 raise ValueError('max-part-mb must be between 1 and 150')

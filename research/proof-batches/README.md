@@ -47,8 +47,12 @@ modules. Independent components are distributed across the requested shards.
 A failure does not stop other shards or unrelated problems. A single fully
 connected dependency graph cannot be split across runners by this version.
 
-The artifact name is `axiomad-proof-batch-<run_id>-<run_attempt>-s<shard>`;
-reruns have different attempt IDs. Upload is attempted even on normal failure
+Artifact names use the actual checked-out commit subject, normalized to lowercase
+ASCII letters, digits and hyphens and capped at 64 characters, followed by its
+12-character SHA, run ID and attempt. Example:
+`axiomad-proof-batch-expand-l4-problem-bank--921b92e4a023--48651750963-1-s0`.
+Reruns have different attempt IDs. Older unlabelled artifact names remain
+supported by the local collector and evidence importer. Upload is attempted even on normal failure
 or cancellation. Hard runner termination can prevent uploading; missing shards
 are reported as incomplete, never certified. Artifacts expire after 30 days
 unless repository retention limits are shorter.
@@ -58,7 +62,9 @@ unless repository retention limits are shorter.
 A final collector job waits for all matrix jobs (including unsuccessful proof
 jobs), reproduces the plan hash, and downloads only shard artifacts from its
 own run ID and attempt. It publishes one downloadable artifact named
-`axiomad-proof-batch-<run_id>-<run_attempt>-combined`. It preserves the exact
+`axiomad-proof-batch-<clean-subject>--<short-sha>--<run_id>-<run_attempt>-combined`.
+The original commit identity and run/attempt checks are retained; the label is
+only descriptive. It preserves the exact
 original shard ZIPs, not just their successful results. The artifact contains:
 
 - `collection.json`: plan identity, missing shards, counts and coverage. Full

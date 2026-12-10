@@ -54,7 +54,7 @@ def timing_report(repo, run, attempt, info):
             'jobs': jobs, 'note': 'Snapshot after solve jobs; collector completion and final upload are not yet observable.'}
 
 
-def collect_run(repo, run, attempt, plan_path, out, *, limit=150_000_000):
+def collect_run(repo, run, attempt, plan_path, out, *, limit=150_000_000, name_prefix=None):
     started = time.monotonic()
     artifacts.require_repo(repo)
     plan_path = Path(plan_path)
@@ -62,6 +62,7 @@ def collect_run(repo, run, attempt, plan_path, out, *, limit=150_000_000):
     info = current_metadata(repo, run, attempt)
     if info['head_sha'] != plan['commit']:
         raise ValueError('workflow run commit differs from plan')
+    name_prefix = artifacts.require_artifact_prefix(name_prefix, plan['commit'], run, attempt)
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=False)
     expected = set(range(len(plan['shards'])))
@@ -72,7 +73,8 @@ def collect_run(repo, run, attempt, plan_path, out, *, limit=150_000_000):
             if parsed is None or (int(parsed[1]), int(parsed[2])) != (run, attempt):
                 continue
             shard = int(parsed[3])
-            if shard not in expected or shard in matches or a['expired']:
+            if (a['name'] != f'{name_prefix}-s{shard}' or shard not in expected
+                    or shard in matches or a['expired']):
                 raise ValueError('unexpected, duplicate or expired shard artifact: ' + a['name'])
             matches[shard] = a
     records, paths = [], []
@@ -121,6 +123,7 @@ def collect_run(repo, run, attempt, plan_path, out, *, limit=150_000_000):
     write_json(out / 'workflow-timing.json', timing)
     collection = {'schema_version': 1, 'repository': repo, 'run_id': run, 'run_attempt': attempt,
                   'commit': plan['commit'], 'batch_id': plan['batch_id'], 'plan_sha256': file_sha(plan_path),
+                  'artifact_prefix': name_prefix,
                   'expected_shards': sorted(expected), 'collected_shards': sorted(matches),
                   'missing_shards': sorted(expected - matches.keys()), 'all_shards_collected': set(matches) == expected,
                   'proof_batch_status': group['status'], 'counts': group['counts'], 'created_at': now()}
@@ -150,7 +153,8 @@ def verify_published_bundle(repo, run, attempt, out, artifact_id, upload_digest)
     """Check actual downloadable replacement, not just the upload step status."""
     out = Path(out).resolve()
     collection = json.loads((out / 'collection.json').read_text(encoding='utf-8'))
-    expected_name = f'axiomad-proof-batch-{run}-{attempt}-combined'
+    prefix = artifacts.require_artifact_prefix(collection.get('artifact_prefix'), collection['commit'], run, attempt)
+    expected_name = f'{prefix}-combined'
     if (collection['repository'], collection['run_id'], collection['run_attempt']) != (repo, run, attempt):
         raise ValueError('local collection identity mismatch')
     receipt = artifacts.verify_bundle(out / 'bundle.manifest.json')
@@ -193,7 +197,8 @@ def finalize(repo, run, attempt, out, artifact_id, upload_digest, *, delete_shar
         print('Published bundle verified. Keeping individual shards (disabled or incomplete collection).', flush=True)
         return False
     rows = receipt['artifacts']
-    expected = {f'axiomad-proof-batch-{run}-{attempt}-s{i}' for i in collection['expected_shards']}
+    prefix = artifacts.require_artifact_prefix(collection.get('artifact_prefix'), collection['commit'], run, attempt)
+    expected = {f'{prefix}-s{i}' for i in collection['expected_shards']}
     if (len(rows) != len(expected) or {r['name'] for r in rows} != expected
             or any(r.get('repository') != repo or r.get('run_id') != run or r.get('run_attempt') != attempt
                    or r.get('artifact_id') == artifact_id for r in rows)):
@@ -208,6 +213,7 @@ def main():
     commands = p.add_subparsers(dest='command', required=True)
     c = commands.add_parser('collect')
     c.add_argument('--plan', required=True, type=Path)
+    c.add_argument('--name-prefix', help='exact artifact prefix emitted by the plan job')
     f = commands.add_parser('finalize')
     f.add_argument('--artifact-id', required=True, type=int)
     f.add_argument('--upload-digest', default='')
@@ -221,7 +227,7 @@ def main():
     args = p.parse_args()
     try:
         if args.command == 'collect':
-            collect_run(args.repo, args.run, args.attempt, args.plan, args.out)
+            collect_run(args.repo, args.run, args.attempt, args.plan, args.out, name_prefix=args.name_prefix)
         else:
             finalize(args.repo, args.run, args.attempt, args.out, args.artifact_id, args.upload_digest,
                      delete_shards=args.delete_shards, ledger=args.ledger)
