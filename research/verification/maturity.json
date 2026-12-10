@@ -440,7 +440,7 @@
     {
       "operation": "linear",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests. Round 109 adds candidate-free exact_dot raw-word bilinear AD with complete scoped native refinement.",
+      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests. Round 109 adds candidate-free exact_dot raw-word bilinear AD with complete scoped native refinement. Round 110 adds the exact row-major matrix-vector output-coordinate and JVP path with shared vector and checked rectangular extent.",
       "research_cases": [
         "round33-native-graph-jets",
         "round33-structured-graph-reference",
@@ -465,7 +465,7 @@
       },
       "native_l4": {
         "complete": false,
-        "scope": "Ordered exact raw-word bilinear dot product; not general structured or shaped linear execution.",
+        "scope": "Ordered exact raw-word bilinear dot product and matrix-vector output coordinates; not general structured or shaped linear execution.",
         "verified_scoped_paths": {
           "bounded_exact_ordered_dot_jet_words": {
             "level": 4,
@@ -496,6 +496,34 @@
             ],
             "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external result candidate or hardware floating-point evaluation.",
             "excluded": "General rounded or reassociated dot products, full finite-input admission, mixed active/constant or shared graph lanes, matrix/tensor execution, V3/V4 lowering and schedule, FFI and SIMD. A local coordinate query certifies only its lane; other undecodable words are extended by zero in its real model. Whole-group native_l4.complete remains false."
+          },
+          "bounded_exact_matvec_row_jet_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public exact_matvec::exact_matvec_row on row-major ActiveWord matrix and shared vector slices. Checked rectangular shape, arbitrary valid row coordinate, ordered exact primal/JVP accumulation with both operands active. Admission is per row, not atomic whole-matrix admission.",
+            "exact_outputs": [
+              "value",
+              "directional derivative"
+            ],
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactMatvecProof.row_complete"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_matvec.rs",
+            "proof_lock": "research/verification/exact-matvec/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-dot/contracts.lock.json",
+            "audit": "scripts/run_exact_arithmetic.py",
+            "audit_arguments": [
+              "--sum",
+              "--dot",
+              "--matvec"
+            ],
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external candidate or hardware floating-point evaluation.",
+            "excluded": "Other rows may independently reject; no whole-matrix admission, vector materialization, transpose action, shared-vector VJP or HVP, general rounded reductions, V3/V4 lowering, graph composition, SIMD or FFI. Whole-group native_l4.complete remains false."
           }
         }
       }

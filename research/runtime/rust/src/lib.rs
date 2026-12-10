@@ -13,6 +13,7 @@ pub mod exact_arithmetic;
 #[allow(clippy::question_mark)]
 pub mod exact_sum;
 pub mod exact_dot;
+pub mod exact_matvec;
 pub mod exact_extended_arithmetic;
 pub mod rounded_arithmetic;
 pub mod wide_rounded_arithmetic;

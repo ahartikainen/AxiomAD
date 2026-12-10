@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Round 110: exact row-major matrix-vector output-coordinate and JVP API,
+  with shared active vector, checked shape and scoped native refinement.
+
 - Round 109: ordered exact bilinear dot-product AD, including both active
   operand vectors, coordinate gradient/HVP queries and locked native refinement.
 

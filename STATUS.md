@@ -411,3 +411,35 @@ and strict Clippy passed. One new scoped L4 path in `linear`; whole-group
 maturity remains L3 39/39, L4 0/39. The focused audit reused the locked
 Round 108 dependency build; the complete clean CI workflow was not rerun.
 See `research/verification/exact-dot/README.md`.
+
+### Rounds 108--109: clean focused verification closure
+
+Round 110 development reproduced the pinned exact-arithmetic dependency
+build from source and fresh Rust extraction. All 96 original arithmetic,
+17 sum and 22 dot theorem fingerprints and their associated source locks
+matched. Both complete sum and dot audit entry points passed on the clean
+build. The scoped L4 paths are retained unchanged; this is not a promotion
+of the entire `sum` or `linear` group. The unrelated rounded/sqrt/FMA and
+whole-repository CI workflows were not completed in this focused run.
+
+### Round 110: exact matrix-vector row and JVP
+
+The new direct `exact_matvec::exact_matvec_row` API validates the full
+rectangular shape and row index before reading a row of a row-major active
+matrix and a shared active vector. Checked shape multiplication and both
+machine-index additions refine unbounded mathematical indexing. The
+extracted loop terminates and implements the unique ordered exact policy;
+its two admitted words decode to the independent real matrix-vector row
+and classical JVP. The top-level `row_complete` theorem has no external
+shape, domain or finiteness premises. Other rows can independently reject.
+All 15 targets (2 calculus, 13 native) passed the strict kernel/dependency
+checks; fresh extraction preserved 257 earlier declarations and added 7.
+All 135 preceding exact arithmetic/sum/dot theorem fingerprints matched.
+The new audit entry point also reproduced its 15-target lock on the clean
+arithmetic/sum/dot dependency build.
+Rust 156/156, strict Clippy and 38 Python integrity tests passed, including
+768 independent dyadic matrix row/JVP checks. The new scoped L4 path
+covers one output coordinate at a time; it does not cover atomic vector
+materialization, transpose action, shared-vector VJP or HVP, rounded
+arithmetic, or V3/V4 integration. Whole-group maturity stays L3 39/39,
+L4 0/39. See `research/verification/exact-matvec/README.md`.
