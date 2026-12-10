@@ -646,3 +646,15 @@ oracle and independent interval calculus (17 locked targets). Complete native in
 and graph-wide classical error bounds remain open. No new scoped or whole-group
 L4 path is registered. See the `exact-matvec-ssa-extended` and `rounded-ssa`
 verification directories for exact boundaries and CI audit arguments.
+
+## Round 142 progress: native rounded endpoint foundation
+
+A small independently checked Aeneas projection establishes finite binary64
+word ordering, min/max selection and complete raw-word predecessor/successor
+admission and adjacency. All 22 new targets have a kernel-audited contract lock.
+The projection is regenerated from the complete native extraction and keeps
+all 461 prior declaration blocks unchanged. This establishes discrete rank
+semantics, not yet numerical endpoint decoding or interval enclosure. Round
+141 and the remaining rounded classical AD milestones (143–150) are still
+open. No L4 maturity entries are promoted. See
+`research/verification/rounded-ssa-endpoints/README.md`.

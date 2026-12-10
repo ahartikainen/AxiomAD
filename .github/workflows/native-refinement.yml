@@ -25,6 +25,7 @@ jobs:
         run: |
           python3 scripts/test_native_integrity.py
           python3 scripts/test_wire_refinement.py
+          python3 scripts/test_rounded_ssa_endpoints.py
           python3 scripts/test_float_trace.py
           python3 scripts/native_integrity.py check-scope
       - name: Compare established contracts against PR base
@@ -44,7 +45,7 @@ jobs:
             git show "$BASE_SHA:$lock" > "$RUNNER_TEMP/exact-arithmetic-base.lock.json"
             cmp "$RUNNER_TEMP/exact-arithmetic-base.lock.json" "$lock"
           fi
-          for lock in research/verification/exact-arithmetic/policy-contracts.lock.json research/verification/rounded-arithmetic/contracts.lock.json research/verification/wide-rounded-arithmetic/contracts.lock.json research/verification/exact-extended-arithmetic/contracts.lock.json research/verification/exact-sum/contracts.lock.json research/verification/exact-dot/contracts.lock.json research/verification/exact-matvec/contracts.lock.json research/verification/exact-matvec-pullback/contracts.lock.json research/verification/exact-matvec-hvp/contracts.lock.json; do
+          for lock in research/verification/exact-arithmetic/policy-contracts.lock.json research/verification/rounded-arithmetic/contracts.lock.json research/verification/wide-rounded-arithmetic/contracts.lock.json research/verification/exact-extended-arithmetic/contracts.lock.json research/verification/exact-sum/contracts.lock.json research/verification/exact-dot/contracts.lock.json research/verification/exact-matvec/contracts.lock.json research/verification/exact-matvec-pullback/contracts.lock.json research/verification/exact-matvec-hvp/contracts.lock.json research/verification/rounded-ssa-endpoints/contracts.lock.json; do
             if git cat-file -e "$BASE_SHA:$lock" 2>/dev/null; then
               git show "$BASE_SHA:$lock" > "$RUNNER_TEMP/extra-contract-base.lock.json"
               cmp "$RUNNER_TEMP/extra-contract-base.lock.json" "$lock"
@@ -155,6 +156,14 @@ jobs:
           (cd research/runtime/rust && cargo +"$RUNTIME_RUST" build --locked --offline --release --example rounded_ssa_probe)
           python3 scripts/check_rounded_ssa.py research/runtime/rust/target/release/examples/rounded_ssa_probe \
             --output "$RUNNER_TEMP/native-report/rounded-arithmetic/rounded-ssa-oracle.json"
+      - name: Fresh rounded SSA endpoint refinement audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/run_rounded_ssa_endpoints.py \
+            --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
+            --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/rounded-ssa-endpoints" \
+            --timeout 600
       - name: Challenge extracted proofs with real Rust mutations
         shell: bash
         run: |
