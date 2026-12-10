@@ -667,3 +667,16 @@ proof targets passed a diagnostic Lean 4.36.0 kernel audit with unchanged
 sources in a combined-module build. The standard module-layout dependency
 fingerprint audit and new contract lock remain outstanding. No scoped L4
 promotion, default CI change or Rust algorithm change is made in this patch.
+
+## Rounds 142-143: numerical endpoints and exact interval negation
+
+The finite binary64 rank now has an exact rational and real numerical
+interpretation agreeing with the independent decoder. Native point/bounds
+constructors, numerical zero and positivity guards, and exact interval
+negation have complete supporting contracts. The signed nearest-magnitude
+bridge derives both outward padding comparisons; the actual rounded arithmetic
+calls must still supply its premises. The focused runner reproduces the
+22-theorem Round 142 endpoint lock and checks 43 new targets with a separate
+module layout. Native add/subtract enclosure and complete rounded graph L4
+remain open; the maturity registry and Round 141 lock status are unchanged.
+See `research/verification/rounded-ssa-bounds/README.md`.
