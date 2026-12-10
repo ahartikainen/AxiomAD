@@ -129,6 +129,23 @@ def collect_run(repo, run, attempt, plan_path, out, *, limit=150_000_000):
     return collection
 
 
+# The artifact service can finalize an upload before the REST download is
+# visible. Retry only read operations, never identity or digest failures, and
+# never deletion. The bounded delay also handles transient network failures.
+PUBLISHED_READ_BACKOFF = (1, 2, 4, 8, 16, 30, 30)
+
+
+def retry_published_read(operation, description):
+    for delay in (*PUBLISHED_READ_BACKOFF, None):
+        try:
+            return operation()
+        except subprocess.CalledProcessError as exc:
+            if delay is None:
+                raise
+            print(f'{description} failed (exit {exc.returncode}); retrying in {delay}s', flush=True)
+            time.sleep(delay)
+
+
 def verify_published_bundle(repo, run, attempt, out, artifact_id, upload_digest):
     """Check actual downloadable replacement, not just the upload step status."""
     out = Path(out).resolve()
@@ -137,13 +154,20 @@ def verify_published_bundle(repo, run, attempt, out, artifact_id, upload_digest)
     if (collection['repository'], collection['run_id'], collection['run_attempt']) != (repo, run, attempt):
         raise ValueError('local collection identity mismatch')
     receipt = artifacts.verify_bundle(out / 'bundle.manifest.json')
-    metadata = artifacts.gh_json(f'repos/{repo}/actions/artifacts/{artifact_id}')
+    metadata = retry_published_read(
+        lambda: artifacts.gh_json(f'repos/{repo}/actions/artifacts/{artifact_id}'),
+        'Published artifact metadata retrieval')
     if (metadata['id'] != artifact_id or metadata['name'] != expected_name or metadata['expired']
             or (metadata.get('workflow_run') or {}).get('id') != run):
         raise ValueError('uploaded bundle identity mismatch')
     with tempfile.TemporaryDirectory(prefix='axiomad-published-') as tmp:
         path = Path(tmp) / 'published.zip'
-        artifacts.gh_download(repo, artifact_id, path)
+        def download():
+            # gh_download opens exclusively; a failed request may leave a
+            # partial or empty file. Never verify that file as a replacement.
+            path.unlink(missing_ok=True)
+            artifacts.gh_download(repo, artifact_id, path)
+        retry_published_read(download, 'Published artifact ZIP retrieval')
         digest = file_sha(path)
         if (metadata['size_in_bytes'] != path.stat().st_size
                 or (metadata.get('digest') and metadata['digest'] != 'sha256:' + digest)

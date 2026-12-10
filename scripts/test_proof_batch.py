@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -326,6 +327,48 @@ class CollectorTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'file differs'):
                     collector.finalize('owner/repo', 100, 1, out, 80, '', delete_shards=True, ledger=root/'ledger.json')
                 command.assert_not_called()
+
+    def test_published_artifact_delayed_visibility_and_partial_download(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out, _, uploaded, api, download = self.make_case(root)
+            attempts = {'metadata': 0, 'download': 0}
+            def delayed_api(endpoint, **kwargs):
+                if endpoint.endswith('/artifacts/80'):
+                    attempts['metadata'] += 1
+                    if attempts['metadata'] == 1:
+                        raise subprocess.CalledProcessError(1, ['gh', 'api'])
+                return api(endpoint, **kwargs)
+            def delayed_download(repo, aid, path):
+                attempts['download'] += 1
+                self.assertFalse(path.exists())
+                if attempts['download'] <= 2:
+                    path.write_bytes(b'partial HTTP response')
+                    raise subprocess.CalledProcessError(1, ['gh', 'api'])
+                download(repo, aid, path)
+            with patch.object(artifacts, 'gh_json', side_effect=delayed_api), \
+                    patch.object(artifacts, 'gh_download', side_effect=delayed_download), \
+                    patch.object(collector.time, 'sleep') as sleep, \
+                    patch.object(artifacts.subprocess, 'run') as command:
+                self.assertTrue(collector.finalize('owner/repo', 100, 1, out, 80, batch.file_sha(uploaded), delete_shards=True, ledger=root/'ledger.json'))
+                self.assertEqual(attempts, {'metadata': 2, 'download': 3})
+                self.assertEqual([c.args[0] for c in sleep.call_args_list], [1, 1, 2])
+                self.assertEqual(command.call_count, 2)
+
+    def test_published_artifact_retry_exhausted_never_deletes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out, _, uploaded, api, _ = self.make_case(root)
+            with patch.object(artifacts, 'gh_json', side_effect=api), \
+                    patch.object(artifacts, 'gh_download', side_effect=subprocess.CalledProcessError(1, ['gh', 'api'])) as download, \
+                    patch.object(collector.time, 'sleep') as sleep, \
+                    patch.object(artifacts.subprocess, 'run') as command:
+                with self.assertRaises(subprocess.CalledProcessError):
+                    collector.finalize('owner/repo', 100, 1, out, 80, batch.file_sha(uploaded), delete_shards=True, ledger=root/'ledger.json')
+                self.assertEqual(download.call_count, len(collector.PUBLISHED_READ_BACKOFF) + 1)
+                self.assertEqual(sleep.call_count, len(collector.PUBLISHED_READ_BACKOFF))
+                command.assert_not_called()
+                self.assertFalse((root/'ledger.json').exists())
 
     def test_current_pointer_and_32_shards(self):
         pointer = (batch.ROOT / batch.CURRENT).read_text().strip()
