@@ -168,13 +168,13 @@ jobs:
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
             --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/rounded-ssa-bounds" \
             --timeout 600
-      - name: Fresh rounded SSA add/sub, multiplication and division enclosure audit
+      - name: Fresh rounded SSA arithmetic enclosure audit through FMA and square root
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/run_rounded_ssa_div.py \
+          python3 scripts/run_rounded_ssa_fma_sqrt.py \
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
-            --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/rounded-ssa-div" \
+            --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/rounded-ssa-fma-sqrt" \
             --timeout 600
       - name: Challenge extracted proofs with real Rust mutations
         shell: bash

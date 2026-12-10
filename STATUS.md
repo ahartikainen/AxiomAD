@@ -719,3 +719,16 @@ rejection and successful-result soundness, not complete nonzero admission or
 derivative jet correctness. FMA, square root, local jets and full rounded graph
 proofs remain open. No L4 promotion; the Round 141 standard-layout audit is
 unchanged. See `research/verification/rounded-ssa-div/README.md`.
+
+## Round 147: native rounded interval FMA and square root
+
+Eleven named Lean targets prove the exact signed fused product-plus-addend
+interpretation, the finite native FMA endpoint, its eight-corner hull and
+padding, and the complete success-conditional real FMA enclosure. They also
+prove numerical square-root rounding, including signed zero at the raw
+endpoint, and strict-positive domain rejection and enclosure at the interval
+operation. The new audit reproduces round 146 and adds three unchanged native
+declarations. No Rust algorithms, earlier contracts or L4 maturity entries
+change. Local derivative jets, forward/reverse graph enclosures and the
+classical rounded AD error contract remain open, as does the Round 141
+standard-layout audit. See `research/verification/rounded-ssa-fma-sqrt/README.md`.

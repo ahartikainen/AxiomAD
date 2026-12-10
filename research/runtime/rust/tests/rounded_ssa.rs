@@ -122,3 +122,45 @@ fn division_and_reciprocal_domain_and_signs() {
     assert!(rounded_ssa_forward(&x, &[Sub(0, 0), Div(0, 1)]).is_none());
     assert!(rounded_ssa_forward(&x, &[Sub(0, 0), Reciprocal(1)]).is_none());
 }
+
+#[test]
+fn fused_and_sqrt_boundaries() {
+    // The exact fused result survives cancellation even when the separately
+    // rounded product would be one. Check the actual rounded SSA value word.
+    let e = 2.0_f64.powi(-27);
+    let inputs = [w(1. + e, 0.), w(1. - e, 0.), w(-1., 0.)];
+    let trace = rounded_ssa_forward(&inputs, &[Fma(0, 1, 2)]).unwrap();
+    let expected = -e * e;
+    assert_eq!(trace[3].0.estimate(), expected.to_bits());
+    contains(trace[3].0, expected);
+
+    // Cancellation makes the first interval straddle zero. The fused hull
+    // must accommodate both signs, as must the other two non-point operands.
+    let inputs = [w(1., 0.), w(-3., 0.), w(0.125, 0.)];
+    let trace = rounded_ssa_forward(
+        &inputs,
+        &[Sub(0, 0), Add(1, 1), Add(2, 2), Fma(3, 4, 5)],
+    )
+    .unwrap();
+    contains(trace[6].0, 0.25);
+    for a in [trace[3].0.lower(), trace[3].0.upper()] {
+        for b in [trace[4].0.lower(), trace[4].0.upper()] {
+            for c in [trace[5].0.lower(), trace[5].0.upper()] {
+                contains(
+                    trace[6].0,
+                    f64::from_bits(a).mul_add(f64::from_bits(b), f64::from_bits(c)),
+                );
+            }
+        }
+    }
+
+    // Strict positivity is required even if the estimate is positive.
+    let inputs = [w(f64::from_bits(1), 0.), w(1., 0.)];
+    assert!(rounded_ssa_forward(&inputs, &[Mul(0, 1), Sqrt(2)]).is_none());
+    for x in [-1., -0., 0.] {
+        assert!(rounded_ssa_forward(&[w(x, 0.)], &[Sqrt(0)]).is_none());
+    }
+    let x = 2.0_f64.powi(-100);
+    let trace = rounded_ssa_forward(&[w(x, 0.)], &[Sqrt(0)]).unwrap();
+    contains(trace[1].0, x.sqrt());
+}
