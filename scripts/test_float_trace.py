@@ -389,6 +389,32 @@ class MaturityRegistryTests(unittest.TestCase):
         for name, digest in lock['source_sha256'].items():
             self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
 
+    def test_round131_133_extended_native_admission_lock(self):
+        from run_exact_ssa_extended_native import LOCK, STAGE
+        lock = json.loads(LOCK.read_text())
+        self.assertEqual(len(lock['contracts']), 31)
+        self.assertEqual(set(lock['contracts']), {
+            'AxiomADResearch.' + module + '.' + theorem
+            for module, names in STAGE[4].items() for theorem in names})
+        for dependency in ('exact-ssa-extended', 'exact-extended-arithmetic'):
+            self.assertIn(f'research/verification/{dependency}/contracts.lock.json', lock['source_sha256'])
+        for name, digest in lock['source_sha256'].items():
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+        self.assertIn('--ssa-extended-native', (ROOT / '.github/workflows/native-refinement.yml').read_text())
+
+    def test_round134_extended_calculus_lock(self):
+        from run_exact_ssa_extended_calculus import LOCK, STAGE
+        lock = json.loads(LOCK.read_text())
+        self.assertEqual(len(lock['contracts']), 8)
+        self.assertEqual(set(lock['contracts']), {
+            'AxiomADResearch.' + module + '.' + theorem
+            for module, names in STAGE[4].items() for theorem in names})
+        for dependency in ('exact-ssa-extended-native', 'exact-ssa-transpose'):
+            self.assertIn(f'research/verification/{dependency}/contracts.lock.json', lock['source_sha256'])
+        for name, digest in lock['source_sha256'].items():
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+        self.assertIn('--ssa-extended-calculus', (ROOT / '.github/workflows/native-refinement.yml').read_text())
+
     def test_round70_l3_floor(self):
         # Freeze the milestone, not the size of the registry: future entries
         # may start below L3, but these scoped groups must not silently regress.

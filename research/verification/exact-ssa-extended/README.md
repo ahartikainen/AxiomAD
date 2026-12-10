@@ -45,3 +45,14 @@ independent forward-differentiation cases, repeated FMA edges, malformed
 indices, domain failure and reverse-only rejection. General graph-level
 native refinement, local curve correspondence, full classical gradient/HVP
 and rounded arithmetic remain open. No new scoped L4 is claimed here.
+
+**Rounds 131-133 update:** the full native admission and traversal policy
+is now verified and locked separately in
+[`exact-ssa-extended-native`](../exact-ssa-extended-native/README.md).
+Run the previous flags plus `--ssa-extended-native`. The remaining gap
+is classical graph derivative correspondence, not word-level traversal.
+
+**Round 134 update:** independent real chain rules and global transpose
+pairing are locked in [`exact-ssa-extended-calculus`](../exact-ssa-extended-calculus/README.md).
+Use `--ssa-extended-calculus` in addition to the native flags and the
+prior transpose audit. Round 135 classical native correspondence is open.

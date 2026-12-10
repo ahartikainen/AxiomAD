@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Round 134: independent nine-operator chain rule, coefficient
+  differentiability and arbitrary-edge transpose pairing; eight locked
+  theorem targets. Public classical extended SSA AD remains open.
+
+- Rounds 131-133: full nine-operator native dispatcher, chronological
+  traversal, ordered reverse sweep and public exact admission policy.
+  31 strict kernel-audited targets; classical extended graph AD remains
+  open, so the scoped L4 count is unchanged.
+
 - Rounds 126–127: scoped L4 classical integrated matrix-vector SSA
   value/JVP/gradient/HVP, including the nonlinear input path, shared row
   cotangents and exact atomic admission. Two dependency branches locked.

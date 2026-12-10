@@ -587,3 +587,29 @@ The cap bounds logical tape positions, not total allocation overhead or
 runtime. General rounded execution, extended classical graph proofs,
 V3/V4 correspondence and full clean CI remain open. See
 `research/verification/exact-{matvec-ssa-classical,ssa-extended}/README.md`.
+
+## Rounds 131-133: complete extended native admission
+
+Baseline: `fa8fe8a`. The extracted nine-operator dispatcher, forward input
+and instruction loops, output seed initialization and descending reverse
+loop now match independent ordered word-level policies. The public
+`admission_complete` contract proves total unique admission/rejection and
+correct result tape dimensions, without caller hypotheses. All 31 new
+targets passed the strict kernel audit; both public completion contracts
+have no additional premises. The existing rounded and exact sqrt/FMA
+locks and extended edge lock reproduce. Fresh extraction matches all
+377 reviewed blocks. No Rust algorithms changed, and the 171 Rust tests
+and strict Clippy pass. The new CI flag is `--ssa-extended-native`.
+Classical correspondence of local jets and arbitrary graph derivatives
+remains open; no new L4 scope is assigned. Full clean CI was not run.
+See `research/verification/exact-ssa-extended-native/README.md`.
+
+## Round 134: generalized arithmetic calculus
+
+The independent real semantics, local chain rule for all nine operators,
+differentiability of the coefficients, and arbitrary-edge chronological
+transpose pairing pass the strict kernel audit (eight targets). The new
+calculus lock binds the previous transpose and native admission locks.
+The CI flag is `--ssa-extended-calculus`. Round 135 remains open: the
+local word-to-curve relation and its composition into the public classical
+gradient/HVP result must be completed. No new scoped L4 path is claimed.
