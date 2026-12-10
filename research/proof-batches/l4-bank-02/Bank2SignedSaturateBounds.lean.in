@@ -1,0 +1,18 @@
+import Mathlib.Data.Int.Basic
+
+/-! Saturating addition result stays in the admitted integer range; supporting proof, not native L4 certification. -/
+namespace AxiomADBatch.L4Bank2
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem signed_saturate_bounds (x y lo hi : Int) (h : lo ≤ hi) : lo ≤ max lo (min hi (x+y)) ∧ max lo (min hi (x+y)) ≤ hi := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank2

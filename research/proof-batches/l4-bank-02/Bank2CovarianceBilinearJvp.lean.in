@@ -1,0 +1,28 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+/-! Directional polynomial identity for centered cross-products; supporting proof, not native L4 certification. -/
+namespace AxiomADBatch.L4Bank2
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem covariance_bilinear_jvp {n : Nat} (x y dx dy : Fin n → ℝ) (t : ℝ) : (∑ i, (x i+t*dx i)*(y i+t*dy i)) = (∑ i, x i*y i)+t*(∑ i, dx i*y i+x i*dy i)+t^2*(∑ i, dx i*dy i) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank2

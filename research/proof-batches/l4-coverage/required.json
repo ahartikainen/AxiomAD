@@ -1,0 +1,2238 @@
+{
+  "schema_version": 1,
+  "policy": "Reviewed scope census and open obligations. No automatic L4 promotions. Common checks apply to applicable operations; nonapplicability needs explicit reviewed evidence.",
+  "maturity_groups": [
+    {
+      "operation": "neg",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Exact sign-word policy including both zeros; prove all default/prepared/shaped executor and graph contexts, not just the raw-word chain."
+      ]
+    },
+    {
+      "operation": "square",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Prove ordered rounded square and both derivative edges through all typed native callers."
+      ]
+    },
+    {
+      "operation": "exp",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Certified range reduction, polynomial/series remainder, scaling and overflow/underflow; derive error bounds for both derivative orders."
+      ]
+    },
+    {
+      "operation": "log",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Positive-domain admission, normalization and log-series/truncation error; inverse and inverse-square derivative error."
+      ]
+    },
+    {
+      "operation": "reciprocal",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Complete denominator rejection and rounded reciprocal jet through prepared and shaped graphs."
+      ]
+    },
+    {
+      "operation": "softplus",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Stable branch equivalence with exp/log1p providers and both derivatives across branch thresholds."
+      ]
+    },
+    {
+      "operation": "sigmoid",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Stable positive/negative branches, tail saturation and score/curvature bounds."
+      ]
+    },
+    {
+      "operation": "linear",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Ordered rounded dot, matvec, matmul, arbitrary shaped contractions, transpose pullbacks, active operands and graph composition."
+      ]
+    },
+    {
+      "operation": "sum",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Empty, singleton and general sums; exact packet/reduction order and rounding budget, not only ordered exact sum."
+      ]
+    },
+    {
+      "operation": "gather",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Bounds, empty indices, repeated indices and scatter-add transpose with verified native addressing."
+      ]
+    },
+    {
+      "operation": "scatter",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Repeated/absent indices, ordering and non-aliasing; accumulation and transpose through native calls."
+      ]
+    },
+    {
+      "operation": "triangular-solve",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Shape/pivot admission, residual and conditioning bounds, forward/back substitution, transpose solve, second-order terms."
+      ]
+    },
+    {
+      "operation": "add",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Complete rounded return policy and actual typed dispatch, including cancellation and subnormal words."
+      ]
+    },
+    {
+      "operation": "mul",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Four-corner enclosure, rounded multiplication/jet return policy and caller correspondence."
+      ]
+    },
+    {
+      "operation": "sub",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Complete rounded subtraction admission, cancellation and jet policy in all native contexts."
+      ]
+    },
+    {
+      "operation": "div",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Nonzero denominator interval, rounded quotient/derivative error and complete domain/rejection policy."
+      ]
+    },
+    {
+      "operation": "fma",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Single-rounding fused arithmetic versus unfused expressions, eight corners and ordered local edges."
+      ]
+    },
+    {
+      "operation": "sqrt",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Strict positive derivative domain, rounded root and inverse-root jets, zero/value-only policy."
+      ]
+    },
+    {
+      "operation": "normal_lpdf",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Scalar/varying-scale and fused fixed-design GLM, QR and sufficient-statistics rewrite with error propagation and propto semantics."
+      ]
+    },
+    {
+      "operation": "cauchy_lpdf",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Positive scale; stable log1p and ratio kernels; joint location/scale derivatives, vectorization and propto."
+      ]
+    },
+    {
+      "operation": "lognormal_lpdf",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Positive observation and scale, log transform/Jacobian, joint derivatives, vectorization and propto."
+      ]
+    },
+    {
+      "operation": "logistic_lpdf",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Positive scale, stable logit branches and both derivative orders, vectorization and propto."
+      ]
+    },
+    {
+      "operation": "float-cast",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "All four supported formats, exact word interpretation, ties-even, subnormals, exceptional values, widening/narrowing and caller selection."
+      ]
+    },
+    {
+      "operation": "integer-arithmetic",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Checked/wrapping/saturating policy and all typed operations, overflow and integer-to-real conversion."
+      ]
+    },
+    {
+      "operation": "categorical-index",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Category cardinality, base/index mapping, valid/invalid lookup, marginalization and native typed storage."
+      ]
+    },
+    {
+      "operation": "boolean-select",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Fixed discrete branch and parameter-dependent control admission; selected derivative and inactive branch handling."
+      ]
+    },
+    {
+      "operation": "typed-ssa",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Complete public wire/parser/lowering, instruction activity, admission/rejection, forward/reverse graph and output mapping including mixed shapes."
+      ]
+    },
+    {
+      "operation": "memory-arena",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Allocation/free-list totality, liveness-to-certificate correctness, scratch initialization, physical non-aliasing and full event trace."
+      ]
+    },
+    {
+      "operation": "bernoulli_logit_lpmf",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Binary observations, logit stable branches, integer count/grouping, GLM and ordered reduction error; vectorization and propto."
+      ]
+    },
+    {
+      "operation": "poisson_log_lpmf",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Nonnegative counts, exp/log-factorial provider bounds, grouping and GLM reduction/score/HVP, vectorization and propto."
+      ]
+    },
+    {
+      "operation": "fixed_data_folding",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Prove eager failure preservation and actual native rewrite, shaped activity, numerical evaluation-order/rounding equivalence."
+      ]
+    },
+    {
+      "operation": "simd_lanes",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Actual SIMD intrinsic/ISA lane refinement, masking/tails, pointer bounds/alignment and no unproved horizontal reassociation."
+      ]
+    },
+    {
+      "operation": "gamma_lpdf",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Positive data/shape/rate; log-gamma/digamma/trigamma providers, joint jets and sufficient-statistics rounding."
+      ]
+    },
+    {
+      "operation": "beta_lpdf",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Open unit data interval, positive shapes; stable log/log1p, log-beta normalizer, joint mixed derivatives and reduction error."
+      ]
+    },
+    {
+      "operation": "gamma-family",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Shifted Stirling and recurrence error, poles/sign and negative arguments, log-gamma and higher derivative providers."
+      ]
+    },
+    {
+      "operation": "incomplete-gamma",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Series/fraction truncation and termination, tail/log-tail and inverse bracket certificates, joint active shape/rate/threshold derivatives."
+      ]
+    },
+    {
+      "operation": "incomplete-beta",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Continued fraction and root-refinement, complement stability, active shapes and inverse probability derivatives."
+      ]
+    },
+    {
+      "operation": "gaussian-cdf-inverse-erf",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Both Gaussian tails and inverse bracket residual, location/scale overloads, endpoint and unrepresentable derivative policies."
+      ]
+    },
+    {
+      "operation": "bessel-j-i-k",
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Series/quadrature tails, scaled and unscaled variants, domain/order branches and active-order jet error."
+      ]
+    }
+  ],
+  "implementation_groups": [
+    {
+      "group": "scalar elementary",
+      "operations": [
+        "neg",
+        "PMinus__",
+        "square",
+        "exp",
+        "log",
+        "inv",
+        "inv_logit",
+        "sigmoid",
+        "softplus",
+        "log1p_exp"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/structured/mod.rs",
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Certify actual exp/log and stable logistic providers as well as native unary op/alias lowering."
+      ]
+    },
+    {
+      "group": "basic arithmetic",
+      "operations": [
+        "add",
+        "Plus__",
+        "EltTimes__",
+        "multiply",
+        "Times__",
+        "subtract",
+        "Minus__",
+        "sum"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "All scalar and shaped broadcast overloads, operand ordering, rounded reductions and mixed jets."
+      ]
+    },
+    {
+      "group": "composed arithmetic",
+      "operations": [
+        "PPlus__",
+        "Divide__",
+        "EltDivide__",
+        "dot_product"
+      ],
+      "reviewed_sources": [
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/lib.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Verify alias/composition lowering, division domains and ordered dot-product error."
+      ]
+    },
+    {
+      "group": "squared norm",
+      "operations": [
+        "dot_self"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Ordered squares/sums, overflow behavior, gradient and HVP."
+      ]
+    },
+    {
+      "group": "typed discrete control",
+      "operations": [
+        "Equals__",
+        "NEquals__",
+        "Geq__",
+        "Greater__",
+        "Leq__",
+        "Less__",
+        "PNot__"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/stan_mir.py"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Exact typed comparison/boolean semantics and selected branch derivative rules."
+      ]
+    },
+    {
+      "group": "shape and indexing",
+      "operations": [
+        "Transpose__",
+        "transpose",
+        "append_col",
+        "append_row",
+        "col",
+        "cols",
+        "diag_matrix",
+        "diag_pre_multiply",
+        "dims",
+        "multiply_lower_tri_self_transpose",
+        "quad_form_diag",
+        "rep_array",
+        "rep_matrix",
+        "rep_row_vector",
+        "rep_vector",
+        "rows",
+        "segment",
+        "size",
+        "sub_col",
+        "tail",
+        "to_matrix",
+        "to_vector"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/structured/mod.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Rank, dimensions, zero-size policy, indexing base, layout, broadcast/slice/transpose inverse address mapping and adjoints."
+      ]
+    },
+    {
+      "group": "fixed-design normal",
+      "operations": [
+        "normal_lpdf",
+        "normal_id_glm_lpdf",
+        "std_normal_lpdf"
+      ],
+      "reviewed_sources": [
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Independent normalized/propto target, GLM, QR and augmented Gram value/gradient/HVP bounds."
+      ]
+    },
+    {
+      "group": "composed continuous densities",
+      "operations": [
+        "cauchy_lpdf",
+        "lognormal_lpdf",
+        "logistic_lpdf"
+      ],
+      "reviewed_sources": [
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/structured/mod.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Positive-domain checks, stable scalar kernels, joint parameter derivatives and vectorized reductions."
+      ]
+    },
+    {
+      "group": "logit and log-rate GLMs",
+      "operations": [
+        "bernoulli_logit_glm_lpmf",
+        "bernoulli_logit_lpmf",
+        "poisson_log_glm_lpmf",
+        "poisson_log_lpmf"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Count validity, stable logit/rate providers and actual fused GLM schedule correspondence."
+      ]
+    },
+    {
+      "group": "gamma and beta densities",
+      "operations": [
+        "gamma_lpdf",
+        "beta_lpdf"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_probability.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Joint shape/rate derivatives, normalizer/tail providers and sufficient-statistic rounding."
+      ]
+    },
+    {
+      "group": "gamma family",
+      "operations": [
+        "lgamma",
+        "digamma",
+        "trigamma"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_probability.rs",
+        "research/runtime/rust/src/v4_special.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Shift/recur, Stirling bounds and higher derivative providers."
+      ]
+    },
+    {
+      "group": "gamma and higher polygamma",
+      "operations": [
+        "gamma",
+        "tgamma",
+        "polygamma"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Domain/poles, reflection or explicit rejection, scaling/overflow and active argument derivatives."
+      ]
+    },
+    {
+      "group": "incomplete gamma",
+      "operations": [
+        "gamma_p",
+        "gamma_q",
+        "gamma_cdf",
+        "gamma_lcdf",
+        "gamma_lccdf"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special/round58.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Series/fraction and log-tail bounds, joint shape/rate jets, inverse search where supported."
+      ]
+    },
+    {
+      "group": "incomplete beta",
+      "operations": [
+        "beta_cdf",
+        "beta_inc",
+        "inc_beta",
+        "beta_lcdf",
+        "beta_lccdf",
+        "inv_inc_beta"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special/round58.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Complement and continued-fraction bounds, shape derivatives and inverse root bracket."
+      ]
+    },
+    {
+      "group": "Gaussian and error functions",
+      "operations": [
+        "Phi",
+        "normal_cdf",
+        "normal_lcdf",
+        "normal_lccdf",
+        "inv_Phi",
+        "erf",
+        "erfc",
+        "inv_erfc"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Both tails, scaling, inverse bracket and domain/endpoint handling, full active overloads."
+      ]
+    },
+    {
+      "group": "Bessel functions",
+      "operations": [
+        "bessel_first_kind",
+        "modified_bessel_first_kind",
+        "modified_bessel_second_kind"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Order/argument domain, recurrence, truncation/quadrature and scaled/unscaled jet bounds."
+      ]
+    },
+    {
+      "group": "Lambert W",
+      "operations": [
+        "lambert_w0",
+        "lambert_wm1"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/v4_special/round58.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Branch domains and branch-point derivative singularity, certified inverse bracket and residual."
+      ]
+    },
+    {
+      "group": "hypergeometric and Owen T",
+      "operations": [
+        "hypergeometric_2F1",
+        "owens_t"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/v4_special/round58.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Convergence/range restrictions, series or quadrature tail errors and active-parameter derivatives."
+      ]
+    },
+    {
+      "group": "stable reductions and mixtures",
+      "operations": [
+        "log_sum_exp",
+        "softmax",
+        "log_mix",
+        "log_diff_exp"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/stan_mir.py",
+        "research/runtime/rust/src/v4_special/round58.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Stable max-shift/log-difference domains, normalized weights, active parameter jets and ordered reduction error."
+      ]
+    },
+    {
+      "group": "remaining elementary functions",
+      "operations": [
+        "inv_sqrt",
+        "exp2",
+        "expm1",
+        "log1p",
+        "log2",
+        "log10",
+        "sin",
+        "cos",
+        "tan",
+        "asin",
+        "acos",
+        "atan",
+        "atan2",
+        "sinh",
+        "cosh",
+        "tanh",
+        "asinh",
+        "acosh",
+        "atanh",
+        "hypot",
+        "pow",
+        "Pow__",
+        "logit",
+        "cloglog",
+        "inv_cloglog",
+        "log_inv_logit",
+        "log1m_inv_logit",
+        "log1m_exp",
+        "lmultiply"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/examples/float_trace.rs",
+        "research/runtime/stan_mir.py"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Individual function range reduction, poles/branches, approximation error and derivative providers for every listed alias."
+      ]
+    },
+    {
+      "group": "other probability kernels",
+      "operations": [
+        "bernoulli_lpmf",
+        "poisson_lpmf",
+        "binomial_lpmf",
+        "binomial_logit_lpmf",
+        "categorical_lpmf",
+        "categorical_logit_lpmf",
+        "dirichlet_lpdf",
+        "inv_gamma_lpdf",
+        "student_t_lpdf",
+        "student_t_lccdf",
+        "neg_binomial_2_lpmf",
+        "exponential_lpdf",
+        "weibull_lpdf",
+        "uniform_lpdf",
+        "double_exponential_lpdf",
+        "lkj_corr_cholesky_lpdf"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_probability.rs",
+        "research/runtime/stan_mir.py"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Per-distribution support and normalization/propto, discrete count admission, boundary handling, active parameter derivatives."
+      ]
+    },
+    {
+      "group": "structured probability and factorizations",
+      "operations": [
+        "multi_normal_lpdf",
+        "multi_normal_cholesky_lpdf",
+        "cholesky_decompose",
+        "eigenvalues_sym",
+        "eigenvectors_sym",
+        "gp_exp_quad_cov"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/structured/mod.rs",
+        "research/runtime/rust/src/structured/solve.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "SPD/pivot/eigenvalue multiplicity conditions, structured factorization residual and derivative error, multivariate normalization."
+      ]
+    },
+    {
+      "group": "quadrature and ODE",
+      "operations": [
+        "integrate_1d",
+        "integrate_ode_bdf",
+        "integrate_ode_rk45"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Existence/regularity assumptions, certified error/termination, solver step/adjoint correspondence; no unproved universal solver claim."
+      ]
+    },
+    {
+      "group": "additional reductions",
+      "operations": [
+        "max",
+        "min",
+        "mean",
+        "sd",
+        "prod",
+        "cumulative_sum"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/structured/mod.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/stan_mir.py"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Empty/domain/tie policy, stable mean/variance/product, ordered accumulation, nonsmooth selection and derivatives."
+      ]
+    },
+    {
+      "group": "precision and casting",
+      "operations": [
+        "numeric_cast",
+        "precision_selection"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Full bit-format conversion and precision-selection contract, exact/rounded error and caller proof."
+      ]
+    },
+    {
+      "group": "remaining constants",
+      "operations": [
+        "pi",
+        "negative_infinity"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/examples/float_trace.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Correctly rounded pi and explicit extended-real negative-infinity semantics/rejection."
+      ]
+    },
+    {
+      "group": "binary64 division",
+      "operations": [
+        "divide"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/native_guards.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/tests/v4_bulk.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Complete exact/rounded denominator admission and quotient/jet bounds in actual caller."
+      ]
+    },
+    {
+      "group": "binary64 square root",
+      "operations": [
+        "sqrt"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/native_guards.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/tests/v4_bulk.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Correct rounding, domain and singular derivative handling in every native overload."
+      ]
+    },
+    {
+      "group": "binary64 fused multiply-add",
+      "operations": [
+        "fma"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/native_guards.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_special.rs",
+        "research/runtime/rust/tests/v4_bulk.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Single-rounding FMA semantics, derivative jet and actual native fusion."
+      ]
+    },
+    {
+      "group": "fixed-data folding",
+      "operations": [
+        "fixed_data_folding"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "Proof-preserving actual optimizer rewrite including eager errors and floating-point schedule."
+      ]
+    },
+    {
+      "group": "pointwise SIMD lanes",
+      "operations": [
+        "simd_lanes"
+      ],
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/simd.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "required_contracts": [
+        "Independent real/discrete specification with explicit domains, shape/activity and exceptional-value policy",
+        "Public native API lowering, extracted control flow and caller/return correspondence",
+        "Value and applicable JVP/VJP/HVP correspondence including ordered accumulation and repeated indices",
+        "Proved numerical error/rounding bound or exact discrete result, including underflow, overflow and domain rejection",
+        "Fresh kernel and extraction replay, pinned source/contract lock, mutation and independent runtime regression gates",
+        "ISA/intrinsic and pointer/mask/lane layout refinement against ordered scalar semantics."
+      ]
+    }
+  ],
+  "native_helpers": [
+    {
+      "id": "native_guards.bounded_mul",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "bounded_mul",
+      "generated_symbol": "native_guards.bounded_mul",
+      "theorem": "AxiomADResearch.NativeGuards.bounded_mul_spec",
+      "callers": [
+        "research/runtime/rust/src/structured/mod.rs"
+      ]
+    },
+    {
+      "id": "native_guards.bounded_add",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "bounded_add",
+      "generated_symbol": "native_guards.bounded_add",
+      "theorem": "AxiomADResearch.NativeGuards.bounded_add_spec",
+      "callers": [
+        "research/runtime/rust/src/structured/mod.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_negation_graph.rs"
+      ]
+    },
+    {
+      "id": "native_guards.reverse_index",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "reverse_index",
+      "generated_symbol": "native_guards.reverse_index",
+      "theorem": "AxiomADResearch.NativeGuards.reverse_index_spec",
+      "callers": [
+        "research/runtime/rust/src/structured/mod.rs"
+      ]
+    },
+    {
+      "id": "native_guards.finite_word",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "finite_word",
+      "generated_symbol": "native_guards.finite_word",
+      "theorem": "AxiomADResearch.NativeGuards.finite_word_spec",
+      "callers": [
+        "research/runtime/rust/src/checked_scalar.rs",
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/rounded_ssa.rs",
+        "research/runtime/rust/src/structured/first_order.rs",
+        "research/runtime/rust/src/v4_arithmetic.rs",
+        "research/runtime/rust/src/v4_bulk/certified.rs",
+        "research/runtime/rust/src/v4_negation_graph.rs"
+      ]
+    },
+    {
+      "id": "native_guards.positive_finite_word",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "positive_finite_word",
+      "generated_symbol": "native_guards.positive_finite_word",
+      "theorem": "AxiomADResearch.NativeGuards.positive_word_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/structured/first_order.rs",
+        "research/runtime/rust/src/v4_special.rs"
+      ]
+    },
+    {
+      "id": "native_guards.nonzero_finite_word",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "nonzero_finite_word",
+      "generated_symbol": "native_guards.nonzero_finite_word",
+      "theorem": "AxiomADResearch.NativeGuards.nonzero_word_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/structured/first_order.rs",
+        "research/runtime/rust/src/v4_special.rs"
+      ]
+    },
+    {
+      "id": "native_guards.prior_reference",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "prior_reference",
+      "generated_symbol": "native_guards.prior_reference",
+      "theorem": "AxiomADResearch.NativeV4Admission.prior_reference_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.register_count_valid",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "register_count_valid",
+      "generated_symbol": "native_guards.register_count_valid",
+      "theorem": "AxiomADResearch.NativeV4Admission.register_count_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ]
+    },
+    {
+      "id": "native_guards.vector_width_valid",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "vector_width_valid",
+      "generated_symbol": "native_guards.vector_width_valid",
+      "theorem": "AxiomADResearch.NativeV4Admission.vector_width_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.category_valid",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "category_valid",
+      "generated_symbol": "native_guards.category_valid",
+      "theorem": "AxiomADResearch.NativeV4Admission.category_valid_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ]
+    },
+    {
+      "id": "native_guards.category_member",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "category_member",
+      "generated_symbol": "native_guards.category_member",
+      "theorem": "AxiomADResearch.NativeV4Admission.category_member_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ]
+    },
+    {
+      "id": "native_guards.activity_valid",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "activity_valid",
+      "generated_symbol": "native_guards.activity_valid",
+      "theorem": "AxiomADResearch.NativeV4Admission.activity_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ]
+    },
+    {
+      "id": "native_guards.lifetime_valid",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "lifetime_valid",
+      "generated_symbol": "native_guards.lifetime_valid",
+      "theorem": "AxiomADResearch.NativeV4Admission.lifetime_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ]
+    },
+    {
+      "id": "native_guards.lifetime_reusable",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "lifetime_reusable",
+      "generated_symbol": "native_guards.lifetime_reusable",
+      "theorem": "AxiomADResearch.NativeV4Admission.reusable_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.cell_advance",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "cell_advance",
+      "generated_symbol": "native_guards.cell_advance",
+      "theorem": "AxiomADResearch.NativeV4Admission.cell_advance_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ]
+    },
+    {
+      "id": "native_guards.layout_end",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "layout_end",
+      "generated_symbol": "native_guards.layout_end",
+      "theorem": "AxiomADResearch.NativeV4Admission.layout_end_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.matrix_extent",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "matrix_extent",
+      "generated_symbol": "native_guards.matrix_extent",
+      "theorem": "AxiomADResearch.NativeV4Admission.matrix_extent_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.reverse_event",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "reverse_event",
+      "generated_symbol": "native_guards.reverse_event",
+      "theorem": "AxiomADResearch.NativeV4Admission.reverse_event_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.export_event",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "export_event",
+      "generated_symbol": "native_guards.export_event",
+      "theorem": "AxiomADResearch.NativeV4Admission.export_event_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.signed_add",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "signed_add",
+      "generated_symbol": "native_guards.signed_add",
+      "theorem": "AxiomADResearch.NativeV4Admission.signed_add_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ]
+    },
+    {
+      "id": "native_guards.split_span",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "split_span",
+      "generated_symbol": "native_guards.split_span",
+      "theorem": "AxiomADResearch.NativeV4Allocation.split_span_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.coalesce_spans",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "coalesce_spans",
+      "generated_symbol": "native_guards.coalesce_spans",
+      "theorem": "AxiomADResearch.NativeV4Allocation.coalesce_spans_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.binary_activity",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "binary_activity",
+      "generated_symbol": "native_guards.binary_activity",
+      "theorem": "AxiomADResearch.NativeV4Allocation.binary_activity_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ]
+    },
+    {
+      "id": "native_guards.retain_until",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "retain_until",
+      "generated_symbol": "native_guards.retain_until",
+      "theorem": "AxiomADResearch.NativeV4Allocation.retain_until_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.next_adjoint",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "next_adjoint",
+      "generated_symbol": "native_guards.next_adjoint",
+      "theorem": "AxiomADResearch.NativeV4Allocation.next_adjoint_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ]
+    },
+    {
+      "id": "native_guards.advance_span",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "advance_span",
+      "generated_symbol": "native_guards.advance_span",
+      "theorem": "AxiomADResearch.NativeV4SpanLoop.advance_span_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.validate_spans",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "validate_spans",
+      "generated_symbol": "native_guards.validate_spans",
+      "theorem": "AxiomADResearch.NativeV4ArenaLoop.validate_spans_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.bind_layout_slots",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "bind_layout_slots",
+      "generated_symbol": "native_guards.bind_layout_slots",
+      "theorem": "AxiomADResearch.NativeV4SlotBinding.bind_layout_slots_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.admit_layout",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "admit_layout",
+      "generated_symbol": "native_guards.admit_layout",
+      "theorem": "AxiomADResearch.NativeV4SlotBinding.admit_layout_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.requirement_matches",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "requirement_matches",
+      "generated_symbol": "native_guards.requirement_matches",
+      "theorem": "AxiomADResearch.NativeV4Requirements.requirement_matches_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.inverse_matches",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "inverse_matches",
+      "generated_symbol": "native_guards.inverse_matches",
+      "theorem": "AxiomADResearch.NativeV4Requirements.inverse_matches_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.check_required_rows",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "check_required_rows",
+      "generated_symbol": "native_guards.check_required_rows",
+      "theorem": "AxiomADResearch.NativeV4Requirements.check_required_rows_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.check_inverse_rows",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "check_inverse_rows",
+      "generated_symbol": "native_guards.check_inverse_rows",
+      "theorem": "AxiomADResearch.NativeV4Requirements.check_inverse_rows_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.check_layout_requirements",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "check_layout_requirements",
+      "generated_symbol": "native_guards.check_layout_requirements",
+      "theorem": "AxiomADResearch.NativeV4Requirements.check_layout_requirements_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.admit_required_layout",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "admit_required_layout",
+      "generated_symbol": "native_guards.admit_required_layout",
+      "theorem": "AxiomADResearch.NativeV4RequiredAdmission.admit_required_layout_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.retain_read",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "retain_read",
+      "generated_symbol": "native_guards.retain_read",
+      "theorem": "AxiomADResearch.NativeV4ReadEvents.retain_read_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.retain_reads",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "retain_reads",
+      "generated_symbol": "native_guards.retain_reads",
+      "theorem": "AxiomADResearch.NativeV4ReadEvents.retain_reads_spec",
+      "callers": [
+        "research/runtime/rust/src/v4.rs"
+      ]
+    },
+    {
+      "id": "native_guards.first_arrival",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "first_arrival",
+      "generated_symbol": "native_guards.first_arrival",
+      "theorem": "AxiomADResearch.NativeV4ActivityEvents.first_arrival_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.operand_activity",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "operand_activity",
+      "generated_symbol": "native_guards.operand_activity",
+      "theorem": "AxiomADResearch.NativeV4ActivityEvents.operand_activity_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.pair_activity",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "pair_activity",
+      "generated_symbol": "native_guards.pair_activity",
+      "theorem": "AxiomADResearch.NativeV4ActivityEvents.pair_activity_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.prior_optional",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "prior_optional",
+      "generated_symbol": "native_guards.prior_optional",
+      "theorem": "AxiomADResearch.NativeV4GraphActivity.prior_optional_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.activity_step",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "activity_step",
+      "generated_symbol": "native_guards.activity_step",
+      "theorem": "AxiomADResearch.NativeV4GraphActivity.activity_step_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.propagate_activity",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "propagate_activity",
+      "generated_symbol": "native_guards.propagate_activity",
+      "theorem": "AxiomADResearch.NativeV4GraphActivity.propagate_activity_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.export_prefix",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "export_prefix",
+      "generated_symbol": "native_guards.export_prefix",
+      "theorem": "AxiomADResearch.NativeV4ExportEvents.export_prefix_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.requirement_row",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "requirement_row",
+      "generated_symbol": "native_guards.requirement_row",
+      "theorem": "AxiomADResearch.NativeV4BuildRequirements.requirement_row_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.build_requirements",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "build_requirements",
+      "generated_symbol": "native_guards.build_requirements",
+      "theorem": "AxiomADResearch.NativeV4BuildRequirements.build_requirements_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.retain_optional",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "retain_optional",
+      "generated_symbol": "native_guards.retain_optional",
+      "theorem": "AxiomADResearch.NativeV4ForwardLifetimes.retain_optional_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.forward_step",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "forward_step",
+      "generated_symbol": "native_guards.forward_step",
+      "theorem": "AxiomADResearch.NativeV4ForwardLifetimes.forward_step_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.forward_lifetimes",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "forward_lifetimes",
+      "generated_symbol": "native_guards.forward_lifetimes",
+      "theorem": "AxiomADResearch.NativeV4ForwardLifetimes.forward_lifetimes_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.mark_arrival",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "mark_arrival",
+      "generated_symbol": "native_guards.mark_arrival",
+      "theorem": "AxiomADResearch.NativeV4ReverseArrivals.mark_arrival_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.reverse_arrival_step",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "reverse_arrival_step",
+      "generated_symbol": "native_guards.reverse_arrival_step",
+      "theorem": "AxiomADResearch.NativeV4ReverseArrivals.reverse_arrival_step_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.reverse_arrival_at",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "reverse_arrival_at",
+      "generated_symbol": "native_guards.reverse_arrival_at",
+      "theorem": "AxiomADResearch.NativeV4ReverseArrivals.reverse_arrival_at_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.reverse_arrivals",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "reverse_arrivals",
+      "generated_symbol": "native_guards.reverse_arrivals",
+      "theorem": "AxiomADResearch.NativeV4ReverseArrivals.reverse_arrivals_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.adjoint_end_at",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "adjoint_end_at",
+      "generated_symbol": "native_guards.adjoint_end_at",
+      "theorem": "AxiomADResearch.NativeV4AdjointEnds.adjoint_end_at_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.adjoint_ends",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "adjoint_ends",
+      "generated_symbol": "native_guards.adjoint_ends",
+      "theorem": "AxiomADResearch.NativeV4AdjointEnds.adjoint_ends_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.reverse_primal_reads",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "reverse_primal_reads",
+      "generated_symbol": "native_guards.reverse_primal_reads",
+      "theorem": "AxiomADResearch.NativeV4ReverseReads.reverse_primal_reads_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.retain_pair",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "retain_pair",
+      "generated_symbol": "native_guards.retain_pair",
+      "theorem": "AxiomADResearch.NativeV4ReverseLifetimes.retain_pair_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.reverse_read_step",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "reverse_read_step",
+      "generated_symbol": "native_guards.reverse_read_step",
+      "theorem": "AxiomADResearch.NativeV4ReverseLifetimes.reverse_read_step_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.reverse_lifetimes",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "reverse_lifetimes",
+      "generated_symbol": "native_guards.reverse_lifetimes",
+      "theorem": "AxiomADResearch.NativeV4ReverseLifetimes.reverse_lifetimes_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.fill_span",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "fill_span",
+      "generated_symbol": "native_guards.fill_span",
+      "theorem": "AxiomADResearch.NativeV4Initialization.fill_span_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.initialize_due",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "initialize_due",
+      "generated_symbol": "native_guards.initialize_due",
+      "theorem": "AxiomADResearch.NativeV4Initialization.initialize_due_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.init_event_from_entry",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "init_event_from_entry",
+      "generated_symbol": "native_guards.init_event_from_entry",
+      "theorem": "AxiomADResearch.NativeV4InitPlan.init_event_from_entry_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.build_init_events",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "build_init_events",
+      "generated_symbol": "native_guards.build_init_events",
+      "theorem": "AxiomADResearch.NativeV4InitPlan.build_init_events_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.seed_adjoint",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "seed_adjoint",
+      "generated_symbol": "native_guards.seed_adjoint",
+      "theorem": "AxiomADResearch.NativeV4InitPlan.seed_adjoint_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.source_range",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "source_range",
+      "generated_symbol": "native_guards.source_range",
+      "theorem": "AxiomADResearch.NativeV4ExecutionSchedule.source_range_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.accumulate_broadcast",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "accumulate_broadcast",
+      "generated_symbol": "native_guards.accumulate_broadcast",
+      "theorem": "AxiomADResearch.NativeV4Accumulation.accumulate_broadcast_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.accumulate_weighted",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "accumulate_weighted",
+      "generated_symbol": "native_guards.accumulate_weighted",
+      "theorem": "AxiomADResearch.NativeV4WeightedAccumulation.accumulate_weighted_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.copy_span",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "copy_span",
+      "generated_symbol": "native_guards.copy_span",
+      "theorem": "AxiomADResearch.NativeV4GradientCopy.copy_span_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.export_input",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "export_input",
+      "generated_symbol": "native_guards.export_input",
+      "theorem": "AxiomADResearch.NativeV4GradientExport.export_input_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.export_gradient",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "export_gradient",
+      "generated_symbol": "native_guards.export_gradient",
+      "theorem": "AxiomADResearch.NativeV4GradientExport.export_gradient_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs"
+      ]
+    },
+    {
+      "id": "native_guards.lane_value",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "lane_value",
+      "generated_symbol": "native_guards.lane_value",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.lane_value_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk/checked.rs",
+        "research/runtime/rust/src/v4_bulk/simd.rs"
+      ]
+    },
+    {
+      "id": "native_guards.jet_add",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "jet_add",
+      "generated_symbol": "native_guards.jet_add",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_add_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/checked.rs",
+        "research/runtime/rust/src/v4_bulk/precision.rs"
+      ]
+    },
+    {
+      "id": "native_guards.jet_sub",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "jet_sub",
+      "generated_symbol": "native_guards.jet_sub",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_sub_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/checked.rs",
+        "research/runtime/rust/src/v4_bulk/precision.rs"
+      ]
+    },
+    {
+      "id": "native_guards.jet_mul",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "jet_mul",
+      "generated_symbol": "native_guards.jet_mul",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_mul_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/checked.rs",
+        "research/runtime/rust/src/v4_bulk/precision.rs"
+      ]
+    },
+    {
+      "id": "native_guards.jet_div",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "jet_div",
+      "generated_symbol": "native_guards.jet_div",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_div_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/checked.rs",
+        "research/runtime/rust/src/v4_bulk/precision.rs"
+      ]
+    },
+    {
+      "id": "native_guards.jet_neg",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "jet_neg",
+      "generated_symbol": "native_guards.jet_neg",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.jet_neg_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/v4_bulk/checked.rs",
+        "research/runtime/rust/src/v4_bulk/precision.rs"
+      ]
+    },
+    {
+      "id": "native_guards.square_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "square_parts",
+      "generated_symbol": "native_guards.square_parts",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.square_parts_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_special.rs"
+      ]
+    },
+    {
+      "id": "native_guards.reciprocal_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "reciprocal_parts",
+      "generated_symbol": "native_guards.reciprocal_parts",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.reciprocal_parts_spec",
+      "callers": [
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/v4_special.rs"
+      ]
+    },
+    {
+      "id": "native_guards.sqrt_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "sqrt_parts",
+      "generated_symbol": "native_guards.sqrt_parts",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.sqrt_parts_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_special.rs"
+      ]
+    },
+    {
+      "id": "native_guards.fma_value",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "fma_value",
+      "generated_symbol": "native_guards.fma_value",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.fma_value_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_special.rs"
+      ]
+    },
+    {
+      "id": "native_guards.div_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "div_parts",
+      "generated_symbol": "native_guards.div_parts",
+      "theorem": "AxiomADResearch.NativeV4ScalarFormula.div_parts_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_special.rs"
+      ]
+    },
+    {
+      "id": "native_guards.negate_word",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "negate_word",
+      "generated_symbol": "native_guards.negate_word",
+      "theorem": "AxiomADResearch.NativeNegateWord.negate_word_spec",
+      "callers": [
+        "research/runtime/rust/src/exact_arithmetic.rs",
+        "research/runtime/rust/src/exact_extended_arithmetic.rs",
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/rounded_arithmetic.rs",
+        "research/runtime/rust/src/rounded_ssa.rs",
+        "research/runtime/rust/src/v4_arithmetic.rs",
+        "research/runtime/rust/src/v4_negation_graph.rs",
+        "research/runtime/rust/src/wide_rounded_arithmetic.rs"
+      ]
+    },
+    {
+      "id": "native_guards.exact_scale",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "exact_scale",
+      "generated_symbol": "native_guards.exact_scale",
+      "theorem": "AxiomADResearch.NativeBinary64Scale.exact_scale_spec",
+      "callers": [
+        "research/runtime/rust/src/wide_rounded_arithmetic.rs"
+      ]
+    },
+    {
+      "id": "native_guards.compare_scaled",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "compare_scaled",
+      "generated_symbol": "native_guards.compare_scaled",
+      "theorem": "AxiomADResearch.NativeBinary64Scale.compare_scaled_spec",
+      "callers": [
+        "research/runtime/rust/src/exact_arithmetic.rs",
+        "research/runtime/rust/src/rounded_arithmetic.rs",
+        "research/runtime/rust/src/wide_rounded_arithmetic.rs"
+      ]
+    },
+    {
+      "id": "native_guards.binary_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "binary_parts",
+      "generated_symbol": "native_guards.binary_parts",
+      "theorem": "AxiomADResearch.NativeBinary64Cells.binary_parts_spec",
+      "callers": [
+        "research/runtime/rust/src/exact_arithmetic.rs",
+        "research/runtime/rust/src/rounded_arithmetic.rs",
+        "research/runtime/rust/src/wide_rounded_arithmetic.rs"
+      ]
+    },
+    {
+      "id": "native_guards.rounding_cell",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "rounding_cell",
+      "generated_symbol": "native_guards.rounding_cell",
+      "theorem": "AxiomADResearch.NativeBinary64Cells.rounding_cell_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.check_scaled_interval",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "check_scaled_interval",
+      "generated_symbol": "native_guards.check_scaled_interval",
+      "theorem": "AxiomADResearch.NativeBinary64Cells.check_scaled_interval_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.check_ratio_cell",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "check_ratio_cell",
+      "generated_symbol": "native_guards.check_ratio_cell",
+      "theorem": "AxiomADResearch.NativeBinary64Cells.check_ratio_cell_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.check_root_cell",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "check_root_cell",
+      "generated_symbol": "native_guards.check_root_cell",
+      "theorem": "AxiomADResearch.NativeBinary64Cells.check_root_cell_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.combine_coefficients",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "combine_coefficients",
+      "generated_symbol": "native_guards.combine_coefficients",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.combine_coefficients_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.sum_binary_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "sum_binary_parts",
+      "generated_symbol": "native_guards.sum_binary_parts",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.sum_binary_parts_spec",
+      "callers": [
+        "research/runtime/rust/src/exact_arithmetic.rs",
+        "research/runtime/rust/src/rounded_arithmetic.rs"
+      ]
+    },
+    {
+      "id": "native_guards.certify_product",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "certify_product",
+      "generated_symbol": "native_guards.certify_product",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.certify_product_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.certify_quotient",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "certify_quotient",
+      "generated_symbol": "native_guards.certify_quotient",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.certify_quotient_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.certify_root",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "certify_root",
+      "generated_symbol": "native_guards.certify_root",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.certify_root_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.certify_sum",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "certify_sum",
+      "generated_symbol": "native_guards.certify_sum",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.certify_sum_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.certify_fused",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "certify_fused",
+      "generated_symbol": "native_guards.certify_fused",
+      "theorem": "AxiomADResearch.NativeBinary64Arithmetic.certify_fused_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.certify_scalar_word",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "certify_scalar_word",
+      "generated_symbol": "native_guards.certify_scalar_word",
+      "theorem": "AxiomADResearch.NativeBinary64Dispatch.certify_scalar_word_spec",
+      "callers": [
+        "research/runtime/rust/src/checked_scalar.rs"
+      ]
+    },
+    {
+      "id": "native_guards.certified_literal",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "certified_literal",
+      "generated_symbol": "native_guards.certified_literal",
+      "theorem": "AxiomADResearch.NativeCertifiedWord.certified_literal_spec",
+      "callers": [
+        "research/runtime/rust/src/checked_scalar.rs",
+        "research/runtime/rust/src/v4_bulk/checked.rs"
+      ]
+    },
+    {
+      "id": "native_guards.certified_step",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "certified_step",
+      "generated_symbol": "native_guards.certified_step",
+      "theorem": "AxiomADResearch.NativeCertifiedWord.certified_step_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk/checked.rs"
+      ]
+    },
+    {
+      "id": "native_guards.scalar_local_parts",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "scalar_local_parts",
+      "generated_symbol": "native_guards.scalar_local_parts",
+      "theorem": "AxiomADResearch.NativeScalarLocal.scalar_local_parts_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk/checked.rs"
+      ]
+    },
+    {
+      "id": "native_guards.scalar_dot2",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "scalar_dot2",
+      "generated_symbol": "native_guards.scalar_dot2",
+      "theorem": "AxiomADResearch.NativeScalarLocal.scalar_dot2_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.scalar_dot3",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "scalar_dot3",
+      "generated_symbol": "native_guards.scalar_dot3",
+      "theorem": "AxiomADResearch.NativeScalarLocal.scalar_dot3_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.scalar_local_direction",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "scalar_local_direction",
+      "generated_symbol": "native_guards.scalar_local_direction",
+      "theorem": "AxiomADResearch.NativeScalarLocal.scalar_local_direction_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk/checked.rs"
+      ]
+    },
+    {
+      "id": "native_guards.certify_trace_row",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "certify_trace_row",
+      "generated_symbol": "native_guards.certify_trace_row",
+      "theorem": "AxiomADResearch.NativeArithmeticTrace.certify_trace_row_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.trace_inputs_finite",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "trace_inputs_finite",
+      "generated_symbol": "native_guards.trace_inputs_finite",
+      "theorem": "AxiomADResearch.NativeArithmeticTrace.trace_inputs_finite_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.certify_trace_rows",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "certify_trace_rows",
+      "generated_symbol": "native_guards.certify_trace_rows",
+      "theorem": "AxiomADResearch.NativeArithmeticTrace.certify_trace_rows_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.verify_arithmetic_trace",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "verify_arithmetic_trace",
+      "generated_symbol": "native_guards.verify_arithmetic_trace",
+      "theorem": "AxiomADResearch.NativeArithmeticTrace.verify_arithmetic_trace_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.trace_prefix_matches",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "trace_prefix_matches",
+      "generated_symbol": "native_guards.trace_prefix_matches",
+      "theorem": "AxiomADResearch.NativeTraceBinding.trace_prefix_matches_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.trace_outputs_match",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "trace_outputs_match",
+      "generated_symbol": "native_guards.trace_outputs_match",
+      "theorem": "AxiomADResearch.NativeTraceBinding.trace_outputs_match_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.verify_bound_arithmetic_trace",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "verify_bound_arithmetic_trace",
+      "generated_symbol": "native_guards.verify_bound_arithmetic_trace",
+      "theorem": "AxiomADResearch.NativeTraceBinding.verify_bound_arithmetic_trace_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.certificate_receipt_matches",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "certificate_receipt_matches",
+      "generated_symbol": "native_guards.certificate_receipt_matches",
+      "theorem": "AxiomADResearch.NativeReceiptBinding.certificate_receipt_matches_spec",
+      "callers": []
+    },
+    {
+      "id": "native_guards.release_certified_words",
+      "source": "research/runtime/rust/src/native_guards.rs",
+      "rust_symbol": "release_certified_words",
+      "generated_symbol": "native_guards.release_certified_words",
+      "theorem": "AxiomADResearch.NativeReceiptBinding.release_certified_words_spec",
+      "callers": [
+        "research/runtime/rust/src/v4_bulk/certified.rs"
+      ]
+    }
+  ],
+  "conditional_ids": [
+    "v4.arena.trace",
+    "v4.bulk.allocator",
+    "v4.bulk.schedule",
+    "v4.scalar.arithmetic"
+  ]
+}

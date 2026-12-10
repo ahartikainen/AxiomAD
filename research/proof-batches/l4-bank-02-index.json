@@ -1,0 +1,407 @@
+{
+  "scope": "Provider, density, special-function and structured supporting obligations. No automatic native L4 promotion.",
+  "targets": [
+    {
+      "id": "bank2-positive-quotient-error",
+      "group": "159-certified-provider-error",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.positive_quotient_error"
+      ]
+    },
+    {
+      "id": "bank2-inverse-residual",
+      "group": "159-certified-provider-error",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.inverse_residual"
+      ]
+    },
+    {
+      "id": "bank2-inverse-complement-error",
+      "group": "159-certified-provider-error",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.inverse_complement_error"
+      ]
+    },
+    {
+      "id": "bank2-normalized-tail-error",
+      "group": "159-certified-provider-error",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.normalized_tail_error"
+      ]
+    },
+    {
+      "id": "bank2-local-lipschitz-compose",
+      "group": "159-certified-provider-error",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.local_lipschitz_compose"
+      ]
+    },
+    {
+      "id": "bank2-reciprocal-slope-error",
+      "group": "159-certified-provider-error",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.reciprocal_slope_error"
+      ]
+    },
+    {
+      "id": "bank2-reciprocal-curvature-error",
+      "group": "159-certified-provider-error",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.reciprocal_curvature_error"
+      ]
+    },
+    {
+      "id": "bank2-geometric-tail-certificate",
+      "group": "159-certified-provider-error",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.geometric_tail_certificate"
+      ]
+    },
+    {
+      "id": "bank2-geometric-step-invariant",
+      "group": "159-certified-provider-error",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.geometric_step_invariant"
+      ]
+    },
+    {
+      "id": "bank2-series-tail-jet",
+      "group": "159-certified-provider-error",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.series_tail_jet"
+      ]
+    },
+    {
+      "id": "bank2-exp-shift-ratio",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.exp_shift_ratio"
+      ]
+    },
+    {
+      "id": "bank2-exp-derivative-rescale",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.exp_derivative_rescale"
+      ]
+    },
+    {
+      "id": "bank2-log-ratio-reconstruct",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.log_ratio_reconstruct"
+      ]
+    },
+    {
+      "id": "bank2-log-scale-reconstruct",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.log_scale_reconstruct"
+      ]
+    },
+    {
+      "id": "bank2-sigmoid-complement",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.sigmoid_complement"
+      ]
+    },
+    {
+      "id": "bank2-sigmoid-curvature-bound",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.sigmoid_curvature_bound"
+      ]
+    },
+    {
+      "id": "bank2-sigmoid-curvature-error",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.sigmoid_curvature_error"
+      ]
+    },
+    {
+      "id": "bank2-softplus-positive-branch",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.softplus_positive_branch"
+      ]
+    },
+    {
+      "id": "bank2-logit-complement",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.logit_complement"
+      ]
+    },
+    {
+      "id": "bank2-logsumexp-two-shift",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.logsumexp_two_shift"
+      ]
+    },
+    {
+      "id": "bank2-softmax-two-shift",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.softmax_two_shift"
+      ]
+    },
+    {
+      "id": "bank2-logdiffexp-domain",
+      "group": "160-stable-unary-jet",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.logdiffexp_domain"
+      ]
+    },
+    {
+      "id": "bank2-gamma-rate-score-deriv",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gamma_rate_score_deriv"
+      ]
+    },
+    {
+      "id": "bank2-gamma-rate-hessian",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gamma_rate_hessian"
+      ]
+    },
+    {
+      "id": "bank2-beta-observation-score",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.beta_observation_score"
+      ]
+    },
+    {
+      "id": "bank2-poisson-rate-score",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.poisson_rate_score"
+      ]
+    },
+    {
+      "id": "bank2-poisson-lograte-curvature",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.poisson_lograte_curvature"
+      ]
+    },
+    {
+      "id": "bank2-normal-scale-curvature",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.normal_scale_curvature"
+      ]
+    },
+    {
+      "id": "bank2-cauchy-location-curvature",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.cauchy_location_curvature"
+      ]
+    },
+    {
+      "id": "bank2-exponential-rate-score",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.exponential_rate_score"
+      ]
+    },
+    {
+      "id": "bank2-gamma-shift-tail-bound",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gamma_shift_tail_bound"
+      ]
+    },
+    {
+      "id": "bank2-gamma-series-ratio",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gamma_series_ratio"
+      ]
+    },
+    {
+      "id": "bank2-beta-reflection-probability",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.beta_reflection_probability"
+      ]
+    },
+    {
+      "id": "bank2-gaussian-density-slope",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gaussian_density_slope"
+      ]
+    },
+    {
+      "id": "bank2-gaussian-density-curvature",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gaussian_density_curvature"
+      ]
+    },
+    {
+      "id": "bank2-lambert-derivative-denom",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.lambert_derivative_denom"
+      ]
+    },
+    {
+      "id": "bank2-lambert-forward-deriv",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.lambert_forward_deriv"
+      ]
+    },
+    {
+      "id": "bank2-lambert-forward-curvature",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.lambert_forward_curvature"
+      ]
+    },
+    {
+      "id": "bank2-bessel-series-ratio",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.bessel_series_ratio"
+      ]
+    },
+    {
+      "id": "bank2-bessel-recurrence-error",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.bessel_recurrence_error"
+      ]
+    },
+    {
+      "id": "bank2-hypergeom-ratio-majorant",
+      "group": "161-density-and-special",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.hypergeom_ratio_majorant"
+      ]
+    },
+    {
+      "id": "bank2-row-slice-last",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.row_slice_last"
+      ]
+    },
+    {
+      "id": "bank2-column-major-injective",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.column_major_injective"
+      ]
+    },
+    {
+      "id": "bank2-mask-tail-bounds",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.mask_tail_bounds"
+      ]
+    },
+    {
+      "id": "bank2-masked-tail-reject",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.masked_tail_reject"
+      ]
+    },
+    {
+      "id": "bank2-signed-add-overflow",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.signed_add_overflow"
+      ]
+    },
+    {
+      "id": "bank2-signed-saturate-bounds",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.signed_saturate_bounds"
+      ]
+    },
+    {
+      "id": "bank2-cast-error-compose",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.cast_error_compose"
+      ]
+    },
+    {
+      "id": "bank2-fixed-fold-eager-rejection",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.fixed_fold_eager_rejection"
+      ]
+    },
+    {
+      "id": "bank2-fixed-select-branch-jvp",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.fixed_select_branch_jvp"
+      ]
+    },
+    {
+      "id": "bank2-reduction-mean-error",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.reduction_mean_error"
+      ]
+    },
+    {
+      "id": "bank2-variance-shift-invariance",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.variance_shift_invariance"
+      ]
+    },
+    {
+      "id": "bank2-covariance-bilinear-jvp",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.covariance_bilinear_jvp"
+      ]
+    },
+    {
+      "id": "bank2-cholesky-diagonal-positive",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.cholesky_diagonal_positive"
+      ]
+    },
+    {
+      "id": "bank2-triangular-pivot-error",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.triangular_pivot_error"
+      ]
+    },
+    {
+      "id": "bank2-ode-error-step",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.ode_error_step"
+      ]
+    },
+    {
+      "id": "bank2-quadrature-weighted-error",
+      "group": "162-typed-structured-policy",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.quadrature_weighted_error"
+      ]
+    }
+  ],
+  "checks": [
+    "l4-all-group-coverage"
+  ]
+}

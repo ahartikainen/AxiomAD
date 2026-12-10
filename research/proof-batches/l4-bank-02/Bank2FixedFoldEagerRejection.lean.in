@@ -1,0 +1,18 @@
+import Mathlib.Data.List.Basic
+
+/-! Folding must preserve the eager failure of either input; supporting proof, not native L4 certification. -/
+namespace AxiomADBatch.L4Bank2
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem fixed_fold_eager_rejection {A B C : Type} (a : Option A) (b : Option B) (f : A → B → Option C) (h : a=none ∨ b=none) : (a.bind (fun x => b.bind (f x)))=none := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank2

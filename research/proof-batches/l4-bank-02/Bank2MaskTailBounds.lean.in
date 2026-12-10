@@ -1,0 +1,18 @@
+import Mathlib.Data.Nat.Basic
+
+/-! An active SIMD tail lane has a valid scalar index; supporting proof, not native L4 certification. -/
+namespace AxiomADBatch.L4Bank2
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem mask_tail_bounds (base lane width size : Nat) (hl : lane<width) (hb : base ≤ size) (hm : lane<size-base) : base+lane<size := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank2

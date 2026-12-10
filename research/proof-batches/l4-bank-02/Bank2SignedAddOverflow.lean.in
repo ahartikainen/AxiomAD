@@ -1,0 +1,18 @@
+import Mathlib.Data.Int.Basic
+
+/-! Checked signed addition rejection is exactly a bound violation; supporting proof, not native L4 certification. -/
+namespace AxiomADBatch.L4Bank2
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem signed_add_overflow (x y lo hi : Int) : ¬ (lo ≤ x+y ∧ x+y ≤ hi) ↔ x+y<lo ∨ hi<x+y := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank2

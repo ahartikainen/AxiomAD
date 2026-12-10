@@ -1,0 +1,18 @@
+import Mathlib.Data.Nat.Basic
+
+/-! An inactive SIMD tail lane is outside the logical vector; supporting proof, not native L4 certification. -/
+namespace AxiomADBatch.L4Bank2
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem masked_tail_reject (base lane size : Nat) (hb : base ≤ size) (hm : size-base ≤ lane) : size ≤ base+lane := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank2
