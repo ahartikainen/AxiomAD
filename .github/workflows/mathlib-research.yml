@@ -32,6 +32,7 @@ on:
       - 'research/verification/implementation-coverage.json'
       - 'scripts/check_structured_fixture.py'
       - 'research/runtime/fixtures/structured*'
+      - 'scripts/pin_ci_lean.sh'
       - '.github/workflows/mathlib-research.yml'
   pull_request:
     paths:
@@ -57,6 +58,7 @@ on:
       - 'research/verification/implementation-coverage.json'
       - 'scripts/check_structured_fixture.py'
       - 'research/runtime/fixtures/structured*'
+      - 'scripts/pin_ci_lean.sh'
       - '.github/workflows/mathlib-research.yml'
 
 permissions:
@@ -90,6 +92,11 @@ jobs:
           lint: false
           use-mathlib-cache: false
           use-github-cache: false
+      - name: Pin Lean for audits outside the checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/pin_ci_lean.sh 2>&1 | tee "$RESEARCH_OUTPUT/lean-toolchain-preflight.log"
       - name: Test research harness
         run: |
           python3 scripts/test_mathlib_research.py

@@ -1,21 +1,134 @@
-name: FloatSpec verification
+name: Research utilities
 
 on:
   workflow_dispatch:
     inputs:
+      task:
+        description: Research utility to execute (one per run)
+        type: choice
+        options:
+          - graph-atlas
+          - offline-mathlib
+          - floatspec
+        default: graph-atlas
+        required: true
+      max_ops:
+        description: Atlas only - maximum instructions per circuit (1-8)
+        type: number
+        default: 5
+        required: true
+      max_cases:
+        description: Atlas only - candidate budget per input-count job (1-10000000)
+        type: number
+        default: 1000000
+        required: true
       scope:
-        description: Modules to compile and audit
+        description: FloatSpec only - modules to compile and audit
         type: choice
         options:
           - ieee-and-error-bounds
           - all-production
         default: ieee-and-error-bounds
+        required: true
 
 permissions:
   contents: read
 
 jobs:
-  verify:
+  discover:
+    if: inputs.task == 'graph-atlas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        inputs: [1, 2, 3, 4]
+    env:
+      INPUT_COUNT: ${{ matrix.inputs }}
+      MAX_OPS: ${{ inputs.max_ops }}
+      MAX_CASES: ${{ inputs.max_cases }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Pin Lean for work outside the checkout
+        shell: bash
+        run: bash scripts/pin_ci_lean.sh
+      - name: Validate bounds and build proof-checked atlas generator
+        shell: bash
+        run: |
+          [[ "$MAX_OPS" =~ ^[0-9]+$ && "$MAX_CASES" =~ ^[0-9]+$ ]]
+          (( MAX_OPS >= 1 && MAX_OPS <= 8 && MAX_CASES >= 1 && MAX_CASES <= 10000000 ))
+          lake --no-cache --wfail build AxiomAD axiomad-atlas
+          lake env lean Audit.lean
+      - name: Generate and re-index atlas
+        shell: bash
+        run: |
+          mkdir -p atlas-output
+          lake exe axiomad-atlas "$INPUT_COUNT" "$MAX_OPS" "$MAX_CASES" atlas-output/atlas.json | tee atlas-output/stats.csv
+          sha256sum atlas-output/atlas.json > atlas-output/SHA256SUMS.txt
+      - name: Upload atlas
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: graph-atlas-${{ matrix.inputs }}-inputs
+          path: atlas-output/
+          if-no-files-found: error
+          retention-days: 30
+
+  package:
+    if: inputs.task == 'offline-mathlib'
+    concurrency:
+      group: offline-mathlib-4.36.0-linux-x64
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout AxiomAD
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Pin Lean for work outside the checkout
+        shell: bash
+        run: bash scripts/pin_ci_lean.sh
+      - name: Download, verify and package Mathlib
+        shell: bash
+        run: |
+          bash scripts/package_mathlib.sh "$RUNNER_TEMP/mathlib-offline-output"
+          {
+            echo '## Mathlib offline archive'
+            echo 'Download the artifact below, extract its ZIP, and upload all numbered parts plus the checksum and manifest files.'
+            echo '```'
+            cat "$RUNNER_TEMP/mathlib-offline-output/manifest.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload split archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mathlib-4.36.0-linux-x86_64
+          path: ${{ runner.temp }}/mathlib-offline-output/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  verify-floatspec:
+    if: inputs.task == 'floatspec'
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
@@ -34,6 +147,9 @@ jobs:
           lint: false
           use-mathlib-cache: false
           use-github-cache: false
+      - name: Pin Lean for work outside the checkout
+        shell: bash
+        run: bash scripts/pin_ci_lean.sh
       - name: Test verification harness
         run: python3 scripts/test_floatspec_audit.py
       - name: Fetch pinned sources and Mathlib cache

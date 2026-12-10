@@ -83,6 +83,12 @@ jobs:
           lint: false
           use-mathlib-cache: false
           use-github-cache: false
+      - name: Pin Lean for audits outside the checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-report"
+          bash scripts/pin_ci_lean.sh 2>&1 | tee "$RUNNER_TEMP/native-report/lean-toolchain-preflight.log"
       - name: Test real Lean kernel fingerprinting and audit harness
         run: |
           python3 scripts/test_research_audit.py

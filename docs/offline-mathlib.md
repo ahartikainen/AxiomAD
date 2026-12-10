@@ -1,6 +1,6 @@
 # Offline Mathlib research environment
 
-The optional **Prepare offline Mathlib** workflow packages Mathlib v4.36.0
+The optional **Research utilities** workflow (`offline-mathlib` task) packages Mathlib v4.36.0
 for Linux x86-64, compatible with the existing Lean 4.36.0 toolchain. It
 is manual-only and does not change AxiomAD's dependencies or ordinary CI.
 
@@ -22,7 +22,7 @@ are not included. No model or research code is changed.
 ## Generate and download
 
 1. Push the workflow to the default branch. In GitHub Actions, select
-   **Prepare offline Mathlib**, then **Run workflow**.
+   **Research utilities**, then **Run workflow**, and choose `offline-mathlib`.
 2. Open the successful run and download the artifact named
    `mathlib-4.36.0-linux-x86_64`. It is a ZIP containing the numbered
    200 MiB parts (the final part may be smaller), `SHA256SUMS.txt`,

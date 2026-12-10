@@ -45,7 +45,7 @@ counted separately; a count is not a proof of executable safety. This audit
 trusts the pinned Lean kernel and supplied Mathlib cache, and does not prove
 that the mathematical definitions correctly model hardware behavior.
 
-The manually dispatched **FloatSpec verification** workflow provides an
+The manually dispatched **Research utilities** workflow (`floatspec` task) provides an
 independent clean build on a GitHub runner. Select `ieee-and-error-bounds` for
 IEEE arithmetic and the full Prop error-theorem umbrella (as of round 41), or `all-production` for every
 production module. It fetches the exact upstream revisions, applies the
