@@ -31,6 +31,7 @@ MODULE = re.compile(r'[A-Za-z][A-Za-z0-9_]*\Z')
 THEOREM = re.compile(r'[A-Za-z_][A-Za-z0-9_.\']*\Z')
 MARKER = '{{PROOF}}'
 CURRENT = 'research/proof-batches/current.txt'
+BATCH_DIR = 'research/proof-batches/'
 PASS = {'proved', 'check_passed'}
 # Fixed, reviewed setup profiles. A native candidate cannot use an arbitrary
 # stale .olean or silently bypass the locked dependency replay.
@@ -115,7 +116,7 @@ def load_manifest(path, root=ROOT):
     require_id(manifest['batch_id'])
     problems = {}
     modules, names = set(), set()
-    sources = {str(path.relative_to(root)): file_sha(path)}
+    sources = {path.relative_to(root).as_posix(): file_sha(path)}
     for p in manifest['problems']:
         pid = require_id(p['id'])
         if pid in problems:
@@ -142,13 +143,13 @@ def load_manifest(path, root=ROOT):
                 raise ValueError(f'invalid or duplicate theorems: {pid}')
             names.update(targets)
             template = inside(root, p['template'])
-            sources[str(template.relative_to(root))] = file_sha(template)
+            sources[template.relative_to(root).as_posix()] = file_sha(template)
             source = template.read_text(encoding='utf-8')
             for c in candidates:
                 render(source, candidate_body(c, root))
                 if 'proof_file' in c:
                     f = inside(root, c['proof_file'])
-                    sources[str(f.relative_to(root))] = file_sha(f)
+                    sources[f.relative_to(root).as_posix()] = file_sha(f)
         elif kind == 'command':
             validate_steps(p['verify_steps'])
             for c in candidates:
@@ -226,6 +227,71 @@ def partition(problems, ordered, selected, shards):
             for i, group in enumerate(bins)]
 
 
+
+def verification_context(root=ROOT):
+    """Fingerprint committed non-batch code, pins and verification machinery.
+
+    Batch source changes are checked separately per problem and dependency.
+    Any other tracked change conservatively invalidates carried evidence.
+    """
+    raw = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-s', '-z'])
+    entries = []
+    for row in raw.split(b'\0'):
+        if not row:
+            continue
+        meta, name = row.split(b'\t', 1)
+        if meta.split()[-1] != b'0':
+            raise ValueError('unmerged verification context')
+        if not name.startswith(BATCH_DIR.encode()):
+            entries.append(row)
+    return sha(b'\0'.join(sorted(entries)))
+
+
+def verify_resume(manifest, context, root=ROOT):
+    resume = manifest.get('resume')
+    if resume is None:
+        return None
+    if resume.get('context_sha256') != context:
+        raise ValueError('retry context changed; regenerate from original manifest and evidence')
+    state_name = resume['state_path']
+    git('ls-files', '--error-unmatch', state_name, root=root)
+    state = json.loads(inside(root, state_name).read_text(encoding='utf-8'))
+    state_digest = sha(json.dumps(state, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode())
+    if state_digest != resume['state_sha256']:
+        raise ValueError('retry ledger differs from generated state')
+    original, problems, ordered, sources = load_manifest(resume['original_manifest'], root)
+    source_digest = sha(json.dumps(sources, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode())
+    if (original.get('resume') is not None or original['batch_id'] != manifest['batch_id']
+            or source_digest != resume.get('original_inputs_sha256')):
+        raise ValueError('original batch inputs changed; regenerate the retry manifest')
+    for name in sources:
+        git('ls-files', '--error-unmatch', name, root=root)
+    targets, replay, skipped = (set(resume[k]) for k in ('unresolved_targets', 'replay_prerequisites', 'skipped'))
+    if (targets & replay or targets & skipped or replay & skipped
+            or targets | replay | skipped != set(ordered)
+            or closure(problems, targets) != targets | replay
+            or resume['previously_proved'] != len(replay | skipped)
+            or resume['original_total'] != len(ordered)
+            or set(state['solved']) != replay | skipped
+            or set(state['unresolved']) != targets
+            or set(state['replay_prerequisites']) != replay
+            or set(state['skipped']) != skipped
+            or state['context_sha256'] != context
+            or state['manifest'] != resume['original_manifest']
+            or {p['id'] for p in manifest['problems']} != targets | replay):
+        raise ValueError('retry partition differs from original dependency closure')
+    for p in manifest['problems']:
+        op = problems[p['id']]
+        if {k: v for k, v in p.items() if k != 'candidates'} != {k: v for k, v in op.items() if k != 'candidates'}:
+            raise ValueError('retry problem differs from original: ' + p['id'])
+        if p['id'] in replay:
+            if (len(p['candidates']) != 1 or p['candidates'][0] not in op['candidates']
+                    or p['candidates'][0] != state['solved'][p['id']]['candidate']):
+                raise ValueError('invalid pinned prerequisite: ' + p['id'])
+        elif p['candidates'] != op['candidates']:
+            raise ValueError('retry candidates differ from original: ' + p['id'])
+    return resume
+
 def make_plan(manifest_path, only='', shards=1, root=ROOT):
     root = Path(root).resolve()
     if manifest_path == 'current':
@@ -240,8 +306,12 @@ def make_plan(manifest_path, only='', shards=1, root=ROOT):
     # Explicitly require every manifest input to be committed, including proof files.
     for name in sources:
         git('ls-files', '--error-unmatch', name, root=root)
+    context = verification_context(root)
+    resume = verify_resume(manifest, context, root)
     return {'schema_version': 1, 'batch_id': manifest['batch_id'], 'commit': git('rev-parse', 'HEAD', root=root),
-            'manifest': str(inside(root, manifest_path).relative_to(root)), 'input_sha256': sources,
+            'manifest': inside(root, manifest_path).relative_to(root).as_posix(), 'input_sha256': sources,
+            'verification_context_sha256': context,
+            **({'resume': resume} if resume is not None else {}),
             'selected': [p for p in ordered if p in selected],
             'shards': partition(problems, ordered, selected, shards)}
 
@@ -471,6 +541,11 @@ def run_batch(args):
     manifest, problems, ordered, sources = load_manifest(plan['manifest'])
     if sources != plan['input_sha256']:
         raise ValueError('plan source hashes differ')
+    context = verification_context()
+    if plan.get('verification_context_sha256', context) != context:
+        raise ValueError('plan verification context differs')
+    if verify_resume(manifest, context) != plan.get('resume'):
+        raise ValueError('plan retry metadata differs')
     expected = partition(problems, ordered, set(plan['selected']), len(plan['shards']))
     if expected != plan['shards'] or closure(problems, plan['selected']) != set(plan['selected']):
         raise ValueError('plan dependency assignment differs')
@@ -487,6 +562,10 @@ def run_batch(args):
                'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT', '1'),
                'shard': args.shard, 'shards': len(plan['shards']), 'started_at': now(), 'status': 'running',
                'problems': {pid: {'status': 'not_run', 'attempts': []} for pid in shard['problems']}}
+    if plan.get('resume'):
+        summary['resume'] = plan['resume']
+        for pid, row in summary['problems'].items():
+            row['resume_role'] = 'replay_prerequisite' if pid in plan['resume']['replay_prerequisites'] else 'unresolved_target'
     checkpoint = lambda: write_json(out / 'summary.json', summary)
     checkpoint()
     batch_started = time.monotonic()

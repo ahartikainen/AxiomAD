@@ -185,6 +185,9 @@ def aggregate(records, run_info=None):
         group = batches.setdefault(key, {'run_id': key[0], 'run_attempt': key[1], 'commit': key[2], 'batch_id': key[3],
                                          'expected_shards': len(plan.get('shards', [])) or s.get('shards'),
                                          'shards': [], 'problems': {}, 'planned': plan.get('selected', [pid for shard in plan.get('shards', []) for pid in shard['problems']])})
+        if plan.get('resume') is not None:
+            if group.setdefault('resume', plan['resume']) != plan['resume']:
+                raise ValueError('inconsistent retry metadata within one batch')
         shard = s.get('shard', 'unknown')
         group['shards'].append({'shard': shard, 'artifact': r['name'], 'status': s.get('status', s.get('batch_status', 'unknown')),
                                 'completion_marker_valid': info['completion_marker_valid'],
@@ -197,6 +200,7 @@ def aggregate(records, run_info=None):
             group['problems'][pid] = {'status': row['status'], 'winner': row.get('winner'),
                                        'winner_path': row.get('winner_path'), 'blocked_by': row.get('blocked_by'),
                                        'attempts': len(row.get('attempts', [])), 'artifact': r['name'],
+                                       **({'resume_role': row['resume_role']} if 'resume_role' in row else {}),
                                        'elapsed_seconds': duration(row),
                                        'attempt_seconds': round(sum(duration(a) or 0 for a in row.get('attempts', [])), 3),
                                        'command_seconds': round(sum(step.get('seconds', 0) or 0 for a in row.get('attempts', []) for step in a.get('steps', [])), 3)}
@@ -209,6 +213,12 @@ def aggregate(records, run_info=None):
                            else 'incomplete')
         group['counts'] = {s: sum(r['status'] == s for r in group['problems'].values())
                            for s in ('proved', 'check_passed', 'failed', 'blocked', 'not_run', 'running')}
+        if 'resume' in group:
+            group['incremental_counts'] = {
+                'skipped_previously_proved': len(group['resume']['skipped']),
+                'new_targets_proved': sum(group['problems'].get(p, {}).get('status') in PASS for p in group['resume']['unresolved_targets']),
+                'prerequisites_replayed': sum(group['problems'].get(p, {}).get('status') in PASS for p in group['resume']['replay_prerequisites']),
+            }
         group['total_shard_execution_seconds'] = round(sum(s['elapsed_seconds'] or 0 for s in group['shards']), 3)
         group['total_attempt_seconds'] = round(sum(p['attempt_seconds'] for p in group['problems'].values()), 3)
         group['retry_problems'] = sorted(set(group['planned']) - {pid for pid, row in group['problems'].items() if row['status'] in PASS}

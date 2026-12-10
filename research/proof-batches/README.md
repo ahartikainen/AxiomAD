@@ -324,3 +324,50 @@ The local collector, archive split, retry-list and checksum-verified
 cleanup commands also accept the automatic combined artifacts. Collect all shards from the same run and
 attempt, including failed ones. Large native rebuilds also retain textual
 logs and audit reports (not compiled `.olean` files).
+
+## Incremental retries and a cumulative exploration ledger
+
+Keep the original full manifest as the editable source of truth. A retry is a
+separate, generated manifest. After downloading an Actions combined ZIP (or
+individual shard ZIPs), run from a clean, committed checkout:
+
+```sh
+python scripts/proof_batch_resume.py --manifest research/proof-batches/l4-wave1.json --evidence /path/to/combined.zip --state research/proof-batches/l4-wave1-progress-03.json --output research/proof-batches/l4-wave1-next-03.json --set-current
+```
+
+For artifacts created before verification-context fingerprints were added,
+append `--allow-legacy` **once** at initial import. This requires byte-identical
+archived manifest/template/candidate inputs and validates winning source,
+Lean audit logs, theorem types and native support lock hashes. Legacy evidence
+is explicitly marked as lacking the original full tree fingerprint. It is
+exploration evidence only. Keep the original ZIPs as durable evidence.
+
+Commit the new progress ledger, retry manifest and current pointer. The next
+manual run using `current` explores only unresolved targets. Previously proved
+independent targets are omitted; required proved predecessors retain only the
+exact winning tactic and are rebuilt and audited in the new runner. No compiled
+objects are imported from artifacts. Command-based checks are always rerun
+when selected, since their environment and effects may differ. The report
+labels new targets and replay prerequisites separately.
+
+On subsequent iterations, pass the previous cumulative ledger in addition to
+new evidence (repeat `--evidence` for multiple ZIPs, in chronological order):
+
+```sh
+python scripts/proof_batch_resume.py --manifest research/proof-batches/l4-wave1.json --previous research/proof-batches/l4-wave1-progress-03.json --evidence /path/to/next-combined.zip --state research/proof-batches/l4-wave1-progress-04.json --output research/proof-batches/l4-wave1-next-04.json --set-current
+```
+
+If only editing unresolved candidates, commit the changes to the original
+manifest and regenerate using `--previous` with no new evidence; no new
+`--allow-legacy` is required. The script invalidates a carried proof if its
+statement, source, winning tactic, dependency keys, or non-batch committed
+verification context changes. A failed replay also invalidates that proof and
+its dependents. Changes outside the batch directory conservatively invalidate
+all carried evidence. A stale generated retry is rejected at planning time;
+regenerate it instead of editing it directly. The full original manifest is
+always available for a complete fresh exploration run.
+
+When every Lean target is recorded as solved, the script writes the final
+ledger and reports `retry_created: false`; it does not dispatch an empty job
+or change the current pointer. A separate fresh integration and certification
+audit is still mandatory before any official L4 promotion.

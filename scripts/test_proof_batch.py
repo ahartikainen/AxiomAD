@@ -13,6 +13,7 @@ import zipfile
 import proof_batch as batch
 import proof_batch_artifacts as artifacts
 import proof_batch_collect_run as collector
+import proof_batch_resume as resume
 
 
 class BatchTests(unittest.TestCase):
@@ -379,6 +380,178 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(len(groups), 32)
         self.assertEqual(max(len(g['problems']) for g in groups), 46)
         self.assertEqual(sum(len(g['problems']) for g in groups), 120)
+
+
+class ResumeTests(unittest.TestCase):
+    """Synthetic kernel logs exercise evidence binding, not Lean proof validity."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo = self.root / 'repo'
+        self.repo.mkdir()
+        batch.git('init', '-q', root=self.repo)
+        batch.git('config', 'user.email', 'test@example.invalid', root=self.repo)
+        batch.git('config', 'user.name', 'Test', root=self.repo)
+        self.directory = self.repo / 'research/proof-batches'
+        self.directory.mkdir(parents=True)
+        self.manifest_path = 'research/proof-batches/test.json'
+        self.manifest = {'schema_version': 1, 'batch_id': 'test', 'problems': []}
+        for pid, deps in [('p1', []), ('p2', ['p1']), ('p3', [])]:
+            module = 'Test' + pid.upper()
+            template = self.directory / (module + '.lean.in')
+            template.write_text('theorem ' + pid + ' : True := by\n  {{PROOF}}\n', encoding='utf-8')
+            self.manifest['problems'].append({'id': pid, 'module': module, 'theorems': [pid],
+                'template': template.relative_to(self.repo).as_posix(), 'depends_on': deps,
+                'candidates': [{'id': 'bad', 'tactics': 'fail'}, {'id': 'good', 'tactics': 'trivial'}]})
+        (self.repo / 'lean-toolchain').write_text('leanprover/lean4:v4.36.0\n')
+        batch.write_json(self.repo / self.manifest_path, self.manifest)
+        self.commit()
+
+    def commit(self):
+        batch.git('add', '.', root=self.repo)
+        batch.git('commit', '-qm', 'test', root=self.repo)
+
+    def artifact(self, name, plan, statuses, *, legacy=False, corrupt=False):
+        """Create a minimal historical artifact with exact runner evidence shape."""
+        plan = dict(plan)
+        if legacy:
+            plan.pop('verification_context_sha256', None)
+        shard = plan['shards'][0]
+        manifest = json.loads((self.repo / plan['manifest']).read_text())
+        problems = {p['id']: p for p in manifest['problems']}
+        summary = {'batch_id': plan['batch_id'], 'commit': plan['commit'], 'shard': 0, 'shards': 1,
+                   'run_id': name, 'run_attempt': '1', 'status': 'incomplete', 'problems': {},
+                   'toolchain': {'lean': batch.LEAN_COMMIT, 'mathlib': batch.MATHLIB_REV}}
+        path = self.root / (name + '.zip')
+        with zipfile.ZipFile(path, 'x') as z:
+            def put(name, value):
+                z.writestr(name, json.dumps(value, sort_keys=True))
+            put('plan.json', plan)
+            for f in plan['input_sha256']:
+                z.writestr('results/inputs/' + f, (self.repo / f).read_bytes())
+            for pid in shard['problems']:
+                p = problems[pid]
+                base = f'results/problems/{pid}/'
+                put(base + 'problem.json', p)
+                status = statuses[pid]
+                row = {'status': status, 'attempts': []}
+                if status == 'proved':
+                    c = next(c for c in p['candidates'] if c['id'] == 'good')
+                    source = resume.current_source(p, c, self.repo)
+                    declaration = {'name': pid, 'kind': 'theorem', 'unsafe': False, 'partial': False,
+                                   'references': [], 'proof_references': [], 'levels': [], 'type': ['const', 'True']}
+                    log = (f'RESEARCH AUDIT: 1 declarations, 1 theorems, 0 unsafe declarations\n'
+                           f'NATIVE DECL: {json.dumps(declaration)}\n'
+                           f"'{pid}' does not depend on any axioms\n").encode()
+                    audit = batch.audit_log(log.decode(), p['theorems'], p['module'])
+                    types = {pid: batch.sha(json.dumps({k: declaration[k] for k in ('levels', 'type')}, sort_keys=True).encode())}
+                    winner_path = f'problems/{pid}/002-good'
+                    prefix = 'results/' + winner_path + '/'
+                    winner = {'status': 'proved', 'id': 'good', 'path': winner_path, 'candidate': c,
+                              'source_sha256': batch.sha(source), 'theorem_type_sha256': types, 'axioms': audit['axioms'],
+                              'steps': [{'status': 'passed', 'returncode': 0, 'log_sha256': batch.sha(log)}]}
+                    row.update(winner='good', winner_path=winner_path, attempts=[winner])
+                    put(prefix + 'attempt.json', winner)
+                    put(base + 'solution.json', winner)
+                    put(prefix + 'kernel-audit.json', audit)
+                    z.writestr(prefix + p['module'] + '.lean', source)
+                    z.writestr(prefix + 'audited.lean.txt', batch.instrument(source, p['theorems'], native_contracts=True))
+                    z.writestr(prefix + 'lean.log', log + (b'changed' if corrupt and pid == 'p1' else b''))
+                put(base + 'result.json', row)
+                summary['problems'][pid] = row
+            put('results/summary.json', summary)
+        return path
+
+    def initial(self, **kwargs):
+        plan = batch.make_plan(self.manifest_path, shards=1, root=self.repo)
+        artifact = self.artifact('initial', plan, {'p1': 'proved', 'p2': 'failed', 'p3': 'proved'}, **kwargs)
+        return artifact
+
+    def commit_retry(self, state, retry):
+        state_path = 'research/proof-batches/progress.json'
+        retry_path = 'research/proof-batches/retry.json'
+        retry['resume']['state_path'] = state_path
+        batch.write_json(self.repo / state_path, state)
+        batch.write_json(self.repo / retry_path, retry)
+        self.commit()
+        return retry_path
+
+    def test_skip_independent_and_replay_only_winner_then_finish(self):
+        state, retry = resume.prepare(self.manifest_path, [self.initial()], root=self.repo)
+        self.assertEqual(set(state['solved']), {'p1', 'p3'})
+        self.assertEqual(state['unresolved'], ['p2'])
+        self.assertEqual(state['replay_prerequisites'], ['p1'])
+        self.assertEqual(state['skipped'], ['p3'])
+        self.assertEqual(retry['problems'][0]['candidates'], [{'id': 'good', 'tactics': 'trivial'}])
+        retry_path = self.commit_retry(state, retry)
+        plan = batch.make_plan(retry_path, shards=32, root=self.repo)
+        self.assertEqual(plan['selected'], ['p1', 'p2'])
+        self.assertEqual(len(plan['shards']), 1)
+        second = self.artifact('second', plan, {'p1': 'proved', 'p2': 'proved'})
+        final, nothing = resume.prepare(self.manifest_path, [second], previous=state, root=self.repo)
+        self.assertIsNone(nothing)
+        self.assertEqual(set(final['solved']), {'p1', 'p2', 'p3'})
+        self.assertEqual(final['certification'], 'exploratory_only')
+
+    def test_failed_replay_and_changed_dependency_invalidate_dependents(self):
+        plan = batch.make_plan(self.manifest_path, root=self.repo)
+        first = self.artifact('all', plan, {p: 'proved' for p in plan['selected']})
+        state, nothing = resume.prepare(self.manifest_path, [first], root=self.repo)
+        self.assertIsNone(nothing)
+        plan = batch.make_plan(self.manifest_path, only='p1', root=self.repo)
+        fail = self.artifact('failed-replay', plan, {'p1': 'failed'})
+        next_state, _ = resume.prepare(self.manifest_path, [fail], previous=state, root=self.repo)
+        self.assertEqual(set(next_state['solved']), {'p3'})
+        self.assertEqual(set(next_state['unresolved']), {'p1', 'p2'})
+        path = self.repo / self.manifest['problems'][0]['template']
+        path.write_text(path.read_text() + '\n-- changed statement source\n')
+        self.commit()
+        changed, _ = resume.prepare(self.manifest_path, [], previous=state, root=self.repo)
+        self.assertEqual(set(changed['solved']), {'p3'})
+
+    def test_context_change_and_stale_retry_rejected(self):
+        first = self.initial()
+        state, retry = resume.prepare(self.manifest_path, [first], root=self.repo)
+        path = self.commit_retry(state, retry)
+        (self.repo / 'lean-toolchain').write_text('different\n')
+        self.commit()
+        with self.assertRaisesRegex(ValueError, 'retry context changed'):
+            batch.make_plan(path, root=self.repo)
+        with self.assertRaisesRegex(ValueError, 'evidence verification context differs'):
+            resume.prepare(self.manifest_path, [first], root=self.repo)
+        changed, _ = resume.prepare(self.manifest_path, [], previous=state, root=self.repo)
+        self.assertEqual(changed['solved'], {})
+
+    def test_modified_original_candidates_require_regeneration(self):
+        state, retry = resume.prepare(self.manifest_path, [self.initial()], root=self.repo)
+        path = self.commit_retry(state, retry)
+        self.manifest['problems'][1]['candidates'].insert(0, {'id': 'new', 'tactics': 'exact True.intro'})
+        batch.write_json(self.repo / self.manifest_path, self.manifest)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, 'original batch inputs changed'):
+            batch.make_plan(path, root=self.repo)
+        next_state, next_retry = resume.prepare(self.manifest_path, [], previous=state, root=self.repo)
+        self.assertEqual(set(next_state['solved']), {'p1', 'p3'})
+        self.assertEqual(next_retry['problems'][1]['candidates'][0]['id'], 'new')
+
+    def test_legacy_requires_explicit_opt_in_and_matching_sources(self):
+        artifact = self.initial(legacy=True)
+        with self.assertRaisesRegex(ValueError, 'legacy evidence lacks context'):
+            resume.prepare(self.manifest_path, [artifact], root=self.repo)
+        state, _ = resume.prepare(self.manifest_path, [artifact], root=self.repo, allow_legacy=True)
+        self.assertEqual(len(state['solved']), 2)
+        self.assertTrue(all(e['evidence']['legacy_context_unbound'] for e in state['solved'].values()))
+        self.manifest['problems'][1]['timeout_seconds'] = 999
+        batch.write_json(self.repo / self.manifest_path, self.manifest)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, 'legacy evidence inputs differ'):
+            resume.prepare(self.manifest_path, [artifact], root=self.repo, allow_legacy=True)
+
+    def test_corrupted_winner_log_rejected_even_with_repacked_zip(self):
+        with self.assertRaisesRegex(ValueError, 'winner command did not pass'):
+            resume.prepare(self.manifest_path, [self.initial(corrupt=True)], root=self.repo)
 
 
 if __name__ == '__main__':
