@@ -31,6 +31,9 @@ MODULE = re.compile(r'[A-Za-z][A-Za-z0-9_]*\Z')
 THEOREM = re.compile(r'[A-Za-z_][A-Za-z0-9_.\']*\Z')
 MARKER = '{{PROOF}}'
 PASS = {'proved', 'check_passed'}
+# Fixed, reviewed setup profiles. A native candidate cannot use an arbitrary
+# stale .olean or silently bypass the locked dependency replay.
+SUPPORT = {'rounded-graph': ('run_rounded_ssa_graph.py', 'rounded-ssa-graph')}
 
 
 def now():
@@ -126,6 +129,8 @@ def load_manifest(path, root=ROOT):
         if not candidates or len({require_id(c['id']) for c in candidates}) != len(candidates):
             raise ValueError(f'empty or duplicate candidates: {pid}')
         kind = p.get('kind', 'lean')
+        if 'support' in p and (kind != 'lean' or p['support'] not in SUPPORT):
+            raise ValueError(f'unknown or invalid support profile: {pid}')
         if kind == 'lean':
             module = p['module']
             if not MODULE.fullmatch(module) or module in modules or module in {'ResearchAudit', 'NativeIntegrity'}:
@@ -216,7 +221,7 @@ def partition(problems, ordered, selected, shards):
         min(bins, key=len).update(component)
     return [{'index': i, 'problems': [p for p in ordered if p in group],
              'needs_mathlib': any(problems[p].get('kind', 'lean') == 'lean' or problems[p].get('mathlib', False) or problems[p].get('native', False) for p in group),
-             'needs_native': any(problems[p].get('native', False) for p in group)}
+             'needs_native': any(problems[p].get('native', False) or problems[p].get('support') for p in group)}
             for i, group in enumerate(bins)]
 
 
@@ -292,6 +297,56 @@ def tool_env(mathlib, accepted, auditor):
             libs.append(lib)
     env['LEAN_PATH'] = os.pathsep.join(map(str, [accepted, auditor, *libs]))
     return env, {'lean': version, 'mathlib': MATHLIB_REV, 'mathlib_manifest_sha256': file_sha(mathlib / 'lake-manifest.json')}
+
+
+def prepare_support(profile, work, out, env, args, deadline):
+    """Replay the locked native chain once per shard, not per theorem.
+
+    This is deliberately separate from exploratory candidate compilation.
+    No bootstrap flags, no modification of existing contract locks and no
+    externally supplied compiled modules are accepted.
+    """
+    if not all((args.mathlib, args.aeneas, args.nightly)):
+        raise ValueError('native support requires Mathlib, Aeneas and nightly sysroot')
+    runner, scope = SUPPORT[profile]
+    path = work / ('support-' + profile)
+    evidence = out / 'support' / profile
+    evidence.mkdir(parents=True)
+    cmd = [sys.executable, str(ROOT / 'scripts' / runner), '--mathlib', str(args.mathlib),
+           '--aeneas', str(args.aeneas), '--nightly', str(args.nightly),
+           '--output', str(path), '--memory-mib', str(args.memory_mib), '--timeout', '1200']
+    record = {}
+    def update(row):
+        record.update(row)
+        write_json(evidence / 'setup.json', record)
+    passed = run_step(cmd, ROOT, pinned_lean_env(CARGO_NET_OFFLINE='true'),
+                      evidence / 'build.log', deadline-time.monotonic(), update)
+    # Keep detailed diagnostics and reports, but never upload multi-GB .oleans.
+    if path.exists():
+        for f in path.rglob('*'):
+            if f.is_file() and (f.name == 'report.json' or f.suffix == '.log'):
+                dest = evidence / 'audit' / f.relative_to(path)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, dest)
+    report = path / 'report.json'
+    lock = ROOT / 'research' / 'verification' / scope / 'contracts.lock.json'
+    if not passed or not report.is_file():
+        raise ValueError('native support replay failed: ' + profile)
+    data = json.loads(report.read_text(encoding='utf-8'))
+    if data.get('status') != 'passed' or data.get('contract_fingerprints') != json.loads(lock.read_text(encoding='utf-8')):
+        raise ValueError('native support did not reproduce locked contracts: ' + profile)
+    # Each official audit places its compiled modules in the stage's build dir.
+    dirs = sorted((p for p in path.rglob('build') if p.is_dir()), key=lambda p: (len(p.parts), str(p)))
+    alib = args.aeneas / 'backends/lean/.lake/build/lib/lean'
+    if not dirs or not (alib / 'Aeneas.olean').is_file():
+        raise ValueError('compiled native support missing')
+    # Put audited modules before external mathlib, but after candidate modules
+    # and identical kernel auditor modules already prepared by the runner.
+    old = env['LEAN_PATH'].split(os.pathsep)
+    env['LEAN_PATH'] = os.pathsep.join([*old[:2], *map(str, dirs), str(alib), *old[2:]])
+    write_json(evidence / 'completed.json', {'status': 'passed', 'profile': profile,
+        'lock_sha256': file_sha(lock), 'report_sha256': file_sha(report),
+        'target_theorems': data['target_theorems']})
 
 
 def expand(argv, values):
@@ -456,6 +511,7 @@ def run_batch(args):
                                      '-o', name + '.olean', name + '.lean'], auditor, env, out / (name + '.log'),
                                     min(300, deadline-time.monotonic()), record_setup):
                         raise ValueError('kernel audit setup failed: ' + name)
+            support_status = {}
             for pid in shard['problems']:
                 p = problems[pid]
                 row = summary['problems'][pid]
@@ -463,8 +519,19 @@ def run_batch(args):
                 folder.mkdir(parents=True)
                 write_json(folder / 'problem.json', p)
                 blocked = [d for d in p.get('depends_on', []) if summary['problems'][d]['status'] not in PASS]
+                profile = p.get('support')
+                if not blocked and profile and profile not in support_status and time.monotonic() < deadline:
+                    try:
+                        prepare_support(profile, work, out, env, args, deadline)
+                        support_status[profile] = 'passed'
+                    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+                        support_status[profile] = str(exc)
+                    summary['support'] = dict(support_status)
+                    checkpoint()
                 if blocked:
                     row.update(status='blocked', blocked_by=blocked)
+                elif profile and support_status.get(profile) not in (None, 'passed'):
+                    row.update(status='blocked', reason='native support failed: ' + support_status[profile])
                 elif time.monotonic() >= deadline:
                     row.update(status='not_run', reason='shard budget exhausted')
                 else:

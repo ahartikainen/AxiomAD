@@ -1,0 +1,24 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Wave1ErrorRoundCompose
+import Wave1ErrorFma
+
+/-! 152-rounded-contraction-error: error-rounded-fma. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open scoped BigOperators
+
+theorem error_rounded_fma (out a b c x y z er ea eb ec : ℝ) (hr : |out-(a*b+c)| ≤ er) (ha : |a-x| ≤ ea) (hb : |b-y| ≤ eb) (hc : |c-z| ≤ ec) :
+ |out-(x*y+z)| ≤ er+(|a|*eb+|y|*ea+ec) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1

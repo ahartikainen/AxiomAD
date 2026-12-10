@@ -1,0 +1,39 @@
+import NativeRoundedReverse
+import Wave1EndpointPolicy
+import Wave1BoundsPolicy
+import Wave1MinWordPolicy
+import Wave1MaxWordPolicy
+
+/-! 151-native-admission: Complete ordered corner selection, overflow gate and padding for the actual extracted hull.. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open AxiomADResearch
+open Aeneas Aeneas.Std Result native_guards
+open NativeBinary64Cells NativeBinary64Rounding NativeRoundedArithmeticProof NativeWideRoundedProof
+open NativeRoundedEndpointProof NativeRoundedAddSub NativeRoundedMul NativeRoundedDiv NativeRoundedFmaSqrt
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+
+noncomputable def interval_hull (a b : rounded_ssa.BoundedWord) (divide : Bool) : Option rounded_ssa.BoundedWord := do
+  let e ← endpointRef a.estimate b.estimate divide
+  let w0 ← endpointRef a.lower b.lower divide
+  let w1 ← endpointRef a.lower b.upper divide
+  let w2 ← endpointRef a.upper b.lower divide
+  let w3 ← endpointRef a.upper b.upper divide
+  let min_w0_w1 := minRef w0 w1
+  let min_w2_w3 := minRef w2 w3
+  let min_w0_w3 := minRef min_w0_w1 min_w2_w3
+  let max_w0_w1 := maxRef w0 w1
+  let max_w2_w3 := maxRef w2 w3
+  let max_w0_w3 := maxRef max_w0_w1 max_w2_w3
+  boundsRef e min_w0_w3 max_w0_w3
+
+theorem interval_hull_policy (a b : rounded_ssa.BoundedWord) (divide : Bool) : rounded_ssa.BoundedWord.binary_hull a b divide ⦃ r => r = interval_hull a b divide ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1

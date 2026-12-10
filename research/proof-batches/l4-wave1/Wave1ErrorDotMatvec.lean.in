@@ -1,0 +1,28 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Wave1ErrorDotReduction
+
+/-! 152-rounded-contraction-error: error-dot-matvec. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open scoped BigOperators
+
+theorem error_dot_matvec {m n : ℕ} (out : Fin m → ℝ) (p a x er ea : Fin m → Fin n → ℝ)
+ (b y eb : Fin n → ℝ) (es : Fin m → ℝ)
+ (hs : ∀ j, |out j-(∑ i, p j i)| ≤ es j) (hr : ∀ j i, |p j i-a j i*b i| ≤ er j i)
+ (ha : ∀ j i, |a j i-x j i| ≤ ea j i) (hb : ∀ i, |b i-y i| ≤ eb i) :
+ ∀ j, |out j-(∑ i, x j i*y i)| ≤ es j+∑ i, (er j i+(|a j i|*eb i+|y i|*ea j i)) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1

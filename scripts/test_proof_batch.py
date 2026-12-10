@@ -26,6 +26,40 @@ class BatchTests(unittest.TestCase):
                 self.assertTrue(set(problems[pid].get('depends_on', [])) <= set(shard['problems'][:i]))
         self.assertEqual(batch.partition(problems, order, set(order), 4), plan)
 
+    def test_wave1_native_partition_and_dependencies(self):
+        manifest, problems, order, sources = batch.load_manifest('research/proof-batches/l4-wave1.json')
+        self.assertEqual(len(problems), 120)
+        self.assertEqual(len(sources), 121)
+        self.assertEqual(sum(p.get('support') == 'rounded-graph' for p in problems.values()), 46)
+        shards = batch.partition(problems, order, set(order), 16)
+        self.assertEqual(len(shards), 16)
+        self.assertEqual(sorted(pid for shard in shards for pid in shard['problems']), sorted(order))
+        for shard in shards:
+            self.assertEqual(shard['needs_native'], any(problems[pid].get('support') for pid in shard['problems']))
+            for i, pid in enumerate(shard['problems']):
+                self.assertTrue(set(problems[pid]['depends_on']) <= set(shard['problems'][:i]))
+        chosen = batch.closure(problems, ['local-dispatch-policy'])
+        self.assertTrue({'word-mul-policy', 'parts-unique', 'local-fma-policy'} <= chosen)
+        self.assertTrue(all(problems[pid].get('support') == 'rounded-graph' for pid in chosen))
+
+    def test_native_support_profile_fails_closed(self):
+        from types import SimpleNamespace
+        import time
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            args = SimpleNamespace(mathlib=None, aeneas=None, nightly=None, memory_mib=1024)
+            with self.assertRaisesRegex(ValueError, 'requires Mathlib'):
+                batch.prepare_support('rounded-graph', root, root, {}, args, time.monotonic()+1)
+            # A successful command without a matching lock report must not
+            # expose a compiled support path to a candidate.
+            args.mathlib = args.aeneas = args.nightly = root
+            env = {'LEAN_PATH': 'unchanged'}
+            with patch.object(batch, 'run_step', return_value=True):
+                with self.assertRaisesRegex(ValueError, 'replay failed'):
+                    batch.prepare_support('rounded-graph', root, root, env, args, time.monotonic()+1)
+            self.assertEqual(env['LEAN_PATH'], 'unchanged')
+            self.assertFalse((root/'support/rounded-graph/completed.json').exists())
+
     def test_render_preserves_statement_and_indentation(self):
         template = 'theorem t : True := by\n  {{PROOF}}\nend N\n'
         self.assertEqual(batch.render(template, 'first\n| trivial'), 'theorem t : True := by\n  first\n  | trivial\nend N\n')

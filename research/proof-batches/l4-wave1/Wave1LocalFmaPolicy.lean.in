@@ -1,0 +1,37 @@
+import NativeRoundedReverse
+import Wave1GetPolicy
+import Wave1ConstantPolicy
+import Wave1IntervalFmaPolicy
+import Wave1IntervalAddPolicy
+import Wave1IntervalMulPolicy
+
+/-! 151-native-admission: Exact ordered local jet admission and output; no successful-only premise.. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open AxiomADResearch
+open Aeneas Aeneas.Std Result native_guards
+open NativeBinary64Cells NativeBinary64Rounding NativeRoundedArithmeticProof NativeWideRoundedProof
+open NativeRoundedEndpointProof NativeRoundedAddSub NativeRoundedMul NativeRoundedDiv NativeRoundedFmaSqrt
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+
+noncomputable def local_fma (tr : Slice Pair) (l r t : Usize) : Option rounded_ssa.Local := do
+  let a ← getRef tr l
+  let b ← getRef tr r
+  let c ← getRef tr t
+  let v ← interval_fma a.1 b.1 c.1
+  let d1 ← interval_mul a.2 b.1
+  let d2 ← interval_mul a.1 b.2
+  let d3 ← interval_add d1 d2
+  let d ← interval_add d3 c.2
+  some ({pair := (v,d), edges := {first := {target:=l,coefficient:=b}, second := some {target:=r,coefficient:=a}, third := some {target:=t,coefficient:=(oneRef,zeroRef)}}})
+
+theorem local_fma_policy (tr : Slice Pair) (l r t : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Fma l r t) ⦃ r => r = local_fma tr l r t ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1

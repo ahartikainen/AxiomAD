@@ -242,3 +242,36 @@ native source-integrity verification stage. It demonstrates candidate fallback
 and dependent module imports; it does not prove complete rounded acceptance
 or promote Round 151. Increase the manifest to larger batches after measuring
 runner time, memory, success rates and the dependency graph.
+
+## First large L4 wave
+
+`l4-wave1.json` is a committed exploration batch of 120 fixed theorem targets
+(46 native-policy candidates and 74 supporting specification obligations).
+It does not modify any existing proof lock or promote any maturity entry.
+`l4-roadmap.json` records all operation groups and outstanding native helper
+caller obligations from the current registry, including scopes not addressed
+by this batch. The deterministic generator is `scripts/generate_l4_wave1.py`.
+
+Dispatch the batch manually after committing the changes:
+
+```sh
+gh workflow run proof-batch.yml --ref main -f manifest=research/proof-batches/l4-wave1.json -f shards=16 -f budget_minutes=240
+```
+
+The native-policy connected component stays together on one runner, which
+first rebuilds the pinned, locked rounded graph proof chain. The runner must
+reproduce the existing graph lock before admitting any native candidate. This
+setup is more expensive than the pure Lean pilot and can exhaust the time
+budget; failure or timeout is recorded rather than bypassing verification.
+The remaining reference proof groups are partitioned across independent
+shards. An exploratory proof is accepted only after its local kernel audit.
+A failed prerequisite blocks dependent proofs; unrelated problems continue.
+Candidate statements remain fixed, only tactics may differ. The successful
+source and dependency order are retained in the artifact. A subsequent
+integration/certification pass must bind actual native code, close relevant
+proof obligations, and reproduce official locks before changing L4 status.
+
+The existing collector, archive split, retry-list and checksum-verified
+cleanup commands work unchanged. Collect all shards from the same run and
+attempt, including failed ones. Large native rebuilds also retain textual
+logs and audit reports (not compiled `.olean` files).

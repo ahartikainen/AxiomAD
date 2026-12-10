@@ -1,0 +1,32 @@
+import NativeRoundedReverse
+import Wave1FiniteWordPolicy
+
+/-! 151-native-admission: Exact constructor result, including outward-extreme rejection; stronger than successful enclosure alone.. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open AxiomADResearch
+open Aeneas Aeneas.Std Result native_guards
+open NativeBinary64Cells NativeBinary64Rounding NativeRoundedArithmeticProof NativeWideRoundedProof
+open NativeRoundedEndpointProof NativeRoundedAddSub NativeRoundedMul NativeRoundedDiv NativeRoundedFmaSqrt
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+
+open RoundedWordOrder (downIndex upIndex minWord maxWord)
+/-- The selected words are reconstructed from the independent raw-word order. -/
+def fromWord (w : BitVec 64) : U64 := ⟨w⟩
+def fromIndex (n : Nat) : U64 := fromWord (BitVec.ofNat 64 n)
+noncomputable def boundsRef (e l u : U64) : Option rounded_ssa.BoundedWord := do
+  if ¬ RoundedWordOrder.finite e.bv then none else
+    let lo ← (downIndex l.val).map fromIndex
+    let hi ← (upIndex u.val).map fromIndex
+    some {estimate := e, lower := fromWord (minWord lo.bv e.bv), upper := fromWord (maxWord hi.bv e.bv)}
+
+theorem bounds_policy (e l u : U64) : rounded_ssa.BoundedWord.bounds e l u ⦃ r => r = boundsRef e l u ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1

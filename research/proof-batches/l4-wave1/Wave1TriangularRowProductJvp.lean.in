@@ -1,0 +1,24 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! 154-triangular-solve: triangular-row-product-jvp. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open scoped BigOperators
+
+theorem triangular_row_product_jvp {n : ℕ} (a da x dx : Fin n → ℝ) (t : ℝ) :
+ (∑ i, (a i+t*da i)*(x i+t*dx i)) = (∑ i, a i*x i)+t*(∑ i, (da i*x i+a i*dx i))+t*t*(∑ i, da i*dx i) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1

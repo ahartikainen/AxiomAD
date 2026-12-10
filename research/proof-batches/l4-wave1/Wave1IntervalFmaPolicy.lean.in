@@ -1,0 +1,51 @@
+import NativeRoundedReverse
+import Wave1FmaEndpointPolicy
+import Wave1BoundsPolicy
+import Wave1MinWordPolicy
+import Wave1MaxWordPolicy
+
+/-! 151-native-admission: Complete ordered corner selection, overflow gate and padding for the actual extracted hull.. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open AxiomADResearch
+open Aeneas Aeneas.Std Result native_guards
+open NativeBinary64Cells NativeBinary64Rounding NativeRoundedArithmeticProof NativeWideRoundedProof
+open NativeRoundedEndpointProof NativeRoundedAddSub NativeRoundedMul NativeRoundedDiv NativeRoundedFmaSqrt
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+
+noncomputable def interval_fma (a b c : rounded_ssa.BoundedWord) : Option rounded_ssa.BoundedWord := do
+  let e ← fmaEndpointRef a.estimate b.estimate c.estimate
+  let w0 ← fmaEndpointRef a.lower b.lower c.lower
+  let w1 ← fmaEndpointRef a.lower b.lower c.upper
+  let w2 ← fmaEndpointRef a.lower b.upper c.lower
+  let w3 ← fmaEndpointRef a.lower b.upper c.upper
+  let w4 ← fmaEndpointRef a.upper b.lower c.lower
+  let w5 ← fmaEndpointRef a.upper b.lower c.upper
+  let w6 ← fmaEndpointRef a.upper b.upper c.lower
+  let w7 ← fmaEndpointRef a.upper b.upper c.upper
+  let min_w0_w1 := minRef w0 w1
+  let min_w2_w3 := minRef w2 w3
+  let min_w0_w3 := minRef min_w0_w1 min_w2_w3
+  let min_w4_w5 := minRef w4 w5
+  let min_w6_w7 := minRef w6 w7
+  let min_w4_w7 := minRef min_w4_w5 min_w6_w7
+  let min_w0_w7 := minRef min_w0_w3 min_w4_w7
+  let max_w0_w1 := maxRef w0 w1
+  let max_w2_w3 := maxRef w2 w3
+  let max_w0_w3 := maxRef max_w0_w1 max_w2_w3
+  let max_w4_w5 := maxRef w4 w5
+  let max_w6_w7 := maxRef w6 w7
+  let max_w4_w7 := maxRef max_w4_w5 max_w6_w7
+  let max_w0_w7 := maxRef max_w0_w3 max_w4_w7
+  boundsRef e min_w0_w7 max_w0_w7
+
+theorem interval_fma_policy (a b c : rounded_ssa.BoundedWord) : rounded_ssa.BoundedWord.fma a b c ⦃ r => r = interval_fma a b c ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1

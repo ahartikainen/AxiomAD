@@ -1,0 +1,24 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! 153-matrix-jets: matvec-vjp-a. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open scoped BigOperators
+
+theorem matvec_vjp_a {m n : ℕ} (D : Fin m → Fin n → ℝ) (x : Fin n → ℝ) (s : Fin m → ℝ) :
+ (∑ j, s j*(∑ i, D j i*x i)) = ∑ j, ∑ i, (s j*x i)*D j i := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1

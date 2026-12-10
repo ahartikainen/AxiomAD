@@ -1,0 +1,32 @@
+import NativeRoundedReverse
+import Wave1BoundsPolicy
+import Wave1WordSqrtPolicy
+import Wave1SqrtDomainPolicy
+
+/-! 151-native-admission: interval-sqrt-policy. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open AxiomADResearch
+open Aeneas Aeneas.Std Result native_guards
+open NativeBinary64Cells NativeBinary64Rounding NativeRoundedArithmeticProof NativeWideRoundedProof
+open NativeRoundedEndpointProof NativeRoundedAddSub NativeRoundedMul NativeRoundedDiv NativeRoundedFmaSqrt
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+
+noncomputable def interval_sqrt (a : rounded_ssa.BoundedWord) : Option rounded_ssa.BoundedWord :=
+  if 0 < RoundedWordOrder.rank a.lower.bv then do
+    let e ← ref_sqrt a.estimate
+    let l ← ref_sqrt a.lower
+    let u ← ref_sqrt a.upper
+    boundsRef e l u
+  else none
+
+theorem interval_sqrt_policy (a : rounded_ssa.BoundedWord) : rounded_ssa.BoundedWord.sqrt a ⦃ r => r = interval_sqrt a ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1

@@ -1,0 +1,24 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-! 153-matrix-jets: matvec-constant-a-jvp. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open scoped BigOperators
+
+theorem matvec_constant_a_jvp {m n : ℕ} (A : Fin m → Fin n → ℝ) (x d : Fin n → ℝ) (t : ℝ) (j : Fin m) :
+ (∑ i, A j i*(x i+t*d i)) = (∑ i, A j i*x i)+t*(∑ i, A j i*d i) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1

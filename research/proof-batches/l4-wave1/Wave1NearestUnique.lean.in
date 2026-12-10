@@ -1,0 +1,23 @@
+import NativeRoundedReverse
+import Wave1PartsUnique
+
+/-! 151-native-admission: Global nearest-even magnitude selection including the virtual overflow neighbour.. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open AxiomADResearch
+open Aeneas Aeneas.Std Result native_guards
+open NativeBinary64Cells NativeBinary64Rounding NativeRoundedArithmeticProof NativeWideRoundedProof
+open NativeRoundedEndpointProof NativeRoundedAddSub NativeRoundedMul NativeRoundedDiv NativeRoundedFmaSqrt
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+
+theorem nearest_unique (x : ℝ) (k l : Nat)
+    (hk : nearestExtended x k) (hl : nearestExtended x l) : k = l := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1

@@ -1,0 +1,24 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Wave1ErrorAdd
+import Wave1ErrorRoundCompose
+
+/-! 152-rounded-contraction-error: error-reduction-prefix. Exploratory statement; not a native L4 certificate. -/
+namespace AxiomADBatch.L4Wave1
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+open scoped BigOperators
+
+theorem error_reduction_prefix (s t v u es ev er out : ℝ) (hs : |s-t| ≤ es) (hv : |v-u| ≤ ev)
+ (hr : |out-(s+v)| ≤ er) : |out-(t+u)| ≤ er+(es+ev) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Wave1
