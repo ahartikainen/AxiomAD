@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Collect immutable Actions evidence, split archives, and safely prune artifacts.
 
-Uses the user's authenticated GitHub CLI. No API credentials are stored or
-needed in Actions. Deletion is a separate, explicit, verified operation.
+Uses authenticated GitHub CLI (locally or in the isolated Actions collector).
+Deletion requires a verified durable copy; local pruning also requires --sent.
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import hashlib
 import json
 from pathlib import Path
@@ -20,6 +21,7 @@ from proof_batch import PASS, file_sha, now, write_json
 
 REPO = re.compile(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\Z')
 BATCH_NAME = re.compile(r'axiomad-proof-batch-(\d+)-(\d+)-s(\d+)\Z')
+COMBINED_NAME = re.compile(r'axiomad-proof-batch-(\d+)-(\d+)-combined\Z')
 ROUND141_NAME = re.compile(r'round141-standard-(\d+)-(\d+)\Z')
 BUFFER = 1024 * 1024
 MAX_JSON = 64 * 1024 * 1024
@@ -54,7 +56,7 @@ def archive_json(z, name):
     return json.loads(z.read(info))
 
 
-def inspect_artifact(path):
+def inspect_artifact(path, *, allow_combined=True):
     """Keep raw artifacts, never extract untrusted archive paths."""
     with zipfile.ZipFile(path) as z:
         if len(set(z.namelist())) != len(z.namelist()):
@@ -62,11 +64,23 @@ def inspect_artifact(path):
         bad = z.testzip()
         if bad:
             raise ValueError(f'corrupt ZIP member: {bad}')
+        if 'collection.json' in z.namelist():
+            if not allow_combined:
+                raise ValueError('nested combined artifact is not a shard')
+            return inspect_combined(z)
         # upload-artifact preserves paths relative to its single evidence root.
         summary = archive_json(z, 'results/summary.json') or archive_json(z, 'summary.json')
         plan = archive_json(z, 'plan.json') or archive_json(z, 'results/plan.json')
         status = archive_json(z, 'workflow-status.json')
         marker = archive_json(z, 'results/completed.json') or archive_json(z, 'completed.json')
+        support_timings = {}
+        for name in z.namelist():
+            if re.fullmatch(r'results/support/[a-z0-9-]+/setup\.json', name):
+                row = archive_json(z, name)
+                if isinstance(row, dict):
+                    support_timings[name.split('/')[2]] = {'seconds': row.get('seconds'), 'status': row.get('status')}
+        setup_rows = archive_json(z, 'results/setup.json') or []
+        auditor_setup_seconds = round(sum(row.get('seconds', 0) or 0 for row in setup_rows), 3) if isinstance(setup_rows, list) and setup_rows else None
         if summary is not None:
             if plan is not None:
                 shard = plan['shards'][summary['shard']]
@@ -84,10 +98,12 @@ def inspect_artifact(path):
                         or any(marker.get(k) != summary.get(k) for k in ('batch_id', 'commit', 'run_id', 'run_attempt', 'shard'))):
                     raise ValueError('invalid proof batch completion marker')
             return {'kind': 'proof-batch', 'summary': summary, 'plan': plan,
-                    'workflow_status': status, 'completion_marker_valid': marker is not None}
+                    'workflow_status': status, 'completion_marker_valid': marker is not None,
+                    'native_support_timings': support_timings, 'auditor_setup_seconds': auditor_setup_seconds}
         if status is not None or plan is not None:
             return {'kind': 'proof-batch', 'summary': None, 'plan': plan,
-                    'workflow_status': status, 'completion_marker_valid': False}
+                    'workflow_status': status, 'completion_marker_valid': False,
+                    'native_support_timings': support_timings, 'auditor_setup_seconds': auditor_setup_seconds}
         status = archive_json(z, 'evidence/round141-status.json')
         marker = archive_json(z, 'evidence/round141-completed.json')
         if status is not None:
@@ -114,11 +130,13 @@ def record_artifact(path, *, repo=None, metadata=None, run=None):
         if expected and expected != 'sha256:' + digest:
             raise ValueError(f'GitHub artifact digest mismatch: {metadata["id"]}')
         name = metadata['name']
-        parsed = BATCH_NAME.fullmatch(name) or ROUND141_NAME.fullmatch(name)
+        parsed = BATCH_NAME.fullmatch(name) or ROUND141_NAME.fullmatch(name) or COMBINED_NAME.fullmatch(name)
         if parsed is None or int(parsed[1]) != run:
             raise ValueError(f'artifact name/run mismatch: {name}')
         if (metadata.get('workflow_run') or {}).get('id', run) != run:
             raise ValueError(f'artifact metadata/run mismatch: {name}')
+        if bool(COMBINED_NAME.fullmatch(name)) != (details['kind'] == 'proof-batch-combined'):
+            raise ValueError(f'artifact kind/name mismatch: {name}')
         status = details.get('summary') or details.get('workflow_status') or {}
         if str(status.get('run_id')) != str(run) or str(status.get('run_attempt')) != parsed[2]:
             raise ValueError(f'artifact evidence/run mismatch: {name}')
@@ -130,10 +148,33 @@ def record_artifact(path, *, repo=None, metadata=None, run=None):
     return row
 
 
+def elapsed_seconds(start, end):
+    if not start or not end:
+        return None
+    try:
+        delta = (dt.datetime.fromisoformat(end.replace('Z', '+00:00')) -
+                 dt.datetime.fromisoformat(start.replace('Z', '+00:00'))).total_seconds()
+        return round(delta, 3) if delta >= 0 else None
+    except (ValueError, TypeError, AttributeError):
+        return None
+
+
+def duration(row):
+    return row.get('elapsed_seconds', elapsed_seconds(row.get('started_at'), row.get('finished_at')))
+
+
 def aggregate(records, run_info=None):
     """Never merge different attempts or treat a missing shard as successful."""
     batches = {}
-    for r in records:
+    # A verified combined artifact may coexist with its original shards.
+    # Expand only for reporting; deletion receipts still bind outer artifact IDs.
+    evidence = {}
+    # Prefer the embedded view, which carries the reproduced plan even if a
+    # shard failed before writing its own plan.
+    for record in sorted(records, key=lambda r: 'embedded_records' not in r['inspection']):
+        for r in record['inspection'].get('embedded_records', [record]):
+            evidence.setdefault(r['sha256'], r)
+    for r in evidence.values():
         info = r['inspection']
         if info['kind'] != 'proof-batch':
             continue
@@ -146,13 +187,19 @@ def aggregate(records, run_info=None):
                                          'shards': [], 'problems': {}, 'planned': plan.get('selected', [pid for shard in plan.get('shards', []) for pid in shard['problems']])})
         shard = s.get('shard', 'unknown')
         group['shards'].append({'shard': shard, 'artifact': r['name'], 'status': s.get('status', s.get('batch_status', 'unknown')),
-                                'completion_marker_valid': info['completion_marker_valid']})
+                                'completion_marker_valid': info['completion_marker_valid'],
+                                'elapsed_seconds': duration(s),
+                                'native_support_timings': info.get('native_support_timings', {}),
+                                'auditor_setup_seconds': info.get('auditor_setup_seconds')})
         for pid, row in s.get('problems', {}).items():
             if pid in group['problems']:
                 raise ValueError(f'duplicate problem in one batch attempt: {pid}')
             group['problems'][pid] = {'status': row['status'], 'winner': row.get('winner'),
                                        'winner_path': row.get('winner_path'), 'blocked_by': row.get('blocked_by'),
-                                       'attempts': len(row.get('attempts', [])), 'artifact': r['name']}
+                                       'attempts': len(row.get('attempts', [])), 'artifact': r['name'],
+                                       'elapsed_seconds': duration(row),
+                                       'attempt_seconds': round(sum(duration(a) or 0 for a in row.get('attempts', [])), 3),
+                                       'command_seconds': round(sum(step.get('seconds', 0) or 0 for a in row.get('attempts', []) for step in a.get('steps', [])), 3)}
     for group in batches.values():
         expected = group['expected_shards']
         seen = {s['shard'] for s in group['shards']}
@@ -162,6 +209,8 @@ def aggregate(records, run_info=None):
                            else 'incomplete')
         group['counts'] = {s: sum(r['status'] == s for r in group['problems'].values())
                            for s in ('proved', 'check_passed', 'failed', 'blocked', 'not_run', 'running')}
+        group['total_shard_execution_seconds'] = round(sum(s['elapsed_seconds'] or 0 for s in group['shards']), 3)
+        group['total_attempt_seconds'] = round(sum(p['attempt_seconds'] for p in group['problems'].values()), 3)
         group['retry_problems'] = sorted(set(group['planned']) - {pid for pid, row in group['problems'].items() if row['status'] in PASS}
                                          | {pid for pid, row in group['problems'].items() if row['status'] not in PASS})
     return {'schema_version': 1, 'runs': run_info or [], 'batches': list(batches.values()),
@@ -296,6 +345,69 @@ def verify_bundle(manifest_path, restore=None):
         return inspect_bundle_zip(path, manifest)
 
 
+def inspect_combined(z):
+    """Verify a collector's outer artifact and recover shard evidence for reports.
+
+    Never pass nested deletion IDs to the caller's outer artifact receipt.
+    Materialize only explicitly named files, never extract arbitrary ZIP paths.
+    """
+    collection = archive_json(z, 'collection.json')
+    manifest = archive_json(z, 'bundle.manifest.json')
+    plan = archive_json(z, 'plan.json')
+    if not collection or not manifest or not plan:
+        raise ValueError('combined artifact lacks collection, plan or bundle manifest')
+    if (collection['commit'] != plan['commit'] or collection['batch_id'] != plan['batch_id']
+            or hashlib.sha256(z.read('plan.json')).hexdigest() != collection['plan_sha256']):
+        raise ValueError('combined artifact plan mismatch')
+    expected = set(range(len(plan['shards'])))
+    if set(collection['expected_shards']) != expected:
+        raise ValueError('combined artifact expected shards mismatch')
+    embedded = []
+    with tempfile.TemporaryDirectory(prefix='axiomad-combined-') as tmp:
+        root = Path(tmp)
+        mp = root / 'bundle.manifest.json'
+        mp.write_bytes(z.read('bundle.manifest.json'))
+        for part in manifest['parts']:
+            name = part['name']
+            if Path(name).name != name or name in ('', '.', '..'):
+                raise ValueError('invalid combined artifact part name')
+            info = z.getinfo(name)
+            if info.file_size != part['bytes'] or info.file_size > 150_000_000:
+                raise ValueError('combined artifact part size mismatch')
+            with z.open(info) as src, (root / name).open('xb') as dst:
+                shutil.copyfileobj(src, dst, BUFFER)
+        restored = root / 'restored.zip'
+        receipt = verify_bundle(mp, restore=restored)
+        with zipfile.ZipFile(restored) as bundle:
+            if archive_json(bundle, 'combined-summary.json') != archive_json(z, 'combined-summary.json'):
+                raise ValueError('combined summary differs from verified bundle')
+            seen = set()
+            for i, row in enumerate(receipt['artifacts']):
+                path = root / f'shard-{i}.zip'
+                with bundle.open(row['member']) as src, path.open('xb') as dst:
+                    shutil.copyfileobj(src, dst, BUFFER)
+                details = inspect_artifact(path, allow_combined=False)
+                status = details.get('summary') or details.get('workflow_status') or {}
+                shard = status.get('shard')
+                if (details['kind'] != 'proof-batch' or shard not in expected or shard in seen
+                        or str(status.get('run_id')) != str(collection['run_id'])
+                        or str(status.get('run_attempt')) != str(collection['run_attempt'])
+                        or status.get('commit') != collection['commit']
+                        or details.get('plan') not in (None, plan)):
+                    raise ValueError('combined artifact contains inconsistent shard')
+                seen.add(shard)
+                details['plan'] = plan
+                embedded.append({**row, 'inspection': details})
+                path.unlink()
+    if (set(collection['collected_shards']) != seen
+            or set(collection['missing_shards']) != expected - seen
+            or collection['all_shards_collected'] != (seen == expected)):
+        raise ValueError('combined artifact coverage mismatch')
+    return {'kind': 'proof-batch-combined', 'workflow_status': collection,
+            'completion_marker_valid': seen == expected and all(r['inspection']['completion_marker_valid'] for r in embedded),
+            'embedded_records': embedded}
+
+
 def collect(repo, runs, out, *, limit, include_round141=False):
     require_repo(repo)
     out = Path(out).resolve(); out.mkdir(parents=True, exist_ok=False)
@@ -310,7 +422,7 @@ def collect(repo, runs, out, *, limit, include_round141=False):
             matching = []
             for page in pages:
                 for a in page['artifacts']:
-                    if BATCH_NAME.fullmatch(a['name']) or (include_round141 and ROUND141_NAME.fullmatch(a['name'])):
+                    if BATCH_NAME.fullmatch(a['name']) or COMBINED_NAME.fullmatch(a['name']) or (include_round141 and ROUND141_NAME.fullmatch(a['name'])):
                         matching.append(a)
             if not matching:
                 raise ValueError(f'no matching proof-batch artifacts for run {run}')
@@ -340,6 +452,12 @@ def prune(manifest_path, *, execute=False, sent=False, artifact_ids=None):
         print(f'{"DELETE" if execute else "DRY RUN"} {row["repository"]} artifact {row["artifact_id"]} {row["name"]}', flush=True)
     if not execute:
         return
+    ledger = Path(manifest_path).resolve().parent / ('deleted-' + now().replace(':', '-') + '.json')
+    delete_verified_records(remote, ledger)
+
+
+def delete_verified_records(remote, ledger):
+    """Preflight exact identities; caller must first verify a durable replacement."""
     # Preflight ALL exact IDs before issuing any deletion. Never delete runs,
     # never use an age/name wildcard, never infer an ID from a filename.
     for row in remote:
@@ -352,7 +470,6 @@ def prune(manifest_path, *, execute=False, sent=False, artifact_ids=None):
                 or a.get('created_at') != row['remote_created_at']
                 or a.get('digest') != row['remote_digest']):
             raise ValueError(f'remote artifact metadata changed: {aid}; refusing deletion')
-    ledger = Path(manifest_path).resolve().parent / ('deleted-' + now().replace(':', '-') + '.json')
     deleted = []
     try:
         for row in remote:

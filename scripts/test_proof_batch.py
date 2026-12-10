@@ -11,6 +11,7 @@ import zipfile
 
 import proof_batch as batch
 import proof_batch_artifacts as artifacts
+import proof_batch_collect_run as collector
 
 
 class BatchTests(unittest.TestCase):
@@ -199,6 +200,142 @@ class ArtifactTests(unittest.TestCase):
             bad = {**md[100], 'digest': 'sha256:wrong'}
             with self.assertRaisesRegex(ValueError, 'digest mismatch'):
                 artifacts.record_artifact(a, repo='owner/repo', metadata=bad, run=100)
+
+
+class CollectorTests(unittest.TestCase):
+    def make_case(self, root, *, missing=False, setup_failed=False):
+        plan = {'batch_id': 'batch', 'commit': 'abc', 'shards': [{'index': i, 'problems': ['p' + str(i)]} for i in range(2)]}
+        # Old shard artifacts need not include selected; real plans always do.
+        plan['selected'] = ['p0', 'p1']
+        plan_path = root / 'plan.json'
+        batch.write_json(plan_path, plan)
+        paths, md = {}, []
+        for shard in range(1 if missing else 2):
+            path = root / f'{shard}.zip'
+            if setup_failed and shard == 1:
+                with zipfile.ZipFile(path, 'x') as z:
+                    z.writestr('workflow-status.json', json.dumps({'run_id': '100', 'run_attempt': '1', 'commit': 'abc', 'shard': 1, 'batch_status': 'setup_failed_or_not_run'}))
+            else:
+                # Preserve a failed proof shard as well as a successful shard.
+                make_artifact(path, shard=shard, marker=shard == 0, status='passed' if shard == 0 else 'incomplete')
+                # Add the exact plan and a measured attempt to the fixture.
+                with zipfile.ZipFile(path) as old:
+                    data = {n: old.read(n) for n in old.namelist()}
+                data['plan.json'] = json.dumps(plan).encode()
+                summary = json.loads(data['results/summary.json'])
+                summary['elapsed_seconds'] = 1.25
+                problem = summary['problems'][f'p{shard}']
+                problem['elapsed_seconds'] = 0.75
+                problem['attempts'][0].update(elapsed_seconds=0.5, steps=[{'seconds': 0.25}])
+                data['results/summary.json'] = json.dumps(summary).encode()
+                if 'results/completed.json' in data:
+                    marker = json.loads(data['results/completed.json'])
+                    marker['summary_sha256'] = hashlib.sha256(data['results/summary.json']).hexdigest()
+                    data['results/completed.json'] = json.dumps(marker).encode()
+                with zipfile.ZipFile(path, 'w') as z:
+                    for n, b in data.items():
+                        z.writestr(n, b)
+            paths[11+shard] = path
+            md.append(metadata(path, aid=11+shard, shard=shard))
+        # A second attempt and another run may both be present in API results;
+        # neither is a cleanup target for this attempt.
+        md.extend([metadata(paths[11], aid=99, attempt=2), metadata(paths[11], aid=98, run=200)])
+        out = root / 'collected'
+        info = {'id': 100, 'run_attempt': 1, 'head_sha': 'abc', 'status': 'in_progress', 'run_started_at': '2026-12-10T00:00:00Z'}
+        jobs = [{'id': 1001, 'run_id': 100, 'name': 'Solve shard 0', 'status': 'completed', 'conclusion': 'success',
+                 'started_at': '2026-12-10T00:00:02Z', 'completed_at': '2026-12-10T00:00:12Z',
+                 'steps': [{'name': 'proof', 'started_at': '2026-12-10T00:00:05Z', 'completed_at': '2026-12-10T00:00:08Z'}]}]
+        def api(endpoint, *, paginate=False):
+            if endpoint.endswith('/attempts/1'):
+                return info
+            if '/jobs?' in endpoint:
+                return [{'jobs': jobs}]
+            if '/artifacts?' in endpoint:
+                return [{'artifacts': md}]
+            return next(m for m in md if m['id'] == int(endpoint.rsplit('/', 1)[-1]))
+        def download(repo, aid, path):
+            path.write_bytes(paths[aid].read_bytes())
+        with patch.object(artifacts, 'gh_json', side_effect=api), patch.object(artifacts, 'gh_download', side_effect=download):
+            collection = collector.collect_run('owner/repo', 100, 1, plan_path, out, limit=1024)
+        # Simulate the uploaded, downloadable outer ZIP.
+        uploaded = root / 'published.zip'
+        with zipfile.ZipFile(uploaded, 'x', compression=zipfile.ZIP_STORED) as z:
+            for f in out.iterdir():
+                z.write(f, f.name)
+        paths[80] = uploaded
+        md.append({**metadata(uploaded, aid=80), 'name': 'axiomad-proof-batch-100-1-combined'})
+        return out, collection, uploaded, api, download
+
+    def test_collection_timing_and_complete_failed_proof_cleanup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out, collection, uploaded, api, download = self.make_case(root)
+            self.assertTrue(collection['all_shards_collected'])
+            self.assertEqual(collection['proof_batch_status'], 'incomplete')
+            self.assertEqual(collection['counts']['failed'], 1)
+            self.assertGreater(len(json.loads((out/'bundle.manifest.json').read_text())['parts']), 1)
+            timing = json.loads((out/'workflow-timing.json').read_text())
+            self.assertEqual(timing['solve_runner_seconds'], 10)
+            self.assertEqual(timing['run_start_to_last_solve_seconds'], 12)
+            self.assertIn('0.75,0.5,0.25', (out/'problem-timing.csv').read_text())
+            # Both successful and unsuccessful proof evidence are retained.
+            row = artifacts.record_artifact(uploaded, repo='owner/repo', metadata=api('artifacts/80'), run=100)
+            raw = artifacts.record_artifact(root/'0.zip')
+            summary = artifacts.aggregate([raw, row])
+            self.assertEqual(len(summary['batches']), 1)
+            self.assertEqual(summary['batches'][0]['counts']['proved'], 1)
+            self.assertEqual(summary['batches'][0]['retry_problems'], ['p1'])
+            with patch.object(artifacts, 'gh_json', side_effect=api), patch.object(artifacts, 'gh_download', side_effect=download), patch.object(artifacts.subprocess, 'run') as command:
+                self.assertTrue(collector.finalize('owner/repo', 100, 1, out, 80, batch.file_sha(uploaded), delete_shards=True, ledger=root/'ledger.json'))
+                self.assertEqual([c.args[0][-1] for c in command.call_args_list], ['repos/owner/repo/actions/artifacts/11', 'repos/owner/repo/actions/artifacts/12'])
+            # Local pack/collect/prune sees the outer identity, not deleted inner IDs.
+            local = root / 'local'; local.mkdir()
+            manifest = artifacts.create_bundle(local, [uploaded], [row])
+            self.assertEqual([r['artifact_id'] for r in manifest['receipt']['artifacts']], [80])
+
+    def test_partial_collection_never_deletes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out, c, uploaded, api, download = self.make_case(root, missing=True)
+            self.assertFalse(c['all_shards_collected'])
+            self.assertEqual(c['missing_shards'], [1])
+            with patch.object(artifacts, 'gh_json', side_effect=api), patch.object(artifacts, 'gh_download', side_effect=download), patch.object(artifacts.subprocess, 'run') as command:
+                self.assertFalse(collector.finalize('owner/repo', 100, 1, out, 80, '', delete_shards=True, ledger=root/'ledger.json'))
+                command.assert_not_called()
+
+    def test_setup_failure_with_no_shard_plan_retained(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out, c, uploaded, api, download = self.make_case(root, setup_failed=True)
+            self.assertTrue(c['all_shards_collected'])
+            row = artifacts.record_artifact(uploaded)
+            g = artifacts.aggregate([row])['batches'][0]
+            self.assertEqual(g['retry_problems'], ['p1'])
+            self.assertIn('not_observed', (out/'problem-timing.csv').read_text())
+
+    def test_cleanup_disabled_and_corrupt_publication_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out, c, uploaded, api, download = self.make_case(root)
+            with patch.object(artifacts, 'gh_json', side_effect=api), patch.object(artifacts, 'gh_download', side_effect=download), patch.object(artifacts.subprocess, 'run') as command:
+                self.assertFalse(collector.finalize('owner/repo', 100, 1, out, 80, '', delete_shards=False, ledger=root/'ledger.json'))
+                with self.assertRaisesRegex(ValueError, 'digest/size mismatch'):
+                    collector.finalize('owner/repo', 100, 1, out, 80, 'wrong', delete_shards=True, ledger=root/'ledger.json')
+                # Uploaded bytes are self-consistent but differ from verified local files.
+                (out/'problem-timing.csv').write_text('tampered')
+                with self.assertRaisesRegex(ValueError, 'file differs'):
+                    collector.finalize('owner/repo', 100, 1, out, 80, '', delete_shards=True, ledger=root/'ledger.json')
+                command.assert_not_called()
+
+    def test_current_pointer_and_32_shards(self):
+        pointer = (batch.ROOT / batch.CURRENT).read_text().strip()
+        self.assertTrue(pointer.endswith('.json'))
+        batch.load_manifest(pointer)
+        _, ps, order, _ = batch.load_manifest('research/proof-batches/l4-wave1.json')
+        groups = batch.partition(ps, order, set(order), 32)
+        self.assertEqual(len(groups), 32)
+        self.assertEqual(max(len(g['problems']) for g in groups), 46)
+        self.assertEqual(sum(len(g['problems']) for g in groups), 120)
 
 
 if __name__ == '__main__':

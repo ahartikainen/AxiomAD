@@ -30,6 +30,7 @@ ID = re.compile(r'[a-z0-9][a-z0-9-]{0,79}\Z')
 MODULE = re.compile(r'[A-Za-z][A-Za-z0-9_]*\Z')
 THEOREM = re.compile(r'[A-Za-z_][A-Za-z0-9_.\']*\Z')
 MARKER = '{{PROOF}}'
+CURRENT = 'research/proof-batches/current.txt'
 PASS = {'proved', 'check_passed'}
 # Fixed, reviewed setup profiles. A native candidate cannot use an arbitrary
 # stale .olean or silently bypass the locked dependency replay.
@@ -227,6 +228,9 @@ def partition(problems, ordered, selected, shards):
 
 def make_plan(manifest_path, only='', shards=1, root=ROOT):
     root = Path(root).resolve()
+    if manifest_path == 'current':
+        git('ls-files', '--error-unmatch', CURRENT, root=root)
+        manifest_path = inside(root, CURRENT).read_text(encoding='utf-8').strip()
     manifest, problems, ordered, sources = load_manifest(manifest_path, root)
     selected = closure(problems, [x.strip() for x in only.split(',') if x.strip()] if only.strip() else ordered)
     if not selected:
@@ -485,7 +489,8 @@ def run_batch(args):
                'problems': {pid: {'status': 'not_run', 'attempts': []} for pid in shard['problems']}}
     checkpoint = lambda: write_json(out / 'summary.json', summary)
     checkpoint()
-    deadline = time.monotonic() + args.budget_seconds
+    batch_started = time.monotonic()
+    deadline = batch_started + args.budget_seconds
     scratch_parent = args.scratch.resolve() if args.scratch else None
     if scratch_parent:
         scratch_parent.mkdir(parents=True, exist_ok=True)
@@ -528,6 +533,8 @@ def run_batch(args):
                         support_status[profile] = str(exc)
                     summary['support'] = dict(support_status)
                     checkpoint()
+                problem_started = time.monotonic()
+                row['started_at'] = now()
                 if blocked:
                     row.update(status='blocked', blocked_by=blocked)
                 elif profile and support_status.get(profile) not in (None, 'passed'):
@@ -541,6 +548,7 @@ def run_batch(args):
                             break
                         attempt = folder / f'{i:03d}-{c["id"]}'
                         attempt.mkdir()
+                        attempt_started = time.monotonic()
                         details = {'id': c['id'], 'started_at': now(), 'status': 'running', 'steps': [],
                                    'path': str(attempt.relative_to(out)), 'candidate': c}
                         row['attempts'].append(details)
@@ -564,6 +572,7 @@ def run_batch(args):
                             except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
                                 details.update(status='failed', error=str(exc))
                         details['finished_at'] = now()
+                        details['elapsed_seconds'] = round(time.monotonic() - attempt_started, 3)
                         write_json(attempt / 'attempt.json', details)
                         if details['status'] in PASS:
                             row.update(status=details['status'], winner=c['id'], winner_path=details['path'])
@@ -573,6 +582,8 @@ def run_batch(args):
                         checkpoint()
                     if row['status'] == 'running':
                         row['status'] = 'failed' if len(row['attempts']) == len(p['candidates']) else 'not_run'
+                row['finished_at'] = now()
+                row['elapsed_seconds'] = round(time.monotonic() - problem_started, 3)
                 write_json(folder / 'result.json', row)
                 checkpoint()
                 print(f'{pid}: {row["status"]}', flush=True)
@@ -582,6 +593,7 @@ def run_batch(args):
         raise
     finally:
         summary['finished_at'] = now()
+        summary['elapsed_seconds'] = round(time.monotonic() - batch_started, 3)
         summary['counts'] = {s: sum(r['status'] == s for r in summary['problems'].values()) for s in ('proved', 'check_passed', 'failed', 'blocked', 'not_run', 'running')}
         checkpoint()
         if summary['status'] == 'passed':

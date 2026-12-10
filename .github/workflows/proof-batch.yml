@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       manifest:
-        description: Committed proof problem manifest (repository-relative path)
-        default: research/proof-batches/round151-pilot.json
+        description: Proof manifest (current, or committed repository-relative path)
+        default: current
         required: true
         type: string
       only:
@@ -15,14 +15,19 @@ on:
         type: string
       shards:
         description: Maximum independent runner jobs (1-32)
-        default: 4
+        default: 16
         required: true
         type: number
       budget_minutes:
         description: Candidate execution budget per shard (1-270 minutes)
-        default: 120
+        default: 240
         required: true
         type: number
+      cleanup_shards:
+        description: Delete individual shards only after verifying the published combined artifact
+        default: true
+        required: true
+        type: boolean
 
 permissions:
   contents: read
@@ -55,6 +60,7 @@ jobs:
           cat "$RUNNER_TEMP/proof-plan.json"
 
   solve:
+    name: Solve shard ${{ matrix.shard }}
     needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 350
@@ -170,3 +176,71 @@ jobs:
           if-no-files-found: error
           overwrite: false
           retention-days: 30
+
+  collect:
+    name: Combine proof evidence and verify replacement
+    needs: [plan, solve]
+    if: ${{ always() && !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: write
+    env:
+      MANIFEST: ${{ inputs.manifest }}
+      ONLY: ${{ inputs.only }}
+      SHARDS: ${{ inputs.shards }}
+      PLAN_SHA: ${{ needs.plan.outputs.plan_sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reproduce plan and collect current-attempt shards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/proof_batch.py plan --manifest "$MANIFEST" --only "$ONLY" \
+            --shards "$SHARDS" --output "$RUNNER_TEMP/collection-plan.json"
+          printf '%s  %s\n' "$PLAN_SHA" "$RUNNER_TEMP/collection-plan.json" | sha256sum -c -
+          python3 scripts/proof_batch_collect_run.py collect --repo "$GITHUB_REPOSITORY" \
+            --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --plan "$RUNNER_TEMP/collection-plan.json" --out "$RUNNER_TEMP/combined-evidence"
+          {
+            echo '## Combined proof evidence'
+            echo '```json'
+            cat "$RUNNER_TEMP/combined-evidence/collection.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish one combined artifact (including all archive parts)
+        id: combined
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: axiomad-proof-batch-${{ github.run_id }}-${{ github.run_attempt }}-combined
+          path: ${{ runner.temp }}/combined-evidence/
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: false
+          retention-days: 30
+      - name: Verify published download before optional deletion
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.combined.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.combined.outputs.artifact-digest }}
+          CLEANUP: ${{ inputs.cleanup_shards }}
+        run: |
+          set -euo pipefail
+          flags=()
+          if [[ "$CLEANUP" == 'true' ]]; then flags+=(--delete-shards); fi
+          python3 scripts/proof_batch_collect_run.py finalize --repo "$GITHUB_REPOSITORY" \
+            --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --out "$RUNNER_TEMP/combined-evidence" --artifact-id "$ARTIFACT_ID" \
+            --upload-digest "$ARTIFACT_DIGEST" --ledger "$RUNNER_TEMP/shard-cleanup.json" \
+            "${flags[@]}" | tee "$RUNNER_TEMP/finalization.log"
+          cat "$RUNNER_TEMP/finalization.log" >> "$GITHUB_STEP_SUMMARY"
+      - name: Record exact shard deletion outcomes
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/shard-cleanup.json" ]]; then
+            { echo '### Cleanup receipt'; echo '```json'; cat "$RUNNER_TEMP/shard-cleanup.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi

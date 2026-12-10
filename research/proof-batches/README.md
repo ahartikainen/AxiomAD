@@ -14,19 +14,27 @@ Push the workflow and the manifest to GitHub. The workflow must exist on the
 default branch before manual dispatch is available. In **Actions → AxiomAD
 proof batch → Run workflow**, select a branch and set:
 
-- `manifest`: repository-relative JSON file; default
-  `research/proof-batches/round151-pilot.json`.
+- `manifest`: `current` (default), resolved from the committed
+  `research/proof-batches/current.txt` on the selected branch, or an explicit
+  repository-relative JSON file. The current pointer selects `l4-wave1.json`.
+  Update the pointer in the same commit as each new wave; it never guesses
+  from filenames, timestamps or a different branch.
 - `only`: optional comma-separated problem IDs. Transitive prerequisites are
   included automatically. Empty means the entire manifest.
-- `shards`: maximum 1–32 independent jobs (at most eight at once in this
-  workflow, subject to the GitHub account's concurrency limits).
-- `budget_minutes`: 1–270 minutes of candidate execution per shard. Individual
-  candidate timeouts are defined in the manifest.
+- `shards`: maximum 1–32 independent jobs (default 16; at most eight at
+  once in this workflow, subject to the GitHub account's concurrency limits).
+- `budget_minutes`: 1–270 minutes of batch execution per shard (default
+  240). Tool installation is outside this budget; native support rebuilds
+  are inside it. Individual candidate timeouts are defined in the manifest.
+- `cleanup_shards`: true by default. Keep the individual shard ZIPs only
+  if disabled or the final collection cannot be verified.
 
 Or use GitHub CLI (`gh auth login` first, if needed):
 
 ```sh
-gh workflow run proof-batch.yml --ref main -f manifest=research/proof-batches/round151-pilot.json -f shards=4 -f budget_minutes=120
+gh workflow run proof-batch.yml --ref main
+# Explicitly run the old pilot, retaining individual artifacts:
+gh workflow run proof-batch.yml --ref main -f manifest=research/proof-batches/round151-pilot.json -f shards=4 -f budget_minutes=120 -f cleanup_shards=false
 # A corrected subset, including all of its declared dependencies:
 gh workflow run proof-batch.yml --ref main -f manifest=research/proof-batches/round151-pilot.json -f only=two-endpoints,guarded-two-endpoints -f shards=4
 gh run list --workflow proof-batch.yml --limit 20
@@ -44,6 +52,46 @@ reruns have different attempt IDs. Upload is attempted even on normal failure
 or cancellation. Hard runner termination can prevent uploading; missing shards
 are reported as incomplete, never certified. Artifacts expire after 30 days
 unless repository retention limits are shorter.
+
+## Automatic collection and timing
+
+A final collector job waits for all matrix jobs (including unsuccessful proof
+jobs), reproduces the plan hash, and downloads only shard artifacts from its
+own run ID and attempt. It publishes one downloadable artifact named
+`axiomad-proof-batch-<run_id>-<run_attempt>-combined`. It preserves the exact
+original shard ZIPs, not just their successful results. The artifact contains:
+
+- `collection.json`: plan identity, missing shards, counts and coverage. Full
+  collection means all expected evidence arrived, not that every proof passed.
+- `combined-summary.json`: all problem statuses, attempts and retry IDs.
+- `problem-timing.csv`: per-problem elapsed, candidate and subprocess times.
+- `workflow-timing.json`: GitHub job/step durations, summed runner time and
+  solve wall time (including setup and upload), plus collection time before
+  upload. The collector cannot observe its own final completion at this point;
+  its full job duration is available in Actions once it finishes.
+- `plan.json`, `bundle.manifest.json` and `proof-batches.zip` (or consecutive
+  parts of at most 150,000,000 bytes), including every original shard ZIP.
+
+With cleanup enabled, the collector re-downloads the **published** combined
+artifact, verifies all files and inner checksums, and preflights every original
+artifact ID against GitHub metadata before deleting those exact shards. Only
+this final job has `actions: write` permission; the solvers are read-only.
+If a shard is missing, the combined artifact is marked incomplete and no
+individual artifact is deleted. A failed upload, checksum mismatch or API
+error also prevents deletion. Cleanup outcomes are logged in the Actions job
+summary. Cancellation or hard runner termination may prevent collection;
+any previously uploaded individual artifacts remain available. Full workflow
+reruns use separate attempt IDs; rerunning failed jobs only may produce a
+partial attempt, which is intentionally not merged with prior attempts.
+
+Download the `-combined` artifact from the Actions page. Normally it is small
+enough to upload directly to ChatGPT; if large, extract the outer GitHub ZIP
+and upload the manifest, summary, timing files and all numbered inner archive
+parts. The 150 MB limit applies to the inner parts, not GitHub's outer ZIP.
+The local collector also recognizes combined artifacts and deduplicates their
+embedded evidence if individual shards remain. No automatic deletion of the
+combined artifact itself occurs.
+
 
 ## Define a proof problem
 
@@ -220,8 +268,9 @@ python scripts/proof_batch_artifacts.py clean-local --manifest batch-001/bundle.
 
 The manifest, summary and deletion ledger remain; the original manually
 provided input ZIPs are never deleted. Keep a separate copy if you want to
-verify the evidence in the future. No automatic deletion happens during
-collection or in Actions.
+verify the evidence in the future. Local collection never deletes anything automatically. The Actions collector
+can remove individual shards only after verifying their published replacement;
+final combined artifacts remain until explicitly pruned or expired.
 
 ## Local exploration
 
@@ -271,7 +320,7 @@ source and dependency order are retained in the artifact. A subsequent
 integration/certification pass must bind actual native code, close relevant
 proof obligations, and reproduce official locks before changing L4 status.
 
-The existing collector, archive split, retry-list and checksum-verified
-cleanup commands work unchanged. Collect all shards from the same run and
+The local collector, archive split, retry-list and checksum-verified
+cleanup commands also accept the automatic combined artifacts. Collect all shards from the same run and
 attempt, including failed ones. Large native rebuilds also retain textual
 logs and audit reports (not compiled `.olean` files).
