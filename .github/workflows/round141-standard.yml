@@ -40,6 +40,26 @@ jobs:
           lint: false
           use-mathlib-cache: false
           use-github-cache: false
+      - name: Select pinned Lean for external audit directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/round141-audit/evidence"
+          toolchain="$(cat lean-toolchain)"
+          test "$toolchain" = 'leanprover/lean4:v4.36.0'
+          # The audit runs Lean from RUNNER_TEMP, outside the checkout.
+          elan default "$toolchain"
+          export ELAN_TOOLCHAIN="$toolchain"
+          printf 'ELAN_TOOLCHAIN=%s\n' "$toolchain" >> "$GITHUB_ENV"
+          probe="$(mktemp -d "$RUNNER_TEMP/round141-lean-check.XXXXXX")"
+          trap 'rm -rf "$probe"' EXIT
+          (
+            cd "$probe"
+            elan which lean
+            lean --version
+            lake --version
+          ) 2>&1 | tee "$evidence/lean-toolchain-preflight.log"
+          grep -Fq '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9' "$evidence/lean-toolchain-preflight.log"
       - name: Test real Lean kernel fingerprinting and audit harness
         run: |
           python3 scripts/test_research_audit.py
