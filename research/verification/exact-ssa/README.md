@@ -13,7 +13,7 @@ input line. The proof covers arbitrary supported topology, repeated
 operands, index bounds, termination and tape length. This is scoped L4
 for the forward API, not full typed SSA, reverse mode or the integrated
 matrix-vector wrapper. The generated module also contains the reverse implementation; its
-Round 121–123 proofs are separate from this forward lock.
+Round 121–124 proofs are separate from this forward lock.
 
 ```sh
 python3 scripts/run_exact_arithmetic.py \

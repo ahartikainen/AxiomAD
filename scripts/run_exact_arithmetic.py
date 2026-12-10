@@ -196,6 +196,7 @@ def main():
                               ("ssa-reverse", "exact shared reverse recurrence"),
                               ("ssa-seeds", "exact real adjoint curve correspondence"),
                               ("ssa-transpose", "real chronological SSA transpose identity"),
+                              ("ssa-classical", "classical exact scalar SSA gradient and HVP"),
                               ("matvec-ssa-wrapper", "exact matrix SSA wrapper policy")):
         p.add_argument("--" + flag, action="store_true", help="Audit " + description)
         p.add_argument("--bootstrap-" + flag + "-lock", action="store_true",
@@ -205,6 +206,7 @@ def main():
                          ("matvec_dynamic", "matvec_graph"), ("matvec_active_all", "matvec_dynamic"),
                          ("ssa_forward", "matvec_active_all"), ("ssa_reverse", "ssa_forward"),
                          ("ssa_seeds", "ssa_reverse"), ("ssa_transpose", "ssa_seeds"),
+                         ("ssa_classical", "ssa_transpose"),
                          ("matvec_ssa_wrapper", "ssa_seeds")):
         if getattr(args, name) and not getattr(args, parent):
             p.error(f"--{name.replace('_', '-')} requires --{parent.replace('_', '-')}")
@@ -443,7 +445,7 @@ def main():
             audit_ssa(out, build, extract, audit_module, report, original, through, bootstrap)
         if args.ssa_reverse:
             from run_exact_ssa_post import audit_ssa_post
-            names = ("ssa_reverse", "ssa_seeds", "ssa_transpose")
+            names = ("ssa_reverse", "ssa_seeds", "ssa_transpose", "ssa_classical")
             through = sum(getattr(args, name) for name in names)
             bootstrap = tuple(name for name in names if getattr(args, "bootstrap_" + name + "_lock"))
             audit_ssa_post(build, audit_module, report, through, bootstrap)

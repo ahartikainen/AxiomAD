@@ -2,11 +2,11 @@
 
 ## Unreleased
 
-- Rounds 121–123 and 125: locked shared reverse SSA traversal, real
+- Rounds 121–125: locked shared reverse SSA traversal, real
   adjoint curves and directional adjoints, global chronological transpose
-  identity, and full native matrix SSA wrapper admission/IO policy.
-  Classical integrated gradient/HVP correspondence remains open; no
-  maturity promotion is assigned to these intermediate proofs.
+  identity, classical scalar SSA gradient/HVP refinement (scoped L4), and
+  full native matrix SSA wrapper admission/IO policy. The composed matrix
+  objective classical gradient/HVP correspondence remains open.
 
 - Rounds 116-120: scoped L4 atomic active-cotangent matrix-vector arrays and
   exact chronological scalar SSA forward value/JVP; experimental tested

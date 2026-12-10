@@ -306,6 +306,28 @@ class MaturityRegistryTests(unittest.TestCase):
         for name, digest in lock['source_sha256'].items():
             self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
 
+    def test_round124_ssa_classical_scope(self):
+        from run_exact_ssa_post import STAGES
+        stage = STAGES[3]
+        lock = json.loads((ROOT / 'research/verification/exact-ssa-classical/contracts.lock.json').read_text())
+        self.assertEqual(len(lock['contracts']), 13)
+        self.assertEqual(set(lock['contracts']), {
+            'AxiomADResearch.' + module + '.' + theorem
+            for module, names in stage[4].items() for theorem in names})
+        self.assertIn('research/verification/exact-ssa-transpose/contracts.lock.json', lock['source_sha256'])
+        for name, digest in lock['source_sha256'].items():
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+        ops = json.loads((ROOT / 'research/verification/maturity.json').read_text())['operations']
+        native = next(e for e in ops if e['operation'] == 'typed-ssa')['native_l4']
+        path = native['verified_scoped_paths']['bounded_exact_ssa_ad_words']
+        self.assertFalse(native['complete'])
+        self.assertEqual(path['level'], 4)
+        self.assertTrue(path['complete'] and path['complete_policy_admission'])
+        self.assertEqual(path['absolute_error'], 0)
+        self.assertEqual(path['exact_outputs'], ['value trace', 'JVP trace', 'input gradient', 'input HVP'])
+        self.assertTrue(set(path['theorems']) <= set(lock['contracts']))
+        self.assertEqual(path['audit_arguments'][-4:], ['--ssa-reverse', '--ssa-seeds', '--ssa-transpose', '--ssa-classical'])
+
     def test_round125_matvec_ssa_wrapper_lock(self):
         from run_exact_ssa_post import MATRIX_STAGE
         lock = json.loads((ROOT / 'research/verification/exact-matvec-ssa/contracts.lock.json').read_text())

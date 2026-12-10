@@ -13,7 +13,8 @@ are still evaluated, so their arithmetic can cause rejection. Limits bound
 logical tape/output sizes, not all allocation or runtime costs.
 
 Rounds 121–123 establish exact reverse execution, real adjoint-curve
-correspondence and the global real transpose identity. Round 125 locks
+correspondence and the global real transpose identity. Round 124 establishes classical
+scalar SSA gradient/HVP refinement. Round 125 locks
 `NativeExactMatvecSsaIOProof` and `NativeExactMatvecSsaWrapperProof`:
 `wrapper_complete` proves unique acceptance/rejection of the full native
 call chain under the independent row, SSA, seed, active-array and export

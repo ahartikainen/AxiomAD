@@ -28,6 +28,13 @@ STAGES = (
             "initial_pairing", "reverse_pairing", "basis_pairing",
         ),
     }, ()),
+    ("ssa_classical", "exact-ssa-classical", None, "exact_ssa", {
+        "NativeExactSsaClassicalProof": (
+            "along_length", "along_old", "along_last", "along_stable", "along_coord", "along_base",
+            "along_agree", "along_differentiable", "along_tangent", "prefix_chronological",
+            "adjoint_partial", "ad_classical_post", "classical_complete",
+        ),
+    }, ("NativeExactSsaClassicalProof.classical_complete",)),
 )
 
 
