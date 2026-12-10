@@ -1,0 +1,150 @@
+name: Round 141 standard-layout audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: round141-standard-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  round141:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      AENEAS_TAG: nightly-2026.12.07-7d2dc39
+      AENEAS_SHA256: 29b36e7105413024152b041050c3d9e5e0e6059ff0ca617513bca770c394e36f
+      CHARON_NIGHTLY: nightly-2026-11-25
+      RUNTIME_RUST: 1.100.1
+      CARGO_NET_OFFLINE: 'true'
+    steps:
+      - name: Record runner resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/round141-audit/evidence"
+          mkdir -p "$evidence"
+          { uname -a; free -m; df -h; nproc; } | tee "$evidence/runner.txt"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Test real Lean kernel fingerprinting and audit harness
+        run: |
+          python3 scripts/test_research_audit.py
+          python3 scripts/test_native_integrity_kernel.py
+      - name: Restore pinned extractor and compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aeneas" "$RUNNER_TEMP/round141-audit/evidence"
+          curl --fail --location --retry 3 \
+            "https://github.com/AeneasVerif/aeneas/releases/download/$AENEAS_TAG/aeneas-linux-x86_64.tar.gz" \
+            -o "$RUNNER_TEMP/aeneas.tar.gz"
+          printf '%s  %s\n' "$AENEAS_SHA256" "$RUNNER_TEMP/aeneas.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/aeneas.tar.gz" -C "$RUNNER_TEMP/aeneas"
+          rustup toolchain install "$CHARON_NIGHTLY" --profile minimal
+          rustup toolchain install "$RUNTIME_RUST" --profile minimal --component clippy
+          printf 'CHARON_SYSROOT=%s\n' "$(rustc +"$CHARON_NIGHTLY" --print sysroot)" >> "$GITHUB_ENV"
+      - name: Restore pinned Mathlib dependencies
+        shell: bash
+        env:
+          CARGO_NET_OFFLINE: 'false'
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "$MATHLIB_REV"
+          cmp lean-toolchain "$RUNNER_TEMP/mathlib4/lean-toolchain"
+          (cd "$RUNNER_TEMP/mathlib4" && lake exe cache get)
+      - name: Reproduce historical locks and audit Round 141
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/round141-audit"
+          lock=research/verification/exact-matvec-ssa-extended-classical/contracts.lock.json
+          # Reserve memory for the OS and non-Lean work; the runner uses -j1.
+          memory_mib=$(awk '/^MemTotal:/ {print int($2/1024)-2048}' /proc/meminfo)
+          if (( memory_mib > 12288 )); then memory_mib=12288; fi
+          if (( memory_mib < 4096 )); then
+            echo 'Insufficient memory for the standard-layout audit' >&2
+            exit 1
+          fi
+          echo "Lean memory limit: $memory_mib MiB" | tee "$root/evidence/lean-memory.txt"
+          git rev-parse HEAD > "$root/evidence/commit.txt"
+          python3 -m unittest discover -s scripts -p 'test_exact_matvec_ssa_extended_classical.py'
+          python3 scripts/native_integrity.py check-scope
+          flags=(
+            --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas"
+            --nightly "$CHARON_SYSROOT" --timeout 1800 --memory-mib "$memory_mib"
+            --extended --sum --dot --matvec --pullback --matvec-hvp
+            --matvec-all --matvec-graph --matvec-dynamic --matvec-active-all
+            --ssa-forward --ssa-reverse --ssa-seeds --ssa-transpose --ssa-classical
+            --matvec-ssa-wrapper --matvec-ssa-classical --ssa-extended-extraction
+            --ssa-extended-edges --ssa-extended-native --ssa-extended-calculus
+            --ssa-extended-classical --matvec-ssa-extended --matvec-ssa-extended-classical
+          )
+          if [[ ! -e "$lock" ]]; then
+            python3 scripts/run_exact_arithmetic.py "${flags[@]}" \
+              --output "$root/bootstrap" --bootstrap-matvec-ssa-extended-classical-lock
+            test -s "$lock"
+            # Keep all logs/reports, but remove compiled modules before the clean replay.
+            rm -rf "$root/bootstrap/build"
+          fi
+          sha256sum "$lock" > "$root/evidence/lock-before.sha256"
+          python3 scripts/run_exact_arithmetic.py "${flags[@]}" --output "$root/replay"
+          sha256sum -c "$root/evidence/lock-before.sha256"
+          python3 - "$root/replay/report.json" "$lock" <<'PY'
+          import json, sys
+          from pathlib import Path
+          report = json.loads(Path(sys.argv[1]).read_text())
+          stage = report['matvec_ssa_extended_classical']
+          assert report['status'] == 'passed'
+          assert stage['status'] == 'passed'
+          assert stage['target_theorems'] == 12
+          assert stage['public_theorem_extra_premises'] == 0
+          assert stage['contract_fingerprints'] == json.loads(Path(sys.argv[2]).read_text())
+          PY
+          git diff --exit-code
+          python3 scripts/native_integrity.py check-scope
+      - name: Native runtime regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/runtime/rust
+          cargo +"$RUNTIME_RUST" test --locked --offline 2>&1 | tee "$RUNNER_TEMP/round141-audit/evidence/rust-tests.log"
+      - name: Publish reproduced lock candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          lock=research/verification/exact-matvec-ssa-extended-classical/contracts.lock.json
+          evidence="$RUNNER_TEMP/round141-audit/evidence"
+          cp "$lock" "$evidence/contracts.lock.json"
+          sha256sum "$evidence/contracts.lock.json" > "$evidence/verified-lock.sha256"
+          {
+            echo '## Round 141 standard-layout audit passed'
+            echo 'The existing contracts and 12 new theorem targets reproduced. Review the lock artifact before committing it and promoting the scope.'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload audit evidence (including failures)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: round141-standard-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/round141-audit/evidence/
+            ${{ runner.temp }}/round141-audit/bootstrap/*.log
+            ${{ runner.temp }}/round141-audit/bootstrap/report.json
+            ${{ runner.temp }}/round141-audit/replay/*.log
+            ${{ runner.temp }}/round141-audit/replay/report.json
+          if-no-files-found: warn
+          retention-days: 30
