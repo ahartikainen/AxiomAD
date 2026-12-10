@@ -164,3 +164,38 @@ fn fused_and_sqrt_boundaries() {
     let trace = rounded_ssa_forward(&[w(x, 0.)], &[Sqrt(0)]).unwrap();
     contains(trace[1].0, x.sqrt());
 }
+
+#[test]
+fn every_local_opcode_value_jvp_gradient_and_directional_gradient() {
+    // All reference components are exactly representable. A single-node AD
+    // graph with seed (1,0) exposes the local edge coefficient pairs at the
+    // inputs; unused input positions must continue to enclose zero.
+    let x = [w(4., 2.), w(-2., 3.), w(3., -1.)];
+    let cases = [
+        (Add(0, 1), (2., 5.), [(1., 0.), (1., 0.), (0., 0.)]),
+        (Sub(0, 1), (6., -1.), [(1., 0.), (-1., 0.), (0., 0.)]),
+        (Mul(0, 1), (-8., 8.), [(-2., 3.), (4., 2.), (0., 0.)]),
+        (Neg(0), (-4., -2.), [(-1., 0.), (0., 0.), (0., 0.)]),
+        (Square(0), (16., 16.), [(8., 4.), (0., 0.), (0., 0.)]),
+        (
+            Reciprocal(0),
+            (0.25, -0.125),
+            [(-0.0625, 0.0625), (0., 0.), (0., 0.)],
+        ),
+        (Div(0, 1), (-2., -4.), [(-0.5, -0.75), (-1., -3.5), (0., 0.)]),
+        (Fma(0, 1, 2), (-5., 7.), [(-2., 3.), (4., 2.), (1., 0.)]),
+        (Sqrt(0), (2., 0.5), [(0.25, -0.0625), (0., 0.), (0., 0.)]),
+    ];
+    for (op, expected, coeffs) in cases {
+        let (trace, adj) = rounded_ssa_ad(&x, &[op]).unwrap();
+        assert_eq!(trace.len(), 4);
+        contains(trace[3].0, expected.0);
+        contains(trace[3].1, expected.1);
+        for (pair, expected) in adj.iter().zip(coeffs) {
+            contains(pair.0, expected.0);
+            contains(pair.1, expected.1);
+        }
+        contains(adj[3].0, 1.);
+        contains(adj[3].1, 0.);
+    }
+}

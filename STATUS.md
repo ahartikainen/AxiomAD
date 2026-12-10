@@ -732,3 +732,18 @@ declarations. No Rust algorithms, earlier contracts or L4 maturity entries
 change. Local derivative jets, forward/reverse graph enclosures and the
 classical rounded AD error contract remain open, as does the Round 141
 standard-layout audit. See `research/verification/rounded-ssa-fma-sqrt/README.md`.
+
+## Round 148: native rounded local SSA derivative jets
+
+Twenty named Lean targets prove the native local dispatcher for all nine
+scalar instructions: valid operand indices, conditional finite real value
+and JVP enclosures, ordered local gradient and directional-gradient edge
+enclosures (including aliases), and the admitted reciprocal/division/sqrt
+domains. The reference formulas are algebraically independent of the native
+rounded evaluation order. The audit reproduces rounds 144–147, projects
+12 unchanged native declarations and locks the local kernel. No Rust
+algorithm or earlier contract changes. This is a success-conditional
+formula-level result, not a classical AD graph theorem or complete admission
+policy. No L4 maturity entries change. Forward/reverse graph enclosures,
+classical rounded AD error contracts and the round 141 standard-layout audit
+remain open. See `research/verification/rounded-ssa-local/README.md`.
