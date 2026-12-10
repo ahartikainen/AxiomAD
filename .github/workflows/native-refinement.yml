@@ -44,7 +44,7 @@ jobs:
             git show "$BASE_SHA:$lock" > "$RUNNER_TEMP/exact-arithmetic-base.lock.json"
             cmp "$RUNNER_TEMP/exact-arithmetic-base.lock.json" "$lock"
           fi
-          for lock in research/verification/exact-arithmetic/policy-contracts.lock.json research/verification/rounded-arithmetic/contracts.lock.json research/verification/wide-rounded-arithmetic/contracts.lock.json research/verification/exact-extended-arithmetic/contracts.lock.json research/verification/exact-sum/contracts.lock.json; do
+          for lock in research/verification/exact-arithmetic/policy-contracts.lock.json research/verification/rounded-arithmetic/contracts.lock.json research/verification/wide-rounded-arithmetic/contracts.lock.json research/verification/exact-extended-arithmetic/contracts.lock.json research/verification/exact-sum/contracts.lock.json research/verification/exact-dot/contracts.lock.json; do
             if git cat-file -e "$BASE_SHA:$lock" 2>/dev/null; then
               git show "$BASE_SHA:$lock" > "$RUNNER_TEMP/extra-contract-base.lock.json"
               cmp "$RUNNER_TEMP/extra-contract-base.lock.json" "$lock"
@@ -136,7 +136,7 @@ jobs:
           python3 scripts/run_exact_arithmetic.py \
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
             --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/exact-arithmetic" \
-            --timeout 600 --extended --sum
+            --timeout 600 --extended --sum --dot
           (cd research/runtime/rust && cargo +"$RUNTIME_RUST" build --locked --offline --example exact_arithmetic)
           python3 scripts/check_exact_arithmetic.py research/runtime/rust/target/debug/examples/exact_arithmetic \
             --output "$RUNNER_TEMP/native-report/exact-arithmetic/rational-oracle.json"

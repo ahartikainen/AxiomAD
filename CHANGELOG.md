@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Round 109: ordered exact bilinear dot-product AD, including both active
+  operand vectors, coordinate gradient/HVP queries and locked native refinement.
+
 - Round 108: candidate-free exact ordered sum AD with scoped native refinement,
   locked admission and classical calculus proofs for value, JVP, gradient and HVP.
 

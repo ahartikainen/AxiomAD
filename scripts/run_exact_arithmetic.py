@@ -180,7 +180,13 @@ def main():
     p.add_argument("--bootstrap-extended-lock", action="store_true", help="Create the missing extension lock; never overwrite")
     p.add_argument("--sum", action="store_true", help="Audit the exact ordered sum and AD jet")
     p.add_argument("--bootstrap-sum-lock", action="store_true", help="Create the missing sum lock; never overwrite")
+    p.add_argument("--dot", action="store_true", help="Audit the exact ordered dot product and coordinate AD")
+    p.add_argument("--bootstrap-dot-lock", action="store_true", help="Create the missing dot lock; never overwrite")
     args = p.parse_args()
+    if args.dot and not args.sum:
+        p.error("--dot requires --sum")
+    if args.bootstrap_dot_lock and not args.dot:
+        p.error("--bootstrap-dot-lock requires --dot")
     if args.bootstrap_sum_lock and not args.sum:
         p.error("--bootstrap-sum-lock requires --sum")
     if args.bootstrap_extended_lock and not args.extended:
@@ -256,7 +262,7 @@ def main():
         path = build / (name + ".lean")
         source = path.read_text(encoding="utf-8")
         if source.startswith("-- THIS FILE WAS AUTOMATICALLY GENERATED"):
-            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards|ExactArithmetic)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
+            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards|ExactArithmetic|ExactSum)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
         else:
             source = "import ResearchAudit\nimport NativeIntegrity\n" + source
         source += "\n#auditResearch [" + ", ".join(targets) + "]\n"
@@ -372,6 +378,9 @@ def main():
         if args.sum:
             from run_exact_sum import audit_sum
             audit_sum(out, build, extract, audit_module, report, original, args.bootstrap_sum_lock)
+        if args.dot:
+            from run_exact_dot import audit_dot
+            audit_dot(out, build, extract, audit_module, report, original, args.bootstrap_dot_lock)
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
                       public_theorem_extra_premises=0, unexpected_axioms=0,

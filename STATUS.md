@@ -394,3 +394,20 @@ all 96 existing exact arithmetic fingerprints were preserved. Rust
 150/150 and strict Clippy passed. One new scoped L4 path; the whole-group
 milestone remains L3 39/39, L4 0/39. The combined clean CI audit remains
 required. See `research/verification/exact-sum/README.md`.
+
+### Round 109: exact ordered dot product AD
+
+The new direct `exact_dot` API evaluates two independently active vectors
+and their direction vectors in an allocation-free, ordered exact fold.
+The extracted Rust loop has total functional admission/rejection, finite
+inputs and exact primal/JVP on acceptance; all in-bounds local coordinate
+queries are then admitted with correct classical gradient and HVP. The
+separate coordinate API checks bounds and its own local product policy.
+All 22 target theorems (6 calculus, 16 native) compiled and passed the
+strict kernel/dependency audit without unexpected axioms or extra public
+premises. Fresh extraction preserved 250 earlier blocks and added 7;
+all 113 previous exact arithmetic/sum fingerprints matched. Rust 153/153
+and strict Clippy passed. One new scoped L4 path in `linear`; whole-group
+maturity remains L3 39/39, L4 0/39. The focused audit reused the locked
+Round 108 dependency build; the complete clean CI workflow was not rerun.
+See `research/verification/exact-dot/README.md`.

@@ -440,7 +440,7 @@
     {
       "operation": "linear",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests",
+      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests. Round 109 adds candidate-free exact_dot raw-word bilinear AD with complete scoped native refinement.",
       "research_cases": [
         "round33-native-graph-jets",
         "round33-structured-graph-reference",
@@ -448,7 +448,7 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Reference structured operations and tape admission, not full production lowering; round48 exact-real local pullback contract",
-      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; matrix/tensor operators, full finite-input admission and shaped graph composition remain open.",
       "certified_result_release": {
         "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic, conditional on authentic receipt and exact public request transport. For linear, only literal and scalar-vector scale, not general linear algebra.",
         "mandatory_gate_implemented": true,
@@ -462,6 +462,42 @@
           "NativeReceiptBinding.release_certified_words_rejected"
         ],
         "remaining": "Formal Rust typed descriptor and serialization/bitcast/decimal parser/caller correspondence, executable deployment authenticity, and scope coverage. The legacy native APIs are not covered by this gate."
+      },
+      "native_l4": {
+        "complete": false,
+        "scope": "Ordered exact raw-word bilinear dot product; not general structured or shaped linear execution.",
+        "verified_scoped_paths": {
+          "bounded_exact_ordered_dot_jet_words": {
+            "level": 4,
+            "complete": true,
+            "scope": "Public exact_dot::{exact_dot_jet, exact_dot_coordinate}, arbitrary machine-addressable slices of DotLane records with both operand vectors and directions independently active. Bounded exact local product jets and ordered positive-zero accumulation prefixes; coordinate queries have local admission and checked index bounds. Successful whole-dot admission implies all coordinate queries succeed.",
+            "exact_outputs": [
+              "value",
+              "directional derivative",
+              "gradient",
+              "HVP"
+            ],
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "theorems": [
+              "AxiomADResearch.NativeExactDotProof.dot_jet_complete",
+              "AxiomADResearch.NativeExactDotProof.coordinate_complete"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_dot.rs",
+            "proof_lock": "research/verification/exact-dot/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-sum/contracts.lock.json",
+            "audit": "scripts/run_exact_arithmetic.py",
+            "audit_arguments": [
+              "--sum",
+              "--dot"
+            ],
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external result candidate or hardware floating-point evaluation.",
+            "excluded": "General rounded or reassociated dot products, full finite-input admission, mixed active/constant or shared graph lanes, matrix/tensor execution, V3/V4 lowering and schedule, FFI and SIMD. A local coordinate query certifies only its lane; other undecodable words are extended by zero in its real model. Whole-group native_l4.complete remains false."
+          }
+        }
       }
     },
     {
