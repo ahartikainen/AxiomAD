@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Round 135: scoped L4 complete native classical refinement of the
+  exact nine-operator scalar SSA public API: arbitrary admitted chronological
+  topology, repeated edges, classical value/JVP/gradient/HVP and complete
+  ordered acceptance/rejection. 42 new strict kernel-audited targets.
+
 - Round 134: independent nine-operator chain rule, coefficient
   differentiability and arbitrary-edge transpose pairing; eight locked
   theorem targets. Public classical extended SSA AD remains open.

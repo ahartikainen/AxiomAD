@@ -1851,7 +1851,7 @@
     {
       "operation": "typed-ssa",
       "verified_reference_level": 3,
-      "native_status": "Round 59: V4 scalar and bulk admission, reference bounds, real-only input activity and reverse-event helper refinement; differential tests Round 117 adds complete scoped exact chronological scalar SSA value/JVP refinement; rounds 118-120 add tested experimental reverse and nonlinear matrix-vector SSA implementations. Rounds 121-123 and 125 lock the reverse traversal, real adjoint recurrence, transpose identity, and native wrapper admission/IO policy. Round 124 completes scoped exact scalar SSA classical gradient/HVP refinement. Rounds 128–130 add an experimental extracted extended nine-operator scalar SSA implementation.",
+      "native_status": "Round 59: V4 scalar and bulk admission, reference bounds, real-only input activity and reverse-event helper refinement; differential tests Round 117 adds complete scoped exact chronological scalar SSA value/JVP refinement; rounds 118-120 add tested experimental reverse and nonlinear matrix-vector SSA implementations. Rounds 121-123 and 125 lock the reverse traversal, real adjoint recurrence, transpose identity, and native wrapper admission/IO policy. Round 124 completes scoped exact scalar SSA classical gradient/HVP refinement. Rounds 128–130 add an experimental extracted extended nine-operator scalar SSA implementation. Round 135 completes scoped L4 native classical nine-operator scalar SSA gradient/HVP refinement.",
       "research_cases": [
         "round46-typed-scalar-graph",
         "round46-typed-graph-admission",
@@ -1859,10 +1859,10 @@
         "round47-typed-graph-reverse"
       ],
       "scope": "Typed scalar execution and fixed-discrete derivative semantics; whole typed scalar exact reverse transpose now proven",
-      "remaining": "Unify discrete scalar and shaped real graphs, full native refinement, wire/importer, HVP and mixed precision; extended unary/binary/ternary SSA graph refinement remains open",
+      "remaining": "Unify discrete scalar and shaped real graphs; general rounded arithmetic and mixed precision, extended matrix-objective composition, full public lowering and importer refinement.",
       "native_l4": {
         "complete": false,
-        "scope": "Bounded direct exact raw-word scalar SSA forward and reverse trace for add/sub/mul; not full typed or shaped execution.",
+        "scope": "Bounded direct exact raw-word scalar SSA forward and reverse trace for three- and nine-operator graphs; not full typed or shaped execution.",
         "verified_scoped_paths": {
           "bounded_exact_ssa_forward_words": {
             "level": 4,
@@ -1939,6 +1939,52 @@
               "--ssa-classical"
             ],
             "excluded": "No end-to-end classical matrix-objective derivative refinement, rounded arithmetic, additional opcodes, inactive inputs, multiple independently selected outputs, V3/V4 lowering, SIMD, FFI or allocation failure. Whole-group native_l4.complete remains false."
+          },
+          "bounded_exact_ssa_extended_ad_words": {
+            "level": 4,
+            "complete": true,
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external candidate or hardware floating-point evaluation.",
+            "scope": "Public exact_ssa_extended::exact_ssa_extended_ad, raw binary64 value/direction words, all-active initial leaves and chronological add/sub/mul/neg/square/reciprocal/div/FMA/sqrt instructions, final tape position as scalar objective, cap 1,048,576 positions. Complete ordered exact forward/reverse admission, classical value/JVP at every tape position, classical coordinate gradient and Hessian-vector product at all initial inputs; domain holds on a real neighbourhood of accepted inputs.",
+            "exact_outputs": [
+              "value trace",
+              "JVP trace",
+              "input gradient",
+              "input HVP"
+            ],
+            "theorems": [
+              "AxiomADResearch.NativeExactSsaExtendedClassical.classical_complete"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_ssa_extended.rs",
+            "proof_lock": "research/verification/exact-ssa-extended-classical/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-ssa-extended-calculus/contracts.lock.json",
+            "audit_arguments": [
+              "--extended",
+              "--sum",
+              "--dot",
+              "--matvec",
+              "--pullback",
+              "--matvec-hvp",
+              "--matvec-all",
+              "--matvec-graph",
+              "--matvec-dynamic",
+              "--matvec-active-all",
+              "--ssa-forward",
+              "--ssa-reverse",
+              "--ssa-seeds",
+              "--ssa-transpose",
+              "--ssa-extended-extraction",
+              "--ssa-extended-edges",
+              "--ssa-extended-native",
+              "--ssa-extended-calculus",
+              "--ssa-extended-classical"
+            ],
+            "excluded": "No general rounded arithmetic, additional opcodes, inactive inputs, multiple independently selected outputs, integrated matrix graph with the extended opcode set, V3/V4 lowering, SIMD, FFI or allocation failure. All ordered intermediate jets, products and accumulations must admit exactly. Whole-group native_l4.complete remains false."
           }
         }
       }

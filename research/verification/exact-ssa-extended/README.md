@@ -1,4 +1,4 @@
-# Rounds 128–130: experimental extended exact scalar SSA
+# Rounds 128–135: extended exact scalar SSA
 
 The new public Rust module `exact_ssa_extended` supports nine operations:
 add/sub/mul, negation, square, reciprocal, division, FMA and square root.
@@ -55,4 +55,11 @@ is classical graph derivative correspondence, not word-level traversal.
 **Round 134 update:** independent real chain rules and global transpose
 pairing are locked in [`exact-ssa-extended-calculus`](../exact-ssa-extended-calculus/README.md).
 Use `--ssa-extended-calculus` in addition to the native flags and the
-prior transpose audit. Round 135 classical native correspondence is open.
+prior transpose audit.
+
+**Round 135 update:** the public exact nine-operator graph now has complete
+scoped L4 classical refinement in
+[`exact-ssa-extended-classical`](../exact-ssa-extended-classical/README.md).
+Add `--ssa-extended-classical` to reproduce the 42-target lock. The earlier
+open obligations above describe historical milestones. General rounded,
+shaped and public V3/V4 execution remain outside this scope.

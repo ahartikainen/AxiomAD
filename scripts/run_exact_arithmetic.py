@@ -210,6 +210,8 @@ def main():
     p.add_argument("--bootstrap-ssa-extended-native-lock", action="store_true", help="Create the missing extended native lock; never overwrite")
     p.add_argument("--ssa-extended-calculus", action="store_true", help="Audit independent extended SSA calculus")
     p.add_argument("--bootstrap-ssa-extended-calculus-lock", action="store_true", help="Create the missing extended calculus lock; never overwrite")
+    p.add_argument("--ssa-extended-classical", action="store_true", help="Audit complete classical nine-operator exact scalar SSA AD")
+    p.add_argument("--bootstrap-ssa-extended-classical-lock", action="store_true", help="Create the missing extended classical lock; never overwrite")
     args = p.parse_args()
     for name, parent in (("matvec_all", "matvec_hvp"), ("matvec_graph", "matvec_all"),
                          ("matvec_dynamic", "matvec_graph"), ("matvec_active_all", "matvec_dynamic"),
@@ -236,6 +238,10 @@ def main():
         p.error("--ssa-extended-calculus requires --ssa-extended-native and --ssa-transpose")
     if args.bootstrap_ssa_extended_calculus_lock and not args.ssa_extended_calculus:
         p.error("--bootstrap-ssa-extended-calculus-lock requires --ssa-extended-calculus")
+    if args.ssa_extended_classical and not args.ssa_extended_calculus:
+        p.error("--ssa-extended-classical requires --ssa-extended-calculus")
+    if args.bootstrap_ssa_extended_classical_lock and not args.ssa_extended_classical:
+        p.error("--bootstrap-ssa-extended-classical-lock requires --ssa-extended-classical")
     if args.matvec_ssa_classical and not args.ssa_classical:
         p.error("--matvec-ssa-classical requires --ssa-classical")
     if args.matvec_hvp and not args.pullback:
@@ -502,6 +508,9 @@ def main():
         if args.ssa_extended_calculus:
             from run_exact_ssa_extended_calculus import audit_calculus
             audit_calculus(build, audit_module, report, args.bootstrap_ssa_extended_calculus_lock)
+        if args.ssa_extended_classical:
+            from run_exact_ssa_extended_classical import audit_classical
+            audit_classical(build, audit_module, report, args.bootstrap_ssa_extended_classical_lock)
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
                       public_theorem_extra_premises=0, unexpected_axioms=0,

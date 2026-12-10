@@ -26,3 +26,8 @@ through the forward and reverse sweeps; show accepted input neighbourhood
 regularity and identify the resulting adjoint curves with classical
 partials and their directional derivatives. No extended-graph L4
 promotion is claimed.
+
+**Round 135 update:** the classical graph refinement gap described above
+is closed for the direct exact nine-operator scalar API. See
+[`exact-ssa-extended-classical`](../exact-ssa-extended-classical/README.md)
+and use `--ssa-extended-classical` for the complete public audit.

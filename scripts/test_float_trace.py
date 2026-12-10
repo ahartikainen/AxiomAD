@@ -361,7 +361,7 @@ class MaturityRegistryTests(unittest.TestCase):
         self.assertTrue(set(path['theorems']) <= set(lock['contracts']))
         self.assertEqual(path['audit_arguments'][-2:], ['--matvec-ssa-wrapper', '--matvec-ssa-classical'])
 
-    def test_round128_130_experimental_extended_extraction(self):
+    def test_round128_130_extended_extraction(self):
         from run_exact_ssa_extended import SOURCES, SNAPSHOTS, split_blocks
         header, blocks = split_blocks((SOURCES / 'ExactSsaExtended.lean').read_text())
         self.assertEqual(len(blocks), 40)
@@ -372,10 +372,6 @@ class MaturityRegistryTests(unittest.TestCase):
         for directory, module in SNAPSHOTS:
             _, previous = split_blocks((ROOT / 'research/verification' / directory / (module + '.lean')).read_text())
             self.assertFalse(previous.keys() & blocks.keys())
-        ops = json.loads((ROOT / 'research/verification/maturity.json').read_text())['operations']
-        for e in ops:
-            for path in e.get('native_l4', {}).get('verified_scoped_paths', {}).values():
-                self.assertNotIn('exact_ssa_extended.rs', path['rust_source'])
 
     def test_round128_130_ordered_edge_lock(self):
         from run_exact_ssa_extended import SOURCES, STAGE
@@ -414,6 +410,31 @@ class MaturityRegistryTests(unittest.TestCase):
         for name, digest in lock['source_sha256'].items():
             self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
         self.assertIn('--ssa-extended-calculus', (ROOT / '.github/workflows/native-refinement.yml').read_text())
+
+    def test_round135_extended_classical_scope(self):
+        from run_exact_ssa_extended_classical import LOCK, STAGE
+        lock = json.loads(LOCK.read_text())
+        self.assertEqual(len(lock['contracts']), 42)
+        self.assertEqual(set(lock['contracts']), {
+            'AxiomADResearch.' + module + '.' + theorem
+            for module, names in STAGE[4].items() for theorem in names})
+        for dependency in ('exact-ssa-extended-native', 'exact-ssa-extended-calculus', 'exact-ssa-transpose'):
+            self.assertIn(f'research/verification/{dependency}/contracts.lock.json', lock['source_sha256'])
+        for name, digest in lock['source_sha256'].items():
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+        ops = json.loads((ROOT / 'research/verification/maturity.json').read_text())['operations']
+        native = next(e for e in ops if e['operation'] == 'typed-ssa')['native_l4']
+        path = native['verified_scoped_paths']['bounded_exact_ssa_extended_ad_words']
+        self.assertFalse(native['complete'])
+        self.assertEqual(path['level'], 4)
+        self.assertTrue(path['complete'] and path['complete_policy_admission'])
+        self.assertFalse(path['total_finite_admission'])
+        self.assertEqual(path['absolute_error'], 0)
+        self.assertEqual(path['exact_outputs'], ['value trace', 'JVP trace', 'input gradient', 'input HVP'])
+        self.assertEqual(path['theorems'], ['AxiomADResearch.NativeExactSsaExtendedClassical.classical_complete'])
+        self.assertTrue(set(path['theorems']) <= set(lock['contracts']))
+        self.assertEqual(path['audit_arguments'][-5:], ['--ssa-extended-extraction', '--ssa-extended-edges', '--ssa-extended-native', '--ssa-extended-calculus', '--ssa-extended-classical'])
+        self.assertIn('--ssa-extended-classical', (ROOT / '.github/workflows/native-refinement.yml').read_text())
 
     def test_round70_l3_floor(self):
         # Freeze the milestone, not the size of the registry: future entries

@@ -29,3 +29,8 @@ to arbitrary real operand curves, nor that the full public gradient/HVP
 corresponds to classical derivatives on a neighbourhood of accepted inputs.
 No new scoped or whole-group L4 claim is made. The exact policy remains
 conservative and excludes allocator failure and general rounded execution.
+
+**Round 135 update:** the classical graph refinement gap described above
+is closed for the direct exact nine-operator scalar API. See
+[`exact-ssa-extended-classical`](../exact-ssa-extended-classical/README.md)
+and use `--ssa-extended-classical` for the complete public audit.

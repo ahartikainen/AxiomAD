@@ -613,3 +613,22 @@ calculus lock binds the previous transpose and native admission locks.
 The CI flag is `--ssa-extended-calculus`. Round 135 remains open: the
 local word-to-curve relation and its composition into the public classical
 gradient/HVP result must be completed. No new scoped L4 path is claimed.
+
+## Round 135: complete classical extended scalar SSA
+
+The 42 new theorem targets establish the local native jet-to-curve
+relation, its composition across forward/reverse loops, mathematical
+primitive domains on a real neighbourhood, and classical gradient/HVP
+refinement of `exact_ssa_extended_ad`. The public `classical_complete`
+theorem passed the strict kernel audit without extra premises. No Rust
+algorithm changed; fresh extraction matches all 377 reviewed declarations.
+The new lock binds 95 source/dependency paths. The `typed-ssa` registry
+now includes a complete scoped nine-operator L4 path (23 scoped paths
+overall, zero complete whole-group L4). See
+`research/verification/exact-ssa-extended-classical/README.md`.
+
+Validation used the previously audited dependency build, fresh new-module
+compilation, fresh extraction and the Rust regression suite. Full clean
+CI was not rerun. Two pre-existing V4 lock discrepancies in `lib.rs`
+were traced to ten added exact-AD module exports; the old locks were
+not refreshed without a fresh corresponding V4 proof audit.
