@@ -128,13 +128,104 @@ jobs:
         run: |
           set -euo pipefail
           lock=research/verification/exact-matvec-ssa-extended-classical/contracts.lock.json
-          evidence="$RUNNER_TEMP/round141-audit/evidence"
+          root="$RUNNER_TEMP/round141-audit"
+          evidence="$root/evidence"
+          sha256sum -c "$evidence/lock-before.sha256"
           cp "$lock" "$evidence/contracts.lock.json"
           sha256sum "$evidence/contracts.lock.json" > "$evidence/verified-lock.sha256"
           {
             echo '## Round 141 standard-layout audit passed'
             echo 'The existing contracts and 12 new theorem targets reproduced. Review the lock artifact before committing it and promoting the scope.'
+            echo 'Completion evidence: round141-completed.json in the audit artifact.'
           } >> "$GITHUB_STEP_SUMMARY"
+          # Write the success marker last, only after all audit and regression gates.
+          python3 - "$evidence" "$root/replay/report.json" <<'PY'
+          import hashlib
+          import json
+          import os
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          evidence, report_path = map(Path, sys.argv[1:])
+          report = json.loads(report_path.read_text())
+          stage = report['matvec_ssa_extended_classical']
+          lock = evidence / 'contracts.lock.json'
+          rust_log = evidence / 'rust-tests.log'
+          commit = (evidence / 'commit.txt').read_text().strip()
+          if not (report['status'] == stage['status'] == 'passed'
+                  and stage['target_theorems'] == 12
+                  and stage['public_theorem_extra_premises'] == 0
+                  and stage['contract_fingerprints'] == json.loads(lock.read_text())
+                  and rust_log.stat().st_size > 0
+                  and commit == os.environ['GITHUB_SHA']):
+              raise SystemExit('Round 141 completion evidence is inconsistent')
+          record = {
+              'schema_version': 1,
+              'round': 141,
+              'status': 'passed',
+              'completed_at_utc': datetime.now(timezone.utc).isoformat(),
+              'repository': os.environ['GITHUB_REPOSITORY'],
+              'commit': commit,
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'target_theorems': stage['target_theorems'],
+              'public_theorem_extra_premises': stage['public_theorem_extra_premises'],
+              'standard_layout_lock_replay': 'passed',
+              'native_source_integrity': 'passed',
+              'rust_regressions': 'passed',
+              'l4_registry_promoted': False,
+              'sha256': {
+                  'contracts.lock.json': hashlib.sha256(lock.read_bytes()).hexdigest(),
+                  'replay/report.json': hashlib.sha256(report_path.read_bytes()).hexdigest(),
+                  'rust-tests.log': hashlib.sha256(rust_log.read_bytes()).hexdigest(),
+              },
+          }
+          marker = evidence / 'round141-completed.json'
+          temp = marker.with_suffix('.json.tmp')
+          temp.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
+          temp.replace(marker)
+          print(f'PASS: completion marker written to {marker}', flush=True)
+          PY
+      - name: Record final audit status
+        if: always()
+        shell: bash
+        env:
+          AUDIT_JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/round141-audit/evidence"
+          mkdir -p "$evidence"
+          python3 - "$evidence" <<'PY'
+          import json
+          import os
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          evidence = Path(sys.argv[1])
+          marker_exists = (evidence / 'round141-completed.json').is_file()
+          job_status = os.environ['AUDIT_JOB_STATUS']
+          status = ('passed' if marker_exists and job_status == 'success'
+                    else 'incomplete' if job_status == 'success' else job_status)
+          record = {
+              'schema_version': 1,
+              'round': 141,
+              'status': status,
+              'recorded_at_utc': datetime.now(timezone.utc).isoformat(),
+              'repository': os.environ['GITHUB_REPOSITORY'],
+              'commit': os.environ['GITHUB_SHA'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'job_status_before_upload': job_status,
+              'completion_marker_present': marker_exists,
+          }
+          path = evidence / 'round141-status.json'
+          path.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
+          print(path.read_text(), flush=True)
+          if job_status == 'success' and not marker_exists:
+              raise SystemExit('Successful audit is missing its completion marker')
+          PY
       - name: Upload audit evidence (including failures)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
