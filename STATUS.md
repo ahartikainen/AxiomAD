@@ -706,3 +706,16 @@ declarations in a separate projection. No Rust algorithms, earlier contracts
 or L4 maturity entries change. Division can reuse the native hull proof; its
 endpoint and zero-domain contracts, FMA/square root, local jets and full rounded
 AD graph proofs remain open. See `research/verification/rounded-ssa-mul/README.md`.
+
+## Round 146: native rounded interval division and reciprocal
+
+Nine named Lean targets prove signed numerical quotient interpretation, the
+finite native division endpoint's nearest-neighbour comparisons, the exact
+zero-domain guard, all real quotient corner bounds for both denominator signs,
+and the native `constant(ONE)` / `div` reciprocal composition. The audit
+reproduces round 145 and adds three unchanged native declarations. No Rust
+algorithm or earlier contract changes. This proves zero-containing denominator
+rejection and successful-result soundness, not complete nonzero admission or
+derivative jet correctness. FMA, square root, local jets and full rounded graph
+proofs remain open. No L4 promotion; the Round 141 standard-layout audit is
+unchanged. See `research/verification/rounded-ssa-div/README.md`.

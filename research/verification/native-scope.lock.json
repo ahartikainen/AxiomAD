@@ -99,7 +99,7 @@
     "research/runtime/rust/tests/exact_ssa_extended.rs": "1cb0dee257111d9bdbb475ebbb3e531bc7ef785d802de29ed1427875dd3c582e",
     "research/runtime/rust/tests/exact_sum.rs": "256c810730525c44bc8ef28106ab5c1d5c33d9df868d2c701dc8a15421ebdfde",
     "research/runtime/rust/tests/rounded_arithmetic.rs": "46ca3e2716b19ce3f31c43f73790eeb85d59d86e77c08ef127e67c17577a0855",
-    "research/runtime/rust/tests/rounded_ssa.rs": "38fc9349a0c62540b66ffd15db911f7f5a8256aaa68c0113b889f2327195ee3c",
+    "research/runtime/rust/tests/rounded_ssa.rs": "05a14f26f807c3a16c3d6b51ff5f778f11b3d451c8df32283a4aba975aaf68f0",
     "research/runtime/rust/tests/structured.rs": "d7271a6a85fea565c5099f233e4e692139f8fcfa44536e799074c4276c11318c",
     "research/runtime/rust/tests/structured_next.rs": "1d11e52800d8fe20acfe596c7b576d1fb296299b69fd21c7915ae55f2a980326",
     "research/runtime/rust/tests/structured_solve.rs": "f57d36e576aaafaab955e0b00e8669f01865860ea9720973c50963b2e8452244",

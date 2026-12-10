@@ -94,3 +94,31 @@ fn exact_values_are_inside_rounded_enclosure() {
         contains(a.1, f64::from_bits(b.1));
     }
 }
+
+#[test]
+fn division_and_reciprocal_domain_and_signs() {
+    // Negative denominator; the numerator interval crosses zero after
+    // cancellation, which is safe (only the denominator excludes zero).
+    let x = [w(7., 1.), w(-3., 0.)];
+    let code = [Div(0, 1), Reciprocal(1), Sub(0, 0), Div(4, 1)];
+    let trace = rounded_ssa_forward(&x, &code).unwrap();
+    contains(trace[2].0, -7. / 3.);
+    contains(trace[2].1, -1. / 3.);
+    contains(trace[3].0, -1. / 3.);
+    contains(trace[5].0, 0.);
+    // Nonzero but subnormal: exact quotient is halfway to the first positive
+    // subnormal. The native padded interval must include that midpoint.
+    let z = f64::from_bits(1);
+    let trace = rounded_ssa_forward(&[w(z, 0.), w(2., 0.)], &[Div(0, 1)]).unwrap();
+    assert!(f64::from_bits(trace[2].0.lower()) <= 0.);
+    assert!(f64::from_bits(trace[2].0.upper()) >= z);
+    // Neither signed zero nor an interval straddling zero may be a divisor.
+    for zero in [0., -0.] {
+        let x = [w(1., 0.), w(zero, 0.)];
+        assert!(rounded_ssa_forward(&x, &[Div(0, 1)]).is_none());
+        assert!(rounded_ssa_forward(&x, &[Reciprocal(1)]).is_none());
+    }
+    let x = [w(1., 0.)];
+    assert!(rounded_ssa_forward(&x, &[Sub(0, 0), Div(0, 1)]).is_none());
+    assert!(rounded_ssa_forward(&x, &[Sub(0, 0), Reciprocal(1)]).is_none());
+}

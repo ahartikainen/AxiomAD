@@ -29,6 +29,7 @@ jobs:
           python3 scripts/test_rounded_ssa_bounds.py
           python3 scripts/test_rounded_ssa_add_sub.py
           python3 scripts/test_rounded_ssa_mul.py
+          python3 scripts/test_rounded_ssa_div.py
           python3 scripts/test_float_trace.py
           python3 scripts/native_integrity.py check-scope
       - name: Compare established contracts against PR base
@@ -167,13 +168,13 @@ jobs:
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
             --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/rounded-ssa-bounds" \
             --timeout 600
-      - name: Fresh rounded SSA add/sub and multiplication enclosure audit
+      - name: Fresh rounded SSA add/sub, multiplication and division enclosure audit
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/run_rounded_ssa_mul.py \
+          python3 scripts/run_rounded_ssa_div.py \
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
-            --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/rounded-ssa-mul" \
+            --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/rounded-ssa-div" \
             --timeout 600
       - name: Challenge extracted proofs with real Rust mutations
         shell: bash
