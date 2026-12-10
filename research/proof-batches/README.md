@@ -363,9 +363,16 @@ manifest and regenerate using `--previous` with no new evidence; no new
 statement, source, winning tactic, dependency keys, or non-batch committed
 verification context changes. A failed replay also invalidates that proof and
 its dependents. Changes outside the batch directory conservatively invalidate
-all carried evidence. A stale generated retry is rejected at planning time;
-regenerate it instead of editing it directly. The full original manifest is
-always available for a complete fresh exploration run.
+all carried evidence. If the committed non-batch context changes, planning
+first validates the saved ledger and original batch inputs, then automatically
+runs the original manifest afresh (or the explicit `only` selection and its
+closure). No old successes are counted or skipped in that recovery run. The
+plan and combined summary record `context_recovery` with both context hashes.
+The plan also carries a per-file Git object inventory for diagnosing checkout
+differences. Changed original batch inputs or damaged ledger data still fail
+closed; regenerate the retry rather than editing it directly. After a recovery
+run, import its new evidence against the matching checkout to establish the
+new ledger. An unchanged context continues to use the reduced retry normally.
 
 When every Lean target is recorded as solved, the script writes the final
 ledger and reports `retry_created: false`; it does not dispatch an empty job

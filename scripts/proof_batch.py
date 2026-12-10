@@ -228,7 +228,7 @@ def partition(problems, ordered, selected, shards):
 
 
 
-def verification_context(root=ROOT):
+def verification_context_snapshot(root=ROOT):
     """Fingerprint committed non-batch code, pins and verification machinery.
 
     Batch source changes are checked separately per problem and dependency.
@@ -244,7 +244,20 @@ def verification_context(root=ROOT):
             raise ValueError('unmerged verification context')
         if not name.startswith(BATCH_DIR.encode()):
             entries.append(row)
-    return sha(b'\0'.join(sorted(entries)))
+    # Preserve the original fingerprint algorithm, but include a diagnostic
+    # inventory so a different checkout can be reconciled without guessing.
+    entries.sort()
+    files = {}
+    for row in entries:
+        meta, name = row.split(b'\t', 1)
+        mode, oid, _ = meta.split()
+        files[name.decode('utf-8', errors='backslashreplace')] = {
+            'mode': mode.decode('ascii'), 'blob': oid.decode('ascii')}
+    return sha(b'\0'.join(entries)), files
+
+
+def verification_context(root=ROOT):
+    return verification_context_snapshot(root)[0]
 
 
 def verify_resume(manifest, context, root=ROOT):
@@ -298,20 +311,36 @@ def make_plan(manifest_path, only='', shards=1, root=ROOT):
         git('ls-files', '--error-unmatch', CURRENT, root=root)
         manifest_path = inside(root, CURRENT).read_text(encoding='utf-8').strip()
     manifest, problems, ordered, sources = load_manifest(manifest_path, root)
-    selected = closure(problems, [x.strip() for x in only.split(',') if x.strip()] if only.strip() else ordered)
-    if not selected:
-        raise ValueError('no selected problems')
     if git('status', '--porcelain', '--untracked-files=no', root=root):
         raise ValueError('commit tracked changes before planning a proof batch')
     # Explicitly require every manifest input to be committed, including proof files.
     for name in sources:
         git('ls-files', '--error-unmatch', name, root=root)
-    context = verification_context(root)
+    context, context_files = verification_context_snapshot(root)
+    recovery = None
+    saved = manifest.get('resume')
+    if saved is not None and saved.get('context_sha256') != context:
+        # A stale checkout cannot safely skip any previously solved target.
+        # Validate the old ledger and original inputs *without* accepting the
+        # old context as current. Corrupt evidence or changed batch statements
+        # must still fail closed. Then schedule a fresh original-manifest run.
+        verify_resume(manifest, saved['context_sha256'], root)
+        recovery = {'reason': 'verification_context_changed',
+                    'requested_manifest': inside(root, manifest_path).relative_to(root).as_posix(),
+                    'expected_context_sha256': saved['context_sha256'],
+                    'actual_context_sha256': context,
+                    'previous_results_reused': False}
+        manifest_path = saved['original_manifest']
+        manifest, problems, ordered, sources = load_manifest(manifest_path, root)
     resume = verify_resume(manifest, context, root)
+    selected = closure(problems, [x.strip() for x in only.split(',') if x.strip()] if only.strip() else ordered)
+    if not selected:
+        raise ValueError('no selected problems')
     return {'schema_version': 1, 'batch_id': manifest['batch_id'], 'commit': git('rev-parse', 'HEAD', root=root),
             'manifest': inside(root, manifest_path).relative_to(root).as_posix(), 'input_sha256': sources,
-            'verification_context_sha256': context,
+            'verification_context_sha256': context, 'verification_context_files': context_files,
             **({'resume': resume} if resume is not None else {}),
+            **({'context_recovery': recovery} if recovery is not None else {}),
             'selected': [p for p in ordered if p in selected],
             'shards': partition(problems, ordered, selected, shards)}
 
@@ -541,9 +570,18 @@ def run_batch(args):
     manifest, problems, ordered, sources = load_manifest(plan['manifest'])
     if sources != plan['input_sha256']:
         raise ValueError('plan source hashes differ')
-    context = verification_context()
+    context, context_files = verification_context_snapshot()
     if plan.get('verification_context_sha256', context) != context:
         raise ValueError('plan verification context differs')
+    if plan.get('verification_context_files', context_files) != context_files:
+        raise ValueError('plan verification context inventory differs')
+    if plan.get('context_recovery'):
+        # Reproduce the fallback from its committed retry, including the
+        # original selection and the explicit refusal to reuse old results.
+        recovered = make_plan(plan['context_recovery']['requested_manifest'],
+                              ','.join(plan['selected']), len(plan['shards']))
+        if recovered != plan:
+            raise ValueError('plan context recovery differs from checkout')
     if verify_resume(manifest, context) != plan.get('resume'):
         raise ValueError('plan retry metadata differs')
     expected = partition(problems, ordered, set(plan['selected']), len(plan['shards']))
@@ -562,6 +600,8 @@ def run_batch(args):
                'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT', '1'),
                'shard': args.shard, 'shards': len(plan['shards']), 'started_at': now(), 'status': 'running',
                'problems': {pid: {'status': 'not_run', 'attempts': []} for pid in shard['problems']}}
+    if plan.get('context_recovery'):
+        summary['context_recovery'] = plan['context_recovery']
     if plan.get('resume'):
         summary['resume'] = plan['resume']
         for pid, row in summary['problems'].items():
@@ -704,6 +744,12 @@ def main():
             if args.output.exists():
                 raise ValueError('refusing to overwrite plan')
             write_json(args.output, plan)
+            if 'context_recovery' in plan:
+                recovery = plan['context_recovery']
+                print('WARNING: stale retry verification context; scheduling fresh original-manifest checks. '
+                      'No previous results are reused. '
+                      f'Expected {recovery["expected_context_sha256"]}; '
+                      f'actual {recovery["actual_context_sha256"]}.', file=sys.stderr)
             if args.github_output:
                 matrix = {'include': [{'shard': s['index'], 'needs_mathlib': s['needs_mathlib'], 'needs_native': s['needs_native']} for s in plan['shards']]}
                 with args.github_output.open('a', encoding='utf-8') as f:

@@ -511,18 +511,48 @@ class ResumeTests(unittest.TestCase):
         changed, _ = resume.prepare(self.manifest_path, [], previous=state, root=self.repo)
         self.assertEqual(set(changed['solved']), {'p3'})
 
-    def test_context_change_and_stale_retry_rejected(self):
+    def test_context_change_rechecks_original_without_reusing_evidence(self):
         first = self.initial()
         state, retry = resume.prepare(self.manifest_path, [first], root=self.repo)
         path = self.commit_retry(state, retry)
         (self.repo / 'lean-toolchain').write_text('different\n')
         self.commit()
-        with self.assertRaisesRegex(ValueError, 'retry context changed'):
-            batch.make_plan(path, root=self.repo)
-        with self.assertRaisesRegex(ValueError, 'evidence verification context differs'):
+        recovered = batch.make_plan(path, root=self.repo)
+        self.assertEqual(recovered['manifest'], self.manifest_path)
+        self.assertEqual(recovered['selected'], ['p1', 'p3', 'p2'])
+        self.assertNotIn('resume', recovered)
+        self.assertFalse(recovered['context_recovery']['previous_results_reused'])
+        self.assertEqual(recovered['context_recovery']['expected_context_sha256'], state['context_sha256'])
+        self.assertEqual(recovered['context_recovery']['actual_context_sha256'], recovered['verification_context_sha256'])
+        self.assertIn('lean-toolchain', recovered['verification_context_files'])
+        self.assertEqual(recovered, batch.make_plan(path, only=','.join(recovered['selected']), root=self.repo))
+        selected = batch.make_plan(path, only='p2', root=self.repo)
+        self.assertEqual(selected['selected'], ['p1', 'p2'])
+        self.assertNotIn('resume', selected)
+        with self.assertRaisesRegex(ValueError, 'evidence verification context differs.*lean-toolchain'):
             resume.prepare(self.manifest_path, [first], root=self.repo)
         changed, _ = resume.prepare(self.manifest_path, [], previous=state, root=self.repo)
         self.assertEqual(changed['solved'], {})
+
+    def test_context_recovery_does_not_ignore_corrupt_ledger(self):
+        state, retry = resume.prepare(self.manifest_path, [self.initial()], root=self.repo)
+        path = self.commit_retry(state, retry)
+        state['solved'].pop('p1')
+        batch.write_json(self.repo / retry['resume']['state_path'], state)
+        (self.repo / 'lean-toolchain').write_text('different\n')
+        self.commit()
+        with self.assertRaisesRegex(ValueError, 'retry ledger differs'):
+            batch.make_plan(path, root=self.repo)
+
+    def test_context_recovery_does_not_ignore_changed_original(self):
+        state, retry = resume.prepare(self.manifest_path, [self.initial()], root=self.repo)
+        path = self.commit_retry(state, retry)
+        self.manifest['problems'][1]['candidates'].append({'id': 'new', 'tactics': 'exact True.intro'})
+        batch.write_json(self.repo / self.manifest_path, self.manifest)
+        (self.repo / 'lean-toolchain').write_text('different\n')
+        self.commit()
+        with self.assertRaisesRegex(ValueError, 'original batch inputs changed'):
+            batch.make_plan(path, root=self.repo)
 
     def test_modified_original_candidates_require_regeneration(self):
         state, retry = resume.prepare(self.manifest_path, [self.initial()], root=self.repo)

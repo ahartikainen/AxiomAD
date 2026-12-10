@@ -188,6 +188,9 @@ def aggregate(records, run_info=None):
         if plan.get('resume') is not None:
             if group.setdefault('resume', plan['resume']) != plan['resume']:
                 raise ValueError('inconsistent retry metadata within one batch')
+        if plan.get('context_recovery') is not None:
+            if group.setdefault('context_recovery', plan['context_recovery']) != plan['context_recovery']:
+                raise ValueError('inconsistent context recovery metadata within one batch')
         shard = s.get('shard', 'unknown')
         group['shards'].append({'shard': shard, 'artifact': r['name'], 'status': s.get('status', s.get('batch_status', 'unknown')),
                                 'completion_marker_valid': info['completion_marker_valid'],

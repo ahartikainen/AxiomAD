@@ -129,7 +129,15 @@ def import_shard(path, info, problems, context, root, allow_legacy):
     if legacy and not allow_legacy:
         raise ValueError('legacy evidence lacks context fingerprint; use --allow-legacy explicitly')
     if not legacy and plan['verification_context_sha256'] != context:
-        raise ValueError('evidence verification context differs from checkout')
+        detail = ''
+        if 'verification_context_files' in plan:
+            _, local_files = batch.verification_context_snapshot(root)
+            remote_files = plan['verification_context_files']
+            changed = sorted(name for name in local_files.keys() | remote_files.keys()
+                             if local_files.get(name) != remote_files.get(name))
+            detail = (f'; differing tracked paths ({len(changed)}): ' + ', '.join(changed[:30])
+                      if changed else '; context inventory matches but digest differs')
+        raise ValueError('evidence verification context differs from checkout' + detail)
     toolchain = summary.get('toolchain', {})
     if (batch.LEAN_COMMIT not in toolchain.get('lean', '') or toolchain.get('mathlib') != batch.MATHLIB_REV):
         # Command-only or setup-failed shards cannot supply reusable Lean proofs.
