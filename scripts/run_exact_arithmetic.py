@@ -212,6 +212,10 @@ def main():
     p.add_argument("--bootstrap-ssa-extended-calculus-lock", action="store_true", help="Create the missing extended calculus lock; never overwrite")
     p.add_argument("--ssa-extended-classical", action="store_true", help="Audit complete classical nine-operator exact scalar SSA AD")
     p.add_argument("--bootstrap-ssa-extended-classical-lock", action="store_true", help="Create the missing extended classical lock; never overwrite")
+    p.add_argument("--matvec-ssa-extended", action="store_true", help="Audit nine-operator matrix wrapper policy")
+    p.add_argument("--bootstrap-matvec-ssa-extended-lock", action="store_true")
+    p.add_argument("--rounded-ssa", action="store_true", help="Check rounded SSA extraction and independent interval calculus")
+    p.add_argument("--bootstrap-rounded-ssa-lock", action="store_true")
     args = p.parse_args()
     for name, parent in (("matvec_all", "matvec_hvp"), ("matvec_graph", "matvec_all"),
                          ("matvec_dynamic", "matvec_graph"), ("matvec_active_all", "matvec_dynamic"),
@@ -224,6 +228,14 @@ def main():
             p.error(f"--{name.replace('_', '-')} requires --{parent.replace('_', '-')}")
         if getattr(args, "bootstrap_" + name + "_lock") and not getattr(args, name):
             p.error(f"bootstrap lock requires --{name.replace('_', '-')}")
+    if args.matvec_ssa_extended and not (args.matvec_ssa_classical and args.ssa_extended_classical):
+        p.error("--matvec-ssa-extended requires both classical SSA branches")
+    if args.rounded_ssa and not args.matvec_ssa_extended:
+        p.error("--rounded-ssa requires --matvec-ssa-extended")
+    if args.bootstrap_matvec_ssa_extended_lock and not args.matvec_ssa_extended:
+        p.error("--bootstrap-matvec-ssa-extended-lock requires --matvec-ssa-extended")
+    if args.bootstrap_rounded_ssa_lock and not args.rounded_ssa:
+        p.error("--bootstrap-rounded-ssa-lock requires --rounded-ssa")
     if args.ssa_extended_extraction and not (args.ssa_forward and args.extended):
         p.error("--ssa-extended-extraction requires --ssa-forward and --extended")
     if args.ssa_extended_edges and not (args.ssa_extended_extraction and args.ssa_reverse):
@@ -335,7 +347,7 @@ def main():
         path = build / (name + ".lean")
         source = path.read_text(encoding="utf-8")
         if source.startswith("-- THIS FILE WAS AUTOMATICALLY GENERATED"):
-            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards|ExactArithmetic|ExactSum|ExactDot|ExactMatvec|ExactMatvecPullback|ExactMatvecAll|ExactMatvecGraph|ExactMatvecDynamic|ExactMatvecActiveAll|ExactSsa|ExactMatvecSsa|ExactExtendedArithmetic)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
+            source = re.sub(r"(?m)^public import (Aeneas|NativeGuards|ExactArithmetic|ExactSum|ExactDot|ExactMatvec|ExactMatvecPullback|ExactMatvecAll|ExactMatvecGraph|ExactMatvecDynamic|ExactMatvecActiveAll|ExactSsa|ExactMatvecSsa|ExactExtendedArithmetic|ExactSsaExtended|ExactMatvecSsaExtended)$", r"public import \1\npublic import ResearchAudit\npublic import NativeIntegrity", source, count=1)
         else:
             source = "import ResearchAudit\nimport NativeIntegrity\n" + source
         source += "\n#auditResearch [" + ", ".join(targets) + "]\n"
@@ -511,6 +523,11 @@ def main():
         if args.ssa_extended_classical:
             from run_exact_ssa_extended_classical import audit_classical
             audit_classical(build, audit_module, report, args.bootstrap_ssa_extended_classical_lock)
+        if args.matvec_ssa_extended:
+            from run_rounded_ssa import check_extraction, audit_new
+            reviewed = check_extraction(out, extract, original, args.rounded_ssa)
+            audit_new(build, audit_module, report, reviewed, args.rounded_ssa,
+                      args.bootstrap_matvec_ssa_extended_lock, args.bootstrap_rounded_ssa_lock)
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
                       public_theorem_extra_premises=0, unexpected_axioms=0,

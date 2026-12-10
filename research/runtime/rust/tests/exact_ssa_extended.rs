@@ -175,3 +175,51 @@ fn domain_chronology_and_atomic_rejection() {
     assert!(exact_ssa_extended_ad(&large, &[Mul(0, 1), Add(2, 2)]).is_none());
     assert!(exact_ssa_extended_ad(&vec![w(0., 0.); MAX_NODES + 1], &[]).is_none());
 }
+
+#[test]
+fn extended_matrix_graph_reference() {
+    use axiomad_v2::exact_matvec_ssa_extended::exact_matvec_ssa_extended_ad;
+    for i in 0..128 {
+        let v = [2., 4., 2., 0., 0., 1.];
+        let d = core::array::from_fn::<_, 6, _>(|j| ((i + j * 3) % 5) as f64 - 2.);
+        let x = v.iter().zip(d).map(|(&v, d)| w(v, d)).collect::<Vec<_>>();
+        let r = (0..6)
+            .map(|j| Jet::input(v[j], d[j], j, 6))
+            .collect::<Vec<_>>();
+        let mut t = vec![
+            r[2].mul(&r[0]).add(&r[3].mul(&r[1])),
+            r[4].mul(&r[0]).add(&r[5].mul(&r[1])),
+        ];
+        // Both matrix rows equal 4; all jets are dyadic and sqrt is positive.
+        let code = [
+            Sqrt(0),
+            Reciprocal(1),
+            Square(2),
+            Div(4, 1),
+            Fma(5, 3, 3),
+            Neg(6),
+            Add(7, 4),
+            Sub(8, 2),
+            Mul(9, 3),
+        ];
+        t.push(t[0].sqrt());
+        t.push(t[1].reciprocal());
+        t.push(t[2].square());
+        t.push(t[4].mul(&t[1].reciprocal()));
+        t.push(t[5].mul(&t[3]).add(&t[3]));
+        t.push(t[6].neg());
+        t.push(t[7].add(&t[4]));
+        t.push(t[8].add(&t[2].neg()));
+        t.push(t[9].mul(&t[3]));
+        let out = exact_matvec_ssa_extended_ad(&x[2..], &x[..2], 2, &code).unwrap();
+        let expected = t.last().unwrap();
+        assert_eq!(out.len(), 7);
+        assert_eq!(p(out[0]), (expected.v, expected.d));
+        for (j, a) in out[1..].iter().enumerate() {
+            assert_eq!(p(*a), (expected.g[j], expected.h[j]));
+        }
+    }
+    assert!(exact_matvec_ssa_extended_ad(&[], &[w(1., 0.)], 1, &[]).is_none());
+    assert!(exact_matvec_ssa_extended_ad(&[w(1., 0.)], &[w(1., 0.)], 1, &[Sqrt(1)]).is_none());
+    assert!(exact_matvec_ssa_extended_ad(&[w(-1., 0.)], &[w(1., 0.)], 1, &[Sqrt(0)]).is_none());
+}

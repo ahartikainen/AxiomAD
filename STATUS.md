@@ -632,3 +632,17 @@ compilation, fresh extraction and the Rust regression suite. Full clean
 CI was not rerun. Two pre-existing V4 lock discrepancies in `lib.rs`
 were traced to ten added exact-AD module exports; the old locks were
 not refreshed without a fresh corresponding V4 proof audit.
+
+## Rounds 136–140: rounded SSA and extended matrix composition
+
+The previous exact scalar SSA L4 contract remains unchanged. Round 136
+reproduces all 18 V4 arithmetic and 40 negation-graph theorem fingerprints
+(and 25 wide arithmetic prerequisites); only the two reviewed V4 source
+locks are reconciled. Round 137 adds a nine-operation exact matrix wrapper,
+checked native call-chain policy and conditional classical chain rule,
+with 16 locked targets. Rounds 138–140 add a separate experimental
+rounded forward/reverse engine, fresh native extraction, numerical regression
+oracle and independent interval calculus (17 locked targets). Complete native interval refinement
+and graph-wide classical error bounds remain open. No new scoped or whole-group
+L4 path is registered. See the `exact-matvec-ssa-extended` and `rounded-ssa`
+verification directories for exact boundaries and CI audit arguments.

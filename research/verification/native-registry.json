@@ -40,6 +40,7 @@
       "callers": [
         "research/runtime/rust/src/checked_scalar.rs",
         "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/rounded_ssa.rs",
         "research/runtime/rust/src/structured/first_order.rs",
         "research/runtime/rust/src/v4_arithmetic.rs",
         "research/runtime/rust/src/v4_bulk/certified.rs",
@@ -863,6 +864,7 @@
         "research/runtime/rust/src/exact_extended_arithmetic.rs",
         "research/runtime/rust/src/lib.rs",
         "research/runtime/rust/src/rounded_arithmetic.rs",
+        "research/runtime/rust/src/rounded_ssa.rs",
         "research/runtime/rust/src/v4_arithmetic.rs",
         "research/runtime/rust/src/v4_negation_graph.rs",
         "research/runtime/rust/src/wide_rounded_arithmetic.rs"

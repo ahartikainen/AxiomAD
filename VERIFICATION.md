@@ -824,3 +824,15 @@ regression tests, not complete native proofs. Reverse policy, classical
 adjoint correspondence, seed provenance and integrated HVP composition
 remain formal obligations. There is no general rounded or whole-group L4
 claim. See the `exact-ssa` and `exact-matvec-ssa` verification directories.
+
+## Rounds 137–140: extended matrix policy and rounded interval foundations
+
+The nine-operator matrix wrapper composes the existing exact row, scalar SSA,
+active-seed and export policies. Native admission/ordering and independent
+real chain-rule results are separate from the final classical integrated
+matrix theorem. The experimental rounded SSA path uses finite word estimates
+and outward endpoints, with exact-real interval lemmas for primitive
+arithmetic, pair accumulation and conditional absolute error. The native
+endpoint representation, local graph jets, complete traversal and graph-wide
+classical enclosure remain to be refined. Neither fresh extraction nor the
+Decimal regression oracle alone establishes a numerical certificate.

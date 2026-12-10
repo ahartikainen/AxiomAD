@@ -137,7 +137,7 @@ jobs:
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
             --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/exact-arithmetic" \
             --timeout 600 --extended --sum --dot --matvec --pullback --matvec-hvp \
-            --matvec-all --matvec-graph --matvec-dynamic --matvec-active-all --ssa-forward --ssa-reverse --ssa-seeds --ssa-transpose --ssa-classical --matvec-ssa-wrapper --matvec-ssa-classical --ssa-extended-extraction --ssa-extended-edges --ssa-extended-native --ssa-extended-calculus --ssa-extended-classical
+            --matvec-all --matvec-graph --matvec-dynamic --matvec-active-all --ssa-forward --ssa-reverse --ssa-seeds --ssa-transpose --ssa-classical --matvec-ssa-wrapper --matvec-ssa-classical --ssa-extended-extraction --ssa-extended-edges --ssa-extended-native --ssa-extended-calculus --ssa-extended-classical --matvec-ssa-extended --rounded-ssa
           (cd research/runtime/rust && cargo +"$RUNTIME_RUST" build --locked --offline --example exact_arithmetic)
           python3 scripts/check_exact_arithmetic.py research/runtime/rust/target/debug/examples/exact_arithmetic \
             --output "$RUNNER_TEMP/native-report/exact-arithmetic/rational-oracle.json"
@@ -152,6 +152,9 @@ jobs:
           (cd research/runtime/rust && cargo +"$RUNTIME_RUST" build --locked --offline --release --example wide_rounding_probe)
           python3 scripts/check_wide_rounded_arithmetic.py research/runtime/rust/target/release/examples/wide_rounding_probe \
             --output "$RUNNER_TEMP/native-report/rounded-arithmetic/wide-integer-oracle.json"
+          (cd research/runtime/rust && cargo +"$RUNTIME_RUST" build --locked --offline --release --example rounded_ssa_probe)
+          python3 scripts/check_rounded_ssa.py research/runtime/rust/target/release/examples/rounded_ssa_probe \
+            --output "$RUNNER_TEMP/native-report/rounded-arithmetic/rounded-ssa-oracle.json"
       - name: Challenge extracted proofs with real Rust mutations
         shell: bash
         run: |

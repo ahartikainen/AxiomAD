@@ -436,6 +436,28 @@ class MaturityRegistryTests(unittest.TestCase):
         self.assertEqual(path['audit_arguments'][-5:], ['--ssa-extended-extraction', '--ssa-extended-edges', '--ssa-extended-native', '--ssa-extended-calculus', '--ssa-extended-classical'])
         self.assertIn('--ssa-extended-classical', (ROOT / '.github/workflows/native-refinement.yml').read_text())
 
+    def test_round136_v4_source_reconciliation(self):
+        for directory in ('v4-arithmetic', 'v4-negation-graph'):
+            lock = json.loads((ROOT / 'research/verification' / directory / 'contracts.lock.json').read_text())
+            for name, digest in lock['source_sha256'].items():
+                self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+
+    def test_round137_140_scope_and_sources(self):
+        from run_rounded_ssa import MATRIX, INTERVAL, MATRIX_LOCK, INTERVAL_LOCK
+        for stage, lock_path in ((MATRIX, MATRIX_LOCK), (INTERVAL, INTERVAL_LOCK)):
+            lock = json.loads(lock_path.read_text())
+            self.assertEqual(set(lock['contracts']), {
+                'AxiomADResearch.' + module + '.' + theorem
+                for module, names in stage[4].items() for theorem in names})
+            for name, digest in lock['source_sha256'].items():
+                self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+        maturity = (ROOT / 'research/verification/maturity.json').read_text()
+        self.assertNotIn('rounded_ssa_ad', maturity)
+        self.assertNotIn('exact_matvec_ssa_extended_ad', maturity)
+        workflow = (ROOT / '.github/workflows/native-refinement.yml').read_text()
+        self.assertIn('--matvec-ssa-extended --rounded-ssa', workflow)
+        self.assertIn('check_rounded_ssa.py', workflow)
+
     def test_round70_l3_floor(self):
         # Freeze the milestone, not the size of the registry: future entries
         # may start below L3, but these scoped groups must not silently regress.

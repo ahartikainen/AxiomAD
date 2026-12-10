@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Round 136: reproduce the wide, V4 arithmetic and negation-graph audits;
+  preserve every established theorem fingerprint and reconcile only the
+  two V4 source locks.
+
+- Rounds 137–140: exact nine-operator matrix-wrapper admission and chain-rule
+  groundwork; experimental rounded scalar SSA forward/reverse value, JVP,
+  gradient and HVP estimates with outward intervals; independent interval
+  calculus, fresh extraction and high-precision regression. No new L4 claim.
+
 - Round 135: scoped L4 complete native classical refinement of the
   exact nine-operator scalar SSA public API: arbitrary admitted chronological
   topology, repeated edges, classical value/JVP/gradient/HVP and complete

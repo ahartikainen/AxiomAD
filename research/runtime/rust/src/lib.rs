@@ -22,6 +22,8 @@ pub mod exact_matvec_active_all;
 pub mod exact_ssa;
 pub mod exact_ssa_extended;
 pub mod exact_matvec_ssa;
+pub mod exact_matvec_ssa_extended;
+pub mod rounded_ssa;
 pub mod exact_extended_arithmetic;
 pub mod rounded_arithmetic;
 pub mod wide_rounded_arithmetic;
