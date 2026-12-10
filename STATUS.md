@@ -694,3 +694,15 @@ No whole-group or scoped L4 promotion is made: the remaining rounded operations,
 local derivative jets, reverse traversal, full graph/error contract and the
 Round 141 standard-layout lock are not yet completed. See
 `research/verification/rounded-ssa-add-sub/README.md`.
+
+## Round 145: native rounded interval multiplication
+
+Eight named Lean targets prove the exact signed product interpretation, the
+finite native multiplication endpoint's two nearest-neighbour comparisons,
+the reusable four-corner native min/max hull and its padding, and the complete
+success-conditional real multiplication enclosure for both operand signs.
+The new audit reproduces the round 144 lock and adds three unchanged native
+declarations in a separate projection. No Rust algorithms, earlier contracts
+or L4 maturity entries change. Division can reuse the native hull proof; its
+endpoint and zero-domain contracts, FMA/square root, local jets and full rounded
+AD graph proofs remain open. See `research/verification/rounded-ssa-mul/README.md`.
