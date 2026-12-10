@@ -1,0 +1,23 @@
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Int.Basic
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-! No two distinct valid batch/row/column tuples address the same element.
+Exact mathematical prerequisite; not a native correspondence proof. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem shape_batched_row_injective (rows cols b r c b2 r2 c2 : Nat) (hr : r < rows) (hr2 : r2 < rows) (hc : c < cols) (hc2 : c2 < cols) (h : (b * rows + r) * cols + c = (b2 * rows + r2) * cols + c2) : b = b2 ∧ r = r2 ∧ c = c2 := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

@@ -1,0 +1,27 @@
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Int.Basic
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-! Strict lower half-cell rounds down.
+Exact mathematical prerequisite; not a native correspondence proof. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+def roundUnits (m d : Nat) : Nat :=
+  let q := m / d
+  let r := m % d
+  q + if d < 2*r ∨ (2*r=d ∧ q%2=1) then 1 else 0
+
+theorem rne_round_down (m d : Nat) (h : 2 * (m%d) < d) : roundUnits m d  =  m / d := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

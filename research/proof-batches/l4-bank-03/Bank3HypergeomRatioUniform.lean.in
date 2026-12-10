@@ -1,0 +1,30 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+import Bank3FutureRatioBound
+
+/-! Actual product of both future-ratio factors bounds every later hypergeometric term multiplier.
+Exact mathematical prerequisite; not a native correspondence proof. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem hypergeom_ratio_uniform (a b c n k z : ℝ) (ha : 0 ≤ a + n) (hb : 0 ≤ b + n) (hc : 0 < c + n) (hn : -1 < n) (hk : n ≤ k) : |z * ((a + k) / (c + k)) * ((b + k) / (k + 1))| ≤ |z| * max 1 ((a + n) / (c + n)) * max 1 ((b + n) / (n + 1)) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

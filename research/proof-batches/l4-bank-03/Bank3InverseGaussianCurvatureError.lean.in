@@ -1,0 +1,30 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+import Bank3InverseFirstErrorFloor
+
+/-! Normal quantile curvature error with separate bounds on the quantile and density evaluations.
+Exact mathematical prerequisite; not a native correspondence proof. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem inverse_gaussian_curvature_error (x y p q ex ep m : ℝ) (hm : 0 < m) (hp : m ≤ p) (hq : m ≤ q) (hx : |x-y| ≤ ex) (he : |p-q| ≤ ep) : |x * (1 / p)^2-y * (1 / q)^2| ≤ ex * (1 / m)^2 + |y| * (2 * ep / m^3) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

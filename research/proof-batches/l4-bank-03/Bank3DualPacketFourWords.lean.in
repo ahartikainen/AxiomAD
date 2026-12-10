@@ -1,0 +1,23 @@
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Int.Basic
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-! All four f64 lanes of each AVX2 load/store stay within the two-f64-per-Dual allocation.
+Exact mathematical prerequisite; not a native correspondence proof. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem dual_packet_four_words (n k : Nat) (hk : k < n / 2) : 4 * k + 3 < 2 * n := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

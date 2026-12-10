@@ -1,0 +1,29 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+
+/-! Explicit rational contraction for the gamma shape jet using the fixed-tail multiplier bounds.
+Exact mathematical prerequisite; not a native correspondence proof. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem jet_tail_gamma_weights (V D H : ℝ) (hV : 0 ≤ V) (hD : 0 ≤ D) (hH : 0 ≤ H) : V / 16 + (D / 16 + V / 2048) + (H / 16 + 2 * D / 2048 + V / 131072) ≤ (V + D + H) / 8 := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

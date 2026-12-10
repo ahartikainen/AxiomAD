@@ -1,0 +1,31 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+
+/-! Linear reduction with fixed coefficients preserves its derivative under specialization.
+Exact mathematical prerequisite; not a native correspondence proof. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+open Filter
+open scoped Topology
+
+theorem fold_constant_sum_jvp {n : Nat} (a : Fin n → ℝ) (f : Fin n → ℝ → ℝ) (d : Fin n → ℝ) (x : ℝ) (h : ∀ i, HasDerivAt (f i) (d i) x) : HasDerivAt (fun t => ∑ i,a i * f i t) (∑ i,a i * d i) x := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

@@ -1,0 +1,23 @@
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Int.Basic
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-! Every finite binary16 normal power-of-two factor fits the binary64 exponent range.
+Exact mathematical prerequisite; not a native correspondence proof. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem rne_half_exponent_range (e : Int) (h0 : 1 ≤ e) (h1 : e ≤ 30) : -24 ≤ e-15-10 ∧ e-15-10 ≤ 5 := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

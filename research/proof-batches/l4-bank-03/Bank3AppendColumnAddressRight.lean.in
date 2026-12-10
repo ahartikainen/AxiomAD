@@ -1,0 +1,23 @@
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Int.Basic
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-! Right block addresses in append_col stay within the enlarged row extent.
+Exact mathematical prerequisite; not a native correspondence proof. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem append_column_address_right (rows ca cb i j : Nat) (hi : i < rows) (hj : j < cb) : i * (ca + cb) + ca + j < rows * (ca + cb) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

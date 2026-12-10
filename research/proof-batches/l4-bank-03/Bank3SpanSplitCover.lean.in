@@ -1,0 +1,23 @@
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Int.Basic
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-! A free-list split exactly partitions the admitted original span.
+Exact mathematical prerequisite; not a native correspondence proof. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem span_split_cover (offset len take i : Nat) (ht : take ≤ len) : (offset ≤ i ∧ i < offset + len) ↔ ((offset ≤ i ∧ i < offset + take) ∨ (offset + take ≤ i ∧ i < offset + take + (len-take))) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

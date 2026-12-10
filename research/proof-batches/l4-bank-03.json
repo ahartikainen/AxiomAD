@@ -1,0 +1,2047 @@
+{
+  "schema_version": 1,
+  "batch_id": "l4-wave1",
+  "description": "Staged L4 bank 03: native raw seed, guard composition, direct narrow RNE, derivative-aware tails, SIMD geometry, storage/Gram error, inverse conditioning and structured addressing. Exploratory only. Can run independently of current batch.",
+  "problems": [
+    {
+      "id": "bank3-count-and-prior-reference",
+      "group": "164-native-guard-composition",
+      "module": "Bank3CountAndPriorReference",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.count_and_prior_reference"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3CountAndPriorReference.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold register_count_valid prior_reference\nsplit <;> simp_all [LIMIT, Bool.and_assoc]"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-count-zero-reject",
+      "group": "164-native-guard-composition",
+      "module": "Bank3CountZeroReject",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.count_zero_reject"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3CountZeroReject.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "simp [register_count_valid, LIMIT]"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-category-valid-member",
+      "group": "164-native-guard-composition",
+      "module": "Bank3CategoryValidMember",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.category_valid_member"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3CategoryValidMember.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "simp only [category_valid,category_member,Result.bind_tc_ok]\napply Bool.eq_iff_iff.mpr\nsimp\nomega"
+        },
+        {
+          "id": "alternative",
+          "tactics": "unfold category_valid category_member\nsimp\nomega"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-category-empty-reject",
+      "group": "164-native-guard-composition",
+      "module": "Bank3CategoryEmptyReject",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.category_empty_reject"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3CategoryEmptyReject.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "simp [category_member]"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-activity-pair-discrete",
+      "group": "164-native-guard-composition",
+      "module": "Bank3ActivityPairDiscrete",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.activity_pair_discrete"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3ActivityPairDiscrete.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "cases realA <;> cases activeA <;> cases realB <;> cases activeB <;> simp [activity_valid,binary_activity]"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-activity-associative",
+      "group": "164-native-guard-composition",
+      "module": "Bank3ActivityAssociative",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.activity_associative"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3ActivityAssociative.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "cases a <;> cases b <;> cases c <;> simp [binary_activity]"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-cell-reuse-two-writes",
+      "group": "164-native-guard-composition",
+      "module": "Bank3CellReuseTwoWrites",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.cell_reuse_two_writes"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3CellReuseTwoWrites.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h1' : old < first := h1\nhave h2' : last < next := h2\nsimp [cell_advance,lifetime_reusable,h1',h2']"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-cell-reuse-same-event",
+      "group": "164-native-guard-composition",
+      "module": "Bank3CellReuseSameEvent",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.cell_reuse_same_event"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3CellReuseSameEvent.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "subst first\nsimp [cell_advance,lifetime_reusable]"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-cell-reuse-second-live",
+      "group": "164-native-guard-composition",
+      "module": "Bank3CellReuseSecondLive",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.cell_reuse_second_live"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3CellReuseSecondLive.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h1' : old < first := h1\nhave h2' : ¬ last < next := by scalar_tac\nsimp [cell_advance,lifetime_reusable,h1',h2']"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-retain-order-independent",
+      "group": "164-native-guard-composition",
+      "module": "Bank3RetainOrderIndependent",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.retain_order_independent"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RetainOrderIndependent.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold retain_until\nsplit <;> split <;> split <;> split <;> simp_all <;> scalar_tac"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-retain-idempotent",
+      "group": "164-native-guard-composition",
+      "module": "Bank3RetainIdempotent",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.retain_idempotent"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RetainIdempotent.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold retain_until\nsplit <;> simp_all <;> split <;> simp_all <;> scalar_tac"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-retain-earlier-ignored",
+      "group": "164-native-guard-composition",
+      "module": "Bank3RetainEarlierIgnored",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.retain_earlier_ignored"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RetainEarlierIgnored.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold retain_until\nsplit <;> simp_all <;> split <;> split <;> simp_all <;> scalar_tac"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-literal-bits",
+      "group": "165-native-rounded-exact-seed",
+      "module": "Bank3LiteralBits",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.literal_bits"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3LiteralBits.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "simp [rounded_ssa.constant,seedLiteral]"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-initial-loop-exact",
+      "group": "165-native-rounded-exact-seed",
+      "module": "Bank3InitialLoopExact",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.initial_loop_exact"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3InitialLoopExact.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold rounded_ssa.initial_adj_loop\napply loop.spec_decr_nat (fun p : Tape × Usize => n.val-p.2.val)\n  (fun p => p.2.val ≤ n.val ∧ p.1.val = List.replicate p.2.val (z,z)) _ _ _ ?_ ?_\n· rintro ⟨adj,k⟩ ⟨hk,hm⟩\n  dsimp only at hk hm ⊢\n  unfold rounded_ssa.initial_adj_loop.body\n  split\n  next h =>\n    have hb : k.val < n.val := by scalar_tac\n    have hl : adj.val.length=k.val := by simp [hm]\n    apply WP.spec_bind (alloc.vec.Vec.push_spec adj (z,z) (by scalar_tac))\n    intro adj' ha'\n    apply WP.spec_bind (Usize.add_spec (x:=k) (y:=1#usize) (by scalar_tac))\n    intro j hj\n    have he : j.val=k.val+1 := by scalar_tac\n    apply (WP.spec_ok _).mpr\n    dsimp only\n    refine ⟨⟨by omega,?_⟩,by omega⟩\n    rw [ha',hm,he,List.replicate_succ_eq_append]\n  next h =>\n    have he : k.val=n.val := by scalar_tac\n    exact (WP.spec_ok _).mpr (by simpa [he] using hm)\n· exact ⟨Nat.zero_le _,rfl⟩"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-initial-adj-exact",
+      "group": "165-native-rounded-exact-seed",
+      "module": "Bank3InitialAdjExact",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.initial_adj_exact"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3InitialAdjExact.lean.in",
+      "depends_on": [
+        "bank3-literal-bits",
+        "bank3-initial-loop-exact"
+      ],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold rounded_ssa.initial_adj\napply WP.spec_bind (literal_bits 0#u64)\nintro z hz\napply WP.spec_bind (initial_loop_exact n z)\nintro a ha\nsplit\nnext h =>\n  have hb : 0 < n.val := by scalar_tac\n  apply WP.spec_bind (literal_bits rounded_ssa.ONE)\n  intro one hone\n  apply WP.spec_bind (Usize.sub_spec (x:=n) (y:=1#usize) (by scalar_tac))\n  intro i hi\n  have hi' : i.val=n.val-1 := hi.1\n  have hl : a.val.length=n.val := by simp [ha]\n  apply WP.spec_bind (vec_write a i (by have hlen : a.length=n.val := hl; omega))\n  intro back hback\n  apply (WP.spec_ok _).mpr\n  rw [hback,alloc.vec.Vec.set_val_eq,ha,hz,hone,hi']\nnext h =>\n  have hn : n.val=0 := by scalar_tac\n  exact (WP.spec_ok _).mpr (by simpa [ha,hz,hn])"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-initial-adj-empty",
+      "group": "165-native-rounded-exact-seed",
+      "module": "Bank3InitialAdjEmpty",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.initial_adj_empty"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3InitialAdjEmpty.lean.in",
+      "depends_on": [
+        "bank3-initial-adj-exact"
+      ],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply WP.spec_mono (initial_adj_exact n)\nintro a ha\nsimpa [h] using ha"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-initial-adj-length",
+      "group": "165-native-rounded-exact-seed",
+      "module": "Bank3InitialAdjLength",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.initial_adj_length"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3InitialAdjLength.lean.in",
+      "depends_on": [
+        "bank3-initial-adj-exact"
+      ],
+      "timeout_seconds": 360,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply WP.spec_mono (initial_adj_exact n)\nintro a ha\nchange a.val.length=n.val\nsimp [ha]"
+        }
+      ],
+      "support": "rounded-graph"
+    },
+    {
+      "id": "bank3-rne-remainder-reconstruct",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneRemainderReconstruct",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_remainder_reconstruct"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneRemainderReconstruct.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "exact Nat.mod_add_div m d"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-round-down",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneRoundDown",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_round_down"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneRoundDown.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold roundUnits\nhave h1 : ¬ d < 2*(m%d) := by omega\nhave h2 : ¬ 2*(m%d)=d := by omega\nsimp [h1,h2]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-round-up",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneRoundUp",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_round_up"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneRoundUp.lean.in",
+      "depends_on": [
+        "bank3-rne-round-down"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "simp [roundUnits,h]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-midpoint-even",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneMidpointEven",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_midpoint_even"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneMidpointEven.lean.in",
+      "depends_on": [
+        "bank3-rne-round-down"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold roundUnits\nhave hn : ¬ d < 2*(m%d) := by omega\nby_cases hq : m/d%2=1 <;> simp [hn,h,hq,Nat.add_mod] <;> omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-neighbor",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneNeighbor",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_neighbor"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneNeighbor.lean.in",
+      "depends_on": [
+        "bank3-rne-round-down"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold roundUnits\nsplit <;> simp"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-exact-grid",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneExactGrid",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_exact_grid"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneExactGrid.lean.in",
+      "depends_on": [
+        "bank3-rne-round-down"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply rne_round_down\nomega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-shift-tie-test",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneShiftTieTest",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_shift_tie_test"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneShiftTieTest.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-low-half-error",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneLowHalfError",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_low_half_error"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneLowHalfError.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-high-half-error",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneHighHalfError",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_high_half_error"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneHighHalfError.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [Nat.add_mul,one_mul]\nomega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-low-global-nearest",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneLowGlobalNearest",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_low_global_nearest"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneLowGlobalNearest.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "by_cases hk : k≤q\n· have hm := Nat.mul_le_mul_right d hk\n  omega\n· have hk' : q+1≤k := by omega\n  have hm := Nat.mul_le_mul_right d hk'\n  rw [Nat.add_mul,one_mul] at hm\n  omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-high-global-nearest",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneHighGlobalNearest",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_high_global_nearest"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneHighGlobalNearest.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "by_cases hk : q+1≤k\n· have hm := Nat.mul_le_mul_right d hk\n  omega\n· have hk' : k≤q := by omega\n  have hm := Nat.mul_le_mul_right d hk'\n  rw [Nat.add_mul,one_mul] at h1 h2 ⊢\n  omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-wide-shift-zero",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneWideShiftZero",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_wide_shift_zero"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneWideShiftZero.lean.in",
+      "depends_on": [
+        "bank3-rne-round-down"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hd : 2^64 ≤ 2^s := Nat.pow_le_pow_right (by decide : 0 < (2:Nat)) hs\nhave hb : 2*m < 2^s := by omega\nhave hlt : m < 2^s := by omega\nrw [rne_round_down m (2^s) (by rw [Nat.mod_eq_of_lt hlt]; exact hb)]\nexact Nat.div_eq_of_lt hlt"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-zero-word",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneZeroWord",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_zero_word"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneZeroWord.lean.in",
+      "depends_on": [
+        "bank3-rne-round-down"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "simp [roundUnits,h,ne_of_gt h]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-carry-reconstruction",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneCarryReconstruction",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_carry_reconstruction"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneCarryReconstruction.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [h,pow_succ]\nomega"
+        },
+        {
+          "id": "alternative",
+          "tactics": "rw [h,pow_succ,Nat.mul_div_cancel _ (by decide : 0 < (2:Nat))]\nring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-carry-even",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneCarryEven",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_carry_even"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneCarryEven.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [pow_succ]\nomega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-half-exponent-range",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneHalfExponentRange",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_half_exponent_range"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneHalfExponentRange.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-bfloat-exponent-range",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneBfloatExponentRange",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_bfloat_exponent_range"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneBfloatExponentRange.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-half-widen-mantissa",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneHalfWidenMantissa",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_half_widen_mantissa"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneHalfWidenMantissa.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-bfloat-widen-mantissa",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneBfloatWidenMantissa",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_bfloat_widen_mantissa"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneBfloatWidenMantissa.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-half-pack-bounds",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneHalfPackBounds",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_half_pack_bounds"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneHalfPackBounds.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "refine ⟨by omega,?_,?_⟩\n· omega\n· omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-bfloat-pack-bounds",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneBfloatPackBounds",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_bfloat_pack_bounds"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneBfloatPackBounds.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-rne-signed-pack-roundtrip",
+      "group": "166-direct-narrowing-rne",
+      "module": "Bank3RneSignedPackRoundtrip",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.rne_signed_pack_roundtrip"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3RneSignedPackRoundtrip.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "cases sign <;> simp <;> omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-future-ratio-bound",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3FutureRatioBound",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.future_ratio_bound"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3FutureRatioBound.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hck : 0<c+k := by linarith\nby_cases h : a≤c\n· apply le_trans ((div_le_iff₀ hck).2 (by linarith)) (le_max_left _ _)\n· have h' : (a+k)/(c+k)≤(a+n)/(c+n) := by\n    apply (div_le_div_iff₀ hck hc).2\n    nlinarith [mul_nonneg (sub_nonneg.mpr hk) (sub_nonneg.mpr (le_of_not_ge h))]\n  exact h'.trans (le_max_right _ _)"
+        }
+      ]
+    },
+    {
+      "id": "bank3-hypergeom-ratio-uniform",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3HypergeomRatioUniform",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.hypergeom_ratio_uniform"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3HypergeomRatioUniform.lean.in",
+      "depends_on": [
+        "bank3-future-ratio-bound"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hc' : 0<c+k := by linarith\nhave hk' : 0<k+1 := by linarith\nhave hA : 0≤(a+k)/(c+k) := div_nonneg (by linarith) hc'.le\nhave hB : 0≤(b+k)/(k+1) := div_nonneg (by linarith) hk'.le\nhave h1 := future_ratio_bound a c n k hc hk\nhave h2 := future_ratio_bound b 1 n k (by linarith) hk\nrw [abs_mul,abs_mul,abs_of_nonneg hA,abs_of_nonneg hB]\nexact mul_le_mul (mul_le_mul_of_nonneg_left h1 (abs_nonneg z)) (by simpa [add_comm 1] using h2) hB (mul_nonneg (abs_nonneg z) (le_trans zero_le_one (le_max_left _ _)))"
+        }
+      ]
+    },
+    {
+      "id": "bank3-hypergeom-zero-parameter",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3HypergeomZeroParameter",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.hypergeom_zero_parameter"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3HypergeomZeroParameter.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rcases h with h | h <;> simp [h]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-hypergeom-differentiated-coeff",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3HypergeomDifferentiatedCoeff",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.hypergeom_differentiated_coeff"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3HypergeomDifferentiatedCoeff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "field_simp\n<;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-hypergeom-second-coeff",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3HypergeomSecondCoeff",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.hypergeom_second_coeff"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3HypergeomSecondCoeff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "field_simp\n<;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gamma-tail-ratio-128",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3GammaTailRatio128",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gamma_tail_ratio_128"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GammaTailRatio128.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h : 0<a+n := by linarith\nconstructor\n· exact div_nonneg hz0 h.le\n· apply (div_le_iff₀ h).2\n  linarith"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gamma-tail-shape-derivative",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3GammaTailShapeDerivative",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gamma_tail_shape_derivative"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GammaTailShapeDerivative.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hd := (hasDerivAt_id a).add_const n\nconvert (hasDerivAt_const a z).div hd h using 1 <;> simp <;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gamma-tail-shape-second",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3GammaTailShapeSecond",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gamma_tail_shape_second"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GammaTailShapeSecond.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hd := ((hasDerivAt_id a).add_const n).pow 2\nconvert (hasDerivAt_const a (-z)).div hd (pow_ne_zero _ h) using 1 <;> simp <;> field_simp <;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gamma-tail-rate-cross",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3GammaTailRateCross",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gamma_tail_rate_cross"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GammaTailRateCross.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "convert ((hasDerivAt_id z).neg.div_const ((a+n)^2)) using 1 <;> simp"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gamma-tail-first-bound",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3GammaTailFirstBound",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gamma_tail_first_bound"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GammaTailFirstBound.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h : 128≤a+n := by linarith\nhave hp : 0<(a+n)^2 := by positivity\nrw [abs_div,abs_neg,abs_of_nonneg hz0,abs_of_pos hp]\napply (div_le_iff₀ hp).2\nnlinarith [sq_nonneg (a+n-128)]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gamma-tail-second-bound",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3GammaTailSecondBound",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gamma_tail_second_bound"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GammaTailSecondBound.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h : 128≤a+n := by linarith\nhave hp : 0<(a+n)^3 := by positivity\nrw [abs_div,abs_of_nonneg (by positivity : 0≤2*z),abs_of_pos hp]\napply (div_le_iff₀ hp).2\nhave hh : (128:ℝ)^3≤(a+n)^3 := pow_le_pow_left₀ (by norm_num) h _\nnlinarith"
+        }
+      ]
+    },
+    {
+      "id": "bank3-beta-tail-positive",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3BetaTailPositive",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.beta_tail_positive"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3BetaTailPositive.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold betaRatio\nexact mul_nonneg (mul_nonneg (div_nonneg (by linarith) (by linarith)) (div_nonneg (by linarith) (by linarith))) hz"
+        }
+      ]
+    },
+    {
+      "id": "bank3-beta-tail-ratio-256",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3BetaTailRatio256",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.beta_tail_ratio_256"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3BetaTailRatio256.lean.in",
+      "depends_on": [
+        "bank3-beta-tail-positive"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold betaRatio\nhave A : 0≤(a+n-1)/(a+n) := div_nonneg (by linarith) (by linarith)\nhave B : 0≤(n-b)/n := div_nonneg (by linarith) (by linarith)\nhave A1 : (a+n-1)/(a+n)≤1 := (div_le_one (by linarith)).2 (by linarith)\nhave B1 : (n-b)/n≤1 := (div_le_one (by linarith)).2 (by linarith)\ncalc\n  _ ≤ (1*1)*z := mul_le_mul_of_nonneg_right (mul_le_mul A1 B1 B (by norm_num)) hz0\n  _ ≤ _ := by simpa using hz"
+        }
+      ]
+    },
+    {
+      "id": "bank3-beta-shape-b-derivative",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3BetaShapeBDerivative",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.beta_shape_b_derivative"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3BetaShapeBDerivative.lean.in",
+      "depends_on": [
+        "bank3-beta-tail-positive"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold betaRatio\nhave h := ((hasDerivAt_const b n).sub (hasDerivAt_id b)).div_const n\nconvert (h.const_mul ((a+n-1)/(a+n))).mul_const z using 1 <;> simp <;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-beta-shape-b-zero-term",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3BetaShapeBZeroTerm",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.beta_shape_b_zero_term"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3BetaShapeBZeroTerm.lean.in",
+      "depends_on": [
+        "bank3-beta-shape-b-derivative"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "refine ⟨by simp [betaRatio],beta_shape_b_derivative a n z n,?_⟩\nhave h : 0<a+n := by linarith\nhave h' : -(a+n-1)<0 := by linarith\nexact mul_neg_of_neg_of_pos (div_neg_of_neg_of_pos (div_neg_of_neg_of_pos h' h) hn) hz"
+        }
+      ]
+    },
+    {
+      "id": "bank3-beta-shape-a-derivative",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3BetaShapeADerivative",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.beta_shape_a_derivative"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3BetaShapeADerivative.lean.in",
+      "depends_on": [
+        "bank3-beta-tail-positive"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold betaRatio\nhave hd := (hasDerivAt_id a).add_const n\nhave hd' := hd.sub_const 1\nconvert (((hd'.div hd h).mul_const ((n-b)/n)).mul_const z) using 1 <;> simp <;> field_simp <;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-beta-shape-a-second",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3BetaShapeASecond",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.beta_shape_a_second"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3BetaShapeASecond.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hd := ((hasDerivAt_id a).add_const n).pow 2\nconvert (hasDerivAt_const a (((n-b)/n)*z)).div hd (pow_ne_zero _ h) using 1 <;> simp <;> field_simp <;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-beta-shape-mixed",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3BetaShapeMixed",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.beta_shape_mixed"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3BetaShapeMixed.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h := ((hasDerivAt_const b n).sub (hasDerivAt_id b)).div_const n\nconvert ((h.mul_const z).div_const ((a+n)^2)) using 1 <;> simp <;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-beta-argument-shape-cross",
+      "group": "167-hypergeom-active-series",
+      "module": "Bank3BetaArgumentShapeCross",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.beta_argument_shape_cross"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3BetaArgumentShapeCross.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "convert (((hasDerivAt_id z).const_mul ((n-b)/n)).div_const ((a+n)^2)) using 1 <;> simp"
+        }
+      ]
+    },
+    {
+      "id": "bank3-jet-tail-first-step",
+      "group": "168-coupled-derivative-tail",
+      "module": "Bank3JetTailFirstStep",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.jet_tail_first_step"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3JetTailFirstStep.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "calc\n  _ ≤ |r*d| + |dr*v| := abs_add_le _ _\n  _ ≤ _ := by\n    simp only [abs_mul]\n    exact add_le_add (mul_le_mul hr hd (abs_nonneg _) ((abs_nonneg _).trans hr)) (mul_le_mul ha hv (abs_nonneg _) ((abs_nonneg _).trans ha))"
+        }
+      ]
+    },
+    {
+      "id": "bank3-jet-tail-second-step",
+      "group": "168-coupled-derivative-tail",
+      "module": "Bank3JetTailSecondStep",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.jet_tail_second_step"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3JetTailSecondStep.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "calc\n  _ ≤ |r*h+2*dr*d| + |ddr*v| := abs_add_le _ _\n  _ ≤ (|r*h| + |2*dr*d|)+ |ddr*v| := add_le_add_right (abs_add_le _ _) _\n  _ ≤ _ := by\n    simp only [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]\n    exact add_le_add (add_le_add (mul_le_mul hr hh (abs_nonneg _) ((abs_nonneg _).trans hr)) (mul_le_mul (mul_le_mul_of_nonneg_left ha (by norm_num)) hd (abs_nonneg _) (by positivity))) (mul_le_mul hb hv (abs_nonneg _) ((abs_nonneg _).trans hb))"
+        }
+      ]
+    },
+    {
+      "id": "bank3-jet-tail-mixed-step",
+      "group": "168-coupled-derivative-tail",
+      "module": "Bank3JetTailMixedStep",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.jet_tail_mixed_step"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3JetTailMixedStep.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "calc\n  _ ≤ |r*hij+ri*dj+rj*di| + |rij*v| := abs_add_le _ _\n  _ ≤ (|r*hij+ri*dj| + |rj*di|)+ |rij*v| := add_le_add_right (abs_add_le _ _) _\n  _ ≤ ((|r*hij| + |ri*dj|)+ |rj*di|)+ |rij*v| := add_le_add_right (add_le_add_right (abs_add_le _ _) _) _\n  _ ≤ _ := by\n    simp only [abs_mul]\n    exact add_le_add (add_le_add (add_le_add (mul_le_mul hr hh (abs_nonneg _) ((abs_nonneg _).trans hr)) (mul_le_mul hi hdj (abs_nonneg _) ((abs_nonneg _).trans hi))) (mul_le_mul hj hdi (abs_nonneg _) ((abs_nonneg _).trans hj))) (mul_le_mul hijr hv (abs_nonneg _) ((abs_nonneg _).trans hijr))"
+        }
+      ]
+    },
+    {
+      "id": "bank3-jet-tail-weighted-contraction",
+      "group": "168-coupled-derivative-tail",
+      "module": "Bank3JetTailWeightedContraction",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.jet_tail_weighted_contraction"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3JetTailWeightedContraction.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "nlinarith [mul_le_mul_of_nonneg_right h0 hV,mul_le_mul_of_nonneg_right h1 hD,mul_le_mul_of_nonneg_right h2 hH]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-jet-tail-gamma-weights",
+      "group": "168-coupled-derivative-tail",
+      "module": "Bank3JetTailGammaWeights",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.jet_tail_gamma_weights"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3JetTailGammaWeights.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "linarith"
+        }
+      ]
+    },
+    {
+      "id": "bank3-jet-tail-beta-weights",
+      "group": "168-coupled-derivative-tail",
+      "module": "Bank3JetTailBetaWeights",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.jet_tail_beta_weights"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3JetTailBetaWeights.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "linarith"
+        }
+      ]
+    },
+    {
+      "id": "bank3-jet-tail-contraction-induction",
+      "group": "168-coupled-derivative-tail",
+      "module": "Bank3JetTailContractionInduction",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.jet_tail_contraction_induction"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3JetTailContractionInduction.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "induction n with\n| zero => simp\n| succ n ih =>\n  rw [pow_succ]\n  calc\n    _ ≤ rho*s n := h n\n    _ ≤ rho*(rho^n*s 0) := mul_le_mul_of_nonneg_left ih h0\n    _ = _ := by ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-jet-tail-finite-prefix-budget",
+      "group": "168-coupled-derivative-tail",
+      "module": "Bank3JetTailFinitePrefixBudget",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.jet_tail_finite_prefix_budget"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3JetTailFinitePrefixBudget.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "cases n with\n| zero => exact Or.inr rfl\n| succ n =>\n  left\n  induction n with\n  | zero => simp\n  | succ n ih =>\n    rw [Finset.sum_range_succ]\n    simp only [Nat.succ_sub_one] at ih ⊢\n    nlinarith [hs n]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-jet-tail-first-coordinate",
+      "group": "168-coupled-derivative-tail",
+      "module": "Bank3JetTailFirstCoordinate",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.jet_tail_first_coordinate"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3JetTailFirstCoordinate.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply (le_div_iff₀ hw1).2\nnlinarith [mul_nonneg hw2 hH]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-jet-tail-second-coordinate",
+      "group": "168-coupled-derivative-tail",
+      "module": "Bank3JetTailSecondCoordinate",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.jet_tail_second_coordinate"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3JetTailSecondCoordinate.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply (le_div_iff₀ hw2).2\nnlinarith [mul_nonneg hw1 hD]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-dual-packet-even-prefix",
+      "group": "169-simd-packet-and-layout",
+      "module": "Bank3DualPacketEvenPrefix",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.dual_packet_even_prefix"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3DualPacketEvenPrefix.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-dual-packet-last-scalar",
+      "group": "169-simd-packet-and-layout",
+      "module": "Bank3DualPacketLastScalar",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.dual_packet_last_scalar"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3DualPacketLastScalar.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-dual-packet-four-words",
+      "group": "169-simd-packet-and-layout",
+      "module": "Bank3DualPacketFourWords",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.dual_packet_four_words"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3DualPacketFourWords.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-dual-packet-nonalias",
+      "group": "169-simd-packet-and-layout",
+      "module": "Bank3DualPacketNonalias",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.dual_packet_nonalias"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3DualPacketNonalias.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-dual-packet-tail-disjoint",
+      "group": "169-simd-packet-and-layout",
+      "module": "Bank3DualPacketTailDisjoint",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.dual_packet_tail_disjoint"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3DualPacketTailDisjoint.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-dual-packet-unique-lane",
+      "group": "169-simd-packet-and-layout",
+      "module": "Bank3DualPacketUniqueLane",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.dual_packet_unique_lane"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3DualPacketUniqueLane.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-dual-packet-cover",
+      "group": "169-simd-packet-and-layout",
+      "module": "Bank3DualPacketCover",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.dual_packet_cover"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3DualPacketCover.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "by_cases h : i<n/2*2\n· left\n  refine ⟨i/2,by omega,?_⟩\n  omega\n· exact Or.inr (by omega)"
+        }
+      ]
+    },
+    {
+      "id": "bank3-dual-packet-byte-bound",
+      "group": "169-simd-packet-and-layout",
+      "module": "Bank3DualPacketByteBound",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.dual_packet_byte_bound"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3DualPacketByteBound.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-dual-packet-resource-cap",
+      "group": "169-simd-packet-and-layout",
+      "module": "Bank3DualPacketResourceCap",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.dual_packet_resource_cap"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3DualPacketResourceCap.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-dual-packet-lane-value",
+      "group": "169-simd-packet-and-layout",
+      "module": "Bank3DualPacketLaneValue",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.dual_packet_lane_value"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3DualPacketLaneValue.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "dsimp\ncongr 1 <;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-dual-axpy-jvp",
+      "group": "169-simd-packet-and-layout",
+      "module": "Bank3DualAxpyJvp",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.dual_axpy_jvp"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3DualAxpyJvp.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have ha := ((hasDerivAt_id t).mul_const da).const_add a\nhave hx := ((hasDerivAt_id t).mul_const dx).const_add x\nhave hy := ((hasDerivAt_id t).mul_const dy).const_add y\nconvert hy.add (ha.mul hx) using 1 <;> simp <;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gram-weighted-bilinear-error",
+      "group": "170-compression-and-storage-errors",
+      "module": "Bank3GramWeightedBilinearError",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gram_weighted_bilinear_error"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GramWeightedBilinearError.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [← Finset.sum_sub_distrib]\napply (Finset.abs_sum_le_sum_abs _ _).trans\napply Finset.sum_le_sum\nintro i hi\nrw [← Finset.sum_sub_distrib]\napply (Finset.abs_sum_le_sum_abs _ _).trans\napply Finset.sum_le_sum\nintro j hj\nrw [show x i*G i j*y j-x i*Q i j*y j=x i*(G i j-Q i j)*y j by ring,abs_mul,abs_mul]\nexact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (h i j) (abs_nonneg _)) (abs_nonneg _)"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gram-weighted-quadratic-error",
+      "group": "170-compression-and-storage-errors",
+      "module": "Bank3GramWeightedQuadraticError",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gram_weighted_quadratic_error"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GramWeightedQuadraticError.lean.in",
+      "depends_on": [
+        "bank3-gram-weighted-bilinear-error"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "exact gram_weighted_bilinear_error G Q E x x h"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gram-weighted-direction-error",
+      "group": "170-compression-and-storage-errors",
+      "module": "Bank3GramWeightedDirectionError",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gram_weighted_direction_error"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GramWeightedDirectionError.lean.in",
+      "depends_on": [
+        "bank3-gram-weighted-bilinear-error"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [← mul_sub,abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]\nexact mul_le_mul_of_nonneg_left (gram_weighted_bilinear_error G Q E d x h) (by norm_num)"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gram-scale-error",
+      "group": "170-compression-and-storage-errors",
+      "module": "Bank3GramScaleError",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gram_scale_error"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GramScaleError.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [show s*q-s0*q0=s*(q-q0)+(s-s0)*q0 by ring]\ncalc\n  _ ≤ |s*(q-q0)| + |(s-s0)*q0| := abs_add_le _ _\n  _ ≤ _ := by simp only [abs_mul]; exact add_le_add (mul_le_mul_of_nonneg_left hq (abs_nonneg _)) (by simpa [mul_comm] using mul_le_mul_of_nonneg_right hs (abs_nonneg q0))"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gram-scale-jvp-error",
+      "group": "170-compression-and-storage-errors",
+      "module": "Bank3GramScaleJvpError",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gram_scale_jvp_error"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GramScaleJvpError.lean.in",
+      "depends_on": [
+        "bank3-gram-scale-error"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [show ds*q+s*dq-(ds0*q0+s0*dq0)=(ds*q-ds0*q0)+(s*dq-s0*dq0) by ring]\nexact (abs_add_le _ _).trans (add_le_add (gram_scale_error q q0 ds ds0 eQ eDS hq hds) (gram_scale_error dq dq0 s s0 eDQ eS hdq hs))"
+        }
+      ]
+    },
+    {
+      "id": "bank3-gram-scale-hvp-error",
+      "group": "170-compression-and-storage-errors",
+      "module": "Bank3GramScaleHvpError",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.gram_scale_hvp_error"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3GramScaleHvpError.lean.in",
+      "depends_on": [
+        "bank3-gram-scale-error"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [show dds*q+2*ds*dq+s*ddq-(dds0*q0+2*ds0*dq0+s0*ddq0)=(dds*q-dds0*q0)+2*(ds*dq-ds0*dq0)+(s*ddq-s0*ddq0) by ring]\ncalc\n  _ ≤ |(dds*q-dds0*q0)+2*(ds*dq-ds0*dq0)| + |s*ddq-s0*ddq0| := abs_add_le _ _\n  _ ≤ (|dds*q-dds0*q0| + |2*(ds*dq-ds0*dq0)|)+ |s*ddq-s0*ddq0| := add_le_add_right (abs_add_le _ _) _\n  _ ≤ _ := by\n    rw [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]\n    exact add_le_add (add_le_add (gram_scale_error q q0 dds dds0 eQ eDDS hq hdds) (mul_le_mul_of_nonneg_left (gram_scale_error dq dq0 ds ds0 eDQ eDS hdq hds) (by norm_num))) (gram_scale_error ddq ddq0 s s0 eDDQ eS hddq hs)"
+        }
+      ]
+    },
+    {
+      "id": "bank3-storage-two-budget-steps",
+      "group": "170-compression-and-storage-errors",
+      "module": "Bank3StorageTwoBudgetSteps",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.storage_two_budget_steps"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3StorageTwoBudgetSteps.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hy : |y|≤|x| + |x-y| := by\n  calc\n    _ = |x-(x-y)| := by congr 1 <;> ring\n    _ ≤ |x| + |x-y| := abs_sub_le _ _ _\nhave h3 : |x-z|≤|x-y| + |y-z| := by\n  rw [show x-z=(x-y)+(y-z) by ring]\n  exact abs_add_le _ _\nnlinarith [mul_le_mul_of_nonneg_left hy hd,mul_le_mul_of_nonneg_left h1 hd]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-storage-perturbed-dot-both",
+      "group": "170-compression-and-storage-errors",
+      "module": "Bank3StoragePerturbedDotBoth",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.storage_perturbed_dot_both"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3StoragePerturbedDotBoth.lean.in",
+      "depends_on": [
+        "bank3-gram-scale-error"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [← Finset.sum_sub_distrib]\napply (Finset.abs_sum_le_sum_abs _ _).trans\napply Finset.sum_le_sum\nintro i hi\nexact gram_scale_error (w i) (v i) (x i) (y i) (ew i) (ex i) (hw i) (hx i)"
+        }
+      ]
+    },
+    {
+      "id": "bank3-storage-count-integer-separation",
+      "group": "170-compression-and-storage-errors",
+      "module": "Bank3StorageCountIntegerSeparation",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.storage_count_integer_separation"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3StorageCountIntegerSeparation.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-storage-residual-square-error",
+      "group": "170-compression-and-storage-errors",
+      "module": "Bank3StorageResidualSquareError",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.storage_residual_square_error"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3StorageResidualSquareError.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [show r^2-r0^2=(r-r0)*((r-r0)+2*r0) by ring,abs_mul]\nhave he : 0≤e := (abs_nonneg _).trans h\nhave hsum : |(r-r0)+2*r0|≤e+2* |r0| := by\n  calc\n    _ ≤ |r-r0| + |2*r0| := abs_add_le _ _\n    _ ≤ _ := by rw [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]; linarith\nnlinarith [mul_le_mul h hsum (abs_nonneg _) he]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-inverse-first-deriv-identity",
+      "group": "171-inverse-and-tail-conditioning",
+      "module": "Bank3InverseFirstDerivIdentity",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.inverse_first_deriv_identity"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3InverseFirstDerivIdentity.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hc := hf.comp x hg\nrw [h] at hc\nhave he : df*dg=1 := hc.unique (hasDerivAt_id x)\napply (eq_div_iff hn).2\nsimpa [mul_comm] using he"
+        }
+      ]
+    },
+    {
+      "id": "bank3-inverse-second-deriv-identity",
+      "group": "171-inverse-and-tail-conditioning",
+      "module": "Bank3InverseSecondDerivIdentity",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.inverse_second_deriv_identity"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3InverseSecondDerivIdentity.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hd : dg=1/df := by apply (eq_div_iff hn).2; simpa [mul_comm] using h1\nrw [hd] at h2\napply (eq_div_iff (pow_ne_zero _ hn)).2\nfield_simp at h2\nnlinarith"
+        }
+      ]
+    },
+    {
+      "id": "bank3-inverse-first-error-floor",
+      "group": "171-inverse-and-tail-conditioning",
+      "module": "Bank3InverseFirstErrorFloor",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.inverse_first_error_floor"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3InverseFirstErrorFloor.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hp' : 0<p := lt_of_lt_of_le hm hp\nhave hq' : 0<q := lt_of_lt_of_le hm hq\nrw [show 1/p-1/q=(q-p)/(p*q) by field_simp; ring,abs_div,abs_of_pos (mul_pos hp' hq'),abs_sub_comm q p]\napply le_trans (div_le_div_of_nonneg_right h (mul_pos hp' hq').le)\napply div_le_div_of_nonneg_left ((abs_nonneg _).trans h) (by positivity)\nsimpa [pow_two] using mul_le_mul hp hq hm.le hp'.le"
+        }
+      ]
+    },
+    {
+      "id": "bank3-inverse-cube-error-floor",
+      "group": "171-inverse-and-tail-conditioning",
+      "module": "Bank3InverseCubeErrorFloor",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.inverse_cube_error_floor"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3InverseCubeErrorFloor.lean.in",
+      "depends_on": [
+        "bank3-inverse-first-error-floor"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hp' : 0<p := lt_of_lt_of_le hm hp\nhave hq' : 0<q := lt_of_lt_of_le hm hq\nhave h1 := inverse_first_error_floor p q eps m hm hp hq h\nhave hpm : 0≤1/p := by positivity\nhave hqm : 0≤1/q := by positivity\nhave hpp : 1/p≤1/m := one_div_le_one_div_of_le hm hp\nhave hqq : 1/q≤1/m := one_div_le_one_div_of_le hm hq\nrw [show (1/p)^3-(1/q)^3=(1/p-1/q)*((1/p)^2+(1/p)*(1/q)+(1/q)^2) by ring,abs_mul]\nhave h2 : |(1/p)^2+(1/p)*(1/q)+(1/q)^2|≤3*(1/m)^2 := by\n  rw [abs_of_nonneg (by positivity)]\n  nlinarith [mul_le_mul hpp hpp hpm (by positivity),mul_le_mul hpp hqq hqm (by positivity),mul_le_mul hqq hqq hqm (by positivity)]\nhave h3 := mul_le_mul h1 h2 (abs_nonneg _) ((abs_nonneg _).trans h1)\ncalc\n  _ ≤ (eps/m^2)*(3*(1/m)^2) := h3\n  _ = _ := by field_simp; ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-inverse-gaussian-curvature-error",
+      "group": "171-inverse-and-tail-conditioning",
+      "module": "Bank3InverseGaussianCurvatureError",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.inverse_gaussian_curvature_error"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3InverseGaussianCurvatureError.lean.in",
+      "depends_on": [
+        "bank3-inverse-first-error-floor"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hs := inverse_first_error_floor p q ep m hm hp hq he\nhave hpp : 1/p≤1/m := one_div_le_one_div_of_le hm hp\nhave hqq : 1/q≤1/m := one_div_le_one_div_of_le hm hq\nhave hpn : 0≤1/p := by positivity\nhave hqn : 0≤1/q := by positivity\nhave hd : |(1/p)^2-(1/q)^2|≤2*ep/m^3 := by\n  rw [show (1/p)^2-(1/q)^2=(1/p-1/q)*(1/p+1/q) by ring,abs_mul,abs_of_nonneg (add_nonneg hpn hqn)]\n  calc\n    _ ≤ (ep/m^2)*(2/m) := mul_le_mul hs (by linarith) (add_nonneg hpn hqn) ((abs_nonneg _).trans hs)\n    _ = _ := by field_simp; ring\nrw [show x*(1/p)^2-y*(1/q)^2=(x-y)*(1/p)^2+y*((1/p)^2-(1/q)^2) by ring]\ncalc\n  _ ≤ |(x-y)*(1/p)^2| + |y*((1/p)^2-(1/q)^2)| := abs_add_le _ _\n  _ ≤ _ := by\n    rw [abs_mul,abs_mul,abs_of_nonneg (sq_nonneg _)]\n    exact add_le_add (mul_le_mul hx (pow_le_pow_left₀ hpn hpp _) (sq_nonneg _) ((abs_nonneg _).trans hx)) (mul_le_mul_of_nonneg_left hd (abs_nonneg _))"
+        }
+      ]
+    },
+    {
+      "id": "bank3-log-complement-first",
+      "group": "171-inverse-and-tail-conditioning",
+      "module": "Bank3LogComplementFirst",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.log_complement_first"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3LogComplementFirst.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hp : 0<1-Real.exp x := sub_pos.mpr (by simpa using Real.exp_lt_exp.mpr hx)\nhave h := (hasDerivAt_const x (1:ℝ)).sub (Real.hasDerivAt_exp x)\nconvert h.log (ne_of_gt hp) using 1 <;> simp <;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-log-complement-second",
+      "group": "171-inverse-and-tail-conditioning",
+      "module": "Bank3LogComplementSecond",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.log_complement_second"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3LogComplementSecond.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hp : 0<1-Real.exp x := sub_pos.mpr (by simpa using Real.exp_lt_exp.mpr hx)\nhave h := Real.hasDerivAt_exp x\nconvert h.neg.div ((hasDerivAt_const x (1:ℝ)).sub h) (ne_of_gt hp) using 1 <;> simp <;> ring"
+        }
+      ]
+    },
+    {
+      "id": "bank3-log-complement-conditioned-bound",
+      "group": "171-inverse-and-tail-conditioning",
+      "module": "Bank3LogComplementConditionedBound",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.log_complement_conditioned_bound"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3LogComplementConditionedBound.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hb : 0<1-p := lt_of_lt_of_le hd h\nhave hp1 : p≤1 := by linarith\napply le_trans (div_le_div_of_nonneg_right hp1 (sq_nonneg _))\napply div_le_div_of_nonneg_left (by norm_num) (by positivity)\nexact pow_le_pow_left₀ hd.le h _"
+        }
+      ]
+    },
+    {
+      "id": "bank3-log-complement-score-error",
+      "group": "171-inverse-and-tail-conditioning",
+      "module": "Bank3LogComplementScoreError",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.log_complement_score_error"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3LogComplementScoreError.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hp' : 0<1-p := lt_of_lt_of_le hd hp\nhave hq' : 0<1-q := lt_of_lt_of_le hd hq\nrw [show p/(1-p)-q/(1-q)=(p-q)/((1-p)*(1-q)) by field_simp; ring,abs_div,abs_of_pos (mul_pos hp' hq')]\napply le_trans (div_le_div_of_nonneg_right h (mul_pos hp' hq').le)\napply div_le_div_of_nonneg_left ((abs_nonneg _).trans h) (by positivity)\nsimpa [pow_two] using mul_le_mul hp hq hd.le hp'.le"
+        }
+      ]
+    },
+    {
+      "id": "bank3-shape-two-stage-extent",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3ShapeTwoStageExtent",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.shape_two_stage_extent"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3ShapeTwoStageExtent.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hc1 : 1≤c := by omega\nhave hh := Nat.mul_le_mul_left (a*b) hc1\nsimpa using hh.trans h"
+        }
+      ]
+    },
+    {
+      "id": "bank3-shape-zero-product-no-index",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3ShapeZeroProductNoIndex",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.shape_zero_product_no_index"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3ShapeZeroProductNoIndex.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-shape-batched-row-address",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3ShapeBatchedRowAddress",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.shape_batched_row_address"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3ShapeBatchedRowAddress.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h1 := Nat.mul_le_mul_right rows (show b+1≤batch by omega)\nrw [Nat.add_mul,one_mul] at h1\nhave h2 : b*rows+r+1≤batch*rows := by omega\nhave h3 := Nat.mul_le_mul_right cols h2\nrw [Nat.add_mul,one_mul] at h3\nomega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-shape-batched-row-injective",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3ShapeBatchedRowInjective",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.shape_batched_row_injective"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3ShapeBatchedRowInjective.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hp : 0<cols := by omega\nhave hq : 0<rows := by omega\nhave hmod := congrArg (fun x : Nat => x%cols) h\nhave hc' : c=c2 := by simpa [Nat.add_mod,Nat.mul_mod,Nat.mod_eq_of_lt hc,Nat.mod_eq_of_lt hc2] using hmod\nsubst c2\nhave hm : (b*rows+r)*cols=(b2*rows+r2)*cols := by omega\nhave h' : b*rows+r=b2*rows+r2 := Nat.eq_of_mul_eq_mul_right hp hm\nhave hm2 := congrArg (fun x : Nat => x%rows) h'\nhave hr' : r=r2 := by simpa [Nat.add_mod,Nat.mul_mod,Nat.mod_eq_of_lt hr,Nat.mod_eq_of_lt hr2] using hm2\nsubst r2\nhave hb : b*rows=b2*rows := by omega\nexact ⟨Nat.eq_of_mul_eq_mul_right hq hb,rfl,rfl⟩"
+        }
+      ]
+    },
+    {
+      "id": "bank3-transpose-inverse-address",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3TransposeInverseAddress",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.transpose_inverse_address"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3TransposeInverseAddress.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have hrow : i/cols<rows := (Nat.div_lt_iff_lt_mul hc).2 hi\nhave hmod : (i%cols*rows+i/cols)%rows=i/cols := by simp [Nat.add_mod,Nat.mul_mod,Nat.mod_eq_of_lt hrow]\nhave hdiv : (i%cols*rows+i/cols)/rows=i%cols := by\n  rw [Nat.mul_comm (i%cols),Nat.mul_add_div hr]\n  simp [Nat.div_eq_of_lt hrow]\nrw [hmod,hdiv]\nomega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-append-column-address-left",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3AppendColumnAddressLeft",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.append_column_address_left"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3AppendColumnAddressLeft.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h := Nat.mul_le_mul_right (ca+cb) (show i+1≤rows by omega)\nrw [Nat.add_mul,one_mul] at h\nomega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-append-column-address-right",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3AppendColumnAddressRight",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.append_column_address_right"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3AppendColumnAddressRight.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h := Nat.mul_le_mul_right (ca+cb) (show i+1≤rows by omega)\nrw [Nat.add_mul,one_mul] at h\nomega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-append-column-same-row-disjoint",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3AppendColumnSameRowDisjoint",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.append_column_same_row_disjoint"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3AppendColumnSameRowDisjoint.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-span-split-cover",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3SpanSplitCover",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.span_split_cover"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3SpanSplitCover.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-span-split-disjoint",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3SpanSplitDisjoint",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.span_split_disjoint"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3SpanSplitDisjoint.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-span-coalesce-cover",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3SpanCoalesceCover",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.span_coalesce_cover"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3SpanCoalesceCover.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-span-reuse-invariant",
+      "group": "172-typed-structured-addresses",
+      "module": "Bank3SpanReuseInvariant",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.span_reuse_invariant"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3SpanReuseInvariant.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "bank3-select-strict-stable",
+      "group": "173-control-and-folding",
+      "module": "Bank3SelectStrictStable",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.select_strict_stable"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3SelectStrictStable.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "exact hf.eventually_lt hg h"
+        }
+      ]
+    },
+    {
+      "id": "bank3-select-local-jvp",
+      "group": "173-control-and-folding",
+      "module": "Bank3SelectLocalJvp",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.select_local_jvp"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3SelectLocalJvp.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply hf.congr_of_eventuallyEq\nfilter_upwards [h] with t ht\nsimp [ht]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-select-local-false-jvp",
+      "group": "173-control-and-folding",
+      "module": "Bank3SelectLocalFalseJvp",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.select_local_false_jvp"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3SelectLocalFalseJvp.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply hg.congr_of_eventuallyEq\nfilter_upwards [h] with t ht\nsimp [ht]"
+        }
+      ]
+    },
+    {
+      "id": "bank3-fold-constant-product-jvp",
+      "group": "173-control-and-folding",
+      "module": "Bank3FoldConstantProductJvp",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.fold_constant_product_jvp"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3FoldConstantProductJvp.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "convert (((hasDerivAt_id (0:ℝ)).mul_const dx).const_add x).const_mul a using 1 <;> simp"
+        }
+      ]
+    },
+    {
+      "id": "bank3-fold-constant-sum-jvp",
+      "group": "173-control-and-folding",
+      "module": "Bank3FoldConstantSumJvp",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.fold_constant_sum_jvp"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3FoldConstantSumJvp.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply HasDerivAt.sum\nintro i hi\nexact (h i).const_mul (a i)"
+        }
+      ]
+    },
+    {
+      "id": "bank3-fold-discrete-no-tangent",
+      "group": "173-control-and-folding",
+      "module": "Bank3FoldDiscreteNoTangent",
+      "theorems": [
+        "AxiomADBatch.L4Bank3.fold_discrete_no_tangent"
+      ],
+      "template": "research/proof-batches/l4-bank-03/Bank3FoldDiscreteNoTangent.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply (hasDerivAt_const x c).congr_of_eventuallyEq\nfilter_upwards [h] with t ht\nexact ht"
+        }
+      ]
+    }
+  ]
+}

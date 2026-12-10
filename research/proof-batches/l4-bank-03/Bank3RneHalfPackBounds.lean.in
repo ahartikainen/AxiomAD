@@ -1,0 +1,23 @@
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Int.Basic
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-! Finite binary16 packed words preserve both fields and cannot encode infinity.
+Exact mathematical prerequisite; not a native correspondence proof. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem rne_half_pack_bounds (ef frac : Nat) (he : ef < 31) (hf : frac < 1024) : ef * 1024 + frac < 31744 ∧ (ef * 1024 + frac) / 1024 = ef ∧ (ef * 1024 + frac)%1024 = frac := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

@@ -1,0 +1,20 @@
+import NativeGuards
+
+/-! No category is admitted when the level count is zero.
+Actual extracted native helper/loop contract, pending kernel audit. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+
+theorem category_empty_reject (value : U32) : category_member value 0#u32  =  ok false := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

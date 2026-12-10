@@ -1,0 +1,1806 @@
+{
+  "schema_version": 1,
+  "certification": "exploratory_only",
+  "targets": [
+    {
+      "id": "bank3-count-and-prior-reference",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.count_and_prior_reference",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "Composed bounded register and operand admission (both checks).",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "register_count_valid"
+        },
+        {
+          "path": "research/runtime/rust/src/v4.rs",
+          "symbol_or_anchor": "register_count_valid"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-count-zero-reject",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.count_zero_reject",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "Zero-register plans never admit any output index.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "register_count_valid"
+        },
+        {
+          "path": "research/runtime/rust/src/v4.rs",
+          "symbol_or_anchor": "register_count_valid"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-category-valid-member",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.category_valid_member",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "Membership subsumes the positive-category-count guard.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "category_member"
+        },
+        {
+          "path": "research/runtime/rust/src/v4.rs",
+          "symbol_or_anchor": "category_member"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-category-empty-reject",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.category_empty_reject",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "No category is admitted when the level count is zero.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "category_member"
+        },
+        {
+          "path": "research/runtime/rust/src/v4.rs",
+          "symbol_or_anchor": "category_member"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-activity-pair-discrete",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.activity_pair_discrete",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "Active pair propagation with both operand type admission gates.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "activity_valid"
+        },
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "binary_activity"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-activity-associative",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.activity_associative",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "Reassociation of native activity propagation preserves activity.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "activity_valid"
+        },
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "binary_activity"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-cell-reuse-two-writes",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.cell_reuse_two_writes",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "Two consecutive native cell updates admit disjoint lifetimes.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "cell_advance"
+        },
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "lifetime_reusable"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-cell-reuse-same-event",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.cell_reuse_same_event",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "Native allocator rejects a reuse beginning exactly at the previous expiration.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "cell_advance"
+        },
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "lifetime_reusable"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-cell-reuse-second-live",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.cell_reuse_second_live",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "Native cell-update composition rejects a later overlapping write.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "cell_advance"
+        },
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "lifetime_reusable"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-retain-order-independent",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.retain_order_independent",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "The order of two native last-use updates cannot shorten or change the final lifetime.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "retain_until"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-retain-idempotent",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.retain_idempotent",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "A repeated native last-use event does not change the recorded lifetime.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "retain_until"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-retain-earlier-ignored",
+      "group": "164-native-guard-composition",
+      "theorem": "AxiomADBatch.L4Bank3.retain_earlier_ignored",
+      "proof_scope": "extracted_guard_composition",
+      "obligation": "A dominated last-use event may be removed from a native retention schedule.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "retain_until"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-literal-bits",
+      "group": "165-native-rounded-exact-seed",
+      "theorem": "AxiomADBatch.L4Bank3.literal_bits",
+      "proof_scope": "extracted_native",
+      "obligation": "Exact raw bounded-word representation for the initial reverse seed.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/rounded_ssa.rs",
+          "symbol_or_anchor": "fn initial_adj"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-initial-loop-exact",
+      "group": "165-native-rounded-exact-seed",
+      "theorem": "AxiomADBatch.L4Bank3.initial_loop_exact",
+      "proof_scope": "extracted_native",
+      "obligation": "Exact list produced by the actual extracted reverse-initialization loop, including length zero.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/rounded_ssa.rs",
+          "symbol_or_anchor": "fn initial_adj"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-initial-adj-exact",
+      "group": "165-native-rounded-exact-seed",
+      "theorem": "AxiomADBatch.L4Bank3.initial_adj_exact",
+      "proof_scope": "extracted_native",
+      "obligation": "Actual reverse seed initializes all zeros and replaces only the final value by exact one.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/rounded_ssa.rs",
+          "symbol_or_anchor": "fn initial_adj"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-initial-adj-empty",
+      "group": "165-native-rounded-exact-seed",
+      "theorem": "AxiomADBatch.L4Bank3.initial_adj_empty",
+      "proof_scope": "extracted_native",
+      "obligation": "Empty reverse seed has exactly zero entries, without any out-of-bounds replacement.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/rounded_ssa.rs",
+          "symbol_or_anchor": "fn initial_adj"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-initial-adj-length",
+      "group": "165-native-rounded-exact-seed",
+      "theorem": "AxiomADBatch.L4Bank3.initial_adj_length",
+      "proof_scope": "extracted_native",
+      "obligation": "Exact output length of native reverse seeding for every admitted machine count.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/rounded_ssa.rs",
+          "symbol_or_anchor": "fn initial_adj"
+        }
+      ],
+      "remaining_after_success": "Actual public caller/executor and compiled machine semantics remain separate."
+    },
+    {
+      "id": "bank3-rne-remainder-reconstruct",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_remainder_reconstruct",
+      "proof_scope": "reference",
+      "obligation": "Integer quotient/remainder identity for direct narrowing.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-round-down",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_round_down",
+      "proof_scope": "reference",
+      "obligation": "Strict lower half-cell rounds down.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-round-up",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_round_up",
+      "proof_scope": "reference",
+      "obligation": "Strict upper half-cell rounds up.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-midpoint-even",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_midpoint_even",
+      "proof_scope": "reference",
+      "obligation": "Both midpoint cases select an even target significand.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-neighbor",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_neighbor",
+      "proof_scope": "reference",
+      "obligation": "Only the two adjacent lattice points can be returned by the integer rounding rule.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-exact-grid",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_exact_grid",
+      "proof_scope": "reference",
+      "obligation": "Exact lattice points are preserved by direct narrowing.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-shift-tie-test",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_shift_tie_test",
+      "proof_scope": "reference",
+      "obligation": "The Rust shift/mask half-unit comparison is equivalent to the doubled-remainder rule.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-low-half-error",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_low_half_error",
+      "proof_scope": "reference",
+      "obligation": "Exact integer distance for the lower nearest candidate.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-high-half-error",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_high_half_error",
+      "proof_scope": "reference",
+      "obligation": "Exact integer distance for the upper nearest candidate.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-low-global-nearest",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_low_global_nearest",
+      "proof_scope": "reference",
+      "obligation": "Lower choice is nearest among all nonnegative lattice points, not just an error bound.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-high-global-nearest",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_high_global_nearest",
+      "proof_scope": "reference",
+      "obligation": "Upper choice is nearest among all nonnegative lattice points.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-wide-shift-zero",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_wide_shift_zero",
+      "proof_scope": "reference",
+      "obligation": "The shift >=64 shortcut is correct for every binary64 significand.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-zero-word",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_zero_word",
+      "proof_scope": "reference",
+      "obligation": "A zero significand never acquires a nonzero magnitude.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-carry-reconstruction",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_carry_reconstruction",
+      "proof_scope": "reference",
+      "obligation": "Renormalization of a carry at the target precision is an exact scale change.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-carry-even",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_carry_even",
+      "proof_scope": "reference",
+      "obligation": "A target significand carry can be divided by two without losing a bit.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-half-exponent-range",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_half_exponent_range",
+      "proof_scope": "reference",
+      "obligation": "Every finite binary16 normal power-of-two factor fits the binary64 exponent range.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn widen"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-bfloat-exponent-range",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_bfloat_exponent_range",
+      "proof_scope": "reference",
+      "obligation": "Every finite bfloat16 normal power-of-two factor fits binary64.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn widen"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-half-widen-mantissa",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_half_widen_mantissa",
+      "proof_scope": "reference",
+      "obligation": "Widened binary16 normal significands fit exactly into a binary64 significand.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn widen"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-bfloat-widen-mantissa",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_bfloat_widen_mantissa",
+      "proof_scope": "reference",
+      "obligation": "Widened bfloat16 normal significands fit exactly into a binary64 significand.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn widen"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-half-pack-bounds",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_half_pack_bounds",
+      "proof_scope": "reference",
+      "obligation": "Finite binary16 packed words preserve both fields and cannot encode infinity.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-bfloat-pack-bounds",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_bfloat_pack_bounds",
+      "proof_scope": "reference",
+      "obligation": "Finite bfloat16 packed words preserve both fields and cannot encode infinity.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-rne-signed-pack-roundtrip",
+      "group": "166-direct-narrowing-rne",
+      "theorem": "AxiomADBatch.L4Bank3.rne_signed_pack_roundtrip",
+      "proof_scope": "reference",
+      "obligation": "Raw sign-bit packing is disjoint from all finite magnitude fields and preserves signed zero.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/half.rs",
+          "symbol_or_anchor": "fn narrow"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-future-ratio-bound",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.future_ratio_bound",
+      "proof_scope": "reference",
+      "obligation": "Uniform future-ratio bound used by the native hypergeometric termination test.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "fn hyp_series"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-hypergeom-ratio-uniform",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.hypergeom_ratio_uniform",
+      "proof_scope": "reference",
+      "obligation": "Actual product of both future-ratio factors bounds every later hypergeometric term multiplier.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "fn hyp_series"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-hypergeom-zero-parameter",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.hypergeom_zero_parameter",
+      "proof_scope": "reference",
+      "obligation": "The early constant hypergeometric branch has zero first argument coefficient.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "fn hyp_series"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-hypergeom-differentiated-coeff",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.hypergeom_differentiated_coeff",
+      "proof_scope": "reference",
+      "obligation": "Differentiated coefficient recurrence cancels the factorial factor exactly.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "fn hyp_series"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-hypergeom-second-coeff",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.hypergeom_second_coeff",
+      "proof_scope": "reference",
+      "obligation": "Second differentiated coefficient recurrence for the shifted hypergeometric series.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "fn hyp_series"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gamma-tail-ratio-128",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.gamma_tail_ratio_128",
+      "proof_scope": "reference",
+      "obligation": "After the actual 128-step gamma schedule every later multiplier has ratio at most 1/16 on the admitted box.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gamma-tail-shape-derivative",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.gamma_tail_shape_derivative",
+      "proof_scope": "reference",
+      "obligation": "Differentiate the actual gamma recurrence multiplier with respect to the active shape.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gamma-tail-shape-second",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.gamma_tail_shape_second",
+      "proof_scope": "reference",
+      "obligation": "Second active-shape derivative of the gamma term multiplier.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gamma-tail-rate-cross",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.gamma_tail_rate_cross",
+      "proof_scope": "reference",
+      "obligation": "Mixed derivative of gamma recurrence multiplier in threshold product and shape.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gamma-tail-first-bound",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.gamma_tail_first_bound",
+      "proof_scope": "reference",
+      "obligation": "Uniform first derivative multiplier bound after the fixed gamma schedule.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gamma-tail-second-bound",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.gamma_tail_second_bound",
+      "proof_scope": "reference",
+      "obligation": "Uniform second shape-derivative multiplier bound after the fixed gamma schedule.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-beta-tail-positive",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.beta_tail_positive",
+      "proof_scope": "reference",
+      "obligation": "Tail factors of the reflected active beta recurrence are nonnegative beyond its actual fixed schedule.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-beta-tail-ratio-256",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.beta_tail_ratio_256",
+      "proof_scope": "reference",
+      "obligation": "Uniform beta tail ratio 1/2 for all later terms after the native 256-step schedule.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-beta-shape-b-derivative",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.beta_shape_b_derivative",
+      "proof_scope": "reference",
+      "obligation": "Derivative of actual beta recurrence in the second shape, including integer shapes.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-beta-shape-b-zero-term",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.beta_shape_b_zero_term",
+      "proof_scope": "reference",
+      "obligation": "At a vanishing beta term multiplier the shape derivative is nonzero: a concrete proof that value-only termination is unsound.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-beta-shape-a-derivative",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.beta_shape_a_derivative",
+      "proof_scope": "reference",
+      "obligation": "First-shape derivative of the native beta ratio.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-beta-shape-a-second",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.beta_shape_a_second",
+      "proof_scope": "reference",
+      "obligation": "Second-shape derivative bound formula for the first beta shape.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-beta-shape-mixed",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.beta_shape_mixed",
+      "proof_scope": "reference",
+      "obligation": "Mixed shape derivative of the beta multiplier, without division by a vanishing term.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-beta-argument-shape-cross",
+      "group": "167-hypergeom-active-series",
+      "theorem": "AxiomADBatch.L4Bank3.beta_argument_shape_cross",
+      "proof_scope": "reference",
+      "obligation": "Argument/shape cross derivative of the beta multiplier.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "pub fn active_cdf"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-jet-tail-first-step",
+      "group": "168-coupled-derivative-tail",
+      "theorem": "AxiomADBatch.L4Bank3.jet_tail_first_step",
+      "proof_scope": "reference",
+      "obligation": "Propagate a value/derivative majorant through one term multiplication.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "impl<const N: usize> std::ops::Mul for JointJet"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-jet-tail-second-step",
+      "group": "168-coupled-derivative-tail",
+      "theorem": "AxiomADBatch.L4Bank3.jet_tail_second_step",
+      "proof_scope": "reference",
+      "obligation": "Propagate the directional Hessian majorant through the full second-order product recurrence.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "impl<const N: usize> std::ops::Mul for JointJet"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-jet-tail-mixed-step",
+      "group": "168-coupled-derivative-tail",
+      "theorem": "AxiomADBatch.L4Bank3.jet_tail_mixed_step",
+      "proof_scope": "reference",
+      "obligation": "The actual four-term mixed Hessian product recurrence has a componentwise absolute majorant.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "impl<const N: usize> std::ops::Mul for JointJet"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-jet-tail-weighted-contraction",
+      "group": "168-coupled-derivative-tail",
+      "theorem": "AxiomADBatch.L4Bank3.jet_tail_weighted_contraction",
+      "proof_scope": "reference",
+      "obligation": "Weighted value/gradient/Hessian norm contracts under a coupled upper-triangular recurrence.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "impl<const N: usize> std::ops::Mul for JointJet"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-jet-tail-gamma-weights",
+      "group": "168-coupled-derivative-tail",
+      "theorem": "AxiomADBatch.L4Bank3.jet_tail_gamma_weights",
+      "proof_scope": "reference",
+      "obligation": "Explicit rational contraction for the gamma shape jet using the fixed-tail multiplier bounds.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "impl<const N: usize> std::ops::Mul for JointJet"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-jet-tail-beta-weights",
+      "group": "168-coupled-derivative-tail",
+      "theorem": "AxiomADBatch.L4Bank3.jet_tail_beta_weights",
+      "proof_scope": "reference",
+      "obligation": "A feasible beta coupled contraction certificate when all derivative multipliers are bounded by 1/64.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "impl<const N: usize> std::ops::Mul for JointJet"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-jet-tail-contraction-induction",
+      "group": "168-coupled-derivative-tail",
+      "theorem": "AxiomADBatch.L4Bank3.jet_tail_contraction_induction",
+      "proof_scope": "reference",
+      "obligation": "A coupled contraction yields a certified geometric bound after any number of steps.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "impl<const N: usize> std::ops::Mul for JointJet"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-jet-tail-finite-prefix-budget",
+      "group": "168-coupled-derivative-tail",
+      "theorem": "AxiomADBatch.L4Bank3.jet_tail_finite_prefix_budget",
+      "proof_scope": "reference",
+      "obligation": "Finite sum of nonnegative jet magnitudes bounded by telescoping the contraction; prerequisite for a tail budget.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "impl<const N: usize> std::ops::Mul for JointJet"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-jet-tail-first-coordinate",
+      "group": "168-coupled-derivative-tail",
+      "theorem": "AxiomADBatch.L4Bank3.jet_tail_first_coordinate",
+      "proof_scope": "reference",
+      "obligation": "Recover an individual first-derivative bound from the coupled tail certificate.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "impl<const N: usize> std::ops::Mul for JointJet"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-jet-tail-second-coordinate",
+      "group": "168-coupled-derivative-tail",
+      "theorem": "AxiomADBatch.L4Bank3.jet_tail_second_coordinate",
+      "proof_scope": "reference",
+      "obligation": "Recover an individual Hessian bound from the coupled tail certificate.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "impl<const N: usize> std::ops::Mul for JointJet"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-dual-packet-even-prefix",
+      "group": "169-simd-packet-and-layout",
+      "theorem": "AxiomADBatch.L4Bank3.dual_packet_even_prefix",
+      "proof_scope": "reference",
+      "obligation": "Native AVX2 packet prefix covers precisely the even portion of a vector.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/simd.rs",
+          "symbol_or_anchor": "unsafe fn avx2"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-dual-packet-last-scalar",
+      "group": "169-simd-packet-and-layout",
+      "theorem": "AxiomADBatch.L4Bank3.dual_packet_last_scalar",
+      "proof_scope": "reference",
+      "obligation": "Both Dual objects loaded by one native AVX2 packet are in bounds.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/simd.rs",
+          "symbol_or_anchor": "unsafe fn avx2"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-dual-packet-four-words",
+      "group": "169-simd-packet-and-layout",
+      "theorem": "AxiomADBatch.L4Bank3.dual_packet_four_words",
+      "proof_scope": "reference",
+      "obligation": "All four f64 lanes of each AVX2 load/store stay within the two-f64-per-Dual allocation.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/simd.rs",
+          "symbol_or_anchor": "unsafe fn avx2"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-dual-packet-nonalias",
+      "group": "169-simd-packet-and-layout",
+      "theorem": "AxiomADBatch.L4Bank3.dual_packet_nonalias",
+      "proof_scope": "reference",
+      "obligation": "Different packet iterations access disjoint scalar words.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/simd.rs",
+          "symbol_or_anchor": "unsafe fn avx2"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-dual-packet-tail-disjoint",
+      "group": "169-simd-packet-and-layout",
+      "theorem": "AxiomADBatch.L4Bank3.dual_packet_tail_disjoint",
+      "proof_scope": "reference",
+      "obligation": "Scalar tail words cannot alias any previous AVX2 packet.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/simd.rs",
+          "symbol_or_anchor": "unsafe fn avx2"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-dual-packet-unique-lane",
+      "group": "169-simd-packet-and-layout",
+      "theorem": "AxiomADBatch.L4Bank3.dual_packet_unique_lane",
+      "proof_scope": "reference",
+      "obligation": "Every stored scalar word has one Dual index and one value/tangent lane.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/simd.rs",
+          "symbol_or_anchor": "unsafe fn avx2"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-dual-packet-cover",
+      "group": "169-simd-packet-and-layout",
+      "theorem": "AxiomADBatch.L4Bank3.dual_packet_cover",
+      "proof_scope": "reference",
+      "obligation": "Complete native packet/tail partition, including odd widths and zero length.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/simd.rs",
+          "symbol_or_anchor": "unsafe fn avx2"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-dual-packet-byte-bound",
+      "group": "169-simd-packet-and-layout",
+      "theorem": "AxiomADBatch.L4Bank3.dual_packet_byte_bound",
+      "proof_scope": "reference",
+      "obligation": "AVX2 four-double unaligned memory access is within the byte extent of the Dual slice.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/simd.rs",
+          "symbol_or_anchor": "unsafe fn avx2"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-dual-packet-resource-cap",
+      "group": "169-simd-packet-and-layout",
+      "theorem": "AxiomADBatch.L4Bank3.dual_packet_resource_cap",
+      "proof_scope": "reference",
+      "obligation": "Bounded vector byte offsets fit even a conservative 32-bit signed address arithmetic bound.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/simd.rs",
+          "symbol_or_anchor": "unsafe fn avx2"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-dual-packet-lane-value",
+      "group": "169-simd-packet-and-layout",
+      "theorem": "AxiomADBatch.L4Bank3.dual_packet_lane_value",
+      "proof_scope": "reference",
+      "obligation": "The scalar lane model of the AVX2 multiply/permute/blend sequence matches the per-Dual tangent update.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/simd.rs",
+          "symbol_or_anchor": "unsafe fn avx2"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-dual-axpy-jvp",
+      "group": "169-simd-packet-and-layout",
+      "theorem": "AxiomADBatch.L4Bank3.dual_axpy_jvp",
+      "proof_scope": "reference",
+      "obligation": "Classical derivative of the per-Dual AXPY operation, independent of lane packing.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/simd.rs",
+          "symbol_or_anchor": "unsafe fn avx2"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gram-weighted-bilinear-error",
+      "group": "170-compression-and-storage-errors",
+      "theorem": "AxiomADBatch.L4Bank3.gram_weighted_bilinear_error",
+      "proof_scope": "reference",
+      "obligation": "Entrywise augmented-Gram discrepancy bounds the entire bilinear objective, not only one score coordinate.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn gram_entry"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn factor"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gram-weighted-quadratic-error",
+      "group": "170-compression-and-storage-errors",
+      "theorem": "AxiomADBatch.L4Bank3.gram_weighted_quadratic_error",
+      "proof_scope": "reference",
+      "obligation": "Quadratic-form objective error from the independent native Gram certificate.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn gram_entry"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn factor"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gram-weighted-direction-error",
+      "group": "170-compression-and-storage-errors",
+      "theorem": "AxiomADBatch.L4Bank3.gram_weighted_direction_error",
+      "proof_scope": "reference",
+      "obligation": "Directional derivative error of a symmetric quadratic form under Gram approximation.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn gram_entry"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn factor"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gram-scale-error",
+      "group": "170-compression-and-storage-errors",
+      "theorem": "AxiomADBatch.L4Bank3.gram_scale_error",
+      "proof_scope": "reference",
+      "obligation": "Normal likelihood compression must include the scaling-factor error as well as Gram error.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn gram_entry"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn factor"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gram-scale-jvp-error",
+      "group": "170-compression-and-storage-errors",
+      "theorem": "AxiomADBatch.L4Bank3.gram_scale_jvp_error",
+      "proof_scope": "reference",
+      "obligation": "Compose the normal objective scale and Gram uncertainty for its full directional derivative.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn gram_entry"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn factor"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-gram-scale-hvp-error",
+      "group": "170-compression-and-storage-errors",
+      "theorem": "AxiomADBatch.L4Bank3.gram_scale_hvp_error",
+      "proof_scope": "reference",
+      "obligation": "Full directional curvature error with simultaneous uncertainty in Gram and scale jets.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn gram_entry"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn factor"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-storage-two-budget-steps",
+      "group": "170-compression-and-storage-errors",
+      "theorem": "AxiomADBatch.L4Bank3.storage_two_budget_steps",
+      "proof_scope": "reference",
+      "obligation": "Two successive per-word storage tolerances compose without silently applying both relative budgets to different references.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/precision.rs",
+          "symbol_or_anchor": "pub fn admits"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_bulk/precision.rs",
+          "symbol_or_anchor": "check_compact_counts"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-storage-perturbed-dot-both",
+      "group": "170-compression-and-storage-errors",
+      "theorem": "AxiomADBatch.L4Bank3.storage_perturbed_dot_both",
+      "proof_scope": "reference",
+      "obligation": "Joint fixed-data and parameter-storage perturbation bound for predictions.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/precision.rs",
+          "symbol_or_anchor": "pub fn admits"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_bulk/precision.rs",
+          "symbol_or_anchor": "check_compact_counts"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-storage-count-integer-separation",
+      "group": "170-compression-and-storage-errors",
+      "theorem": "AxiomADBatch.L4Bank3.storage_count_integer_separation",
+      "proof_scope": "reference",
+      "obligation": "A change of an exact discrete count cannot be admitted by a strict subunit integer budget.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/precision.rs",
+          "symbol_or_anchor": "pub fn admits"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_bulk/precision.rs",
+          "symbol_or_anchor": "check_compact_counts"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-storage-residual-square-error",
+      "group": "170-compression-and-storage-errors",
+      "theorem": "AxiomADBatch.L4Bank3.storage_residual_square_error",
+      "proof_scope": "reference",
+      "obligation": "Squared residual error due to narrowing the data and/or the prediction.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/precision.rs",
+          "symbol_or_anchor": "pub fn admits"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_bulk/precision.rs",
+          "symbol_or_anchor": "check_compact_counts"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-inverse-first-deriv-identity",
+      "group": "171-inverse-and-tail-conditioning",
+      "theorem": "AxiomADBatch.L4Bank3.inverse_first_deriv_identity",
+      "proof_scope": "reference",
+      "obligation": "First derivative of an actual inverse map derived by differentiating its identity, not assumed.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special.rs",
+          "symbol_or_anchor": "pub fn normal_quantile"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special.rs",
+          "symbol_or_anchor": "fn inverse_log_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-inverse-second-deriv-identity",
+      "group": "171-inverse-and-tail-conditioning",
+      "theorem": "AxiomADBatch.L4Bank3.inverse_second_deriv_identity",
+      "proof_scope": "reference",
+      "obligation": "Second inverse derivative relation used by normal-quantile and inverse-error-function providers.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special.rs",
+          "symbol_or_anchor": "pub fn normal_quantile"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special.rs",
+          "symbol_or_anchor": "fn inverse_log_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-inverse-first-error-floor",
+      "group": "171-inverse-and-tail-conditioning",
+      "theorem": "AxiomADBatch.L4Bank3.inverse_first_error_floor",
+      "proof_scope": "reference",
+      "obligation": "Conditioned inverse slope error from a certified lower derivative floor.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special.rs",
+          "symbol_or_anchor": "pub fn normal_quantile"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special.rs",
+          "symbol_or_anchor": "fn inverse_log_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-inverse-cube-error-floor",
+      "group": "171-inverse-and-tail-conditioning",
+      "theorem": "AxiomADBatch.L4Bank3.inverse_cube_error_floor",
+      "proof_scope": "reference",
+      "obligation": "Inverse curvature needs a cubic reciprocal sensitivity bound, rather than only value residuals.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special.rs",
+          "symbol_or_anchor": "pub fn normal_quantile"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special.rs",
+          "symbol_or_anchor": "fn inverse_log_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-inverse-gaussian-curvature-error",
+      "group": "171-inverse-and-tail-conditioning",
+      "theorem": "AxiomADBatch.L4Bank3.inverse_gaussian_curvature_error",
+      "proof_scope": "reference",
+      "obligation": "Normal quantile curvature error with separate bounds on the quantile and density evaluations.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special.rs",
+          "symbol_or_anchor": "pub fn normal_quantile"
+        },
+        {
+          "path": "research/runtime/rust/src/v4_special.rs",
+          "symbol_or_anchor": "fn inverse_log_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-log-complement-first",
+      "group": "171-inverse-and-tail-conditioning",
+      "theorem": "AxiomADBatch.L4Bank3.log_complement_first",
+      "proof_scope": "reference",
+      "obligation": "Actual log-complement branch in finish_tail has the required score.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "fn finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-log-complement-second",
+      "group": "171-inverse-and-tail-conditioning",
+      "theorem": "AxiomADBatch.L4Bank3.log_complement_second",
+      "proof_scope": "reference",
+      "obligation": "Actual log-complement curvature, including the small-gap denominator squared.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "fn finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-log-complement-conditioned-bound",
+      "group": "171-inverse-and-tail-conditioning",
+      "theorem": "AxiomADBatch.L4Bank3.log_complement_conditioned_bound",
+      "proof_scope": "reference",
+      "obligation": "Certified complement curvature bound requires a strictly positive lower gap certificate.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "fn finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-log-complement-score-error",
+      "group": "171-inverse-and-tail-conditioning",
+      "theorem": "AxiomADBatch.L4Bank3.log_complement_score_error",
+      "proof_scope": "reference",
+      "obligation": "Tail score sensitivity as probabilities approach the complement singularity.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_special/round58.rs",
+          "symbol_or_anchor": "fn finish_tail"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-shape-two-stage-extent",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.shape_two_stage_extent",
+      "proof_scope": "reference",
+      "obligation": "An admitted nonempty three-dimensional extent also bounds its intermediate shape product.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/mod.rs",
+          "symbol_or_anchor": "bounded_mul"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-shape-zero-product-no-index",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.shape_zero_product_no_index",
+      "proof_scope": "reference",
+      "obligation": "Zero-size tensor extents have no legal address, without special-casing individual dimensions.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/mod.rs",
+          "symbol_or_anchor": "bounded_mul"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-shape-batched-row-address",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.shape_batched_row_address",
+      "proof_scope": "reference",
+      "obligation": "Row-major batch/row/column address proof using both nested extent bounds.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/mod.rs",
+          "symbol_or_anchor": "bounded_mul"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-shape-batched-row-injective",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.shape_batched_row_injective",
+      "proof_scope": "reference",
+      "obligation": "No two distinct valid batch/row/column tuples address the same element.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/mod.rs",
+          "symbol_or_anchor": "bounded_mul"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-transpose-inverse-address",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.transpose_inverse_address",
+      "proof_scope": "reference",
+      "obligation": "Applying row-major transpose address permutation twice gives the original offset.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/mod.rs",
+          "symbol_or_anchor": "bounded_mul"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-append-column-address-left",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.append_column_address_left",
+      "proof_scope": "reference",
+      "obligation": "Left block addresses in append_col stay within the enlarged row extent.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/mod.rs",
+          "symbol_or_anchor": "bounded_mul"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-append-column-address-right",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.append_column_address_right",
+      "proof_scope": "reference",
+      "obligation": "Right block addresses in append_col stay within the enlarged row extent.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/mod.rs",
+          "symbol_or_anchor": "bounded_mul"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-append-column-same-row-disjoint",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.append_column_same_row_disjoint",
+      "proof_scope": "reference",
+      "obligation": "Left and right column blocks are disjoint inside each row.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/structured/mod.rs",
+          "symbol_or_anchor": "bounded_mul"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-span-split-cover",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.span_split_cover",
+      "proof_scope": "reference",
+      "obligation": "A free-list split exactly partitions the admitted original span.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "split_span"
+        },
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "coalesce_spans"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-span-split-disjoint",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.span_split_disjoint",
+      "proof_scope": "reference",
+      "obligation": "The allocated prefix never overlaps the free-list remainder.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "split_span"
+        },
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "coalesce_spans"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-span-coalesce-cover",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.span_coalesce_cover",
+      "proof_scope": "reference",
+      "obligation": "Coalescing exactly adjacent free spans changes no represented free addresses.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "split_span"
+        },
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "coalesce_spans"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-span-reuse-invariant",
+      "group": "172-typed-structured-addresses",
+      "theorem": "AxiomADBatch.L4Bank3.span_reuse_invariant",
+      "proof_scope": "reference",
+      "obligation": "Disjoint inclusive lifetimes allow reuse without a simultaneously-live read.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "split_span"
+        },
+        {
+          "path": "research/runtime/rust/src/native_guards.rs",
+          "symbol_or_anchor": "coalesce_spans"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-select-strict-stable",
+      "group": "173-control-and-folding",
+      "theorem": "AxiomADBatch.L4Bank3.select_strict_stable",
+      "proof_scope": "reference",
+      "obligation": "A strict comparison of continuous operands is locally stable, permitting a classical selected derivative.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn fold_admitted"
+        },
+        {
+          "path": "research/runtime/rust/src/v4.rs",
+          "symbol_or_anchor": "Forward::Select"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-select-local-jvp",
+      "group": "173-control-and-folding",
+      "theorem": "AxiomADBatch.L4Bank3.select_local_jvp",
+      "proof_scope": "reference",
+      "obligation": "A locally stable true branch preserves the classical derivative of its selected child.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn fold_admitted"
+        },
+        {
+          "path": "research/runtime/rust/src/v4.rs",
+          "symbol_or_anchor": "Forward::Select"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-select-local-false-jvp",
+      "group": "173-control-and-folding",
+      "theorem": "AxiomADBatch.L4Bank3.select_local_false_jvp",
+      "proof_scope": "reference",
+      "obligation": "A locally stable false branch preserves the derivative of its selected child.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn fold_admitted"
+        },
+        {
+          "path": "research/runtime/rust/src/v4.rs",
+          "symbol_or_anchor": "Forward::Select"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-fold-constant-product-jvp",
+      "group": "173-control-and-folding",
+      "theorem": "AxiomADBatch.L4Bank3.fold_constant_product_jvp",
+      "proof_scope": "reference",
+      "obligation": "Fixed-data multiplication can be specialized with its constant derivative contribution removed.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn fold_admitted"
+        },
+        {
+          "path": "research/runtime/rust/src/v4.rs",
+          "symbol_or_anchor": "Forward::Select"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-fold-constant-sum-jvp",
+      "group": "173-control-and-folding",
+      "theorem": "AxiomADBatch.L4Bank3.fold_constant_sum_jvp",
+      "proof_scope": "reference",
+      "obligation": "Linear reduction with fixed coefficients preserves its derivative under specialization.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn fold_admitted"
+        },
+        {
+          "path": "research/runtime/rust/src/v4.rs",
+          "symbol_or_anchor": "Forward::Select"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    },
+    {
+      "id": "bank3-fold-discrete-no-tangent",
+      "group": "173-control-and-folding",
+      "theorem": "AxiomADBatch.L4Bank3.fold_discrete_no_tangent",
+      "proof_scope": "reference",
+      "obligation": "A locally constant cast/category value contributes zero tangent on its stable branch.",
+      "native_source": [
+        {
+          "path": "research/runtime/rust/src/v4_bulk/optimize.rs",
+          "symbol_or_anchor": "fn fold_admitted"
+        },
+        {
+          "path": "research/runtime/rust/src/v4.rs",
+          "symbol_or_anchor": "Forward::Select"
+        }
+      ],
+      "remaining_after_success": "Native implementation/rounding correspondence remains to be established."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+import NativeGuards
+
+/-! Active pair propagation with both operand type admission gates.
+Actual extracted native helper/loop contract, pending kernel audit. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+
+theorem activity_pair_discrete (realA activeA realB activeB : Bool) : (do let a ← activity_valid realA activeA; let b ← activity_valid realB activeB; let c ← binary_activity activeA activeB; ok (a && b && c)) ⦃ r => r  =  ((!activeA || realA) && (!activeB || realB) && (activeA || activeB)) ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

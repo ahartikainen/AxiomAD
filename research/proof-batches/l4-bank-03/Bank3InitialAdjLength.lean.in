@@ -1,0 +1,22 @@
+import NativeRoundedReverse
+import Bank3InitialAdjExact
+
+/-! Exact output length of native reverse seeding for every admitted machine count.
+Actual extracted native helper/loop contract, pending kernel audit. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+open AxiomADResearch.NativeRoundedLocal AxiomADResearch.NativeRoundedForward AxiomADResearch.NativeRoundedReverse
+
+theorem initial_adj_length (n : Usize) : rounded_ssa.initial_adj n ⦃ a => a.length = n.val ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

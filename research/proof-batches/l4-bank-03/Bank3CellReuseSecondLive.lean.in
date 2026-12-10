@@ -1,0 +1,20 @@
+import NativeGuards
+
+/-! Native cell-update composition rejects a later overlapping write.
+Actual extracted native helper/loop contract, pending kernel audit. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+
+theorem cell_reuse_second_live (old first last next finish : Usize) (h1 : old.val  <  first.val) (h2 : next.val  ≤  last.val) : (do let a ← cell_advance (some old) first last; match a with | none => ok none | some v => cell_advance (some v) next finish)  =  ok none := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

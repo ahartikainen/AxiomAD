@@ -1,0 +1,20 @@
+import NativeGuards
+
+/-! Reassociation of native activity propagation preserves activity.
+Actual extracted native helper/loop contract, pending kernel audit. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+
+theorem activity_associative (a b c : Bool) : (do let x ← binary_activity a b; binary_activity x c)  =  (do let y ← binary_activity b c; binary_activity a y) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

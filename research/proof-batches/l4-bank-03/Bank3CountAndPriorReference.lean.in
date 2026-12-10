@@ -1,0 +1,20 @@
+import NativeGuards
+
+/-! Composed bounded register and operand admission (both checks).
+Actual extracted native helper/loop contract, pending kernel audit. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+
+theorem count_and_prior_reference (count output operand : Usize) : (do let a ← register_count_valid count output; let b ← prior_reference count operand; ok (a && b)) ⦃ r => r  =  decide (count.val  ≤  1000000 ∧ output.val  <  count.val ∧ operand.val  <  count.val) ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

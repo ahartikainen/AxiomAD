@@ -1,0 +1,20 @@
+import NativeGuards
+
+/-! The order of two native last-use updates cannot shorten or change the final lifetime.
+Actual extracted native helper/loop contract, pending kernel audit. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+
+theorem retain_order_independent (current a b : Usize) : (do let x ← retain_until current a; retain_until x b)  =  (do let y ← retain_until current b; retain_until y a) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

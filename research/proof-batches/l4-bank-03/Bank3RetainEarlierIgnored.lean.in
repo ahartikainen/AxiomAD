@@ -1,0 +1,20 @@
+import NativeGuards
+
+/-! A dominated last-use event may be removed from a native retention schedule.
+Actual extracted native helper/loop contract, pending kernel audit. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+
+theorem retain_earlier_ignored (current a b : Usize) (h : a.val  ≤  b.val) : (do let x ← retain_until current a; retain_until x b)  =  retain_until current b := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3

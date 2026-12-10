@@ -1,0 +1,20 @@
+import NativeGuards
+
+/-! A repeated native last-use event does not change the recorded lifetime.
+Actual extracted native helper/loop contract, pending kernel audit. -/
+namespace AxiomADBatch.L4Bank3
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+
+theorem retain_idempotent (current e : Usize) : (do let x ← retain_until current e; retain_until x e)  =  retain_until current e := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank3
