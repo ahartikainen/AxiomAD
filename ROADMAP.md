@@ -89,3 +89,20 @@ Stan frontend/overload and optimized Stan comparisons. Continue the larger
 IEEE, factorization, graph optimizer and cross-platform roadmap in parallel
 with bounded, tested increments. Do not equate exact-real proofs with machine
 correctness or disable domain checks to gain speed.
+
+## After rounds 113–115
+
+The exact direct raw-word scope now includes bounded atomic fixed-seed
+matrix-vector output, two-row arithmetic value/JVP composition, and
+active-cotangent coordinate directional pullbacks. Extend next to:
+
+1. Atomic whole-array active-seed pullbacks and output assembly.
+2. Chronological scalar/structured SSA admission and shared forward/reverse
+   schedules, including multiple outputs and repeated operands.
+3. Verified seed and seed-direction generation for composed nonlinear
+   objectives, then integrated HVP correspondence.
+4. General rounded execution and error bounds, followed by public V3/V4
+   lowering and workspace correspondence.
+
+Retain distinct scope locks and do not infer whole-group L4 from these
+local refinements.

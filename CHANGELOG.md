@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Rounds 113–115: atomic bounded whole-array exact matrix-vector AD,
+  two-row arithmetic graph value/JVP refinement, and active-cotangent
+  coordinate pullback/directional refinement.
+
 - Rounds 111–112: exact shared-coordinate matrix-vector pullback and
   fixed-seed HVP; independent classical VJP/HVP calculus and complete
   native coordinate admission/refinement.

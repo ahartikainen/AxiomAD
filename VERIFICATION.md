@@ -793,3 +793,18 @@ promotion of the whole `neg` group or existing V4 graph callers. See
 `research/verification/exact-negation/README.md` for the precise scope and
 fresh audit command. The broader 39/39 reference L3 and 0/39 whole-group
 L4 counts remain unchanged.
+
+### Rounds 113–115: atomic matrix-vector AD and composition
+
+The direct exact raw-word `exact_matvec_all` API refines the entire
+fixed-seed value/JVP/VJP/HVP array, including the independent acceptance
+policy, output extent and order, and every classical coordinate contract.
+Its bound is 1,048,576 pairs; heap allocation failure is outside the
+modeled semantics. `exact_matvec_binary` refines a selected pair of rows
+from the same active matrix-vector product through add/sub/mul, including
+shared rows and classical JVP. The active-cotangent APIs refine the
+coordinate pullback and its directional derivative, with independent
+calculus for differentiable seed curves. Seed provenance, arbitrary
+SSA/DAG reverse schedules, active-seed whole-array materialization,
+rounded arithmetic and V3/V4 lowering remain open. See the three
+`research/verification/exact-matvec-{all,graph,dynamic}/README.md` files.

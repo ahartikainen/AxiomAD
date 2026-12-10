@@ -202,6 +202,40 @@ class MaturityRegistryTests(unittest.TestCase):
                 self.assertTrue((ROOT / path['rust_source']).is_file())
                 self.assertTrue((ROOT / path['audit']).is_file())
 
+    def test_round113_115_exact_matvec_composition_scopes(self):
+        ops = {e['operation']: e for e in json.loads(
+            (ROOT / 'research/verification/maturity.json').read_text())['operations']}
+        native = ops['linear']['native_l4']
+        self.assertFalse(native['complete'])
+        args = ['--sum', '--dot', '--matvec', '--pullback', '--matvec-hvp']
+        cases = (
+            ('bounded_exact_matvec_all_words', 10,
+             ['value array', 'JVP array', 'VJP array', 'fixed-seed HVP array'], '--matvec-all'),
+            ('bounded_exact_matvec_binary_graph_words', 7,
+             ['value', 'directional derivative'], '--matvec-graph'),
+            ('bounded_exact_matvec_dynamic_pullback_words', 25,
+             ['VJP coordinate', 'directional pullback coordinate'], '--matvec-dynamic'),
+        )
+        for name, count, outputs, arg in cases:
+            args.append(arg)
+            with self.subTest(name=name):
+                path = native['verified_scoped_paths'][name]
+                self.assertEqual(path['level'], 4)
+                self.assertTrue(path['complete'] and path['complete_policy_admission'])
+                self.assertTrue(path['total_machine_word_policy'] and path['fail_closed_nonfinite'])
+                self.assertFalse(path['total_finite_admission'])
+                self.assertEqual(path['exact_outputs'], outputs)
+                self.assertEqual(path['absolute_error'], 0)
+                self.assertEqual(path['audit_arguments'], args)
+                lock = json.loads((ROOT / path['proof_lock']).read_text())
+                self.assertEqual(len(lock['contracts']), count)
+                self.assertTrue(set(path['theorems']) <= set(lock['contracts']))
+                self.assertIn(path['dependency_proof_lock'], lock['source_sha256'])
+                for name, digest in lock['source_sha256'].items():
+                    self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+                self.assertTrue((ROOT / path['rust_source']).is_file())
+                self.assertTrue((ROOT / path['audit']).is_file())
+
     def test_round70_l3_floor(self):
         # Freeze the milestone, not the size of the registry: future entries
         # may start below L3, but these scoped groups must not silently regress.

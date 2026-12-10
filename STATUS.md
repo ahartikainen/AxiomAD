@@ -475,3 +475,34 @@ not rerun. Two new scoped L4 contracts over the same native kernel;
 whole-group maturity remains L3 39/39, L4 0/39. See
 `research/verification/exact-matvec-pullback/README.md` and
 `research/verification/exact-matvec-hvp/README.md`.
+
+### Rounds 113–115: atomic matrix-vector AD and nonlinear pullback building blocks
+
+Round 113 materializes all fixed-seed matrix-vector value/JVP and input
+VJP/HVP pairs atomically, in forward-row, vector, then row-major matrix
+order. `array_complete` proves complete unique admission/rejection and
+all numerical and classical calculus coordinate postconditions. The
+1,048,576-pair cap bounds logical output only; allocation failure is
+outside the model. Round 114 verifies the composition of two selected
+rows of one shared active matrix-vector product by add/sub/mul, including
+repeated row indices. `graph_complete` proves exact value and classical
+JVP, not a general graph traversal. Round 115 adds exact directional
+pullbacks with active cotangent `(v,dv)`, namely `(A^T v, dA^T v+A^T dv)`
+and `(v x^T, dv x^T+v dx^T)` per coordinate. Independent classical calculus
+covers differentiable seed curves. Seed provenance and an end-to-end
+nonlinear objective HVP, whole-array active-seed materialization, general
+SSA, rounded arithmetic and V3/V4 lowering remain open.
+
+Fresh extraction preserved all 270 earlier declaration blocks and added
+12 (5/1/6). The 10/7/25 new target theorems passed strict kernel and
+closure checks with no unexpected axioms, unsafe/partial declarations or
+extra public premises. The 183 previous locks were verified against the
+previous audited dependency inventory and source hashes; all 42 new
+locks reproduced against the new inventory and final extraction. Rust
+164 tests, strict Clippy and 38 selected Python integrity tests passed.
+The Rust composition tests cover 256 independent dyadic cases and
+nonlinear seed/seed-direction propagation, invalid shape/index/opcode,
+late atomic failure and output-cap rejection. Three new scoped L4 paths;
+39/39 reference L3 and 0/39 whole-group L4. Fresh compilation of the new
+modules reused the previously audited dependencies; full clean CI was
+not rerun. See `research/verification/exact-matvec-{all,graph,dynamic}/README.md`.

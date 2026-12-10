@@ -440,7 +440,7 @@
     {
       "operation": "linear",
       "verified_reference_level": 3,
-      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests. Round 109 adds candidate-free exact_dot raw-word bilinear AD with complete scoped native refinement. Round 110 adds the exact row-major matrix-vector output-coordinate and JVP path with shared vector and checked rectangular extent. Rounds 111–112 add exact matrix-vector transpose/outer-product pullback and fixed-seed HVP coordinate kernels and classical native refinement.",
+      "native_status": "V3 executor; structured reference; V4 bulk f64 shaped prototype and differential tests. Round 109 adds candidate-free exact_dot raw-word bilinear AD with complete scoped native refinement. Round 110 adds the exact row-major matrix-vector output-coordinate and JVP path with shared vector and checked rectangular extent. Rounds 111–112 add exact matrix-vector transpose/outer-product pullback and fixed-seed HVP coordinate kernels and classical native refinement. Rounds 113–115 add bounded atomic whole-array fixed-seed matrix-vector AD, two-row arithmetic graph value/JVP and active-cotangent directional pullback coordinates.",
       "research_cases": [
         "round33-native-graph-jets",
         "round33-structured-graph-reference",
@@ -448,7 +448,7 @@
         "round48-bulk-vector-contracts"
       ],
       "scope": "Reference structured operations and tape admission, not full production lowering; round48 exact-real local pullback contract",
-      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; matrix/tensor operators, full finite-input admission and shaped graph composition remain open. Atomic materialization and admission of the entire matvec value/JVP/VJP/HVP, seed-direction propagation for nonlinear graph composition, rounded execution and caller/shape association remain open.",
+      "remaining": "Actual V3 lowering, machine arithmetic and reverse schedule correspondence; native bulk schedule and floating-point refinement; matrix/tensor operators, full finite-input admission, arbitrary shaped graph composition, active-seed whole-array materialization, downstream seed provenance, rounded execution and caller/shape association remain open.",
       "certified_result_release": {
         "scope": "CertifiedPlan / CertifiedWorkspace finite binary64 public shaped arithmetic, conditional on authentic receipt and exact public request transport. For linear, only literal and scalar-vector scale, not general linear algebra.",
         "mandatory_gate_implemented": true,
@@ -586,6 +586,107 @@
               "--pullback",
               "--matvec-hvp"
             ]
+          },
+          "bounded_exact_matvec_all_words": {
+            "level": 4,
+            "complete": true,
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external candidate or hardware floating-point evaluation.",
+            "scope": "Public exact_matvec_all::exact_matvec_all; rectangular row-major matrix, shared vector and fixed seed. Atomic bounded array of row (value,JVP), shared-vector and row-major matrix (VJP,HVP) pairs; shape and count checked, all local coordinates must admit exactly. Maximum 1,048,576 output pairs.",
+            "exact_outputs": [
+              "value array",
+              "JVP array",
+              "VJP array",
+              "fixed-seed HVP array"
+            ],
+            "theorems": [
+              "AxiomADResearch.NativeExactMatvecAllProof.array_complete"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_matvec_all.rs",
+            "proof_lock": "research/verification/exact-matvec-all/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-matvec-hvp/contracts.lock.json",
+            "audit_arguments": [
+              "--sum",
+              "--dot",
+              "--matvec",
+              "--pullback",
+              "--matvec-hvp",
+              "--matvec-all"
+            ],
+            "excluded": "Heap allocation failure/capacity overhead, arbitrary caller shape association, general rounded or reassociated execution, active cotangent directions, V3/V4 lowering, arbitrary graph, SIMD and FFI. Nonfinite rejection applies to read words; empty extents can leave words unread, zero-extended in the model. Whole-group native_l4.complete remains false."
+          },
+          "bounded_exact_matvec_binary_graph_words": {
+            "level": 4,
+            "complete": true,
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external candidate or hardware floating-point evaluation.",
+            "scope": "Public exact_matvec_graph::exact_matvec_binary; two selected rows of one shared active matrix-vector product composed through add/sub/mul (opcodes 0/1/2), including repeated row indices. Exact forward result and classical JVP; independent local admission.",
+            "exact_outputs": [
+              "value",
+              "directional derivative"
+            ],
+            "theorems": [
+              "AxiomADResearch.NativeExactMatvecGraphProof.graph_complete"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_matvec_graph.rs",
+            "proof_lock": "research/verification/exact-matvec-graph/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-matvec-all/contracts.lock.json",
+            "audit_arguments": [
+              "--sum",
+              "--dot",
+              "--matvec",
+              "--pullback",
+              "--matvec-hvp",
+              "--matvec-all",
+              "--matvec-graph"
+            ],
+            "excluded": "Only a two-row one-arithmetic-node graph. No arbitrary SSA/DAG, graph VJP/HVP, all-row admission, rounded arithmetic, V3/V4 lowering, SIMD or FFI. Unused rows need not admit. Whole-group native_l4.complete remains false."
+          },
+          "bounded_exact_matvec_dynamic_pullback_words": {
+            "level": 4,
+            "complete": true,
+            "absolute_error": 0,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "audit": "scripts/run_exact_arithmetic.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Raw words are the API; no external candidate or hardware floating-point evaluation.",
+            "scope": "Public exact_matvec_dynamic::{exact_matvec_dynamic_x, exact_matvec_dynamic_a}; one shared-vector or matrix pullback coordinate with active cotangent and direction supplied. Complete local ordered exact policy and derivative of the classical pullback along the affine path; independent calculus for differentiable seed curves.",
+            "exact_outputs": [
+              "VJP coordinate",
+              "directional pullback coordinate"
+            ],
+            "theorems": [
+              "AxiomADResearch.NativeExactMatvecDynamicProof.column_complete",
+              "AxiomADResearch.NativeExactMatvecDynamicProof.matrix_complete",
+              "AxiomADResearch.NativeExactMatvecDynamicCalculus.column_curve",
+              "AxiomADResearch.NativeExactMatvecDynamicCalculus.matrix_curve"
+            ],
+            "rust_source": "research/runtime/rust/src/exact_matvec_dynamic.rs",
+            "proof_lock": "research/verification/exact-matvec-dynamic/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/exact-matvec-graph/contracts.lock.json",
+            "audit_arguments": [
+              "--sum",
+              "--dot",
+              "--matvec",
+              "--pullback",
+              "--matvec-hvp",
+              "--matvec-all",
+              "--matvec-graph",
+              "--matvec-dynamic"
+            ],
+            "excluded": "No proof of downstream seed/seed-direction provenance, arbitrary nonlinear objective HVP, active-seed whole-array materialization, general rounded arithmetic, V3/V4 lowering, SIMD or FFI. Nonfinite rejection applies to read words; unread words are zero-extended in the model. Whole-group native_l4.complete remains false."
           }
         }
       }
