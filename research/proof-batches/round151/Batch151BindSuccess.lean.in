@@ -1,0 +1,12 @@
+module
+public import Mathlib.Data.Nat.Basic
+
+public section
+
+namespace AxiomADBatch.Round151
+
+theorem bind_success {α β : Type} (x : Option α) (f : α → Option β) (y : β) :
+    x.bind f = some y ↔ ∃ a, x = some a ∧ f a = some y := by
+  {{PROOF}}
+
+end AxiomADBatch.Round151

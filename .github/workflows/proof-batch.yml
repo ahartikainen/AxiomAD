@@ -1,0 +1,172 @@
+name: AxiomAD proof batch
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: Committed proof problem manifest (repository-relative path)
+        default: research/proof-batches/round151-pilot.json
+        required: true
+        type: string
+      only:
+        description: Optional comma-separated problem IDs (dependencies included)
+        default: ''
+        required: false
+        type: string
+      shards:
+        description: Maximum independent runner jobs (1-32)
+        default: 4
+        required: true
+        type: number
+      budget_minutes:
+        description: Candidate execution budget per shard (1-270 minutes)
+        default: 120
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+# No ref-level concurrency group: independent manual runs and reruns retain
+# their own run_id/run_attempt/shard artifact names, with no overwrite.
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      plan_sha256: ${{ steps.plan.outputs.plan_sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: plan
+        name: Validate manifest and partition independent dependency groups
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+          ONLY: ${{ inputs.only }}
+          SHARDS: ${{ inputs.shards }}
+          BUDGET: ${{ inputs.budget_minutes }}
+        run: |
+          set -euo pipefail
+          python3 -c 'import os; assert 1 <= int(os.environ["BUDGET"]) <= 270'
+          python3 scripts/proof_batch.py plan --manifest "$MANIFEST" --only "$ONLY" \
+            --shards "$SHARDS" --output "$RUNNER_TEMP/proof-plan.json" --github-output "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/proof-plan.json"
+
+  solve:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      MANIFEST: ${{ inputs.manifest }}
+      ONLY: ${{ inputs.only }}
+      SHARDS: ${{ inputs.shards }}
+      SHARD: ${{ matrix.shard }}
+      BUDGET: ${{ inputs.budget_minutes }}
+      PLAN_SHA: ${{ needs.plan.outputs.plan_sha256 }}
+      MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      AENEAS_TAG: nightly-2026.12.07-7d2dc39
+      AENEAS_SHA256: 29b36e7105413024152b041050c3d9e5e0e6059ff0ca617513bca770c394e36f
+      CHARON_NIGHTLY: nightly-2026-11-25
+      RUNTIME_RUST: 1.100.1
+      CARGO_NET_OFFLINE: 'true'
+    steps:
+      - name: Reserve unique evidence directory before setup
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/proof-batch-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-s${SHARD}"
+          mkdir "$evidence"
+          echo "EVIDENCE=$evidence" >> "$GITHUB_ENV"
+          { uname -a; free -m; df -h; nproc; } > "$evidence/runner.txt"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reproduce exact plan and test batch infrastructure
+        run: |
+          set -euo pipefail
+          python3 scripts/proof_batch.py plan --manifest "$MANIFEST" --only "$ONLY" \
+            --shards "$SHARDS" --output "$EVIDENCE/plan.json"
+          printf '%s  %s\n' "$PLAN_SHA" "$EVIDENCE/plan.json" | sha256sum -c -
+          python3 scripts/test_proof_batch.py 2>&1 | tee "$EVIDENCE/infrastructure-tests.log"
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        if: matrix.needs_mathlib
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Pin Lean outside repository and restore Mathlib
+        if: matrix.needs_mathlib
+        env:
+          CARGO_NET_OFFLINE: 'false'
+        run: |
+          set -euo pipefail
+          {
+            pin=$(cat lean-toolchain)
+            elan default "$pin"
+            echo "ELAN_TOOLCHAIN=$pin" >> "$GITHUB_ENV"
+            (cd "$RUNNER_TEMP" && ELAN_TOOLCHAIN="$pin" lean --version && ELAN_TOOLCHAIN="$pin" lake --version)
+            git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+            test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "$MATHLIB_REV"
+            cmp lean-toolchain "$RUNNER_TEMP/mathlib4/lean-toolchain"
+            (cd "$RUNNER_TEMP/mathlib4" && lake exe cache get)
+          } 2>&1 | tee "$EVIDENCE/mathlib-setup.log"
+      - name: Restore pinned native extraction tools when needed
+        if: matrix.needs_native
+        run: |
+          set -euo pipefail
+          {
+            mkdir "$RUNNER_TEMP/aeneas"
+            curl --fail --location --retry 3 \
+              "https://github.com/AeneasVerif/aeneas/releases/download/$AENEAS_TAG/aeneas-linux-x86_64.tar.gz" \
+              -o "$RUNNER_TEMP/aeneas.tar.gz"
+            printf '%s  %s\n' "$AENEAS_SHA256" "$RUNNER_TEMP/aeneas.tar.gz" | sha256sum -c -
+            tar -xzf "$RUNNER_TEMP/aeneas.tar.gz" -C "$RUNNER_TEMP/aeneas"
+            rustup toolchain install "$CHARON_NIGHTLY" --profile minimal
+            rustup toolchain install "$RUNTIME_RUST" --profile minimal --component clippy
+            printf 'CHARON_SYSROOT=%s\n' "$(rustc +"$CHARON_NIGHTLY" --print sysroot)" >> "$GITHUB_ENV"
+          } 2>&1 | tee "$EVIDENCE/native-setup.log"
+      - name: Try candidates and audit successful solutions
+        run: |
+          set -euo pipefail
+          memory=$(awk '/^MemTotal:/ {print int($2/1024)-2048}' /proc/meminfo)
+          if (( memory > 12288 )); then memory=12288; fi
+          if (( memory < 1024 )); then echo 'Insufficient memory' >&2; exit 1; fi
+          python3 scripts/proof_batch.py run --plan "$EVIDENCE/plan.json" --shard "$SHARD" \
+            --output "$EVIDENCE/results" --scratch "$RUNNER_TEMP/proof-scratch" \
+            --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
+            --nightly "${CHARON_SYSROOT:-$RUNNER_TEMP/unavailable-nightly}" \
+            --memory-mib "$memory" --budget-seconds "$(( BUDGET * 60 ))" \
+            2>&1 | tee "$EVIDENCE/batch.log"
+      - name: Record final workflow status (including setup failure)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / ('proof-batch-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'] + '-s' + os.environ['SHARD'])
+          root.mkdir(exist_ok=True)
+          summary_path = root / 'results/summary.json'
+          summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
+          status = {'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'commit': os.environ['GITHUB_SHA'], 'shard': int(os.environ['SHARD']), 'job_status': os.environ['JOB_STATUS'], 'batch_status': summary.get('status', 'setup_failed_or_not_run'), 'counts': summary.get('counts', {}), 'completed_marker_present': (root / 'results/completed.json').is_file()}
+          (root / 'workflow-status.json').write_text(json.dumps(status, indent=2) + '\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('## Proof batch shard ' + os.environ['SHARD'] + '\n\n```json\n' + json.dumps(status, indent=2) + '\n```\n')
+          PY
+      - name: Upload all evidence, including failed attempts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: axiomad-proof-batch-${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/proof-batch-${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}/
+          if-no-files-found: error
+          overwrite: false
+          retention-days: 30

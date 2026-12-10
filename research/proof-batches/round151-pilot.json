@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "batch_id": "round151-pilot",
+  "description": "Exploratory policy-composition and chronological resource lemmas; not a native acceptance/refinement proof.",
+  "problems": [
+    {
+      "id": "bind-success",
+      "module": "Batch151BindSuccess",
+      "theorems": [
+        "AxiomADBatch.Round151.bind_success"
+      ],
+      "template": "research/proof-batches/round151/Batch151BindSuccess.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "direct",
+          "tactics": "exact rfl"
+        },
+        {
+          "id": "cases",
+          "tactics": "cases x <;> simp"
+        }
+      ]
+    },
+    {
+      "id": "bind-reject",
+      "module": "Batch151BindReject",
+      "theorems": [
+        "AxiomADBatch.Round151.bind_reject"
+      ],
+      "template": "research/proof-batches/round151/Batch151BindReject.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "cases",
+          "tactics": "cases x <;> simp"
+        }
+      ]
+    },
+    {
+      "id": "two-endpoints",
+      "module": "Batch151TwoEndpoints",
+      "theorems": [
+        "AxiomADBatch.Round151.two_endpoints"
+      ],
+      "template": "research/proof-batches/round151/Batch151TwoEndpoints.lean.in",
+      "depends_on": [
+        "bind-success"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "bind-rewrite",
+          "tactics": "simp only [bind_success]\nconstructor\n· rintro ⟨b, ⟨a, ha, hb⟩, hc⟩\n  exact ⟨a, b, ha, hb, hc⟩\n· rintro ⟨a, b, ha, hb, hc⟩\n  exact ⟨b, ⟨a, ha, hb⟩, hc⟩"
+        }
+      ]
+    },
+    {
+      "id": "guarded-success",
+      "module": "Batch151GuardedSuccess",
+      "theorems": [
+        "AxiomADBatch.Round151.guarded_success"
+      ],
+      "template": "research/proof-batches/round151/Batch151GuardedSuccess.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "split-guard",
+          "tactics": "cases ok <;> simp"
+        }
+      ]
+    },
+    {
+      "id": "guarded-reject",
+      "module": "Batch151GuardedReject",
+      "theorems": [
+        "AxiomADBatch.Round151.guarded_reject"
+      ],
+      "template": "research/proof-batches/round151/Batch151GuardedReject.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "split-guard",
+          "tactics": "cases ok <;> simp"
+        }
+      ]
+    },
+    {
+      "id": "resource-cap",
+      "module": "Batch151ResourceCap",
+      "theorems": [
+        "AxiomADBatch.Round151.resource_cap"
+      ],
+      "template": "research/proof-batches/round151/Batch151ResourceCap.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "omega",
+          "tactics": "omega"
+        },
+        {
+          "id": "manual",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "earlier-node",
+      "module": "Batch151EarlierNode",
+      "theorems": [
+        "AxiomADBatch.Round151.earlier_node"
+      ],
+      "template": "research/proof-batches/round151/Batch151EarlierNode.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "omega",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "guarded-two-endpoints",
+      "module": "Batch151GuardedTwoEndpoints",
+      "theorems": [
+        "AxiomADBatch.Round151.guarded_two_endpoints"
+      ],
+      "template": "research/proof-batches/round151/Batch151GuardedTwoEndpoints.lean.in",
+      "depends_on": [
+        "guarded-success",
+        "bind-success"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "reuse-lemmas",
+          "tactics": "rw [guarded_success, bind_success]"
+        }
+      ]
+    },
+    {
+      "id": "native-scope-check",
+      "kind": "command",
+      "depends_on": [],
+      "timeout_seconds": 120,
+      "candidates": [
+        {
+          "id": "reviewed-scope",
+          "steps": [
+            [
+              "{python}",
+              "scripts/native_integrity.py",
+              "check-scope"
+            ]
+          ]
+        }
+      ],
+      "verify_steps": [
+        [
+          "{python}",
+          "scripts/test_exact_matvec_ssa_extended_classical.py"
+        ],
+        [
+          "{python}",
+          "scripts/test_rounded_ssa_classical.py"
+        ]
+      ]
+    }
+  ]
+}

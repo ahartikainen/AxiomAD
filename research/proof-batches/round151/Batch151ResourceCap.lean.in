@@ -1,0 +1,12 @@
+module
+public import Mathlib.Data.Nat.Basic
+
+public section
+
+namespace AxiomADBatch.Round151
+
+theorem resource_cap (inputs code cap : Nat) (h : inputs + code ≤ cap) (i : Nat)
+    (hi : i < code) : inputs + i < cap := by
+  {{PROOF}}
+
+end AxiomADBatch.Round151

@@ -1,0 +1,12 @@
+module
+public import Mathlib.Data.Nat.Basic
+
+public section
+
+namespace AxiomADBatch.Round151
+
+theorem guarded_reject {α : Type} (ok : Bool) (x : Option α) :
+    (if ok then x else none) = none ↔ ok = false ∨ x = none := by
+  {{PROOF}}
+
+end AxiomADBatch.Round151

@@ -1,0 +1,12 @@
+module
+public import Mathlib.Data.Nat.Basic
+
+public section
+
+namespace AxiomADBatch.Round151
+
+theorem guarded_success {α : Type} (ok : Bool) (x : Option α) (y : α) :
+    (if ok then x else none) = some y ↔ ok = true ∧ x = some y := by
+  {{PROOF}}
+
+end AxiomADBatch.Round151

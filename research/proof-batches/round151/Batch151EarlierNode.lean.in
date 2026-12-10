@@ -1,0 +1,12 @@
+module
+public import Mathlib.Data.Nat.Basic
+
+public section
+
+namespace AxiomADBatch.Round151
+
+theorem earlier_node (inputs k target cap : Nat) (hk : inputs + k ≤ cap)
+    (ht : target < inputs + k) : target < cap := by
+  {{PROOF}}
+
+end AxiomADBatch.Round151

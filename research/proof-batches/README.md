@@ -1,0 +1,244 @@
+# Manual proof batches
+
+The batch engine is for **exploration**, not automatic L4 promotion. A problem
+is a fixed statement or a declared verification task. GitHub Actions tries the
+committed candidates in order, audits successful Lean declarations in the
+kernel, and runs dependent problems only after their prerequisites pass.
+The workflow does not use a language-model API, invent new proofs, push source
+changes, or rewrite existing contract locks. Human review and the existing
+native extraction/contract-lock/certification workflows are still required.
+
+## Run a batch
+
+Push the workflow and the manifest to GitHub. The workflow must exist on the
+default branch before manual dispatch is available. In **Actions → AxiomAD
+proof batch → Run workflow**, select a branch and set:
+
+- `manifest`: repository-relative JSON file; default
+  `research/proof-batches/round151-pilot.json`.
+- `only`: optional comma-separated problem IDs. Transitive prerequisites are
+  included automatically. Empty means the entire manifest.
+- `shards`: maximum 1–32 independent jobs (at most eight at once in this
+  workflow, subject to the GitHub account's concurrency limits).
+- `budget_minutes`: 1–270 minutes of candidate execution per shard. Individual
+  candidate timeouts are defined in the manifest.
+
+Or use GitHub CLI (`gh auth login` first, if needed):
+
+```sh
+gh workflow run proof-batch.yml --ref main -f manifest=research/proof-batches/round151-pilot.json -f shards=4 -f budget_minutes=120
+# A corrected subset, including all of its declared dependencies:
+gh workflow run proof-batch.yml --ref main -f manifest=research/proof-batches/round151-pilot.json -f only=two-endpoints,guarded-two-endpoints -f shards=4
+gh run list --workflow proof-batch.yml --limit 20
+```
+
+Separate manual dispatches may run concurrently. No branch-level cancellation
+or overwrite is configured. Dependency-connected problems stay in one shard,
+where they execute topologically and reuse only that invocation's accepted
+modules. Independent components are distributed across the requested shards.
+A failure does not stop other shards or unrelated problems. A single fully
+connected dependency graph cannot be split across runners by this version.
+
+The artifact name is `axiomad-proof-batch-<run_id>-<run_attempt>-s<shard>`;
+reruns have different attempt IDs. Upload is attempted even on normal failure
+or cancellation. Hard runner termination can prevent uploading; missing shards
+are reported as incomplete, never certified. Artifacts expire after 30 days
+unless repository retention limits are shorter.
+
+## Define a proof problem
+
+The JSON schema is intentionally small. Commit a manifest with `schema_version`
+1, a `batch_id`, and `problems`. IDs use lower-case letters, digits and hyphens.
+For a Lean problem, use a unique module name, a template with exactly one
+standalone `{{PROOF}}` line in a `by` block, and named candidates:
+
+```json
+{
+  "id": "my-proof",
+  "module": "BatchMyProof",
+  "theorems": ["AxiomADBatch.my_proof"],
+  "template": "research/proof-batches/my-proof.lean.in",
+  "depends_on": [],
+  "timeout_seconds": 180,
+  "candidates": [
+    {"id": "simp", "tactics": "simp"},
+    {"id": "explicit", "proof_file": "research/proof-batches/my-proof-tactics.txt"}
+  ]
+}
+```
+
+Example template:
+
+```lean
+module
+public import Mathlib.Data.Nat.Basic
+public section
+namespace AxiomADBatch
+
+theorem my_proof (a b : Nat) (h : a < b) : a + 1 <= b := by
+  {{PROOF}}
+
+end AxiomADBatch
+```
+
+An accepted candidate is compiled with warnings as errors, using the existing
+`ResearchAudit.lean` and `NativeIntegrity.lean` kernel auditors. A `sorry`,
+unapproved axiom, unsafe/partial declaration or missing target cannot count as
+proved. The theorem statement is held fixed in the template. The actual kernel
+type hash, axioms, premises and declaration inventory are recorded. The proof
+body is retained. Dependent problems can `public import BatchMyProof`, with
+`"depends_on": ["my-proof"]`. Imported Mathlib packages and Lean are pinned and
+checked. No cached exploratory `.olean` is shared between runs. This is a
+trusted-code workflow: only reviewed repository manifests and tactic bodies
+should be executed, not arbitrary inputs from strangers.
+
+For native verification pipelines, use `kind: "command"`. Each candidate has
+`steps` (argv arrays) and the problem has common mandatory `verify_steps`.
+Each candidate runs in an isolated checkout of the planned commit; the runner
+can export a plain diff of declared paths and collect evidence from scratch.
+Command success is `check_passed`, **not** an automatic proof certification.
+Set `native: true` to provision Aeneas, Charon and pinned Rust, or
+`mathlib: true` for a Mathlib-only command. Example for the existing rounded
+SSA audit, suitable as a check of a committed source revision:
+
+```json
+{
+  "id": "rounded-audit",
+  "kind": "command",
+  "native": true,
+  "timeout_seconds": 7200,
+  "depends_on": [],
+  "candidates": [{"id": "standard", "steps": [
+    ["{python}", "scripts/run_rounded_ssa_classical.py", "--mathlib", "{mathlib}", "--aeneas", "{aeneas}", "--nightly", "{nightly}", "--memory-mib", "{memory_mib}", "--output", "{scratch}/audit"]
+  ]}],
+  "verify_steps": [["{python}", "scripts/test_rounded_ssa_classical.py"]],
+  "require_json": [{"root": "scratch", "path": "audit/report.json", "key": ["status"], "equals": "passed"}],
+  "collect": [{"root": "scratch", "glob": "audit/**/*.json"}, {"root": "scratch", "glob": "audit/**/*.log"}]
+}
+```
+
+Supported substitutions: `{python}`, `{repo}`, `{attempt}` (persistent evidence),
+`{scratch}` (temporary checkout/build parent), `{mathlib}`, `{aeneas}`,
+`{nightly}`, `{memory_mib}`, `{dependency:problem-id}` (successful direct
+prerequisite's evidence directory). Direct prerequisite evidence paths also
+appear in `PROOF_BATCH_DEPENDENCIES`. Use `{scratch}` for heavy temporary
+builds and `collect` to select diagnostics, not compiled caches. Add
+`export_paths` (explicit paths relative to the candidate checkout) to retain
+`solution.patch` for review. New candidate locks can be exported but are not
+committed by the runner. Changes to existing tracked `*lock.json` or
+`maturity.json` are rejected. Command stages that rely on a prior candidate's
+patch must explicitly apply it; the runner never merges patches implicitly.
+
+## Per-problem evidence
+
+Each shard contains the plan, exact input templates and proof candidates,
+runner/toolchain diagnostics, and checkpointed `results/summary.json`.
+`results/problems/<id>/` has the fixed definition, each numbered candidate's
+source, exact argv, timing, log/checksum, exit code, kernel audit (if applicable)
+and final result. `solution.json` points to the successful attempt; failed
+candidates remain present. Dependencies of failed problems are marked `blocked`.
+`results/completed.json` exists only after all selected tasks in that shard
+passed, and binds the summary SHA-256. `workflow-status.json` records setup
+failures too. The full actual candidate script/log is preserved even if the
+candidate fails. Timeouts and incomplete attempts remain visible in checkpoints.
+
+## Collect, split and verify
+
+On your own computer, use authenticated `gh` and Python 3.11+ (Linux, WSL2 or
+Windows). The collector lists artifacts from the exact selected completed
+workflow runs using GitHub's paginated artifact API. Download the original
+artifact ZIPs without modifying them, check CRC and available remote SHA-256,
+collect summaries, and create one ZIP with embedded original ZIPs, receipt and
+combined summary. If needed, split into raw ordered chunks of **at most
+150,000,000 bytes** each. The manifest contains every chunk's size and hash
+and the whole ZIP hash. Different workflow attempts are never silently merged.
+
+```sh
+python scripts/proof_batch_artifacts.py collect --repo ahartikainen/AxiomAD --run 123456 --run 123457 --out batch-001
+```
+
+Replace the example IDs with actual run IDs. Add `--include-round141` to
+collect a Round 141 audit run as well. If you already downloaded ZIPs manually:
+
+```sh
+python scripts/proof_batch_artifacts.py pack --input first.zip --input second.zip --out batch-001
+```
+
+Upload `bundle.manifest.json`, `combined-summary.json`, and **all** listed ZIP
+parts (or the single ZIP) to ChatGPT. Parts are consecutive byte ranges, not
+separately extractable ZIP files; verify/restore works identically on Windows
+and Linux:
+
+```sh
+python scripts/proof_batch_artifacts.py verify --manifest batch-001/bundle.manifest.json
+python scripts/proof_batch_artifacts.py restore --manifest batch-001/bundle.manifest.json --out restored.zip
+```
+
+The destination directory and restored ZIP must not already exist. The
+collector retains failed and blocked results, reports missing shards, and
+never claims a whole batch passed merely because one shard passed. To get a
+comma-separated retry list for the next dispatch after editing candidates:
+
+```sh
+python scripts/proof_batch_artifacts.py retry-list --summary batch-001/combined-summary.json --run 123456 --attempt 1
+```
+
+Pass a nonempty result as `only`. An empty result means no unfinished problems;
+do not dispatch an empty `only` unless you intend to rerun the entire manifest.
+Dependencies are rebuilt, not trusted from a different run's exploratory cache.
+
+## Delete old output safely
+
+After the archive has been downloaded, verified, sent and accepted, preview
+the exact remote artifact IDs in the collection receipt:
+
+```sh
+python scripts/proof_batch_artifacts.py prune --manifest batch-001/bundle.manifest.json
+```
+
+Then, only once you are satisfied with the received evidence:
+
+```sh
+python scripts/proof_batch_artifacts.py prune --manifest batch-001/bundle.manifest.json --sent --execute
+```
+
+The script revalidates the local bundle and every remote artifact's identity,
+run, size, creation time and digest before deletion. It only deletes those
+artifact IDs, never entire workflow runs/logs, never all artifacts matching a
+name, and never an undownloaded artifact. The user needs GitHub Actions write
+permission for deletion. A deletion ledger is written after each successful
+delete. If deletion was partly successful, use `--artifact-id <remaining-id>`
+(one or more IDs from the same receipt) to retry a subset. Offline `pack`
+receipts do not have trusted remote IDs and cannot authorize deletion.
+
+Optional local archive cleanup, **after** remote pruning (preview then execute):
+
+```sh
+python scripts/proof_batch_artifacts.py clean-local --manifest batch-001/bundle.manifest.json
+python scripts/proof_batch_artifacts.py clean-local --manifest batch-001/bundle.manifest.json --sent --execute
+```
+
+The manifest, summary and deletion ledger remain; the original manually
+provided input ZIPs are never deleted. Keep a separate copy if you want to
+verify the evidence in the future. No automatic deletion happens during
+collection or in Actions.
+
+## Local exploration
+
+Use the existing pinned Lean executable and Mathlib checkout; commit the
+manifest and code before planning. For example on Linux or WSL2:
+
+```sh
+python scripts/proof_batch.py plan --manifest research/proof-batches/round151-pilot.json --shards 1 --output /tmp/round151-plan.json
+python scripts/proof_batch.py run --plan /tmp/round151-plan.json --shard 0 --mathlib /path/to/mathlib4 --memory-mib 3072 --budget-seconds 1800 --output /tmp/round151-run
+```
+
+Each `--output` must be new. For a multi-shard local collection, give each shard
+a separate directory and the same explicit `--run-id`; otherwise local run
+IDs are independently randomized. Use Python 3.11+.
+
+The pilot is a small set of eight Option/guard/index reference lemmas and one
+native source-integrity verification stage. It demonstrates candidate fallback
+and dependent module imports; it does not prove complete rounded acceptance
+or promote Round 151. Increase the manifest to larger batches after measuring
+runner time, memory, success rates and the dependency graph.

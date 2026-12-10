@@ -1,0 +1,16 @@
+module
+public import Mathlib.Data.Nat.Basic
+public import Batch151GuardedSuccess
+public import Batch151BindSuccess
+
+public section
+
+namespace AxiomADBatch.Round151
+
+theorem guarded_two_endpoints {α β : Type} (ok : Bool) (x : Option α)
+    (f : α → Option β) (y : β) :
+    (if ok then x.bind f else none) = some y ↔
+      ok = true ∧ ∃ a, x = some a ∧ f a = some y := by
+  {{PROOF}}
+
+end AxiomADBatch.Round151

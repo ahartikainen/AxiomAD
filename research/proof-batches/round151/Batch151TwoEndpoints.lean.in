@@ -1,0 +1,15 @@
+module
+public import Mathlib.Data.Nat.Basic
+public import Batch151BindSuccess
+
+public section
+
+namespace AxiomADBatch.Round151
+
+theorem two_endpoints {α β γ : Type} (x : Option α) (f : α → Option β)
+    (g : β → Option γ) (y : γ) :
+    (x.bind f).bind g = some y ↔
+      ∃ a b, x = some a ∧ f a = some b ∧ g b = some y := by
+  {{PROOF}}
+
+end AxiomADBatch.Round151
