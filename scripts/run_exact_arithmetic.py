@@ -192,14 +192,15 @@ def main():
                               ("matvec-graph", "two-row arithmetic composition"),
                               ("matvec-dynamic", "active-seed directional pullback"),
                               ("matvec-active-all", "atomic active-seed matrix-vector AD"),
-                              ("ssa-forward", "exact chronological scalar SSA value and JVP")):
+                              ("ssa-forward", "exact chronological scalar SSA value and JVP"),
+                              ("ssa-reverse", "exact shared reverse recurrence")):
         p.add_argument("--" + flag, action="store_true", help="Audit " + description)
         p.add_argument("--bootstrap-" + flag + "-lock", action="store_true",
                        help="Create the missing lock; never overwrite")
     args = p.parse_args()
     for name, parent in (("matvec_all", "matvec_hvp"), ("matvec_graph", "matvec_all"),
                          ("matvec_dynamic", "matvec_graph"), ("matvec_active_all", "matvec_dynamic"),
-                         ("ssa_forward", "matvec_active_all")):
+                         ("ssa_forward", "matvec_active_all"), ("ssa_reverse", "ssa_forward")):
         if getattr(args, name) and not getattr(args, parent):
             p.error(f"--{name.replace('_', '-')} requires --{parent.replace('_', '-')}")
         if getattr(args, "bootstrap_" + name + "_lock") and not getattr(args, name):
@@ -435,6 +436,10 @@ def main():
             through = sum(getattr(args, name) for name in names)
             bootstrap = tuple(name for name in names if getattr(args, "bootstrap_" + name + "_lock"))
             audit_ssa(out, build, extract, audit_module, report, original, through, bootstrap)
+        if args.ssa_reverse:
+            from run_exact_ssa_post import audit_ssa_post
+            audit_ssa_post(build, audit_module, report, 1,
+                           ("ssa_reverse",) if args.bootstrap_ssa_reverse_lock else ())
         report.update(status="passed", exact_local_paths=6, target_theorems=sum(map(len, TARGETS.values())),
                       new_declarations=sum(report["modules"][name]["declarations"] for name in ("ExactArithmetic", *PROOFS)),
                       public_theorem_extra_premises=0, unexpected_axioms=0,
