@@ -15,6 +15,13 @@ STAGES = (
             "reverse_complete",
         ),
     }, ("NativeExactSsaReverseProof.reverse_complete",)),
+    ("ssa_seeds", "exact-ssa-seeds", None, "exact_ssa", {
+        "NativeExactSsaSeedProof": (
+            "zero_curve", "one_curve", "edge_matches", "list_matches_set", "initial_matches",
+            "step_matches", "reverse_prefix_matches", "ad_functional", "ad_policy",
+            "ad_policy_value", "ad_complete",
+        ),
+    }, ("NativeExactSsaSeedProof.ad_complete",)),
 )
 
 

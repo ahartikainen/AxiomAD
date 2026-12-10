@@ -282,6 +282,18 @@ class MaturityRegistryTests(unittest.TestCase):
         for name, digest in lock['source_sha256'].items():
             self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
 
+    def test_round122_ssa_seeds_lock(self):
+        from run_exact_ssa_post import STAGES
+        stage = STAGES[1]
+        lock = json.loads((ROOT / 'research/verification/exact-ssa-seeds/contracts.lock.json').read_text())
+        self.assertEqual(len(lock['contracts']), 11)
+        self.assertEqual(set(lock['contracts']), {
+            'AxiomADResearch.' + module + '.' + theorem
+            for module, names in stage[4].items() for theorem in names})
+        self.assertIn('research/verification/exact-ssa-reverse/contracts.lock.json', lock['source_sha256'])
+        for name, digest in lock['source_sha256'].items():
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+
     def test_round70_l3_floor(self):
         # Freeze the milestone, not the size of the registry: future entries
         # may start below L3, but these scoped groups must not silently regress.
