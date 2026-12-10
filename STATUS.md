@@ -680,3 +680,17 @@ calls must still supply its premises. The focused runner reproduces the
 module layout. Native add/subtract enclosure and complete rounded graph L4
 remain open; the maturity registry and Round 141 lock status are unchanged.
 See `research/verification/rounded-ssa-bounds/README.md`.
+
+## Round 144: native rounded interval addition and subtraction
+
+The existing wide nearest-even add/subtract kernels now compose with the exact
+finite numerical endpoint interpretation and outward padding. Eleven named
+Lean targets establish the numerical bridge and the two native success-
+conditional interval enclosure contracts for all real inputs inside their
+respective intervals. All previously locked sources and Rust algorithms are
+unchanged. The focused combined-layout audit regenerates the same native
+extraction, recompiles the supporting modules and checks the new contract lock.
+No whole-group or scoped L4 promotion is made: the remaining rounded operations,
+local derivative jets, reverse traversal, full graph/error contract and the
+Round 141 standard-layout lock are not yet completed. See
+`research/verification/rounded-ssa-add-sub/README.md`.
