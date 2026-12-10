@@ -26,7 +26,7 @@ noncomputable def local_square (tr : Slice Pair) (i : Usize) : Option rounded_ss
   let dg ← interval_mul twoRef a.2
   some (unaryRef i (v,d) (g,dg))
 
-theorem local_square_policy (tr : Slice Pair) (i : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Square i) ⦃ r => r = local_square tr i ⦄ := by
+theorem local_square_policy (tr : Slice Pair) (i : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Square i) ⦃ out => out = local_square tr i ⦄ := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

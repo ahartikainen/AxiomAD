@@ -1,0 +1,1124 @@
+{
+  "batch_id": "l4-wave1",
+  "description": "Exploratory native admission and rounded structured AD specification obligations. Passed candidates are not L4 certification.",
+  "problems": [
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "cases a with\n| none => cases b <;> simp_all [partsPost]\n| some a =>\n  cases b with\n  | none => simp_all [partsPost]\n  | some b =>\n    simp only [partsPost] at ha hb\n    have hn : a.negative = b.negative := ha.2.1.trans hb.2.1.symm\n    have hc : a.coefficient = b.coefficient := UScalar.eq_of_val_eq (ha.2.2.1.trans hb.2.2.1.symm)\n    have hp : a.power = b.power := UScalar.eq_of_val_eq (ha.2.2.2.trans hb.2.2.2.symm)\n    cases a; cases b; simp_all"
+        }
+      ],
+      "depends_on": [],
+      "group": "151-native-admission",
+      "id": "parts-unique",
+      "module": "Wave1PartsUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1PartsUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.parts_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry1",
+          "tactics": "have ordered : ∀ a b : Nat, a < b → nearestExtended x a → nearestExtended x b → False := by\n  intro a b hab ha hb\n  have hAB : (indexMagnitude a : ℝ) < (indexMagnitude b : ℝ) := by exact_mod_cast index_strictMono hab\n  have h₁ := (ha.2.2 b hb.2.1).1\n  have h₂ := (hb.2.2 a ha.2.1).1\n  have he : |x - (indexMagnitude a : ℝ)| = |x - (indexMagnitude b : ℝ)| := le_antisymm h₁ h₂\n  have hevenA : a % 2 = 0 := by\n    by_contra hn\n    exact (ne_of_lt ((ha.2.2 b hb.2.1).2 (ne_of_gt hab) hn)) he\n  have hevenB : b % 2 = 0 := by\n    by_contra hn\n    exact (ne_of_lt ((hb.2.2 a ha.2.1).2 (ne_of_lt hab) hn)) he.symm\n  have hmid : a+1 < b := by omega\n  have hm₁ : (indexMagnitude a : ℝ) < (indexMagnitude (a+1) : ℝ) := by exact_mod_cast index_strictMono (show a < a+1 by omega)\n  have hm₂ : (indexMagnitude (a+1) : ℝ) < (indexMagnitude b : ℝ) := by exact_mod_cast index_strictMono hmid\n  have hs : (x - (indexMagnitude a : ℝ))^2 = (x - (indexMagnitude b : ℝ))^2 := by\n    rw [← sq_abs (x - (indexMagnitude a : ℝ)), ← sq_abs (x - (indexMagnitude b : ℝ)), he]\n  have hfactor : ((indexMagnitude b : ℝ)-(indexMagnitude a : ℝ)) * (2*x-(indexMagnitude a : ℝ)-(indexMagnitude b : ℝ)) = 0 := by nlinarith only [hs]\n  have hx : 2*x = (indexMagnitude a : ℝ)+(indexMagnitude b : ℝ) := by\n    rcases mul_eq_zero.mp hfactor with h | h\n    · linarith\n    · linarith\n  have hxa : 0 ≤ x - (indexMagnitude a : ℝ) := by linarith\n  have hcloser : |x - (indexMagnitude (a+1) : ℝ)| < |x - (indexMagnitude a : ℝ)| := by\n    rw [abs_of_nonneg hxa, abs_lt]\n    constructor <;> linarith\n  have hj : a+1 ≤ infinityIndex := le_trans (Nat.le_of_lt hmid) hb.2.1\n  exact (not_lt_of_ge ((ha.2.2 (a+1) hj).1)) hcloser\nrcases lt_trichotomy k l with h | h | h\n· exact False.elim (ordered k l h hk hl)\n· exact h\n· exact False.elim (ordered l k h hl hk)"
+        }
+      ],
+      "depends_on": [
+        "parts-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "nearest-unique",
+      "module": "Wave1NearestUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1NearestUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.nearest_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry1",
+          "tactics": "unfold selectPolicy\nrw [dite_eq_left (show ∃ r, P r from ⟨a,h⟩)]\nexact hu a _ h (Classical.choose_spec ⟨a,h⟩)"
+        }
+      ],
+      "depends_on": [
+        "parts-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "reference-selection",
+      "module": "Wave1ReferenceSelection",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1ReferenceSelection.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.reference_selection"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "simpa [NativeRoundedBoundsProof.containsRank] using NativeRoundedBoundsProof.contains_zero_complete b"
+        }
+      ],
+      "depends_on": [
+        "parts-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "division-zero-policy",
+      "module": "Wave1DivisionZeroPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1DivisionZeroPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.division_zero_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "exact NativeRoundedBoundsProof.positive_complete b"
+        }
+      ],
+      "depends_on": [
+        "parts-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "sqrt-domain-policy",
+      "module": "Wave1SqrtDomainPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1SqrtDomainPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.sqrt_domain_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold rounded_ssa.get getRef\ntry dsimp only\nsplit\nnext hi =>\n  have hb : i.val < tr.val.length := by scalar_tac\n  apply WP.spec_bind (Slice.index_usize_spec tr i hb)\n  intro p hp\n  subst p\n  simp [WP.spec_ok,hb]\nnext hi =>\n  have hb : ¬ i.val < tr.val.length := by scalar_tac\n  simp [WP.spec_ok,hb]"
+        }
+      ],
+      "depends_on": [
+        "parts-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "get-policy",
+      "module": "Wave1GetPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1GetPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.get_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "simp [rounded_ssa.constant,literal,WP.spec_ok]"
+        }
+      ],
+      "depends_on": [
+        "parts-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "constant-policy",
+      "module": "Wave1ConstantPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1ConstantPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.constant_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "cases a with\n| none => exact False.elim ha\n| some a =>\n  cases b with\n  | none => exact False.elim hb\n  | some b =>\n    obtain ⟨k,hk,hka⟩ := ha\n    obtain ⟨l,hl,hlb⟩ := hb\n    have he := nearest_unique x k l hk hl\n    subst l\n    congr 1\n    exact UScalar.eq_of_val_eq (hka.trans hlb.symm)"
+        }
+      ],
+      "depends_on": [
+        "nearest-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "nearest-post-unique",
+      "module": "Wave1NearestPostUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1NearestPostUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.nearest_post_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "exact finite_spec w"
+        }
+      ],
+      "depends_on": [
+        "reference-selection"
+      ],
+      "group": "151-native-admission",
+      "id": "finite-word-policy",
+      "module": "Wave1FiniteWordPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1FiniteWordPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.finite_word_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "obtain ⟨x,hx,ha⟩ := ha\nobtain ⟨x',hx',hb⟩ := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain ⟨y,hy,ha⟩ := ha\n  obtain ⟨y',hy',hb⟩ := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    exact nearest_post_unique _ _ a b ha hb"
+        }
+      ],
+      "depends_on": [
+        "parts-unique",
+        "nearest-post-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "raw-mul-unique",
+      "module": "Wave1RawMulUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1RawMulUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.raw_mul_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "obtain ⟨x,hx,ha⟩ := ha\nobtain ⟨x',hx',hb⟩ := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain ⟨y,hy,ha⟩ := ha\n  obtain ⟨y',hy',hb⟩ := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    by_cases hz : y.coefficient.val = 0\n    · simp [hz] at ha hb\n      exact ha.trans hb.symm\n    · simp only [hz,ite_false] at ha hb\n      exact nearest_post_unique _ _ a b ha hb"
+        }
+      ],
+      "depends_on": [
+        "parts-unique",
+        "nearest-post-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "raw-div-unique",
+      "module": "Wave1RawDivUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1RawDivUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.raw_div_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "obtain ⟨x,hx,ha⟩ := ha\nobtain ⟨x',hx',hb⟩ := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain ⟨y,hy,ha⟩ := ha\n  obtain ⟨y',hy',hb⟩ := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    exact nearest_post_unique _ _ a b ha hb"
+        }
+      ],
+      "depends_on": [
+        "parts-unique",
+        "nearest-post-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "raw-add-unique",
+      "module": "Wave1RawAddUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1RawAddUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.raw_add_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "obtain ⟨x,hx,ha⟩ := ha\nobtain ⟨y,hy,hb⟩ := hb\nhave he := parts_unique u x y hx hy\nsubst y\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  by_cases h : x.negative = true ∧ x.coefficient.val ≠ 0\n  · simp [h] at ha hb\n    exact ha.trans hb.symm\n  · simp only [h,ite_false] at ha hb\n    exact nearest_post_unique _ _ a b ha hb"
+        }
+      ],
+      "depends_on": [
+        "parts-unique",
+        "nearest-post-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "raw-sqrt-unique",
+      "module": "Wave1RawSqrtUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1RawSqrtUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.raw_sqrt_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "obtain ⟨x,hx,ha⟩ := ha\nobtain ⟨x',hx',hb⟩ := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain ⟨y,hy,ha⟩ := ha\n  obtain ⟨y',hy',hb⟩ := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    obtain ⟨z,hz,ha⟩ := ha\n    obtain ⟨z',hz',hb⟩ := hb\n    have ez := parts_unique w z z' hz hz'\n    subst z'\n    cases z with\n    | none => exact ha.trans hb.symm\n    | some z =>\n      obtain ⟨p,q,hpn,hpc,hpp,hqn,hqc,hqp,hra⟩ := ha\n      obtain ⟨p',q',hpn',hpc',hpp',hqn',hqc',hqp',hrb⟩ := hb\n      have ep : p = p' := by\n        have hn := hpn.trans hpn'.symm\n        have hc : p.coefficient = p'.coefficient := UScalar.eq_of_val_eq (hpc.trans hpc'.symm)\n        have hp : p.power = p'.power := UScalar.eq_of_val_eq (hpp.trans hpp'.symm)\n        cases p; cases p'; simp_all\n      have eq : q = q' := by\n        have hn := hqn.trans hqn'.symm\n        have hc := hqc.trans hqc'.symm\n        have hp : q.power = q'.power := UScalar.eq_of_val_eq (hqp.trans hqp'.symm)\n        cases q; cases q'; simp_all\n      subst p'; subst q'\n      exact nearest_post_unique _ _ a b hra hrb"
+        }
+      ],
+      "depends_on": [
+        "parts-unique",
+        "nearest-post-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "raw-fma-unique",
+      "module": "Wave1RawFmaUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1RawFmaUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.raw_fma_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry2",
+          "tactics": "unfold rounded_ssa.BoundedWord.bounds boundsRef\napply WP.spec_bind (finite_spec e)\nintro o ho\nsubst o\nby_cases he : RoundedWordOrder.finite e.bv\n· rw [ite_eq_left he, ite_eq_right (not_not_intro he)]\n  apply WP.spec_bind (down_spec l)\n  intro dl hd\n  cases dl with\n  | none =>\n    apply (WP.spec_ok _).mpr\n    simp only [← hd, Option.map_none, Option.bind_none]\n    rfl\n  | some lo =>\n    apply WP.spec_bind (min_spec lo e)\n    intro lb hlb\n    apply WP.spec_bind (up_spec u)\n    intro du hu\n    cases du with\n    | none =>\n      apply (WP.spec_ok _).mpr\n      simp only [← hd, ← hu, Option.map_some, Option.map_none, Option.bind_some, Option.bind_none]\n      rfl\n    | some hi =>\n      apply WP.spec_bind (max_spec hi e)\n      intro ub hub\n      apply (WP.spec_ok _).mpr\n      simp only [← hd, ← hu, Option.map_some, Option.bind_some]\n      have elo : fromIndex lo.val = lo := by\n        cases lo\n        simp [fromIndex,fromWord,UScalar.val]\n      have ehi : fromIndex hi.val = hi := by\n        cases hi\n        simp [fromIndex,fromWord,UScalar.val]\n      rw [elo,ehi]\n      have elb : lb = fromWord (minWord lo.bv e.bv) := U64.bv_eq_imp_eq _ _ hlb\n      have eub : ub = fromWord (maxWord hi.bv e.bv) := U64.bv_eq_imp_eq _ _ hub\n      rw [elb,eub]\n      rfl\n· rw [ite_eq_right he, ite_eq_left he]\n  exact (WP.spec_ok _).mpr rfl"
+        }
+      ],
+      "depends_on": [
+        "finite-word-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "bounds-policy",
+      "module": "Wave1BoundsPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1BoundsPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.bounds_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply WP.spec_mono (wide_add_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_add_unique a.val b.val)"
+        }
+      ],
+      "depends_on": [
+        "raw-add-unique",
+        "reference-selection"
+      ],
+      "group": "151-native-admission",
+      "id": "word-add-policy",
+      "module": "Wave1WordAddPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordAddPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_add_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply WP.spec_mono (wide_sub_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_add_unique a.val (NativeNegateWord.flipped b.val))"
+        }
+      ],
+      "depends_on": [
+        "raw-add-unique",
+        "reference-selection"
+      ],
+      "group": "151-native-admission",
+      "id": "word-sub-policy",
+      "module": "Wave1WordSubPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordSubPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_sub_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply WP.spec_mono (rounded_mul_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_mul_unique a.val b.val)"
+        }
+      ],
+      "depends_on": [
+        "raw-mul-unique",
+        "reference-selection"
+      ],
+      "group": "151-native-admission",
+      "id": "word-mul-policy",
+      "module": "Wave1WordMulPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordMulPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_mul_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply WP.spec_mono (rounded_div_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_div_unique a.val b.val)"
+        }
+      ],
+      "depends_on": [
+        "raw-div-unique",
+        "reference-selection"
+      ],
+      "group": "151-native-admission",
+      "id": "word-div-policy",
+      "module": "Wave1WordDivPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordDivPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_div_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply WP.spec_mono (rounded_sqrt_words_spec a)\nintro r hr\nexact reference_selection _ r hr (raw_sqrt_unique a.val)"
+        }
+      ],
+      "depends_on": [
+        "raw-sqrt-unique",
+        "reference-selection"
+      ],
+      "group": "151-native-admission",
+      "id": "word-sqrt-policy",
+      "module": "Wave1WordSqrtPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordSqrtPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_sqrt_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply WP.spec_mono (wide_fma_words_spec a b c)\nintro r hr\nexact reference_selection _ r hr (raw_fma_unique a.val b.val c.val)"
+        }
+      ],
+      "depends_on": [
+        "raw-fma-unique",
+        "reference-selection"
+      ],
+      "group": "151-native-admission",
+      "id": "word-fma-policy",
+      "module": "Wave1WordFmaPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordFmaPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_fma_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply WP.spec_mono (min_spec a b)\nintro r h\ncases r\nsimp_all [minRef,fromWord]"
+        }
+      ],
+      "depends_on": [
+        "bounds-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "min-word-policy",
+      "module": "Wave1MinWordPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1MinWordPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.min_word_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply WP.spec_mono (max_spec a b)\nintro r h\ncases r\nsimp_all [maxRef,fromWord]"
+        }
+      ],
+      "depends_on": [
+        "bounds-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "max-word-policy",
+      "module": "Wave1MaxWordPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1MaxWordPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.max_word_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry3",
+          "tactics": "apply WP.spec_mono (NativeNegateWord.negate_word_spec a)\nintro r hr\napply UScalar.eq_of_val_eq\nrw [hr]\nunfold negWordRef fromIndex fromWord\nchange NativeNegateWord.flipped a.val = (BitVec.ofNat 64 (NativeNegateWord.flipped a.val)).toNat\nsimp only [BitVec.toNat_ofNat]\nrw [Nat.mod_eq_of_lt]\nexact NativeNegateWord.flipped_bounds a.val (show a.val < 18446744073709551616 from a.hBounds)"
+        }
+      ],
+      "depends_on": [
+        "bounds-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "neg-word-policy",
+      "module": "Wave1NegWordPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1NegWordPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.neg_word_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "cases divide with\n| false =>\n  unfold rounded_ssa.endpoint endpointRef\n  simp only [Bool.false_eq_true,ite_false]\n  apply WP.spec_bind (word_mul_policy a b)\n  intro r hr\n  rw [← hr]\n  cases r with\n  | none => simp [WP.spec_ok]\n  | some w => exact finite_word_policy w\n| true =>\n  unfold rounded_ssa.endpoint endpointRef\n  simp only [ite_true]\n  apply WP.spec_bind (word_div_policy a b)\n  intro r hr\n  rw [← hr]\n  cases r with\n  | none => simp [WP.spec_ok]\n  | some w => exact finite_word_policy w"
+        }
+      ],
+      "depends_on": [
+        "word-mul-policy",
+        "word-div-policy",
+        "finite-word-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "endpoint-policy",
+      "module": "Wave1EndpointPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1EndpointPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.endpoint_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold rounded_ssa.fma_endpoint fmaEndpointRef\napply WP.spec_bind (word_fma_policy a b c)\nintro r hr\nrw [← hr]\ncases r with\n| none => simp [WP.spec_ok]\n| some w => exact finite_word_policy w"
+        }
+      ],
+      "depends_on": [
+        "word-fma-policy",
+        "finite-word-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "fma-endpoint-policy",
+      "module": "Wave1FmaEndpointPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1FmaEndpointPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.fma_endpoint_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold rounded_ssa.BoundedWord.add interval_add\napply WP.spec_bind (word_add_policy a.estimate b.estimate)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some w0 =>\n  apply WP.spec_bind (word_add_policy a.lower b.lower)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w1 =>\n    apply WP.spec_bind (word_add_policy a.upper b.upper)\n    intro r2 h2\n    rw [← h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w2 =>\n      exact bounds_policy w0 w1 w2"
+        }
+      ],
+      "depends_on": [
+        "bounds-policy",
+        "word-add-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-add-policy",
+      "module": "Wave1IntervalAddPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalAddPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_add_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold rounded_ssa.BoundedWord.sub interval_sub\napply WP.spec_bind (word_sub_policy a.estimate b.estimate)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some w0 =>\n  apply WP.spec_bind (word_sub_policy a.lower b.upper)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w1 =>\n    apply WP.spec_bind (word_sub_policy a.upper b.lower)\n    intro r2 h2\n    rw [← h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w2 =>\n      exact bounds_policy w0 w1 w2"
+        }
+      ],
+      "depends_on": [
+        "bounds-policy",
+        "word-sub-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-sub-policy",
+      "module": "Wave1IntervalSubPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalSubPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_sub_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold rounded_ssa.BoundedWord.sqrt interval_sqrt\napply WP.spec_bind (sqrt_domain_policy a)\nintro r hr\ncases r with\n| false =>\n  have h : ¬ 0 < RoundedWordOrder.rank a.lower.bv := by simpa using hr\n  simp [h,WP.spec_ok]\n| true =>\n  have h : 0 < RoundedWordOrder.rank a.lower.bv := hr.mp rfl\n  simp only [h,ite_true]\n  try dsimp only\n  apply WP.spec_bind (word_sqrt_policy a.estimate)\n  intro r0 h0\n  rw [← h0]\n  cases r0 with\n  | none => simp [WP.spec_ok]\n  | some e =>\n    try dsimp only\n    apply WP.spec_bind (word_sqrt_policy a.lower)\n    intro r1 h1\n    rw [← h1]\n    cases r1 with\n    | none => simp [WP.spec_ok]\n    | some l =>\n      try dsimp only\n      apply WP.spec_bind (word_sqrt_policy a.upper)\n      intro r2 h2\n      rw [← h2]\n      cases r2 with\n      | none => simp [WP.spec_ok]\n      | some u =>\n        try dsimp only\n        exact bounds_policy e l u"
+        }
+      ],
+      "depends_on": [
+        "bounds-policy",
+        "word-sqrt-policy",
+        "sqrt-domain-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-sqrt-policy",
+      "module": "Wave1IntervalSqrtPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalSqrtPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_sqrt_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold rounded_ssa.BoundedWord.neg interval_neg\napply WP.spec_bind (neg_word_policy a.estimate)\nintro e he; subst e\napply WP.spec_bind (neg_word_policy a.upper)\nintro u hu; subst u\napply WP.spec_bind (neg_word_policy a.lower)\nintro l hl; subst l\nsimp [WP.spec_ok]"
+        }
+      ],
+      "depends_on": [
+        "neg-word-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-neg-policy",
+      "module": "Wave1IntervalNegPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalNegPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_neg_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold rounded_ssa.BoundedWord.binary_hull interval_hull\ntry dsimp only\napply WP.spec_bind (endpoint_policy a.estimate b.estimate divide)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some e =>\n  try dsimp only\n  apply WP.spec_bind (endpoint_policy a.lower b.lower divide)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w0 =>\n    try dsimp only\n    apply WP.spec_bind (endpoint_policy a.lower b.upper divide)\n    intro r2 h2\n    rw [← h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w1 =>\n      try dsimp only\n      apply WP.spec_bind (endpoint_policy a.upper b.lower divide)\n      intro r3 h3\n      rw [← h3]\n      cases r3 with\n      | none => simp [WP.spec_ok]\n      | some w2 =>\n        try dsimp only\n        apply WP.spec_bind (endpoint_policy a.upper b.upper divide)\n        intro r4 h4\n        rw [← h4]\n        cases r4 with\n        | none => simp [WP.spec_ok]\n        | some w3 =>\n          try dsimp only\n          apply WP.spec_bind (min_word_policy w0 w1)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (min_word_policy w2 w3)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (min_word_policy (minRef w0 w1) (minRef w2 w3))\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (max_word_policy w0 w1)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (max_word_policy w2 w3)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (max_word_policy (maxRef w0 w1) (maxRef w2 w3))\n          intro z hz\n          subst z\n          try dsimp only\n          exact bounds_policy e (minRef (minRef w0 w1) (minRef w2 w3)) (maxRef (maxRef w0 w1) (maxRef w2 w3))"
+        }
+      ],
+      "depends_on": [
+        "endpoint-policy",
+        "bounds-policy",
+        "min-word-policy",
+        "max-word-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-hull-policy",
+      "module": "Wave1IntervalHullPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalHullPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_hull_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold rounded_ssa.BoundedWord.fma interval_fma\ntry dsimp only\napply WP.spec_bind (fma_endpoint_policy a.estimate b.estimate c.estimate)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some e =>\n  try dsimp only\n  apply WP.spec_bind (fma_endpoint_policy a.lower b.lower c.lower)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w0 =>\n    try dsimp only\n    apply WP.spec_bind (fma_endpoint_policy a.lower b.lower c.upper)\n    intro r2 h2\n    rw [← h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w1 =>\n      try dsimp only\n      apply WP.spec_bind (fma_endpoint_policy a.lower b.upper c.lower)\n      intro r3 h3\n      rw [← h3]\n      cases r3 with\n      | none => simp [WP.spec_ok]\n      | some w2 =>\n        try dsimp only\n        apply WP.spec_bind (fma_endpoint_policy a.lower b.upper c.upper)\n        intro r4 h4\n        rw [← h4]\n        cases r4 with\n        | none => simp [WP.spec_ok]\n        | some w3 =>\n          try dsimp only\n          apply WP.spec_bind (fma_endpoint_policy a.upper b.lower c.lower)\n          intro r5 h5\n          rw [← h5]\n          cases r5 with\n          | none => simp [WP.spec_ok]\n          | some w4 =>\n            try dsimp only\n            apply WP.spec_bind (fma_endpoint_policy a.upper b.lower c.upper)\n            intro r6 h6\n            rw [← h6]\n            cases r6 with\n            | none => simp [WP.spec_ok]\n            | some w5 =>\n              try dsimp only\n              apply WP.spec_bind (fma_endpoint_policy a.upper b.upper c.lower)\n              intro r7 h7\n              rw [← h7]\n              cases r7 with\n              | none => simp [WP.spec_ok]\n              | some w6 =>\n                try dsimp only\n                apply WP.spec_bind (fma_endpoint_policy a.upper b.upper c.upper)\n                intro r8 h8\n                rw [← h8]\n                cases r8 with\n                | none => simp [WP.spec_ok]\n                | some w7 =>\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w0 w1)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w2 w3)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy (minRef w0 w1) (minRef w2 w3))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w4 w5)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w6 w7)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy (minRef w4 w5) (minRef w6 w7))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy (minRef (minRef w0 w1) (minRef w2 w3)) (minRef (minRef w4 w5) (minRef w6 w7)))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w0 w1)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w2 w3)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy (maxRef w0 w1) (maxRef w2 w3))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w4 w5)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w6 w7)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy (maxRef w4 w5) (maxRef w6 w7))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy (maxRef (maxRef w0 w1) (maxRef w2 w3)) (maxRef (maxRef w4 w5) (maxRef w6 w7)))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  exact bounds_policy e (minRef (minRef (minRef w0 w1) (minRef w2 w3)) (minRef (minRef w4 w5) (minRef w6 w7))) (maxRef (maxRef (maxRef w0 w1) (maxRef w2 w3)) (maxRef (maxRef w4 w5) (maxRef w6 w7)))"
+        }
+      ],
+      "depends_on": [
+        "fma-endpoint-policy",
+        "bounds-policy",
+        "min-word-policy",
+        "max-word-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-fma-policy",
+      "module": "Wave1IntervalFmaPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalFmaPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_fma_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rcases a with ⟨av,ad⟩\nrcases b with ⟨bv,bd⟩\nunfold rounded_ssa.pair_add pairAddRef\ntry dsimp only\napply WP.spec_bind (interval_add_policy av bv)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some v =>\n  try dsimp only\n  apply WP.spec_bind (interval_add_policy ad bd)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some d =>\n    try dsimp only\n    simp [WP.spec_ok]"
+        }
+      ],
+      "depends_on": [
+        "interval-add-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "pair-add-policy",
+      "module": "Wave1PairAddPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1PairAddPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.pair_add_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry3",
+          "tactics": "unfold rounded_ssa.local local_sub\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  try simp only [Option.bind_some]\n  rw [← h_b]\n  cases opt_b with\n  | none => simp [WP.spec_ok]\n  | some b =>\n    rcases b with ⟨bv,bd⟩\n    try dsimp only\n    apply WP.spec_bind (interval_sub_policy av bv)\n    intro opt_v h_v\n    try simp only [Option.bind_some]\n    rw [← h_v]\n    cases opt_v with\n    | none => simp [WP.spec_ok]\n    | some v =>\n      try dsimp only\n      apply WP.spec_bind (interval_sub_policy ad bd)\n      intro opt_d h_d\n      try simp only [Option.bind_some]\n      rw [← h_d]\n      cases opt_d with\n      | none => simp [WP.spec_ok]\n      | some d =>\n        try dsimp only\n        apply WP.spec_bind (interval_neg_policy (literal rounded_ssa.ONE))\n        intro minus hminus\n        subst minus\n        try simp only [Option.bind_some]\n        try dsimp only\n        unfold rounded_ssa.binary binaryRef\n        apply (WP.spec_ok _).mpr\n        rfl"
+        }
+      ],
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-sub-policy",
+        "interval-neg-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "local-sub-policy",
+      "module": "Wave1LocalSubPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalSubPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_sub_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry3",
+          "tactics": "unfold rounded_ssa.local local_neg\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (interval_neg_policy av)\n  intro v hv\n  subst v\n  try dsimp only\n  apply WP.spec_bind (interval_neg_policy ad)\n  intro d hd\n  subst d\n  try dsimp only\n  apply WP.spec_bind (interval_neg_policy (literal rounded_ssa.ONE))\n  intro minus hminus\n  subst minus\n  try simp only [Option.bind_some]\n  try dsimp only\n  unfold rounded_ssa.unary unaryRef\n  apply (WP.spec_ok _).mpr\n  rfl"
+        }
+      ],
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-neg-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "local-neg-policy",
+      "module": "Wave1LocalNegPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalNegPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_neg_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "exact interval_hull_policy a b false"
+        }
+      ],
+      "depends_on": [
+        "interval-hull-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-mul-policy",
+      "module": "Wave1IntervalMulPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalMulPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_mul_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "unfold rounded_ssa.BoundedWord.div interval_div\napply WP.spec_bind (division_zero_policy b)\nintro r hr\ncases r with\n| false =>\n  have h : ¬ (RoundedWordOrder.rank b.lower.bv ≤ 0 ∧ 0 ≤ RoundedWordOrder.rank b.upper.bv) := by simpa using hr\n  simp only [h,ite_false,Bool.false_eq_true]\n  exact interval_hull_policy a b true\n| true =>\n  have h : RoundedWordOrder.rank b.lower.bv ≤ 0 ∧ 0 ≤ RoundedWordOrder.rank b.upper.bv := hr.mp rfl\n  simp [h,WP.spec_ok]"
+        }
+      ],
+      "depends_on": [
+        "interval-hull-policy",
+        "division-zero-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-div-policy",
+      "module": "Wave1IntervalDivPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalDivPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_div_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry3",
+          "tactics": "unfold rounded_ssa.local local_add\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  try simp only [Option.bind_some]\n  rw [← h_b]\n  cases opt_b with\n  | none => simp [WP.spec_ok]\n  | some b =>\n    try dsimp only\n    apply WP.spec_bind (pair_add_policy a b)\n    intro opt_p h_p\n    try simp only [Option.bind_some]\n    rw [← h_p]\n    cases opt_p with\n    | none => simp [WP.spec_ok]\n    | some p =>\n      try simp only [Option.bind_some]\n      try dsimp only\n      unfold rounded_ssa.binary binaryRef\n      apply (WP.spec_ok _).mpr\n      rfl"
+        }
+      ],
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "pair-add-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "local-add-policy",
+      "module": "Wave1LocalAddPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalAddPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_add_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry3",
+          "tactics": "rcases a with ⟨av,ad⟩\nrcases b with ⟨bv,bd⟩\nunfold rounded_ssa.pair_mul pairMulRef\ntry dsimp only\napply WP.spec_bind (interval_mul_policy av bv)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some v =>\n  try dsimp only\n  apply WP.spec_bind (interval_mul_policy ad bv)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some da =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy av bd)\n    intro r2 h2\n    rw [← h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some db =>\n      try dsimp only\n      apply WP.spec_bind (interval_add_policy da db)\n      intro r3 h3\n      simp only [Option.bind_some]\n      rw [← h3]\n      cases r3 with\n      | none => simp [WP.spec_ok]\n      | some d =>\n        try dsimp only\n        simp [WP.spec_ok]"
+        }
+      ],
+      "depends_on": [
+        "interval-mul-policy",
+        "interval-add-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "pair-mul-policy",
+      "module": "Wave1PairMulPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1PairMulPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.pair_mul_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry3",
+          "tactics": "unfold rounded_ssa.local local_square\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) av)\n  intro opt_g h_g\n  try simp only [Option.bind_some]\n  rw [← h_g]\n  cases opt_g with\n  | none => simp [WP.spec_ok]\n  | some g =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy av av)\n    intro opt_v h_v\n    try simp only [Option.bind_some]\n    rw [← h_v]\n    cases opt_v with\n    | none => simp [WP.spec_ok]\n    | some v =>\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy g ad)\n      intro opt_d h_d\n      try simp only [Option.bind_some]\n      rw [← h_d]\n      cases opt_d with\n      | none => simp [WP.spec_ok]\n      | some d =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) ad)\n        intro opt_dg h_dg\n        try simp only [Option.bind_some]\n        rw [← h_dg]\n        cases opt_dg with\n        | none => simp [WP.spec_ok]\n        | some dg =>\n          try simp only [Option.bind_some]\n          try dsimp only\n          unfold rounded_ssa.unary unaryRef\n          apply (WP.spec_ok _).mpr\n          rfl"
+        }
+      ],
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-mul-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "local-square-policy",
+      "module": "Wave1LocalSquarePolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalSquarePolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_square_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry3",
+          "tactics": "unfold rounded_ssa.local local_reciprocal\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (interval_div_policy (literal rounded_ssa.ONE) av)\n  intro opt_q h_q\n  try simp only [Option.bind_some]\n  rw [← h_q]\n  cases opt_q with\n  | none => simp [WP.spec_ok]\n  | some q =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy q q)\n    intro opt_g0 h_g0\n    try simp only [Option.bind_some]\n    rw [← h_g0]\n    cases opt_g0 with\n    | none => simp [WP.spec_ok]\n    | some g0 =>\n      try dsimp only\n      apply WP.spec_bind (interval_neg_policy g0)\n      intro g hg\n      subst g\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) q)\n      intro opt_q2 h_q2\n      try simp only [Option.bind_some]\n      rw [← h_q2]\n      cases opt_q2 with\n      | none => simp [WP.spec_ok]\n      | some q2 =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy q2 q)\n        intro opt_q3 h_q3\n        try simp only [Option.bind_some]\n        rw [← h_q3]\n        cases opt_q3 with\n        | none => simp [WP.spec_ok]\n        | some q3 =>\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy q3 q)\n          intro opt_q4 h_q4\n          try simp only [Option.bind_some]\n          rw [← h_q4]\n          cases opt_q4 with\n          | none => simp [WP.spec_ok]\n          | some q4 =>\n            try dsimp only\n            apply WP.spec_bind (interval_mul_policy q4 ad)\n            intro opt_dg h_dg\n            try simp only [Option.bind_some]\n            rw [← h_dg]\n            cases opt_dg with\n            | none => simp [WP.spec_ok]\n            | some dg =>\n              try dsimp only\n              apply WP.spec_bind (interval_mul_policy (interval_neg g0) ad)\n              intro opt_d h_d\n              try simp only [Option.bind_some]\n              rw [← h_d]\n              cases opt_d with\n              | none => simp [WP.spec_ok]\n              | some d =>\n                try simp only [Option.bind_some]\n                try dsimp only\n                unfold rounded_ssa.unary unaryRef\n                apply (WP.spec_ok _).mpr\n                rfl"
+        }
+      ],
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-div-policy",
+        "interval-mul-policy",
+        "interval-neg-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "local-reciprocal-policy",
+      "module": "Wave1LocalReciprocalPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalReciprocalPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_reciprocal_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry3",
+          "tactics": "unfold rounded_ssa.local local_div\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  try simp only [Option.bind_some]\n  rw [← h_b]\n  cases opt_b with\n  | none => simp [WP.spec_ok]\n  | some b =>\n    rcases b with ⟨bv,bd⟩\n    try dsimp only\n    apply WP.spec_bind (interval_div_policy av bv)\n    intro opt_q h_q\n    try simp only [Option.bind_some]\n    rw [← h_q]\n    cases opt_q with\n    | none => simp [WP.spec_ok]\n    | some q =>\n      try dsimp only\n      apply WP.spec_bind (interval_div_policy (literal rounded_ssa.ONE) bv)\n      intro opt_ga h_ga\n      try simp only [Option.bind_some]\n      rw [← h_ga]\n      cases opt_ga with\n      | none => simp [WP.spec_ok]\n      | some ga =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy q ga)\n        intro opt_g0 h_g0\n        try simp only [Option.bind_some]\n        rw [← h_g0]\n        cases opt_g0 with\n        | none => simp [WP.spec_ok]\n        | some g0 =>\n          try dsimp only\n          apply WP.spec_bind (interval_neg_policy g0)\n          intro gb hgb\n          subst gb\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy ga ad)\n          intro opt_da h_da\n          try simp only [Option.bind_some]\n          rw [← h_da]\n          cases opt_da with\n          | none => simp [WP.spec_ok]\n          | some da =>\n            try dsimp only\n            apply WP.spec_bind (interval_mul_policy (interval_neg g0) bd)\n            intro opt_db h_db\n            try simp only [Option.bind_some]\n            rw [← h_db]\n            cases opt_db with\n            | none => simp [WP.spec_ok]\n            | some db =>\n              try dsimp only\n              apply WP.spec_bind (interval_add_policy da db)\n              intro opt_dq h_dq\n              try simp only [Option.bind_some]\n              rw [← h_dq]\n              cases opt_dq with\n              | none => simp [WP.spec_ok]\n              | some dq =>\n                try dsimp only\n                apply WP.spec_bind (interval_mul_policy ga ga)\n                intro opt_ga2 h_ga2\n                try simp only [Option.bind_some]\n                rw [← h_ga2]\n                cases opt_ga2 with\n                | none => simp [WP.spec_ok]\n                | some ga2 =>\n                  try dsimp only\n                  apply WP.spec_bind (interval_mul_policy ga2 bd)\n                  intro opt_dga0 h_dga0\n                  try simp only [Option.bind_some]\n                  rw [← h_dga0]\n                  cases opt_dga0 with\n                  | none => simp [WP.spec_ok]\n                  | some dga0 =>\n                    try dsimp only\n                    apply WP.spec_bind (interval_neg_policy dga0)\n                    intro dga hdga\n                    subst dga\n                    try dsimp only\n                    apply WP.spec_bind (interval_mul_policy dq ga)\n                    intro opt_dgb1 h_dgb1\n                    try simp only [Option.bind_some]\n                    rw [← h_dgb1]\n                    cases opt_dgb1 with\n                    | none => simp [WP.spec_ok]\n                    | some dgb1 =>\n                      try dsimp only\n                      apply WP.spec_bind (interval_mul_policy q (interval_neg dga0))\n                      intro opt_dgb2 h_dgb2\n                      try simp only [Option.bind_some]\n                      rw [← h_dgb2]\n                      cases opt_dgb2 with\n                      | none => simp [WP.spec_ok]\n                      | some dgb2 =>\n                        try dsimp only\n                        apply WP.spec_bind (interval_add_policy dgb1 dgb2)\n                        intro opt_dgb0 h_dgb0\n                        try simp only [Option.bind_some]\n                        rw [← h_dgb0]\n                        cases opt_dgb0 with\n                        | none => simp [WP.spec_ok]\n                        | some dgb0 =>\n                          try dsimp only\n                          apply WP.spec_bind (interval_neg_policy dgb0)\n                          intro dgb hdgb\n                          subst dgb\n                          try simp only [Option.bind_some]\n                          try dsimp only\n                          unfold rounded_ssa.binary binaryRef\n                          apply (WP.spec_ok _).mpr\n                          rfl"
+        }
+      ],
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-div-policy",
+        "interval-mul-policy",
+        "interval-neg-policy",
+        "interval-add-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "local-div-policy",
+      "module": "Wave1LocalDivPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalDivPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_div_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry3",
+          "tactics": "unfold rounded_ssa.local local_sqrt\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (interval_sqrt_policy av)\n  intro opt_q h_q\n  try simp only [Option.bind_some]\n  rw [← h_q]\n  cases opt_q with\n  | none => simp [WP.spec_ok]\n  | some q =>\n    try dsimp only\n    apply WP.spec_bind (interval_div_policy (literal rounded_ssa.HALF) q)\n    intro opt_g h_g\n    try simp only [Option.bind_some]\n    rw [← h_g]\n    cases opt_g with\n    | none => simp [WP.spec_ok]\n    | some g =>\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy g ad)\n      intro opt_dq h_dq\n      try simp only [Option.bind_some]\n      rw [← h_dq]\n      cases opt_dq with\n      | none => simp [WP.spec_ok]\n      | some dq =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy g dq)\n        intro opt_v h_v\n        try simp only [Option.bind_some]\n        rw [← h_v]\n        cases opt_v with\n        | none => simp [WP.spec_ok]\n        | some v =>\n          try dsimp only\n          apply WP.spec_bind (interval_div_policy v q)\n          intro opt_dg0 h_dg0\n          try simp only [Option.bind_some]\n          rw [← h_dg0]\n          cases opt_dg0 with\n          | none => simp [WP.spec_ok]\n          | some dg0 =>\n            try dsimp only\n            apply WP.spec_bind (interval_neg_policy dg0)\n            intro dg hdg\n            subst dg\n            try simp only [Option.bind_some]\n            try dsimp only\n            unfold rounded_ssa.unary unaryRef\n            apply (WP.spec_ok _).mpr\n            rfl"
+        }
+      ],
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-sqrt-policy",
+        "interval-div-policy",
+        "interval-mul-policy",
+        "interval-neg-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "local-sqrt-policy",
+      "module": "Wave1LocalSqrtPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalSqrtPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_sqrt_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry3",
+          "tactics": "unfold rounded_ssa.local local_fma\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  try simp only [Option.bind_some]\n  rw [← h_b]\n  cases opt_b with\n  | none => simp [WP.spec_ok]\n  | some b =>\n    rcases b with ⟨bv,bd⟩\n    try dsimp only\n    apply WP.spec_bind (get_policy tr t)\n    intro opt_c h_c\n    try simp only [Option.bind_some]\n    rw [← h_c]\n    cases opt_c with\n    | none => simp [WP.spec_ok]\n    | some c =>\n      rcases c with ⟨cv,cd⟩\n      try dsimp only\n      apply WP.spec_bind (interval_fma_policy av bv cv)\n      intro opt_v h_v\n      try simp only [Option.bind_some]\n      rw [← h_v]\n      cases opt_v with\n      | none => simp [WP.spec_ok]\n      | some v =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy ad bv)\n        intro opt_d1 h_d1\n        try simp only [Option.bind_some]\n        rw [← h_d1]\n        cases opt_d1 with\n        | none => simp [WP.spec_ok]\n        | some d1 =>\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy av bd)\n          intro opt_d2 h_d2\n          try simp only [Option.bind_some]\n          rw [← h_d2]\n          cases opt_d2 with\n          | none => simp [WP.spec_ok]\n          | some d2 =>\n            try dsimp only\n            apply WP.spec_bind (interval_add_policy d1 d2)\n            intro opt_d3 h_d3\n            try simp only [Option.bind_some]\n            rw [← h_d3]\n            cases opt_d3 with\n            | none => simp [WP.spec_ok]\n            | some d3 =>\n              try dsimp only\n              apply WP.spec_bind (interval_add_policy d3 cd)\n              intro opt_d h_d\n              try simp only [Option.bind_some]\n              rw [← h_d]\n              cases opt_d with\n              | none => simp [WP.spec_ok]\n              | some d =>\n                try simp only [Option.bind_some]\n                try dsimp only\n                apply (WP.spec_ok _).mpr\n                rfl"
+        }
+      ],
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-fma-policy",
+        "interval-add-policy",
+        "interval-mul-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "local-fma-policy",
+      "module": "Wave1LocalFmaPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalFmaPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_fma_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "retry3",
+          "tactics": "unfold rounded_ssa.local local_mul\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  try simp only [Option.bind_some]\n  rw [← h_b]\n  cases opt_b with\n  | none => simp [WP.spec_ok]\n  | some b =>\n    try dsimp only\n    apply WP.spec_bind (pair_mul_policy a b)\n    intro opt_p h_p\n    try simp only [Option.bind_some]\n    rw [← h_p]\n    cases opt_p with\n    | none => simp [WP.spec_ok]\n    | some p =>\n      try simp only [Option.bind_some]\n      try dsimp only\n      unfold rounded_ssa.binary binaryRef\n      apply (WP.spec_ok _).mpr\n      rfl"
+        }
+      ],
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "pair-mul-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "local-mul-policy",
+      "module": "Wave1LocalMulPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalMulPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_mul_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "cases n <;> simp only [localRef] <;> first\n  | apply local_add_policy\n  | apply local_sub_policy\n  | apply local_mul_policy\n  | apply local_neg_policy\n  | apply local_square_policy\n  | apply local_reciprocal_policy\n  | apply local_div_policy\n  | apply local_sqrt_policy\n  | apply local_fma_policy"
+        }
+      ],
+      "depends_on": [
+        "local-add-policy",
+        "local-sub-policy",
+        "local-mul-policy",
+        "local-neg-policy",
+        "local-square-policy",
+        "local-reciprocal-policy",
+        "local-div-policy",
+        "local-sqrt-policy",
+        "local-fma-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "local-dispatch-policy",
+      "module": "Wave1LocalDispatchPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalDispatchPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_dispatch_policy"
+      ],
+      "timeout_seconds": 480
+    }
+  ],
+  "resume": {
+    "context_sha256": "f9c03653a154dc2b531ceb0e8dbff3f9019db49927fe79141219b0b660d70ea7",
+    "legacy_evidence_count": 107,
+    "original_inputs_sha256": "15d2e0432a94e56f7103ce77d543e569e214f02be484ff3db5d27630e6239ab8",
+    "original_manifest": "research/proof-batches/l4-wave1.json",
+    "original_total": 120,
+    "previously_proved": 107,
+    "replay_prerequisites": [
+      "parts-unique",
+      "nearest-unique",
+      "reference-selection",
+      "division-zero-policy",
+      "sqrt-domain-policy",
+      "get-policy",
+      "constant-policy",
+      "nearest-post-unique",
+      "finite-word-policy",
+      "raw-mul-unique",
+      "raw-div-unique",
+      "raw-add-unique",
+      "raw-sqrt-unique",
+      "raw-fma-unique",
+      "bounds-policy",
+      "word-add-policy",
+      "word-sub-policy",
+      "word-mul-policy",
+      "word-div-policy",
+      "word-sqrt-policy",
+      "word-fma-policy",
+      "min-word-policy",
+      "max-word-policy",
+      "endpoint-policy",
+      "fma-endpoint-policy",
+      "interval-add-policy",
+      "interval-sub-policy",
+      "interval-sqrt-policy",
+      "interval-hull-policy",
+      "interval-fma-policy",
+      "pair-add-policy",
+      "interval-mul-policy",
+      "interval-div-policy"
+    ],
+    "skipped": [
+      "error-add",
+      "error-sub",
+      "error-mul",
+      "error-round-compose",
+      "error-finite-sum",
+      "matvec-jvp-polynomial",
+      "matvec-vjp-x",
+      "matvec-vjp-a",
+      "matvec-hvp-a",
+      "matvec-zero-seed",
+      "matvec-seed-add",
+      "matvec-seed-scale",
+      "matvec-constant-a-jvp",
+      "matvec-constant-x-jvp",
+      "dot-direction-pair",
+      "dot-second-direction-pair",
+      "row-major-bounds",
+      "row-major-column",
+      "row-major-row",
+      "row-major-inverse",
+      "row-major-inverse-bounds",
+      "offset-within-span",
+      "span-disjoint",
+      "span-alignment",
+      "prefix-slot-bounds",
+      "allocation-append-bounds",
+      "allocation-preserves-prefix",
+      "chronological-edge-acyclic",
+      "reverse-index-remaining",
+      "reverse-index-involution",
+      "reverse-edge-unprocessed",
+      "integer-add-admission",
+      "integer-sub-admission",
+      "integer-mul-admission",
+      "category-lookup-fin",
+      "gather-jvp",
+      "scatter-adjoint",
+      "scatter-seed-add",
+      "scatter-seed-scale",
+      "scatter-zero-seed",
+      "scatter-repeated-target",
+      "scatter-absent-target",
+      "broadcast-adjoint",
+      "broadcast-hvp",
+      "triangular-row-unique",
+      "triangular-row-solve",
+      "triangular-row-jvp",
+      "triangular-row-second",
+      "triangular-residual-error",
+      "triangular-row-product-jvp",
+      "positive-interval-reciprocal-error",
+      "interval-difference-radius",
+      "range-magnitude-bound",
+      "bernoulli-logit-score-error",
+      "bernoulli-logit-curvature-error",
+      "poisson-log-score-error",
+      "poisson-log-curvature-error",
+      "error-square",
+      "error-fma",
+      "error-rounded-mul",
+      "error-reduction-prefix",
+      "matvec-vjp-both",
+      "matvec-hvp-x",
+      "matvec-hvp-x-adjoint",
+      "row-major-injective",
+      "scatter-error-coordinate",
+      "triangular-residual-bound",
+      "positive-interval-division-error",
+      "weighted-reduction-error",
+      "error-rounded-fma",
+      "error-dot-products",
+      "normal-quadratic-error",
+      "error-dot-reduction",
+      "error-dot-matvec"
+    ],
+    "state_path": "research/proof-batches/l4-wave1-progress-03.json",
+    "state_sha256": "7a9905a07afdbba36f1f7469a3e60861edfc7f6c7a7aedc2ceed785052d377f5",
+    "unresolved_targets": [
+      "neg-word-policy",
+      "interval-neg-policy",
+      "local-sub-policy",
+      "local-neg-policy",
+      "local-add-policy",
+      "pair-mul-policy",
+      "local-square-policy",
+      "local-reciprocal-policy",
+      "local-div-policy",
+      "local-sqrt-policy",
+      "local-fma-policy",
+      "local-mul-policy",
+      "local-dispatch-policy"
+    ]
+  },
+  "schema_version": 1
+}

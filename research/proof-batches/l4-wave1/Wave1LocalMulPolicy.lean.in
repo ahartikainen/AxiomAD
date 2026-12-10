@@ -24,7 +24,7 @@ noncomputable def local_mul (tr : Slice Pair) (l r : Usize) : Option rounded_ssa
   let p ← pairMulRef a b
   some (binaryRef l r p b a)
 
-theorem local_mul_policy (tr : Slice Pair) (l r : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Mul l r) ⦃ r => r = local_mul tr l r ⦄ := by
+theorem local_mul_policy (tr : Slice Pair) (l r : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Mul l r) ⦃ out => out = local_mul tr l r ⦄ := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

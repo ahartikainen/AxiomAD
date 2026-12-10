@@ -1,1 +1,1 @@
-research/proof-batches/l4-wave1.json
+research/proof-batches/l4-wave1-next-04.json

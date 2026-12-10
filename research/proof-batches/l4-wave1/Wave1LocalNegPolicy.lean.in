@@ -22,7 +22,7 @@ noncomputable def local_neg (tr : Slice Pair) (i : Usize) : Option rounded_ssa.L
   let a ← getRef tr i
   some (unaryRef i (interval_neg a.1,interval_neg a.2) (interval_neg oneRef,zeroRef))
 
-theorem local_neg_policy (tr : Slice Pair) (i : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Neg i) ⦃ r => r = local_neg tr i ⦄ := by
+theorem local_neg_policy (tr : Slice Pair) (i : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Neg i) ⦃ out => out = local_neg tr i ⦄ := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

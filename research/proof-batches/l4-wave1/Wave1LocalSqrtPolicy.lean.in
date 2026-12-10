@@ -30,7 +30,7 @@ noncomputable def local_sqrt (tr : Slice Pair) (i : Usize) : Option rounded_ssa.
   let dg0 ← interval_div v q
   some (unaryRef i (q,dq) (g,interval_neg dg0))
 
-theorem local_sqrt_policy (tr : Slice Pair) (i : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Sqrt i) ⦃ r => r = local_sqrt tr i ⦄ := by
+theorem local_sqrt_policy (tr : Slice Pair) (i : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Sqrt i) ⦃ out => out = local_sqrt tr i ⦄ := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

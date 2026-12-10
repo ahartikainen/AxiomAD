@@ -26,7 +26,7 @@ noncomputable def local_sub (tr : Slice Pair) (l r : Usize) : Option rounded_ssa
   let d ← interval_sub a.2 b.2
   some (binaryRef l r (v,d) (oneRef,zeroRef) (interval_neg oneRef,zeroRef))
 
-theorem local_sub_policy (tr : Slice Pair) (l r : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Sub l r) ⦃ r => r = local_sub tr l r ⦄ := by
+theorem local_sub_policy (tr : Slice Pair) (l r : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Sub l r) ⦃ out => out = local_sub tr l r ⦄ := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

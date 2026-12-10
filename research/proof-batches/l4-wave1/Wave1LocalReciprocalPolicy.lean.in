@@ -31,7 +31,7 @@ noncomputable def local_reciprocal (tr : Slice Pair) (i : Usize) : Option rounde
   let d ← interval_mul (interval_neg g0) a.2
   some (unaryRef i (q,d) (interval_neg g0,dg))
 
-theorem local_reciprocal_policy (tr : Slice Pair) (i : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Reciprocal i) ⦃ r => r = local_reciprocal tr i ⦄ := by
+theorem local_reciprocal_policy (tr : Slice Pair) (i : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Reciprocal i) ⦃ out => out = local_reciprocal tr i ⦄ := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

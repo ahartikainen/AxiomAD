@@ -37,7 +37,7 @@ noncomputable def local_div (tr : Slice Pair) (l r : Usize) : Option rounded_ssa
   let dgb0 ← interval_add dgb1 dgb2
   some (binaryRef l r (q,dq) (ga,interval_neg dga0) (interval_neg g0,interval_neg dgb0))
 
-theorem local_div_policy (tr : Slice Pair) (l r : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Div l r) ⦃ r => r = local_div tr l r ⦄ := by
+theorem local_div_policy (tr : Slice Pair) (l r : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Div l r) ⦃ out => out = local_div tr l r ⦄ := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1

@@ -24,7 +24,7 @@ noncomputable def local_add (tr : Slice Pair) (l r : Usize) : Option rounded_ssa
   let p ← pairAddRef a b
   some (binaryRef l r p (oneRef,zeroRef) (oneRef,zeroRef))
 
-theorem local_add_policy (tr : Slice Pair) (l r : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Add l r) ⦃ r => r = local_add tr l r ⦄ := by
+theorem local_add_policy (tr : Slice Pair) (l r : Usize) : rounded_ssa.local tr (exact_ssa_extended.Instruction.Add l r) ⦃ out => out = local_add tr l r ⦄ := by
   {{PROOF}}
 
 end AxiomADBatch.L4Wave1
