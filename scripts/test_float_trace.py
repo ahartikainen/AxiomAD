@@ -452,7 +452,14 @@ class MaturityRegistryTests(unittest.TestCase):
             for name, digest in lock['source_sha256'].items():
                 self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
         maturity = (ROOT / 'research/verification/maturity.json').read_text()
-        self.assertNotIn('rounded_ssa_ad', maturity)
+        # Round 150 registers the successful-result rounded path separately;
+        # the earlier interval-only contracts alone did not justify it.
+        registry = json.loads(maturity)['operations']
+        scoped = next(e for e in registry if e['operation'] == 'typed-ssa')['native_l4']
+        self.assertFalse(scoped['complete'])
+        path = scoped['verified_scoped_paths']['bounded_rounded_ssa_success_words']
+        self.assertTrue(path['success_conditional'])
+        self.assertFalse(path['complete_policy_admission'])
         self.assertNotIn('exact_matvec_ssa_extended_ad', maturity)
         workflow = (ROOT / '.github/workflows/native-refinement.yml').read_text()
         self.assertIn('--matvec-ssa-extended --rounded-ssa', workflow)

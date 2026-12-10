@@ -836,3 +836,17 @@ arithmetic, pair accumulation and conditional absolute error. The native
 endpoint representation, local graph jets, complete traversal and graph-wide
 classical enclosure remain to be refined. Neither fresh extraction nor the
 Decimal regression oracle alone establishes a numerical certificate.
+
+## Round 150: scoped rounded scalar SSA classical refinement
+
+The direct native rounded scalar SSA forward and AD APIs have locked
+successful-result contracts for classical values and JVPs, the classical
+input gradient and HVP (directional derivative of each coordinate partial),
+and componentwise absolute error radii defined on the real interpretations
+of the returned finite binary64 estimates and bounds. These contracts are
+proved by the independent real graph calculus and the previously locked
+native traversal and interval refinements. They do not prove complete
+admission/rejection equivalence or whole-group L4. The official audit runs
+`run_rounded_ssa_classical.py`, which rebuilds the round 149 dependency
+chain from fresh extraction before auditing the 38 classical targets. See
+`research/verification/rounded-ssa-classical/README.md` for the precise scope.

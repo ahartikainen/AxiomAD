@@ -762,3 +762,19 @@ No runtime algorithm or existing proof contract is changed. No L4 maturity
 entries are promoted: the classical derivative and quantitative numerical
 error contract remains round 150; round 141's standard-layout audit also
 remains open. See `research/verification/rounded-ssa-graph/README.md`.
+
+## Round 150: classical rounded SSA derivatives and numerical error radii
+
+Thirty-eight named Lean targets connect the native rounded scalar SSA result
+from round 149 to independent classical calculus. All nine opcodes have
+local derivative and coefficient-derivative proofs, the forward trace is
+classically differentiated, and the reverse sweep is identified with
+coordinate partials by the transpose identity and coordinate perturbation.
+The derivative of the partial along the affine input line gives the HVP.
+The finite returned endpoints provide an exact real, nonnegative absolute
+error radius for every certified component. The typed-SSA registry records
+a separate success-conditional L4 scope. Complete acceptance/rejection
+policy equivalence and whole-group L4 are not claimed. No Rust runtime
+algorithm or established proof lock changes. Round 141's exact extended
+matrix standard-layout audit is independent. See
+`research/verification/rounded-ssa-classical/README.md`.
