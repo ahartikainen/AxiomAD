@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! lambert-inverse-slope-chart. Differentiate reciprocal slope w.r.t. w; multiply by dw/dx for inverse curvature. Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_lambert_inverse_slope_chart_d_w (w : ℝ) (dom0 : w≠-1) (dom1 : ((1 + w) : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => (1 / ((Real.exp qparam) * (1 + qparam)))) (((-(((Real.exp w) * (1 + w)) + (Real.exp w))) / (((Real.exp w) * (1 + w)) * ((Real.exp w) * (1 + w)))) : ℝ) (w : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

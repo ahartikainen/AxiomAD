@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! normal-glm-two-coeff. One observation, fixed two-column design; finite reduction still separate. Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_normal_glm_two_coeff_h_b_s (a b c s y u v : ℝ) (dom0 : 0<s) (dom1 : 0 < (s : ℝ)) (dom2 : (s : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => (-(((((-u) * (((y - a) - (b * u)) - (c * v))) + ((((y - a) - (b * u)) - (c * v)) * (-u))) * ((2 * qparam) * qparam)) / (((2 * qparam) * qparam) * ((2 * qparam) * qparam))))) ((-(((((((-u) * (((y - a) - (b * u)) - (c * v))) + ((((y - a) - (b * u)) - (c * v)) * (-u))) * ((2 * s) + (2 * s))) * (((2 * s) * s) * ((2 * s) * s))) - (((((-u) * (((y - a) - (b * u)) - (c * v))) + ((((y - a) - (b * u)) - (c * v)) * (-u))) * ((2 * s) * s)) * ((((2 * s) + (2 * s)) * ((2 * s) * s)) + (((2 * s) * s) * ((2 * s) + (2 * s)))))) / ((((2 * s) * s) * ((2 * s) * s)) * (((2 * s) * s) * ((2 * s) * s))))) : ℝ) (s : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

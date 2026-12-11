@@ -403,3 +403,39 @@ policy repair candidates require replay with their actual extracted program
 and all required support modules. Bank 03 remains independent; its results
 have not been imported. The expanded master inventory includes 354 targets
 in `l4-bank.json` and 116 distinct targets in Bank 03 when present.
+
+### AxA master campaign
+
+`l4-bank.json` is the canonical combined campaign, including the formerly
+independent Bank 03. `current.txt` selects an audited dependency-aware retry.
+The original Bank 03 manifest remains usable as an identical subset for
+historical provenance. Prefer the master retry for new work.
+
+The `l4-campaign/` generators emit independent real reference and structural
+candidates. Their statements deliberately restrict domains and expose any
+primitive derivative premises. Neither the generated local jets nor the
+planning integrity command proves native provider correctness or grants L4.
+In particular, local directional differentiation of a reference formula is
+not a whole-operator VJP/HVP correspondence theorem, and a tail prefactor or
+integrand is not a verified CDF algorithm. Full native and numerical closure
+remains a separate obligation in the master inventory.
+
+Generate the full contract mapping (all entries remain scope-closure open):
+
+```sh
+python research/proof-batches/l4-campaign/plan.py --output l4-master-campaign.json
+```
+
+Run the current incremental campaign using 32 shards (workflow max-parallel
+remains eight):
+
+```sh
+gh workflow run proof-batch.yml --ref main -f shards=32 -f budget_minutes=240
+```
+
+The workflow imports only audited matching-context Lean results; the two
+executable coverage commands rerun. Failures, timeouts, missing implementations
+and native correspondence gaps are not treated as proofs. Use the attempt
+history and native repair notes to prioritize repeated failures, then rederive
+the retry from `l4-bank.json` with the newly collected evidence. No changes to
+production Rust, theorem locks or maturity claims are made by this campaign.

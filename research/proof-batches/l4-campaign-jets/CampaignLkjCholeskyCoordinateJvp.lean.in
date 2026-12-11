@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! lkj-cholesky-coordinate. Single diagonal log term, fixed dimension/index coefficient; shape normalizer not included. Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_lkj_cholesky_coordinate_jvp (eta d k d_eta d_d : ℝ) (dom0 : 0<eta) (dom1 : 0<d) (dom2 : 0 < (d : ℝ)) :
+    HasDerivAt (fun qparam : ℝ => (((2 * (eta + qparam * d_eta)) + k) * (Real.log (d + qparam * d_d)))) ((((2 * d_eta) * (Real.log d)) + (((2 * eta) + k) * (d_d / d))) : ℝ) (0 : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

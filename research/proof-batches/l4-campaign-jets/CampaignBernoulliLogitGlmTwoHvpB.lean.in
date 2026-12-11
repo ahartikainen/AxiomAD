@@ -1,0 +1,26 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! bernoulli-logit-glm-two.  Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_bernoulli_logit_glm_two_hvp_b (a b c y u v d_a d_b d_c : ℝ) (dom0 : y=0 ∨ y=1) (dom1 : 0 < ((1 + (Real.exp ((a + (b * u)) + (c * v)))) : ℝ)) (dom2 : ((1 + (Real.exp ((a + (b * u)) + (c * v)))) : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => ((y * u) - (((Real.exp (((a + qparam * d_a) + ((b + qparam * d_b) * u)) + ((c + qparam * d_c) * v))) * u) / (1 + (Real.exp (((a + qparam * d_a) + ((b + qparam * d_b) * u)) + ((c + qparam * d_c) * v))))))) ((-((((((Real.exp ((a + (b * u)) + (c * v))) * ((d_a + (d_b * u)) + (d_c * v))) * u) * (1 + (Real.exp ((a + (b * u)) + (c * v))))) - (((Real.exp ((a + (b * u)) + (c * v))) * u) * ((Real.exp ((a + (b * u)) + (c * v))) * ((d_a + (d_b * u)) + (d_c * v))))) / ((1 + (Real.exp ((a + (b * u)) + (c * v)))) * (1 + (Real.exp ((a + (b * u)) + (c * v))))))) : ℝ) (0 : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

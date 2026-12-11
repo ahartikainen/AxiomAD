@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! inverse-gamma-joint. Conditional on exact log-Gamma primitive jet. Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_inverse_gamma_joint_jvp (a b x d_a d_b d_x : ℝ) (lg lg1 lg2 : ℝ → ℝ) (dom0 : 0<a) (dom1 : 0<b) (dom2 : 0<x) (dom3 : 0 < (b : ℝ)) (dom4 : 0 < (x : ℝ)) (dom5 : (x : ℝ) ≠ 0) (dom6 : 0 < (a : ℝ)) (dom7 : HasDerivAt lg (lg1 a) a) :
+    HasDerivAt (fun qparam : ℝ => (((((a + qparam * d_a) * (Real.log (b + qparam * d_b))) - (((a + qparam * d_a) + 1) * (Real.log (x + qparam * d_x)))) - ((b + qparam * d_b) / (x + qparam * d_x))) - (lg (a + qparam * d_a)))) ((((((d_a * (Real.log b)) + (a * (d_b / b))) - ((d_a * (Real.log x)) + ((a + 1) * (d_x / x)))) - (((d_b * x) - (b * d_x)) / (x * x))) - ((lg1 a) * d_a)) : ℝ) (0 : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

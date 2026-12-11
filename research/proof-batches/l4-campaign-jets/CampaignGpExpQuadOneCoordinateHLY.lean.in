@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! gp-exp-quad-one-coordinate. One-dimensional pairwise covariance; general dimensions require sum. Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_gp_exp_quad_one_coordinate_h_l_y (a l x y : ℝ) (dom0 : 0<l) (dom1 : 0<a) (dom2 : (l : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => ((a * a) * ((Real.exp (((-(x - qparam)) * (x - qparam)) / ((2 * l) * l))) * ((-(((-(x - qparam)) * (x - qparam)) * ((2 * l) + (2 * l)))) / (((2 * l) * l) * ((2 * l) * l)))))) (((a * a) * ((((Real.exp (((-(x - y)) * (x - y)) / ((2 * l) * l))) * ((((x - y) + ((-(x - y)) * (-1))) * ((2 * l) * l)) / (((2 * l) * l) * ((2 * l) * l)))) * ((-(((-(x - y)) * (x - y)) * ((2 * l) + (2 * l)))) / (((2 * l) * l) * ((2 * l) * l)))) + ((Real.exp (((-(x - y)) * (x - y)) / ((2 * l) * l))) * (((-(((x - y) + ((-(x - y)) * (-1))) * ((2 * l) + (2 * l)))) * (((2 * l) * l) * ((2 * l) * l))) / ((((2 * l) * l) * ((2 * l) * l)) * (((2 * l) * l) * ((2 * l) * l))))))) : ℝ) (y : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

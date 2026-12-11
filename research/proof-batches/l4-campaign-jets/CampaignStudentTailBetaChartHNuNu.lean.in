@@ -1,0 +1,24 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! student-tail-beta-chart. Positive standardized threshold chart for the regularized beta upper tail; beta value/normalizer and inverse chart separate. Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_student_tail_beta_chart_h_nu_nu (x mu s nu : ℝ) (dom0 : 0<s) (dom1 : 0<nu) (dom2 : mu<x) (dom3 : ((nu + (((x - mu) / s) * ((x - mu) / s))) : ℝ) ≠ 0) (dom4 : (s : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => (((qparam + (((x - mu) / s) * ((x - mu) / s))) - qparam) / ((qparam + (((x - mu) / s) * ((x - mu) / s))) * (qparam + (((x - mu) / s) * ((x - mu) / s)))))) (((-(((nu + (((x - mu) / s) * ((x - mu) / s))) - nu) * ((nu + (((x - mu) / s) * ((x - mu) / s))) + (nu + (((x - mu) / s) * ((x - mu) / s)))))) / (((nu + (((x - mu) / s) * ((x - mu) / s))) * (nu + (((x - mu) / s) * ((x - mu) / s)))) * ((nu + (((x - mu) / s) * ((x - mu) / s))) * (nu + (((x - mu) / s) * ((x - mu) / s)))))) : ℝ) (nu : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "batch_id": "l4-campaign-structure",
+  "description": "Structured, discrete and numerical reference obligations",
+  "problems": [
+    {
+      "id": "campaign-structure-integer-comparison-partition",
+      "group": "181-master-structure",
+      "module": "CampaignStructureIntegerComparisonPartition",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.integer_comparison_partition"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureIntegerComparisonPartition.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "by_cases h : a < b\n· simp [h]\n· by_cases e : a = b <;> simp [h,e]"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-integer-comparison-equal-tag",
+      "group": "181-master-structure",
+      "module": "CampaignStructureIntegerComparisonEqualTag",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.integer_comparison_equal_tag"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureIntegerComparisonEqualTag.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "by_cases e : a = b\n· subst b; simp\n· by_cases h : a < b <;> simp [h,e]"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-integer-comparison-greater-tag",
+      "group": "181-master-structure",
+      "module": "CampaignStructureIntegerComparisonGreaterTag",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.integer_comparison_greater_tag"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureIntegerComparisonGreaterTag.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "by_cases h : a < b\n· simp [h,show ¬ b < a by omega]\n· by_cases e : a = b\n  · subst b; simp\n  · simp [h,e,show b < a by omega]"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-boolean-select-negation",
+      "group": "181-master-structure",
+      "module": "CampaignStructureBooleanSelectNegation",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.boolean_select_negation"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureBooleanSelectNegation.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "cases flag <;> rfl"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-stan-slice-zero-based",
+      "group": "181-master-structure",
+      "module": "CampaignStructureStanSliceZeroBased",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.stan_slice_zero_based"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureStanSliceZeroBased.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-empty-slice-at-end",
+      "group": "181-master-structure",
+      "module": "CampaignStructureEmptySliceAtEnd",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.empty_slice_at_end"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureEmptySliceAtEnd.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-tail-last-address",
+      "group": "181-master-structure",
+      "module": "CampaignStructureTailLastAddress",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.tail_last_address"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureTailLastAddress.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-tail-nested",
+      "group": "181-master-structure",
+      "module": "CampaignStructureTailNested",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.tail_nested"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureTailNested.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-row-concat-address",
+      "group": "181-master-structure",
+      "module": "CampaignStructureRowConcatAddress",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.row_concat_address"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureRowConcatAddress.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "constructor\n· have h := Nat.mul_le_mul_right cols (show m+i+1 ≤ m+n by omega)\n  rw [Nat.add_mul,one_mul] at h\n  omega\n· rw [Nat.add_mul]; omega"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-row-concat-inverse",
+      "group": "181-master-structure",
+      "module": "CampaignStructureRowConcatInverse",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.row_concat_inverse"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureRowConcatInverse.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [Nat.add_mul]; omega"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-column-slice-disjoint",
+      "group": "181-master-structure",
+      "module": "CampaignStructureColumnSliceDisjoint",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.column_slice_disjoint"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureColumnSliceDisjoint.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "intro he\nby_cases hij : i=j\n· subst j; omega\n· rcases lt_or_gt_of_ne hij with hlt | hgt\n  · have hm := Nat.mul_le_mul_right cols (show i+1 ≤ j by omega)\n    rw [Nat.add_mul,one_mul] at hm\n    omega\n  · have hm := Nat.mul_le_mul_right cols (show j+1 ≤ i by omega)\n    rw [Nat.add_mul,one_mul] at hm\n    omega"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-reshape-cardinality",
+      "group": "181-master-structure",
+      "module": "CampaignStructureReshapeCardinality",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.reshape_cardinality"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureReshapeCardinality.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [h]"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-reshape-column-major-address",
+      "group": "181-master-structure",
+      "module": "CampaignStructureReshapeColumnMajorAddress",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.reshape_column_major_address"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureReshapeColumnMajorAddress.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h := Nat.mul_le_mul_right m (show j+1 ≤ n by omega)\nrw [Nat.add_mul,one_mul] at h\nomega"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-shape-rank3-cardinality",
+      "group": "181-master-structure",
+      "module": "CampaignStructureShapeRank3Cardinality",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.shape_rank3_cardinality"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureShapeRank3Cardinality.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "exact Nat.mul_assoc a b c"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-replication-address",
+      "group": "181-master-structure",
+      "module": "CampaignStructureReplicationAddress",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.replication_address"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureReplicationAddress.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "constructor\n· have h := Nat.mul_le_mul_right width (show block+1 ≤ copies by omega)\n  rw [Nat.add_mul,one_mul] at h\n  omega\n· rw [Nat.add_mod]\n  simp [Nat.mul_mod, Nat.mod_eq_of_lt hi]"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-replication-pullback",
+      "group": "181-master-structure",
+      "module": "CampaignStructureReplicationPullback",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.replication_pullback"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureReplicationPullback.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [Finset.sum_mul]"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-diagonal-pullback",
+      "group": "181-master-structure",
+      "module": "CampaignStructureDiagonalPullback",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.diagonal_pullback"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureDiagonalPullback.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply Finset.sum_congr rfl\nintro i hi\nsimp [mul_ite]"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-prefix-sum-transpose",
+      "group": "181-master-structure",
+      "module": "CampaignStructurePrefixSumTranspose",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.prefix_sum_transpose"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructurePrefixSumTranspose.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "simp only [Finset.mul_sum,Finset.sum_mul]\nrw [Finset.sum_comm]\napply Finset.sum_congr rfl\nintro j hj\napply Finset.sum_congr rfl\nintro i hi\nby_cases h : j≤i <;> simp [h]"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-prefix-sum-difference",
+      "group": "181-master-structure",
+      "module": "CampaignStructurePrefixSumDifference",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.prefix_sum_difference"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructurePrefixSumDifference.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [Finset.sum_range_succ]; ring"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-squared-norm-direction",
+      "group": "181-master-structure",
+      "module": "CampaignStructureSquaredNormDirection",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.squared_norm_direction"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureSquaredNormDirection.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "simp only [Finset.mul_sum,← Finset.sum_add_distrib]\napply Finset.sum_congr rfl\nintro i hi\nring"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-squared-norm-hvp",
+      "group": "181-master-structure",
+      "module": "CampaignStructureSquaredNormHvp",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.squared_norm_hvp"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureSquaredNormHvp.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h : HasDerivAt (fun t : ℝ => x i+t*d i) (d i) 0 := by\n  simpa using (hasDerivAt_const (0:ℝ) (x i)).add ((hasDerivAt_id (0:ℝ)).mul_const (d i))\nexact h.const_mul 2"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-max-strict-local-gradient",
+      "group": "181-master-structure",
+      "module": "CampaignStructureMaxStrictLocalGradient",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.max_strict_local_gradient"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureMaxStrictLocalGradient.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have he : ∀ᶠ t in nhds x, g t < f t := hg.eventually_lt hf.continuousAt h\napply hf.congr_of_eventuallyEq\nfilter_upwards [he] with t ht\nexact max_eq_left ht.le"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-min-strict-local-gradient",
+      "group": "181-master-structure",
+      "module": "CampaignStructureMinStrictLocalGradient",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.min_strict_local_gradient"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureMinStrictLocalGradient.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have he : ∀ᶠ t in nhds x, f t < g t := hf.continuousAt.eventually_lt hg h\napply hf.congr_of_eventuallyEq\nfilter_upwards [he] with t ht\nexact min_eq_left ht.le"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-pi-binary16-rounding-cell",
+      "group": "181-master-structure",
+      "module": "CampaignStructurePiBinary16RoundingCell",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.pi_binary16_rounding_cell"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructurePiBinary16RoundingCell.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "constructor\n· have h := Real.pi_gt_d20; norm_num at h ⊢; linarith\n· have h := Real.pi_lt_d20; norm_num at h ⊢; linarith"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-pi-bfloat16-rounding-cell",
+      "group": "181-master-structure",
+      "module": "CampaignStructurePiBfloat16RoundingCell",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.pi_bfloat16_rounding_cell"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructurePiBfloat16RoundingCell.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "constructor\n· have h := Real.pi_gt_d20; norm_num at h ⊢; linarith\n· have h := Real.pi_lt_d20; norm_num at h ⊢; linarith"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-pi-binary32-rounding-cell",
+      "group": "181-master-structure",
+      "module": "CampaignStructurePiBinary32RoundingCell",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.pi_binary32_rounding_cell"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructurePiBinary32RoundingCell.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "constructor\n· have h := Real.pi_gt_d20; norm_num at h ⊢; linarith\n· have h := Real.pi_lt_d20; norm_num at h ⊢; linarith"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-pi-binary64-rounding-cell",
+      "group": "181-master-structure",
+      "module": "CampaignStructurePiBinary64RoundingCell",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.pi_binary64_rounding_cell"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructurePiBinary64RoundingCell.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "constructor\n· have h := Real.pi_gt_d20; norm_num at h ⊢; linarith\n· have h := Real.pi_lt_d20; norm_num at h ⊢; linarith"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-negative-infinity-not-finite",
+      "group": "181-master-structure",
+      "module": "CampaignStructureNegativeInfinityNotFinite",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.negative_infinity_not_finite"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureNegativeInfinityNotFinite.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "decide"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-negative-infinity-not-nan-payload",
+      "group": "181-master-structure",
+      "module": "CampaignStructureNegativeInfinityNotNanPayload",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.negative_infinity_not_nan_payload"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureNegativeInfinityNotNanPayload.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "decide"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-inverse-beta-scaled-residual",
+      "group": "181-master-structure",
+      "module": "CampaignStructureInverseBetaScaledResidual",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.inverse_beta_scaled_residual"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureInverseBetaScaledResidual.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "apply (le_div_iff₀ hs).2\ncalc\n  |a-b|*lowerSlope = lowerSlope*|a-b| := mul_comm _ _\n  _ ≤ |target| := h\n  _ ≤ e := he"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-gradient-contraction-error",
+      "group": "181-master-structure",
+      "module": "CampaignStructureGradientContractionError",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.gradient_contraction_error"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureGradientContractionError.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [← Finset.sum_sub_distrib]\ncalc\n  |∑ i,ghat i*d i-g i*d i| ≤ ∑ i,|ghat i*d i-g i*d i| := Finset.abs_sum_le_sum_abs _ _\n  _ ≤ ∑ i,e i*|d i| := by\n    apply Finset.sum_le_sum\n    intro i hi\n    rw [← sub_mul,abs_mul]\n    exact mul_le_mul_of_nonneg_right (h i) (abs_nonneg _)"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-hvp-row-error",
+      "group": "181-master-structure",
+      "module": "CampaignStructureHvpRowError",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.hvp_row_error"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureHvpRowError.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rw [← Finset.sum_sub_distrib]\ncalc\n  |∑ j,Hhat i j*v j-H i j*v j| ≤ ∑ j,|Hhat i j*v j-H i j*v j| := Finset.abs_sum_le_sum_abs _ _\n  _ ≤ ∑ j,e i j*|v j| := by\n    apply Finset.sum_le_sum\n    intro j hj\n    rw [← sub_mul,abs_mul]\n    exact mul_le_mul_of_nonneg_right (h j) (abs_nonneg _)"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-precision-error-intersection",
+      "group": "181-master-structure",
+      "module": "CampaignStructurePrecisionErrorIntersection",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.precision_error_intersection"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructurePrecisionErrorIntersection.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h1 := abs_le.mp ha\nhave h2 := abs_le.mp hb\nsubst lo; subst hi\nconstructor\n· apply max_le <;> linarith\n· apply le_min <;> linarith"
+        }
+      ]
+    },
+    {
+      "id": "campaign-structure-simpson-sample-error",
+      "group": "181-master-structure",
+      "module": "CampaignStructureSimpsonSampleError",
+      "theorems": [
+        "AxiomADBatch.CampaignStructure.simpson_sample_error"
+      ],
+      "template": "research/proof-batches/l4-campaign-structure/CampaignStructureSimpsonSampleError.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "have h1 := abs_le.mp ha\nhave h2 := abs_le.mp hb\nhave h3 := abs_le.mp hc\nhave hl : -(ea+4*eb+ec) ≤ (ah+4*bh+ch)-(a+4*b+c) := by linarith\nhave hu : (ah+4*bh+ch)-(a+4*b+c) ≤ ea+4*eb+ec := by linarith\nrw [show h*(ah+4*bh+ch)/6-h*(a+4*b+c)/6 = h/6*((ah+4*bh+ch)-(a+4*b+c)) by ring,abs_mul,abs_of_nonneg (by positivity : 0≤h/6)]\ncalc\n  h/6*|ah+4*bh+ch-(a+4*b+c)| ≤ h/6*(ea+4*eb+ec) := mul_le_mul_of_nonneg_left (abs_le.mpr ⟨hl,hu⟩) (by positivity)\n  _ = h*(ea+4*eb+ec)/6 := by ring"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! normal-joint. Up to fixed additive normalizing constant; joint and mixed derivatives. Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_normal_joint_jvp (x mu s d_x d_mu d_s : ℝ) (dom0 : 0<s) (dom1 : 0 < (s : ℝ)) (dom2 : (s : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => ((-(Real.log (s + qparam * d_s))) - ((((x + qparam * d_x) - (mu + qparam * d_mu)) * ((x + qparam * d_x) - (mu + qparam * d_mu))) / ((2 * (s + qparam * d_s)) * (s + qparam * d_s))))) (((-(d_s / s)) - ((((((d_x - d_mu) * (x - mu)) + ((x - mu) * (d_x - d_mu))) * ((2 * s) * s)) - (((x - mu) * (x - mu)) * (((2 * d_s) * s) + ((2 * s) * d_s)))) / (((2 * s) * s) * ((2 * s) * s)))) : ℝ) (0 : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

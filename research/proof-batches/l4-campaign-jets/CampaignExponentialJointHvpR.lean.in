@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! exponential-joint.  Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_exponential_joint_hvp_r (x r d_x d_r : ℝ) (dom0 : 0<r) (dom1 : 0<x) (dom2 : 0 < (r : ℝ)) (dom3 : (r : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => ((1 / (r + qparam * d_r)) - (x + qparam * d_x))) ((((-d_r) / (r * r)) - d_x) : ℝ) (0 : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

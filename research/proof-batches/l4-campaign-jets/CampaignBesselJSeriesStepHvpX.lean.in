@@ -1,0 +1,24 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! bessel-j-series-step. Integer-order power-series recurrence. Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_bessel_j_series_step_hvp_x (term x n k d_term d_x : ℝ) (dom0 : 0≤n) (dom1 : 0≤k) (dom2 : ((n + 1) : ℝ) ≠ 0) (dom3 : (((k + n) + 1) : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => (((((-(term + qparam * d_term)) * (x + qparam * d_x)) + ((-(term + qparam * d_term)) * (x + qparam * d_x))) * ((4 * (n + 1)) * ((k + n) + 1))) / (((4 * (n + 1)) * ((k + n) + 1)) * ((4 * (n + 1)) * ((k + n) + 1))))) ((((((((-d_term) * x) + ((-term) * d_x)) + (((-d_term) * x) + ((-term) * d_x))) * ((4 * (n + 1)) * ((k + n) + 1))) * (((4 * (n + 1)) * ((k + n) + 1)) * ((4 * (n + 1)) * ((k + n) + 1)))) / ((((4 * (n + 1)) * ((k + n) + 1)) * ((4 * (n + 1)) * ((k + n) + 1))) * (((4 * (n + 1)) * ((k + n) + 1)) * ((4 * (n + 1)) * ((k + n) + 1))))) : ℝ) (0 : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! hypot-away-origin.  Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_hypot_away_origin_hvp_b (a b d_a d_b : ℝ) (dom0 : 0<a*a+b*b) (dom1 : 0 < (((a * a) + (b * b)) : ℝ)) :
+    HasDerivAt (fun qparam : ℝ => (((b + qparam * d_b) + (b + qparam * d_b)) / (2 * (Real.sqrt (((a + qparam * d_a) * (a + qparam * d_a)) + ((b + qparam * d_b) * (b + qparam * d_b))))))) (((((d_b + d_b) * (2 * (Real.sqrt ((a * a) + (b * b))))) - ((b + b) * (2 * ((((d_a * a) + (a * d_a)) + ((d_b * b) + (b * d_b))) / (2 * (Real.sqrt ((a * a) + (b * b)))))))) / ((2 * (Real.sqrt ((a * a) + (b * b)))) * (2 * (Real.sqrt ((a * a) + (b * b)))))) : ℝ) (0 : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "certification": "exploratory_only",
+  "targets": [
+    {
+      "id": "campaign-structure-integer-comparison-partition",
+      "labels": [
+        "Equals__",
+        "NEquals__",
+        "Geq__",
+        "Greater__",
+        "Leq__",
+        "Less__"
+      ],
+      "scope": "exact_reference",
+      "note": "Strict-order comparison tag on exact integers; other exceptional floating-point policies remain.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-integer-comparison-equal-tag",
+      "labels": [
+        "Equals__",
+        "NEquals__"
+      ],
+      "scope": "exact_reference",
+      "note": "Equality tag cannot collide with strict-order tags.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-integer-comparison-greater-tag",
+      "labels": [
+        "Geq__",
+        "Greater__",
+        "Leq__",
+        "Less__"
+      ],
+      "scope": "exact_reference",
+      "note": "Greater-than tag corresponds to the remaining exact integer order case.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-boolean-select-negation",
+      "labels": [
+        "PNot__"
+      ],
+      "scope": "exact_reference",
+      "note": "Boolean NOT exchanges selected branches without changing branch values.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-stan-slice-zero-based",
+      "labels": [
+        "segment",
+        "sub_col",
+        "tail"
+      ],
+      "scope": "exact_reference",
+      "note": "Conversion of one-based contiguous slice coordinates to zero-based addresses.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-empty-slice-at-end",
+      "labels": [
+        "segment",
+        "tail"
+      ],
+      "scope": "exact_reference",
+      "note": "Empty end slice is valid without dereferencing any index.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-tail-last-address",
+      "labels": [
+        "tail"
+      ],
+      "scope": "exact_reference",
+      "note": "Tail address and its inverse translation for an admitted length.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-tail-nested",
+      "labels": [
+        "tail",
+        "segment"
+      ],
+      "scope": "exact_reference",
+      "note": "Composition of nested tail slices equals the direct shorter tail.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-row-concat-address",
+      "labels": [
+        "append_row"
+      ],
+      "scope": "exact_reference",
+      "note": "Second row-block address is shifted by the first block element count.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-row-concat-inverse",
+      "labels": [
+        "append_row"
+      ],
+      "scope": "exact_reference",
+      "note": "The second concatenated row block decodes to its original address.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-column-slice-disjoint",
+      "labels": [
+        "col",
+        "sub_col"
+      ],
+      "scope": "exact_reference",
+      "note": "Different column coordinates never alias in a checked row-major matrix.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-reshape-cardinality",
+      "labels": [
+        "to_matrix",
+        "to_vector",
+        "dims",
+        "rows",
+        "cols",
+        "size"
+      ],
+      "scope": "exact_reference",
+      "note": "Reshaping preserves the set of valid flattened element addresses.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-reshape-column-major-address",
+      "labels": [
+        "to_matrix",
+        "to_vector"
+      ],
+      "scope": "exact_reference",
+      "note": "Stan column-major flattening maps every admitted matrix coordinate in bounds.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-shape-rank3-cardinality",
+      "labels": [
+        "dims",
+        "size",
+        "rep_array"
+      ],
+      "scope": "exact_reference",
+      "note": "Shape regrouping preserves element count; machine overflow guards remain.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-replication-address",
+      "labels": [
+        "rep_array",
+        "rep_matrix",
+        "rep_vector",
+        "rep_row_vector"
+      ],
+      "scope": "exact_reference",
+      "note": "Replicated blocks use disjoint flattened coordinates and recover their source coordinate.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-replication-pullback",
+      "labels": [
+        "rep_vector",
+        "rep_row_vector",
+        "rep_matrix",
+        "rep_array"
+      ],
+      "scope": "exact_reference",
+      "note": "Scalar replication transposed derivative accumulates every seed, including empty width.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-diagonal-pullback",
+      "labels": [
+        "diag_matrix"
+      ],
+      "scope": "exact_reference",
+      "note": "Diagonal embedding transpose derivative extracts diagonal seeds.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-prefix-sum-transpose",
+      "labels": [
+        "cumulative_sum"
+      ],
+      "scope": "exact_reference",
+      "note": "Exact cumulative-sum adjoint is the reverse suffix sum.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-prefix-sum-difference",
+      "labels": [
+        "cumulative_sum"
+      ],
+      "scope": "exact_reference",
+      "note": "Adjacent prefix difference recovers the next value; rounded cancellation separately bounded.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-squared-norm-direction",
+      "labels": [
+        "dot_self"
+      ],
+      "scope": "exact_reference",
+      "note": "All-width exact quadratic expansion for squared norm, including zero extents.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-squared-norm-hvp",
+      "labels": [
+        "dot_self"
+      ],
+      "scope": "exact_reference",
+      "note": "HVP is twice the direction on every admitted coordinate.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-max-strict-local-gradient",
+      "labels": [
+        "max"
+      ],
+      "scope": "exact_reference",
+      "note": "Strictly separated maximum uses the selected branch derivative; ties remain separate.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-min-strict-local-gradient",
+      "labels": [
+        "min"
+      ],
+      "scope": "exact_reference",
+      "note": "Strictly separated minimum uses the selected branch derivative; ties remain separate.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-pi-binary16-rounding-cell",
+      "labels": [
+        "pi"
+      ],
+      "scope": "exact_reference",
+      "note": "Pi lies strictly inside the nearest-even binary16 cell of 201/64; decoding and actual provider binding separate.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-pi-bfloat16-rounding-cell",
+      "labels": [
+        "pi"
+      ],
+      "scope": "exact_reference",
+      "note": "Pi lies strictly inside the nearest-even bfloat16 cell of 201/64; decoding and actual provider binding separate.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-pi-binary32-rounding-cell",
+      "labels": [
+        "pi"
+      ],
+      "scope": "exact_reference",
+      "note": "Pi lies strictly inside the nearest-even binary32 cell of 13176795/4194304; decoding and actual provider binding separate.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-pi-binary64-rounding-cell",
+      "labels": [
+        "pi"
+      ],
+      "scope": "exact_reference",
+      "note": "Pi lies strictly inside the nearest-even binary64 cell of 884279719003555/281474976710656; decoding and actual provider binding separate.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-negative-infinity-not-finite",
+      "labels": [
+        "negative_infinity"
+      ],
+      "scope": "exact_reference",
+      "note": "Binary64 negative-infinity raw word fails the finite-magnitude admission predicate; no coercion to real zero.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-negative-infinity-not-nan-payload",
+      "labels": [
+        "negative_infinity"
+      ],
+      "scope": "exact_reference",
+      "note": "Negative infinity has zero fraction payload and sign bit one, distinguishing it from NaNs.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-inverse-beta-scaled-residual",
+      "labels": [
+        "inv_inc_beta"
+      ],
+      "scope": "conditional_numerical_contract",
+      "note": "Residual-to-root error using certified lower density bound; requires actual inverse-beta bracketing and derivative bound.",
+      "work_items": []
+    },
+    {
+      "id": "campaign-structure-gradient-contraction-error",
+      "labels": [],
+      "scope": "exact_reference",
+      "note": "Componentwise gradient bounds imply a directional derivative bound.",
+      "work_items": [
+        "shared:trace"
+      ]
+    },
+    {
+      "id": "campaign-structure-hvp-row-error",
+      "labels": [],
+      "scope": "exact_reference",
+      "note": "Row-wise Hessian enclosures imply componentwise HVP bounds; direction exact.",
+      "work_items": [
+        "shared:trace",
+        "shared:provider"
+      ]
+    },
+    {
+      "id": "campaign-structure-precision-error-intersection",
+      "labels": [
+        "precision_selection",
+        "numeric_cast"
+      ],
+      "scope": "exact_reference",
+      "note": "Intersection of two independently sound approximation enclosures remains sound.",
+      "work_items": [
+        "shared:float-formats",
+        "shared:provider"
+      ]
+    },
+    {
+      "id": "campaign-structure-simpson-sample-error",
+      "labels": [
+        "integrate_1d"
+      ],
+      "scope": "exact_reference",
+      "note": "Numerical sample error propagation of one Simpson panel; quadrature truncation remains separate.",
+      "work_items": []
+    }
+  ]
+}

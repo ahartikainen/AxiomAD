@@ -202,15 +202,23 @@ def build(root=ROOT, report=None):
         ['research/verification/maturity.json', 'research/verification/implementation-coverage.json', 'research/proof-batches/l4-coverage/check.py'])
 
     banks = []
-    bank_ids = set()
+    bank_problems = {}
     for filename in ['l4-bank.json', 'l4-bank-03.json']:
         path = 'research/proof-batches/' + filename
         if not (root / path).exists():
             continue
-        ids = [p['id'] for p in read(root, path)['problems']]
-        if len(set(ids)) != len(ids) or set(ids) & bank_ids:
+        problems = read(root, path)['problems']
+        ids = [p['id'] for p in problems]
+        if len(set(ids)) != len(ids):
             raise ValueError('duplicate proof-batch IDs')
-        bank_ids.update(ids)
+        overlap = set(ids) & bank_problems.keys()
+        if overlap:
+            # A standalone bank may remain available after incorporation into
+            # the master campaign, but only as an identical complete subset.
+            if overlap != set(ids) or any(bank_problems[p['id']] != p for p in problems):
+                raise ValueError('conflicting proof-batch IDs')
+            continue
+        bank_problems.update((p['id'], p) for p in problems)
         banks.append(dict(manifest=path, count=len(ids), problem_ids=ids))
 
     result = dict(schema_version=1, certification='planning_only',

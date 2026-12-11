@@ -1,0 +1,27 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! Exact cumulative-sum adjoint is the reverse suffix sum. Exploratory only. -/
+namespace AxiomADBatch.CampaignStructure
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+open scoped BigOperators
+
+theorem prefix_sum_transpose {n : Nat} (x w : Fin n → ℝ) : (∑ i, w i*(∑ j, if j≤i then x j else 0)) = ∑ j, (∑ i, if j≤i then w i else 0)*x j := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignStructure

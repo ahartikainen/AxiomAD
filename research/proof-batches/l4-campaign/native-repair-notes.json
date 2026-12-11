@@ -1,0 +1,52 @@
+[
+  {
+    "id": "pair-mul-policy",
+    "reason": "Finish reduced successful result relation without a no-progress simp.",
+    "validation": "not_yet_replayed_on_extracted_native_code"
+  },
+  {
+    "id": "local-add-policy",
+    "reason": "Avoid unfolding a constructor already reduced by bind composition; reduce Fma match before applying its policy.",
+    "validation": "not_yet_replayed_on_extracted_native_code"
+  },
+  {
+    "id": "local-sub-policy",
+    "reason": "Avoid unfolding a constructor already reduced by bind composition; reduce Fma match before applying its policy.",
+    "validation": "not_yet_replayed_on_extracted_native_code"
+  },
+  {
+    "id": "local-mul-policy",
+    "reason": "Avoid unfolding a constructor already reduced by bind composition; reduce Fma match before applying its policy.",
+    "validation": "not_yet_replayed_on_extracted_native_code"
+  },
+  {
+    "id": "local-square-policy",
+    "reason": "Avoid unfolding a constructor already reduced by bind composition; reduce Fma match before applying its policy.",
+    "validation": "not_yet_replayed_on_extracted_native_code"
+  },
+  {
+    "id": "local-reciprocal-policy",
+    "reason": "Avoid unfolding a constructor already reduced by bind composition; reduce Fma match before applying its policy.",
+    "validation": "not_yet_replayed_on_extracted_native_code"
+  },
+  {
+    "id": "local-div-policy",
+    "reason": "Avoid unfolding a constructor already reduced by bind composition; reduce Fma match before applying its policy.",
+    "validation": "not_yet_replayed_on_extracted_native_code"
+  },
+  {
+    "id": "local-sqrt-policy",
+    "reason": "Avoid unfolding a constructor already reduced by bind composition; reduce Fma match before applying its policy.",
+    "validation": "not_yet_replayed_on_extracted_native_code"
+  },
+  {
+    "id": "local-fma-policy",
+    "reason": "Avoid unfolding a constructor already reduced by bind composition; reduce Fma match before applying its policy.",
+    "validation": "not_yet_replayed_on_extracted_native_code"
+  },
+  {
+    "id": "bank-point-policy",
+    "reason": "Replace deprecated ite simp lemmas (warnings are errors).",
+    "validation": "not_yet_replayed_on_extracted_native_code"
+  }
+]

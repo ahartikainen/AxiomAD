@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! multi-normal-cholesky-two. 2D centered residuals with lower triangular factor. Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_multi_normal_cholesky_two_h_b_c (a b c x y : ℝ) (dom0 : 0<a) (dom1 : 0<c) (dom2 : 0 < (a : ℝ)) (dom3 : 0 < (c : ℝ)) (dom4 : (a : ℝ) ≠ 0) (dom5 : (c : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => (-(((((((-((x * a) / (a * a))) * qparam) / (qparam * qparam)) * ((y - ((b * x) / a)) / qparam)) + (((y - ((b * x) / a)) / qparam) * (((-((x * a) / (a * a))) * qparam) / (qparam * qparam)))) * 2) / (2 * 2)))) ((-((((((((((-((x * a) / (a * a))) * (c * c)) - (((-((x * a) / (a * a))) * c) * (c + c))) / ((c * c) * (c * c))) * ((y - ((b * x) / a)) / c)) + ((((-((x * a) / (a * a))) * c) / (c * c)) * ((-(y - ((b * x) / a))) / (c * c)))) + ((((-(y - ((b * x) / a))) / (c * c)) * (((-((x * a) / (a * a))) * c) / (c * c))) + (((y - ((b * x) / a)) / c) * ((((-((x * a) / (a * a))) * (c * c)) - (((-((x * a) / (a * a))) * c) * (c + c))) / ((c * c) * (c * c)))))) * 2) * (2 * 2)) / ((2 * 2) * (2 * 2)))) : ℝ) (c : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

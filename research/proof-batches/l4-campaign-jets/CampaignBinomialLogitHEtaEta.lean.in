@@ -1,0 +1,26 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! binomial-logit.  Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_binomial_logit_h_eta_eta (eta k n : ℝ) (dom0 : 0≤k) (dom1 : k≤n) (dom2 : 0 < ((1 + (Real.exp eta)) : ℝ)) (dom3 : ((1 + (Real.exp eta)) : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => (k - (n * ((Real.exp qparam) / (1 + (Real.exp qparam)))))) ((-(n * ((((Real.exp eta) * (1 + (Real.exp eta))) - ((Real.exp eta) * (Real.exp eta))) / ((1 + (Real.exp eta)) * (1 + (Real.exp eta)))))) : ℝ) (eta : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

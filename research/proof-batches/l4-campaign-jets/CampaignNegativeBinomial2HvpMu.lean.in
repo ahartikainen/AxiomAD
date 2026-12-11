@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! negative-binomial2. Conditional log-Gamma jet; fixed log-factorial omitted. Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_negative_binomial2_hvp_mu (mu phi k d_mu d_phi : ℝ) (lg lg1 lg2 : ℝ → ℝ) (dom0 : 0<mu) (dom1 : 0<phi) (dom2 : 0≤k) (dom3 : 0 < ((k + phi) : ℝ)) (dom4 : 0 < (phi : ℝ)) (dom5 : 0 < ((phi + mu) : ℝ)) (dom6 : 0 < (mu : ℝ)) (dom7 : ((phi + mu) : ℝ) ≠ 0) (dom8 : (mu : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => (((phi + qparam * d_phi) * (-(1 / ((phi + qparam * d_phi) + (mu + qparam * d_mu))))) + (k * ((1 / (mu + qparam * d_mu)) - (1 / ((phi + qparam * d_phi) + (mu + qparam * d_mu))))))) ((((d_phi * (-(1 / (phi + mu)))) + (phi * (-((-(d_phi + d_mu)) / ((phi + mu) * (phi + mu)))))) + (k * (((-d_mu) / (mu * mu)) - ((-(d_phi + d_mu)) / ((phi + mu) * (phi + mu)))))) : ℝ) (0 : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

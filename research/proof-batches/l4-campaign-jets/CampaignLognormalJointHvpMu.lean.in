@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! lognormal-joint.  Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_lognormal_joint_hvp_mu (x mu s d_x d_mu d_s : ℝ) (dom0 : 0<x) (dom1 : 0<s) (dom2 : 0 < (x : ℝ)) (dom3 : 0 < (s : ℝ)) (dom4 : (s : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => (-(((((-1) * ((Real.log (x + qparam * d_x)) - (mu + qparam * d_mu))) + (((Real.log (x + qparam * d_x)) - (mu + qparam * d_mu)) * (-1))) * ((2 * (s + qparam * d_s)) * (s + qparam * d_s))) / (((2 * (s + qparam * d_s)) * (s + qparam * d_s)) * ((2 * (s + qparam * d_s)) * (s + qparam * d_s)))))) ((-((((((((-1) * ((d_x / x) - d_mu)) + (((d_x / x) - d_mu) * (-1))) * ((2 * s) * s)) + ((((-1) * ((Real.log x) - mu)) + (((Real.log x) - mu) * (-1))) * (((2 * d_s) * s) + ((2 * s) * d_s)))) * (((2 * s) * s) * ((2 * s) * s))) - (((((-1) * ((Real.log x) - mu)) + (((Real.log x) - mu) * (-1))) * ((2 * s) * s)) * (((((2 * d_s) * s) + ((2 * s) * d_s)) * ((2 * s) * s)) + (((2 * s) * s) * (((2 * d_s) * s) + ((2 * s) * d_s)))))) / ((((2 * s) * s) * ((2 * s) * s)) * (((2 * s) * s) * ((2 * s) * s))))) : ℝ) (0 : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets

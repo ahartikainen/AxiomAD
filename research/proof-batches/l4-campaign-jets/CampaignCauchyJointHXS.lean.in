@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+/-! cauchy-joint.  Exact-real local reference, exploratory only. -/
+namespace AxiomADBatch.CampaignJets
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+-- Intentional ordered tactic fallbacks; kernel and axiom checks remain strict.
+set_option linter.unreachableTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+theorem campaign_cauchy_joint_h_x_s (x mu s : ℝ) (dom0 : 0<s) (dom1 : 0 < (s : ℝ)) (dom2 : 0 < ((1 + (((x - mu) / s) * ((x - mu) / s))) : ℝ)) (dom3 : (s : ℝ) ≠ 0) (dom4 : ((1 + (((x - mu) / s) * ((x - mu) / s))) : ℝ) ≠ 0) :
+    HasDerivAt (fun qparam : ℝ => (-((((qparam / (qparam * qparam)) * ((x - mu) / qparam)) + (((x - mu) / qparam) * (qparam / (qparam * qparam)))) / (1 + (((x - mu) / qparam) * ((x - mu) / qparam)))))) ((-(((((((((s * s) - (s * (s + s))) / ((s * s) * (s * s))) * ((x - mu) / s)) + ((s / (s * s)) * ((-(x - mu)) / (s * s)))) + ((((-(x - mu)) / (s * s)) * (s / (s * s))) + (((x - mu) / s) * (((s * s) - (s * (s + s))) / ((s * s) * (s * s)))))) * (1 + (((x - mu) / s) * ((x - mu) / s)))) - ((((s / (s * s)) * ((x - mu) / s)) + (((x - mu) / s) * (s / (s * s)))) * ((((-(x - mu)) / (s * s)) * ((x - mu) / s)) + (((x - mu) / s) * ((-(x - mu)) / (s * s)))))) / ((1 + (((x - mu) / s) * ((x - mu) / s))) * (1 + (((x - mu) / s) * ((x - mu) / s)))))) : ℝ) (s : ℝ) := by
+  {{PROOF}}
+
+end AxiomADBatch.CampaignJets
