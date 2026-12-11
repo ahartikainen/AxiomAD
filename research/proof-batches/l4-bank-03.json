@@ -171,12 +171,8 @@
     {
       "candidates": [
         {
-          "id": "repair-08",
-          "tactics": "unfold retain_until\nby_cases h1 : current.val < a.val <;> by_cases h2 : current.val < b.val <;> by_cases h3 : a.val < b.val <;> by_cases h4 : b.val < a.val\nall_goals simp [h1,h2,h3,h4]\nall_goals first | scalar_tac | (congr 1; scalar_tac)"
-        },
-        {
-          "id": "retain-explicit-cases-08",
-          "tactics": "unfold retain_until\nsplit <;> simp_all <;> split <;> simp_all <;> split <;> simp_all <;> try split <;> simp_all <;> scalar_tac"
+          "id": "repair-09",
+          "tactics": "unfold retain_until\nby_cases h1 : current.val < a.val <;> by_cases h2 : current.val < b.val <;> by_cases h3 : a.val < b.val <;> by_cases h4 : b.val < a.val\nall_goals simp [h1,h2,h3,h4]\nall_goals scalar_tac"
         }
       ],
       "depends_on": [],
@@ -1015,8 +1011,8 @@
     {
       "candidates": [
         {
-          "id": "repair-08",
-          "tactics": "have h := ((hasDerivAt_const b n).fun_sub (hasDerivAt_id b)).div_const n\nrefine ((h.mul_const z).div_const ((a+n)^2)).congr_deriv ?_\nsimp only [zero_sub,neg_div,neg_mul,one_mul]\nby_cases hn : n = 0\n· simp [hn]\nby_cases ha : a + n = 0\n· simp [ha]\nfield_simp [hn,ha] <;> ring"
+          "id": "repair-09",
+          "tactics": "have h := ((hasDerivAt_const b n).fun_sub (hasDerivAt_id b)).div_const n\nrefine ((h.mul_const z).div_const ((a+n)^2)).congr_deriv ?_\nsimp only [zero_sub,neg_div,neg_mul,one_mul]\nby_cases hn : n = 0\n· simp [hn]\nby_cases ha : a + n = 0\n· simp [ha]\nfield_simp [hn,ha]"
         }
       ],
       "depends_on": [],
@@ -1637,8 +1633,8 @@
     {
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have hp' : 0<p := lt_of_lt_of_le hm hp\nhave hq' : 0<q := lt_of_lt_of_le hm hq\nhave h1 := inverse_first_error_floor p q eps m hm hp hq h\nhave hpm : 0≤1/p := by positivity\nhave hqm : 0≤1/q := by positivity\nhave hpp : 1/p≤1/m := one_div_le_one_div_of_le hm hp\nhave hqq : 1/q≤1/m := one_div_le_one_div_of_le hm hq\nrw [show (1/p)^3-(1/q)^3=(1/p-1/q)*((1/p)^2+(1/p)*(1/q)+(1/q)^2) by ring,abs_mul]\nhave h2 : |(1/p)^2+(1/p)*(1/q)+(1/q)^2|≤3*(1/m)^2 := by\n  rw [abs_of_nonneg (by positivity)]\n  nlinarith [mul_le_mul hpp hpp hpm (by positivity),mul_le_mul hpp hqq hqm (by positivity),mul_le_mul hqq hqq hqm (by positivity)]\nhave h3 := mul_le_mul h1 h2 (abs_nonneg _) ((abs_nonneg _).trans h1)\ncalc\n  _ ≤ (eps/m^2)*(3*(1/m)^2) := h3\n  _ = _ := by field_simp; ring"
+          "id": "repair-09",
+          "tactics": "have hp' : 0<p := lt_of_lt_of_le hm hp\nhave hq' : 0<q := lt_of_lt_of_le hm hq\nhave h1 := inverse_first_error_floor p q eps m hm hp hq h\nhave hpm : 0≤1/p := by positivity\nhave hqm : 0≤1/q := by positivity\nhave hpp : 1/p≤1/m := one_div_le_one_div_of_le hm hp\nhave hqq : 1/q≤1/m := one_div_le_one_div_of_le hm hq\nrw [show (1/p)^3-(1/q)^3=(1/p-1/q)*((1/p)^2+(1/p)*(1/q)+(1/q)^2) by ring,abs_mul]\nhave h2 : |(1/p)^2+(1/p)*(1/q)+(1/q)^2|≤3*(1/m)^2 := by\n  rw [abs_of_nonneg (by positivity)]\n  nlinarith [mul_le_mul hpp hpp hpm (by positivity),mul_le_mul hpp hqq hqm (by positivity),mul_le_mul hqq hqq hqm (by positivity)]\nhave h3 := mul_le_mul h1 h2 (abs_nonneg _) ((abs_nonneg _).trans h1)\ncalc\n  _ ≤ (eps/m^2)*(3*(1/m)^2) := h3\n  _ = _ := by field_simp"
         }
       ],
       "depends_on": [
@@ -1656,8 +1652,8 @@
     {
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have hs := inverse_first_error_floor p q ep m hm hp hq he\nhave hpp : 1/p≤1/m := one_div_le_one_div_of_le hm hp\nhave hqq : 1/q≤1/m := one_div_le_one_div_of_le hm hq\nhave hpn : 0≤1/p := by positivity\nhave hqn : 0≤1/q := by positivity\nhave hd : |(1/p)^2-(1/q)^2|≤2*ep/m^3 := by\n  rw [show (1/p)^2-(1/q)^2=(1/p-1/q)*(1/p+1/q) by ring,abs_mul,abs_of_nonneg (add_nonneg hpn hqn)]\n  calc\n    _ ≤ (ep/m^2)*(2/m) := mul_le_mul hs (by linarith) (add_nonneg hpn hqn) ((abs_nonneg _).trans hs)\n    _ = _ := by field_simp; ring\nrw [show x*(1/p)^2-y*(1/q)^2=(x-y)*(1/p)^2+y*((1/p)^2-(1/q)^2) by ring]\ncalc\n  _ ≤ |(x-y)*(1/p)^2| + |y*((1/p)^2-(1/q)^2)| := abs_add_le _ _\n  _ ≤ _ := by\n    rw [abs_mul,abs_mul,abs_of_nonneg (sq_nonneg _)]\n    exact add_le_add (mul_le_mul hx (pow_le_pow_left₀ hpn hpp _) (sq_nonneg _) ((abs_nonneg _).trans hx)) (mul_le_mul_of_nonneg_left hd (abs_nonneg _))"
+          "id": "repair-09",
+          "tactics": "have hp' : 0 < p := lt_of_lt_of_le hm hp\nhave hq' : 0 < q := lt_of_lt_of_le hm hq\nhave hs := inverse_first_error_floor p q ep m hm hp hq he\nhave hpp : 1/p≤1/m := one_div_le_one_div_of_le hm hp\nhave hqq : 1/q≤1/m := one_div_le_one_div_of_le hm hq\nhave hpn : 0≤1/p := by positivity\nhave hqn : 0≤1/q := by positivity\nhave hsum : 1/p + 1/q ≤ 2/m := by\n  calc\n    _ ≤ 1/m + 1/m := add_le_add hpp hqq\n    _ = _ := by ring\nhave hd : |(1/p)^2-(1/q)^2|≤2*ep/m^3 := by\n  rw [show (1/p)^2-(1/q)^2=(1/p-1/q)*(1/p+1/q) by ring,abs_mul,abs_of_nonneg (add_nonneg hpn hqn)]\n  calc\n    _ ≤ (ep/m^2)*(2/m) := mul_le_mul hs hsum (add_nonneg hpn hqn) ((abs_nonneg _).trans hs)\n    _ = _ := by field_simp\nrw [show x*(1/p)^2-y*(1/q)^2=(x-y)*(1/p)^2+y*((1/p)^2-(1/q)^2) by ring]\ncalc\n  _ ≤ |(x-y)*(1/p)^2| + |y*((1/p)^2-(1/q)^2)| := abs_add_le _ _\n  _ = |x-y| * (1/p)^2 + |y| * |(1/p)^2-(1/q)^2| := by\n    simp only [abs_mul, abs_of_nonneg (sq_nonneg (1/p : ℝ))]\n  _ ≤ _ := add_le_add (mul_le_mul hx (pow_le_pow_left₀ hpn hpp 2) (sq_nonneg _) ((abs_nonneg _).trans hx)) (mul_le_mul_of_nonneg_left hd (abs_nonneg _))"
         }
       ],
       "depends_on": [

@@ -1,0 +1,218 @@
+{
+  "certification": "exploratory_only",
+  "commit": "df2803c4ac322735f0c117d93f32dd2605003e18",
+  "counts": {
+    "blocked": 6,
+    "check_passed": 2,
+    "failed": 16,
+    "new_lean_proofs": 8,
+    "proved_cumulative": 1346,
+    "replay_prerequisites": 38,
+    "retry_targets": 24,
+    "scheduled": 62,
+    "skipped": 1308
+  },
+  "failures": [
+    {
+      "attempts": 1,
+      "diagnostic": "Wave1LocalAddPolicy.lean:61:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\nFull error:\nWave1LocalAddPolicy.lean:72:0: error: AxiomADBatch.L4Wave1.local_add_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-add-policy"
+    },
+    {
+      "attempts": 1,
+      "diagnostic": "Wave1LocalDivPolicy.lean:76:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\nWave1LocalDivPolicy.lean:166:0: error: AxiomADBatch.L4Wave1.local_div_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-div-policy"
+    },
+    {
+      "attempts": 1,
+      "diagnostic": "Wave1LocalFmaPolicy.lean:79:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\nFull error:\nWave1LocalFmaPolicy.lean:116:0: error: AxiomADBatch.L4Wave1.local_fma_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-fma-policy"
+    },
+    {
+      "attempts": 1,
+      "diagnostic": "Wave1LocalReciprocalPolicy.lean:62:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\nWave1LocalReciprocalPolicy.lean:118:0: error: AxiomADBatch.L4Wave1.local_reciprocal_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-reciprocal-policy"
+    },
+    {
+      "attempts": 1,
+      "diagnostic": "Wave1LocalSqrtPolicy.lean:61:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\nWave1LocalSqrtPolicy.lean:103:0: error: AxiomADBatch.L4Wave1.local_sqrt_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-sqrt-policy"
+    },
+    {
+      "attempts": 1,
+      "diagnostic": "Wave1LocalSquarePolicy.lean:57:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\nWave1LocalSquarePolicy.lean:89:0: error: AxiomADBatch.L4Wave1.local_square_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-square-policy"
+    },
+    {
+      "attempts": 1,
+      "diagnostic": "Wave1LocalSubPolicy.lean:65:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\nFull error:\nWave1LocalSubPolicy.lean:86:0: error: AxiomADBatch.L4Wave1.local_sub_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-sub-policy"
+    },
+    {
+      "attempts": 1,
+      "diagnostic": "Wave1PairMulPolicy.lean:58:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\nWave1PairMulPolicy.lean:66:0: error: AxiomADBatch.L4Wave1.pair_mul_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "pair-mul-policy"
+    },
+    {
+      "attempts": 1,
+      "diagnostic": "Bank3InverseCubeErrorFloor.lean:44:28: error: No goals to be solved",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "bank3-inverse-cube-error-floor"
+    },
+    {
+      "attempts": 1,
+      "diagnostic": "Bank3InverseGaussianCurvatureError.lean:33:25: error: failed to prove positivity/nonnegativity/nonzeroness\nBank3InverseGaussianCurvatureError.lean:34:25: error: failed to prove positivity/nonnegativity/nonzeroness\nBank3InverseGaussianCurvatureError.lean:38:46: error: linarith failed to find a contradiction\nBank3InverseGaussianCurvatureError.lean:39:30: error: No goals to be solved\nBank3InverseGaussianCurvatureError.lean:44:40: error: Application type mismatch: The argument\nBank3InverseGaussianCurvatureError.lean:49:0: error: AxiomADBatch.L4Bank3.inverse_gaussian_curvature_error depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "bank3-inverse-gaussian-curvature-error"
+    },
+    {
+      "attempts": 1,
+      "diagnostic": "Bank3BetaShapeMixed.lean:36:25: error: this tactic is never executed",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "bank3-beta-shape-mixed"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "Bank3RetainOrderIndependent.lean:23:33: error: this tactic is never executed\nBank3RetainOrderIndependent.lean:21:35: error: simp_all made no progress\nBank3RetainOrderIndependent.lean:19:8: error: (kernel) declaration has metavariables 'AxiomADBatch.L4Bank3.retain_order_independent'\nBank3RetainOrderIndependent.lean:25:0: error: Registered declaration AxiomADBatch.L4Bank3.retain_order_independent is not a theorem",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "bank3-retain-order-independent"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "CampaignBesselKIntegrandHvpA.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (15000000) has been reached\nCampaignBesselKIntegrandHvpA.lean:81:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_a is not local to this module\nCampaignBesselKIntegrandHvpA.lean:93:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (15000000) has been reached\nCampaignBesselKIntegrandHvpA.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (15000000) has been reached\nCampaignBesselKIntegrandHvpA.lean:107:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_a is not local to this module",
+      "failure_kinds": [
+        "heartbeat_exhaustion"
+      ],
+      "id": "campaign-bessel-k-integrand-hvp-a"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "",
+      "failure_kinds": [
+        "timeout"
+      ],
+      "id": "campaign-bessel-k-integrand-hvp-t"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "CampaignBesselKIntegrandHvpX.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (15000000) has been reached\nCampaignBesselKIntegrandHvpX.lean:83:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_x is not local to this module\nCampaignBesselKIntegrandHvpX.lean:75:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (15000000) has been reached\nCampaignBesselKIntegrandHvpX.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (15000000) has been reached\nCampaignBesselKIntegrandHvpX.lean:110:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_x is not local to this module",
+      "failure_kinds": [
+        "heartbeat_exhaustion"
+      ],
+      "id": "campaign-bessel-k-integrand-hvp-x"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "CampaignBesselKIntegrandJvp.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (15000000) has been reached\nCampaignBesselKIntegrandJvp.lean:69:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_jvp is not local to this module\nCampaignBesselKIntegrandJvp.lean:81:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (15000000) has been reached\nCampaignBesselKIntegrandJvp.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (15000000) has been reached\nCampaignBesselKIntegrandJvp.lean:89:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_jvp is not local to this module",
+      "failure_kinds": [
+        "heartbeat_exhaustion"
+      ],
+      "id": "campaign-bessel-k-integrand-jvp"
+    }
+  ],
+  "locally_kernel_checked_candidates": [
+    "bank3-beta-shape-mixed",
+    "bank3-inverse-cube-error-floor",
+    "bank3-inverse-gaussian-curvature-error",
+    "campaign-bessel-k-integrand-hvp-a",
+    "campaign-bessel-k-integrand-hvp-t",
+    "campaign-bessel-k-integrand-hvp-x",
+    "campaign-bessel-k-integrand-jvp"
+  ],
+  "new_lean_targets": [
+    "bank-input-pair-success",
+    "bank-point-success-bits",
+    "bank3-beta-shape-a-second",
+    "bank3-gamma-tail-shape-second",
+    "bank3-initial-adj-empty",
+    "bank3-initial-adj-exact",
+    "bank3-initial-adj-length",
+    "bank3-inverse-first-error-floor"
+  ],
+  "notes": [
+    "The exact original input digest, previous ledger digest, archived context inventory digest and resume/artifact runner source blob hashes match retry-08. The archived verification context was used for offline evidence import because the full non-batch checkout is not reconstructed. Actual Actions must validate the context on the real Git checkout.",
+    "All 1346 carried entries pass the existing ledger identity/dependency and shard evidence checks. No locally checked candidate has been promoted into the carried ledger.",
+    "Seven mathematical candidates were compiled locally with Lean 4.36.0, warningAsError=true, offline Mathlib 4.36.0. Native candidates still require fresh extraction and strict kernel/audit in Actions.",
+    "Statements and official certification locks are unchanged. The two command checks are rerun. Bessel derivative timeout budget reduced to 180 seconds because typed intermediate derivations avoid global conversion."
+  ],
+  "remaining_targets": [
+    "l4-all-group-coverage",
+    "bank3-retain-order-independent",
+    "bank3-beta-shape-mixed",
+    "campaign-bessel-k-integrand-jvp",
+    "campaign-bessel-k-integrand-hvp-a",
+    "campaign-bessel-k-integrand-hvp-x",
+    "campaign-bessel-k-integrand-hvp-t",
+    "l4-master-campaign-integrity",
+    "bank3-inverse-cube-error-floor",
+    "bank3-inverse-gaussian-curvature-error",
+    "local-sub-policy",
+    "local-add-policy",
+    "pair-mul-policy",
+    "local-square-policy",
+    "local-reciprocal-policy",
+    "local-div-policy",
+    "local-sqrt-policy",
+    "local-fma-policy",
+    "local-mul-policy",
+    "bank-accumulate-policy",
+    "local-dispatch-policy",
+    "bank-accumulate-list-length",
+    "bank-accumulate-list-frame",
+    "bank-reverse-node-policy"
+  ],
+  "repaired_targets": [
+    "bank3-beta-shape-mixed",
+    "bank3-inverse-cube-error-floor",
+    "bank3-inverse-gaussian-curvature-error",
+    "bank3-retain-order-independent",
+    "campaign-bessel-k-integrand-hvp-a",
+    "campaign-bessel-k-integrand-hvp-t",
+    "campaign-bessel-k-integrand-hvp-x",
+    "campaign-bessel-k-integrand-jvp",
+    "local-add-policy",
+    "local-dispatch-policy",
+    "local-div-policy",
+    "local-fma-policy",
+    "local-mul-policy",
+    "local-reciprocal-policy",
+    "local-sqrt-policy",
+    "local-square-policy",
+    "local-sub-policy",
+    "pair-mul-policy"
+  ],
+  "run_id": 48833974102,
+  "schema_version": 1
+}
