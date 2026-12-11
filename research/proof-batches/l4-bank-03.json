@@ -127,8 +127,8 @@
       "timeout_seconds": 360,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have h1' : old < first := h1\nhave h2' : last < next := h2\nsimp [cell_advance,lifetime_reusable,h1',h2']"
+          "id": "repair-07",
+          "tactics": "have h1' : old < first := h1\nhave h2' : last < next := h2\nsimp [cell_advance,lifetime_reusable,h1',h2']\nexact h2"
         }
       ],
       "support": "rounded-graph"
@@ -163,8 +163,8 @@
       "timeout_seconds": 360,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have h1' : old < first := h1\nhave h2' : ¬ last < next := by scalar_tac\nsimp [cell_advance,lifetime_reusable,h1',h2']"
+          "id": "repair-07",
+          "tactics": "have h1' : old < first := h1\nhave h2' : ¬ last < next := by scalar_tac\nsimp [cell_advance,lifetime_reusable,h1',h2']\nexact h2"
         }
       ],
       "support": "rounded-graph"
@@ -181,8 +181,8 @@
       "timeout_seconds": 360,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "unfold retain_until\nsplit <;> split <;> split <;> split <;> simp_all <;> scalar_tac"
+          "id": "repair-07",
+          "tactics": "unfold retain_until\nby_cases h1 : current < a <;> by_cases h2 : current < b <;> by_cases h3 : a < b <;> by_cases h4 : b < a <;> simp [h1,h2,h3,h4] <;> scalar_tac"
         }
       ],
       "support": "rounded-graph"
@@ -199,8 +199,8 @@
       "timeout_seconds": 360,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "unfold retain_until\nsplit <;> simp_all <;> split <;> simp_all <;> scalar_tac"
+          "id": "repair-07",
+          "tactics": "unfold retain_until\nby_cases h : current < e <;> simp [h] <;> try scalar_tac"
         }
       ],
       "support": "rounded-graph"
@@ -253,8 +253,8 @@
       "timeout_seconds": 360,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "unfold rounded_ssa.initial_adj_loop\napply loop.spec_decr_nat (fun p : Tape × Usize => n.val-p.2.val)\n  (fun p => p.2.val ≤ n.val ∧ p.1.val = List.replicate p.2.val (z,z)) _ _ _ ?_ ?_\n· rintro ⟨adj,k⟩ ⟨hk,hm⟩\n  dsimp only at hk hm ⊢\n  unfold rounded_ssa.initial_adj_loop.body\n  split\n  next h =>\n    have hb : k.val < n.val := by scalar_tac\n    have hl : adj.val.length=k.val := by simp [hm]\n    apply WP.spec_bind (alloc.vec.Vec.push_spec adj (z,z) (by scalar_tac))\n    intro adj' ha'\n    apply WP.spec_bind (Usize.add_spec (x:=k) (y:=1#usize) (by scalar_tac))\n    intro j hj\n    have he : j.val=k.val+1 := by scalar_tac\n    apply (WP.spec_ok _).mpr\n    dsimp only\n    refine ⟨⟨by omega,?_⟩,by omega⟩\n    rw [ha',hm,he,List.replicate_succ_eq_append]\n  next h =>\n    have he : k.val=n.val := by scalar_tac\n    exact (WP.spec_ok _).mpr (by simpa [he] using hm)\n· exact ⟨Nat.zero_le _,rfl⟩"
+          "id": "repair-07",
+          "tactics": "unfold rounded_ssa.initial_adj_loop\napply loop.spec_decr_nat (fun p : Tape × Usize => n.val-p.2.val)\n  (fun p => p.2.val ≤ n.val ∧ p.1.val = List.replicate p.2.val (z,z)) _ _ _ ?_ ?_\n· rintro ⟨adj,k⟩ ⟨hk,hm⟩\n  dsimp only at hk hm ⊢\n  unfold rounded_ssa.initial_adj_loop.body\n  split\n  next h =>\n    have hb : k.val < n.val := by scalar_tac\n    have hl : adj.val.length=k.val := by simp [hm]\n    apply WP.spec_bind (alloc.vec.Vec.push_spec adj (z,z) (by scalar_tac))\n    intro adj' ha'\n    apply WP.spec_bind (Usize.add_spec (x:=k) (y:=1#usize) (by scalar_tac))\n    intro j hj\n    have he : j.val=k.val+1 := by scalar_tac\n    apply (WP.spec_ok _).mpr\n    dsimp only\n    refine ⟨⟨by omega,?_⟩,by omega⟩\n    rw [ha',hm,he]\n    simpa only [List.replicate_one] using (List.replicate_append_replicate (n:=k.val) (m:=1) (a:=(z,z)))\n  next h =>\n    have he : k.val=n.val := by scalar_tac\n    exact (WP.spec_ok _).mpr (by simpa [he] using hm)\n· exact ⟨Nat.zero_le _,rfl⟩"
         }
       ],
       "support": "rounded-graph"
@@ -406,8 +406,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "unfold roundUnits\nsplit <;> simp"
+          "id": "repair-07",
+          "tactics": "unfold roundUnits\ndsimp only\nby_cases h : d < 2 * (m % d) ∨ 2 * (m % d) = d ∧ (m / d) % 2 = 1 <;> simp [h]"
         }
       ]
     },
@@ -741,8 +741,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have hc' : 0<c+k := by linarith\nhave hk' : 0<k+1 := by linarith\nhave hA : 0≤(a+k)/(c+k) := div_nonneg (by linarith) hc'.le\nhave hB : 0≤(b+k)/(k+1) := div_nonneg (by linarith) hk'.le\nhave h1 := future_ratio_bound a c n k hc hk\nhave h2 := future_ratio_bound b 1 n k (by linarith) hk\nrw [abs_mul,abs_mul,abs_of_nonneg hA,abs_of_nonneg hB]\nexact mul_le_mul (mul_le_mul_of_nonneg_left h1 (abs_nonneg z)) (by simpa [add_comm 1] using h2) hB (mul_nonneg (abs_nonneg z) (le_trans zero_le_one (le_max_left _ _)))"
+          "id": "repair-07",
+          "tactics": "have hc' : 0<c+k := by linarith\nhave hk' : 0<k+1 := by linarith\nhave hA : 0≤(a+k)/(c+k) := div_nonneg (by linarith) hc'.le\nhave hB : 0≤(b+k)/(k+1) := div_nonneg (by linarith) hk'.le\nhave h1 := future_ratio_bound a c n k hc hk\nhave h2 := future_ratio_bound b 1 n k (by linarith) hk\nrw [abs_mul,abs_mul,abs_of_nonneg hA,abs_of_nonneg hB]\nexact mul_le_mul (mul_le_mul_of_nonneg_left h1 (abs_nonneg z)) (by simpa only [add_comm 1 k,add_comm 1 n] using h2) hB (mul_nonneg (abs_nonneg z) (le_trans zero_le_one (le_max_left _ _)))"
         }
       ]
     },
@@ -775,8 +775,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "field_simp\n<;> ring"
+          "id": "repair-07",
+          "tactics": "field_simp"
         }
       ]
     },
@@ -792,8 +792,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "field_simp\n<;> ring"
+          "id": "repair-07",
+          "tactics": "field_simp"
         }
       ]
     },
@@ -826,8 +826,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have hd := (hasDerivAt_id a).add_const n\nconvert (hasDerivAt_const a z).div hd h using 1 <;> simp <;> ring"
+          "id": "repair-07",
+          "tactics": "have hd := (hasDerivAt_id a).add_const n\nrefine ((hasDerivAt_const a z).fun_div hd h).congr_deriv ?_\nsimp only [id_eq,zero_mul,sub_zero,zero_sub,mul_one]"
         }
       ]
     },
@@ -843,8 +843,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have hd := ((hasDerivAt_id a).add_const n).pow 2\nconvert (hasDerivAt_const a (-z)).div hd (pow_ne_zero _ h) using 1 <;> simp <;> field_simp <;> ring"
+          "id": "repair-07",
+          "tactics": "have hd := ((hasDerivAt_id a).add_const n).pow 2\nrefine ((hasDerivAt_const a (-z)).fun_div hd (pow_ne_zero _ h)).congr_deriv ?_\nsimp only [id_eq,mul_one,zero_mul,zero_sub]\n<;> try norm_num\n<;> field_simp\n<;> ring"
         }
       ]
     },
@@ -949,8 +949,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "unfold betaRatio\nhave h := ((hasDerivAt_const b n).sub (hasDerivAt_id b)).div_const n\nconvert (h.const_mul ((a+n-1)/(a+n))).mul_const z using 1 <;> simp <;> ring"
+          "id": "repair-07",
+          "tactics": "unfold betaRatio\nhave h := ((hasDerivAt_const b n).fun_sub (hasDerivAt_id b)).div_const n\nrefine ((h.const_mul ((a+n-1)/(a+n))).mul_const z).congr_deriv ?_\nsimp only [zero_sub,neg_div,mul_neg]\n<;> ring"
         }
       ]
     },
@@ -987,8 +987,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "unfold betaRatio\nhave hd := (hasDerivAt_id a).add_const n\nhave hd' := hd.sub_const 1\nconvert (((hd'.div hd h).mul_const ((n-b)/n)).mul_const z) using 1 <;> simp <;> field_simp <;> ring"
+          "id": "repair-07",
+          "tactics": "unfold betaRatio\nhave hd := (hasDerivAt_id a).add_const n\nhave hd' := hd.sub_const 1\nrefine (((hd'.fun_div hd h).mul_const ((n-b)/n)).mul_const z).congr_deriv ?_\nsimp only [id_eq,one_mul,sub_zero]\n<;> field_simp\n<;> ring"
         }
       ]
     },
@@ -1004,8 +1004,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have hd := ((hasDerivAt_id a).add_const n).pow 2\nconvert (hasDerivAt_const a (((n-b)/n)*z)).div hd (pow_ne_zero _ h) using 1 <;> simp <;> field_simp <;> ring"
+          "id": "repair-07",
+          "tactics": "have hd := ((hasDerivAt_id a).add_const n).pow 2\nrefine ((hasDerivAt_const a (((n-b)/n)*z)).fun_div hd (pow_ne_zero _ h)).congr_deriv ?_\nsimp only [id_eq,mul_one,zero_mul,zero_sub]\n<;> try norm_num\n<;> field_simp\n<;> ring"
         }
       ]
     },
@@ -1021,8 +1021,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have h := ((hasDerivAt_const b n).sub (hasDerivAt_id b)).div_const n\nconvert ((h.mul_const z).div_const ((a+n)^2)) using 1 <;> simp <;> ring"
+          "id": "repair-07",
+          "tactics": "have h := ((hasDerivAt_const b n).fun_sub (hasDerivAt_id b)).div_const n\nrefine ((h.mul_const z).div_const ((a+n)^2)).congr_deriv ?_\nsimp only [zero_sub,neg_div,neg_mul,one_mul,neg_neg,div_div_eq_mul_div,div_mul_eq_mul_div]\n<;> ring"
         }
       ]
     },
@@ -1072,8 +1072,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "calc\n  _ ≤ |r*h+2*dr*d| + |ddr*v| := abs_add_le _ _\n  _ ≤ (|r*h| + |2*dr*d|)+ |ddr*v| := add_le_add_right (abs_add_le _ _) _\n  _ ≤ _ := by\n    simp only [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]\n    exact add_le_add (add_le_add (mul_le_mul hr hh (abs_nonneg _) ((abs_nonneg _).trans hr)) (mul_le_mul (mul_le_mul_of_nonneg_left ha (by norm_num)) hd (abs_nonneg _) (by positivity))) (mul_le_mul hb hv (abs_nonneg _) ((abs_nonneg _).trans hb))"
+          "id": "repair-07",
+          "tactics": "calc\n  _ ≤ |r*h+2*dr*d| + |ddr*v| := abs_add_le _ _\n  _ ≤ (|r*h| + |2*dr*d|)+ |ddr*v| := add_le_add_left (abs_add_le _ _) _\n  _ ≤ _ := by\n    simp only [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]\n    exact add_le_add (add_le_add (mul_le_mul hr hh (abs_nonneg _) ((abs_nonneg _).trans hr)) (mul_le_mul (mul_le_mul_of_nonneg_left ha (by norm_num)) hd (abs_nonneg _) (mul_nonneg (by norm_num) ((abs_nonneg _).trans ha)))) (mul_le_mul hb hv (abs_nonneg _) ((abs_nonneg _).trans hb))"
         }
       ]
     },
@@ -1089,8 +1089,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "calc\n  _ ≤ |r*hij+ri*dj+rj*di| + |rij*v| := abs_add_le _ _\n  _ ≤ (|r*hij+ri*dj| + |rj*di|)+ |rij*v| := add_le_add_right (abs_add_le _ _) _\n  _ ≤ ((|r*hij| + |ri*dj|)+ |rj*di|)+ |rij*v| := add_le_add_right (add_le_add_right (abs_add_le _ _) _) _\n  _ ≤ _ := by\n    simp only [abs_mul]\n    exact add_le_add (add_le_add (add_le_add (mul_le_mul hr hh (abs_nonneg _) ((abs_nonneg _).trans hr)) (mul_le_mul hi hdj (abs_nonneg _) ((abs_nonneg _).trans hi))) (mul_le_mul hj hdi (abs_nonneg _) ((abs_nonneg _).trans hj))) (mul_le_mul hijr hv (abs_nonneg _) ((abs_nonneg _).trans hijr))"
+          "id": "repair-07",
+          "tactics": "calc\n  _ ≤ |r*hij+ri*dj+rj*di| + |rij*v| := abs_add_le _ _\n  _ ≤ (|r*hij+ri*dj| + |rj*di|)+ |rij*v| := add_le_add_left (abs_add_le _ _) _\n  _ ≤ ((|r*hij| + |ri*dj|)+ |rj*di|)+ |rij*v| := add_le_add_left (add_le_add_left (abs_add_le _ _) _) _\n  _ ≤ _ := by\n    simp only [abs_mul]\n    exact add_le_add (add_le_add (add_le_add (mul_le_mul hr hh (abs_nonneg _) ((abs_nonneg _).trans hr)) (mul_le_mul hi hdj (abs_nonneg _) ((abs_nonneg _).trans hi))) (mul_le_mul hj hdi (abs_nonneg _) ((abs_nonneg _).trans hj))) (mul_le_mul hijr hv (abs_nonneg _) ((abs_nonneg _).trans hijr))"
         }
       ]
     },
@@ -1174,8 +1174,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "cases n with\n| zero => exact Or.inr rfl\n| succ n =>\n  left\n  induction n with\n  | zero => simp\n  | succ n ih =>\n    rw [Finset.sum_range_succ]\n    simp only [Nat.succ_sub_one] at ih ⊢\n    nlinarith [hs n]"
+          "id": "repair-07",
+          "tactics": "cases n with\n| zero => exact Or.inr rfl\n| succ n =>\n  left\n  induction n with\n  | zero => simp <;> ring_nf <;> rfl\n  | succ n ih =>\n    rw [Finset.sum_range_succ]\n    simp only [Nat.succ_sub_one] at ih ⊢\n    nlinarith [hs n]"
         }
       ]
     },
@@ -1395,8 +1395,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have ha := ((hasDerivAt_id t).mul_const da).const_add a\nhave hx := ((hasDerivAt_id t).mul_const dx).const_add x\nhave hy := ((hasDerivAt_id t).mul_const dy).const_add y\nconvert hy.add (ha.mul hx) using 1 <;> simp <;> ring"
+          "id": "repair-07",
+          "tactics": "have ha : HasDerivAt (fun s : ℝ => a+s*da) da t := by\n  refine (((hasDerivAt_id t).mul_const da).const_add a).congr_deriv ?_\n  exact one_mul _\nhave hx : HasDerivAt (fun s : ℝ => x+s*dx) dx t := by\n  refine (((hasDerivAt_id t).mul_const dx).const_add x).congr_deriv ?_\n  exact one_mul _\nhave hy : HasDerivAt (fun s : ℝ => y+s*dy) dy t := by\n  refine (((hasDerivAt_id t).mul_const dy).const_add y).congr_deriv ?_\n  exact one_mul _\nrefine (hy.fun_add (ha.fun_mul hx)).congr_deriv ?_\nring"
         }
       ]
     },
@@ -1505,8 +1505,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "rw [show dds*q+2*ds*dq+s*ddq-(dds0*q0+2*ds0*dq0+s0*ddq0)=(dds*q-dds0*q0)+2*(ds*dq-ds0*dq0)+(s*ddq-s0*ddq0) by ring]\ncalc\n  _ ≤ |(dds*q-dds0*q0)+2*(ds*dq-ds0*dq0)| + |s*ddq-s0*ddq0| := abs_add_le _ _\n  _ ≤ (|dds*q-dds0*q0| + |2*(ds*dq-ds0*dq0)|)+ |s*ddq-s0*ddq0| := add_le_add_right (abs_add_le _ _) _\n  _ ≤ _ := by\n    rw [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]\n    exact add_le_add (add_le_add (gram_scale_error q q0 dds dds0 eQ eDDS hq hdds) (mul_le_mul_of_nonneg_left (gram_scale_error dq dq0 ds ds0 eDQ eDS hdq hds) (by norm_num))) (gram_scale_error ddq ddq0 s s0 eDDQ eS hddq hs)"
+          "id": "repair-07",
+          "tactics": "rw [show dds*q+2*ds*dq+s*ddq-(dds0*q0+2*ds0*dq0+s0*ddq0)=(dds*q-dds0*q0)+2*(ds*dq-ds0*dq0)+(s*ddq-s0*ddq0) by ring]\ncalc\n  _ ≤ |(dds*q-dds0*q0)+2*(ds*dq-ds0*dq0)| + |s*ddq-s0*ddq0| := abs_add_le _ _\n  _ ≤ (|dds*q-dds0*q0| + |2*(ds*dq-ds0*dq0)|)+ |s*ddq-s0*ddq0| := add_le_add_left (abs_add_le _ _) _\n  _ ≤ _ := by\n    rw [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]\n    exact add_le_add (add_le_add (gram_scale_error q q0 dds dds0 eQ eDDS hq hdds) (mul_le_mul_of_nonneg_left (gram_scale_error dq dq0 ds ds0 eDQ eDS hdq hds) (by norm_num))) (gram_scale_error ddq ddq0 s s0 eDDQ eS hddq hs)"
         }
       ]
     },
@@ -1522,8 +1522,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have hy : |y|≤|x| + |x-y| := by\n  calc\n    _ = |x-(x-y)| := by congr 1 <;> ring\n    _ ≤ |x| + |x-y| := abs_sub_le _ _ _\nhave h3 : |x-z|≤|x-y| + |y-z| := by\n  rw [show x-z=(x-y)+(y-z) by ring]\n  exact abs_add_le _ _\nnlinarith [mul_le_mul_of_nonneg_left hy hd,mul_le_mul_of_nonneg_left h1 hd]"
+          "id": "repair-07",
+          "tactics": "have hy : |y|≤|x| + |x-y| := by\n  calc\n    _ = |x-(x-y)| := by congr 1 <;> ring\n    _ ≤ |x| + |x-y| := by simpa only [sub_eq_add_neg,abs_neg] using (abs_add_le x (-(x-y)))\nhave h3 : |x-z|≤|x-y| + |y-z| := by\n  rw [show x-z=(x-y)+(y-z) by ring]\n  exact abs_add_le _ _\nnlinarith [mul_le_mul_of_nonneg_left hy hd,mul_le_mul_of_nonneg_left h1 hd]"
         }
       ]
     },
@@ -1558,8 +1558,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "omega"
+          "id": "repair-07",
+          "tactics": "have ha := abs_lt.mp h\nomega"
         }
       ]
     },
@@ -1592,8 +1592,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have hc := hf.comp x hg\nrw [h] at hc\nhave he : df*dg=1 := hc.unique (hasDerivAt_id x)\napply (eq_div_iff hn).2\nsimpa [mul_comm] using he"
+          "id": "repair-07",
+          "tactics": "have hc := hf.comp x hg\nchange HasDerivAt (fun t => f (g t)) (df*dg) x at hc\nrw [h] at hc\nhave he : df*dg=1 := hc.unique (hasDerivAt_id x)\napply (eq_div_iff hn).2\nsimpa [mul_comm] using he"
         }
       ]
     },
@@ -1626,8 +1626,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have hp' : 0<p := lt_of_lt_of_le hm hp\nhave hq' : 0<q := lt_of_lt_of_le hm hq\nrw [show 1/p-1/q=(q-p)/(p*q) by field_simp; ring,abs_div,abs_of_pos (mul_pos hp' hq'),abs_sub_comm q p]\napply le_trans (div_le_div_of_nonneg_right h (mul_pos hp' hq').le)\napply div_le_div_of_nonneg_left ((abs_nonneg _).trans h) (by positivity)\nsimpa [pow_two] using mul_le_mul hp hq hm.le hp'.le"
+          "id": "repair-07",
+          "tactics": "have hp' : 0<p := lt_of_lt_of_le hm hp\nhave hq' : 0<q := lt_of_lt_of_le hm hq\nrw [show 1/p-1/q=(q-p)/(p*q) by field_simp <;> ring,abs_div,abs_of_pos (mul_pos hp' hq'),abs_sub_comm q p]\napply le_trans (div_le_div_of_nonneg_right h (mul_pos hp' hq').le)\napply div_le_div_of_nonneg_left ((abs_nonneg _).trans h) (by positivity)\nsimpa [pow_two] using mul_le_mul hp hq hm.le hp'.le"
         }
       ]
     },
@@ -1681,8 +1681,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have hp : 0<1-Real.exp x := sub_pos.mpr (by simpa using Real.exp_lt_exp.mpr hx)\nhave h := (hasDerivAt_const x (1:ℝ)).sub (Real.hasDerivAt_exp x)\nconvert h.log (ne_of_gt hp) using 1 <;> simp <;> ring"
+          "id": "repair-07",
+          "tactics": "have hp : 0<1-Real.exp x := sub_pos.mpr (by simpa using Real.exp_lt_exp.mpr hx)\nhave h := (hasDerivAt_const x (1:ℝ)).fun_sub (Real.hasDerivAt_exp x)\nexact (h.log (ne_of_gt hp)).congr_deriv (by simp)"
         }
       ]
     },
@@ -1817,8 +1817,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have hrow : i/cols<rows := (Nat.div_lt_iff_lt_mul hc).2 hi\nhave hmod : (i%cols*rows+i/cols)%rows=i/cols := by simp [Nat.add_mod,Nat.mul_mod,Nat.mod_eq_of_lt hrow]\nhave hdiv : (i%cols*rows+i/cols)/rows=i%cols := by\n  rw [Nat.mul_comm (i%cols),Nat.mul_add_div hr]\n  simp [Nat.div_eq_of_lt hrow]\nrw [hmod,hdiv]\nomega"
+          "id": "repair-07",
+          "tactics": "have hrow : i/cols<rows := (Nat.div_lt_iff_lt_mul hc).2 hi\nhave hmod : (i%cols*rows+i/cols)%rows=i/cols := by simp [Nat.add_mod,Nat.mul_mod,Nat.mod_eq_of_lt hrow]\nhave hdiv : (i%cols*rows+i/cols)/rows=i%cols := by\n  rw [Nat.mul_comm (i%cols),Nat.mul_add_div hr]\n  simp [Nat.div_eq_of_lt hrow]\nrw [hmod,hdiv]\nexact Nat.div_add_mod' i cols"
         }
       ]
     },
@@ -2021,8 +2021,8 @@
       "timeout_seconds": 180,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "apply HasDerivAt.sum\nintro i hi\nexact (h i).const_mul (a i)"
+          "id": "repair-07",
+          "tactics": "apply HasDerivAt.fun_sum\nintro i hi\nexact (h i).const_mul (a i)"
         }
       ]
     },

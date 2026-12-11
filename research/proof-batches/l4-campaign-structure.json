@@ -304,8 +304,8 @@
       "timeout_seconds": 300,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "simp only [Finset.mul_sum,Finset.sum_mul]\nrw [Finset.sum_comm]\napply Finset.sum_congr rfl\nintro j hj\napply Finset.sum_congr rfl\nintro i hi\nby_cases h : j≤i <;> simp [h]"
+          "id": "repair-07",
+          "tactics": "simp only [Finset.mul_sum,Finset.sum_mul]\nrw [Finset.sum_comm]\napply Finset.sum_congr rfl\nintro j hj\napply Finset.sum_congr rfl\nintro i hi\nby_cases h : j ≤ i <;> simp [h]"
         }
       ]
     },
@@ -355,8 +355,8 @@
       "timeout_seconds": 300,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "have h : HasDerivAt (fun t : ℝ => x i+t*d i) (d i) 0 := by\n  simpa using (hasDerivAt_const (0:ℝ) (x i)).add ((hasDerivAt_id (0:ℝ)).mul_const (d i))\nexact h.const_mul 2"
+          "id": "repair-07",
+          "tactics": "have h : HasDerivAt (fun t : ℝ => x i+t*d i) (d i) 0 := by\n  refine (((hasDerivAt_id (0:ℝ)).mul_const (d i)).const_add (x i)).congr_deriv ?_\n  exact one_mul _\nexact h.const_mul 2"
         }
       ]
     },
@@ -508,8 +508,8 @@
       "timeout_seconds": 300,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "apply (le_div_iff₀ hs).2\ncalc\n  |a-b|*lowerSlope = lowerSlope*|a-b| := mul_comm _ _\n  _ ≤ |target| := h\n  _ ≤ e := he"
+          "id": "repair-07",
+          "tactics": "apply (le_div_iff₀ hs).2\ncalc\n  |a-b| * lowerSlope = lowerSlope * |a-b| := mul_comm _ _\n  _ ≤ |target| := h\n  _ ≤ e := he"
         }
       ]
     },
@@ -525,8 +525,8 @@
       "timeout_seconds": 300,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "rw [← Finset.sum_sub_distrib]\ncalc\n  |∑ i,ghat i*d i-g i*d i| ≤ ∑ i,|ghat i*d i-g i*d i| := Finset.abs_sum_le_sum_abs _ _\n  _ ≤ ∑ i,e i*|d i| := by\n    apply Finset.sum_le_sum\n    intro i hi\n    rw [← sub_mul,abs_mul]\n    exact mul_le_mul_of_nonneg_right (h i) (abs_nonneg _)"
+          "id": "repair-07",
+          "tactics": "rw [← Finset.sum_sub_distrib]\ncalc\n  |(∑ i, (ghat i*d i-g i*d i))| ≤ ∑ i,|ghat i*d i-g i*d i| := Finset.abs_sum_le_sum_abs _ _\n  _ ≤ ∑ i,e i*|d i| := by\n    apply Finset.sum_le_sum\n    intro i hi\n    rw [← sub_mul,abs_mul]\n    exact mul_le_mul_of_nonneg_right (h i) (abs_nonneg _)"
         }
       ]
     },
@@ -542,8 +542,8 @@
       "timeout_seconds": 300,
       "candidates": [
         {
-          "id": "designed",
-          "tactics": "rw [← Finset.sum_sub_distrib]\ncalc\n  |∑ j,Hhat i j*v j-H i j*v j| ≤ ∑ j,|Hhat i j*v j-H i j*v j| := Finset.abs_sum_le_sum_abs _ _\n  _ ≤ ∑ j,e i j*|v j| := by\n    apply Finset.sum_le_sum\n    intro j hj\n    rw [← sub_mul,abs_mul]\n    exact mul_le_mul_of_nonneg_right (h j) (abs_nonneg _)"
+          "id": "repair-07",
+          "tactics": "rw [← Finset.sum_sub_distrib]\ncalc\n  |(∑ j, (Hhat i j*v j-H i j*v j))| ≤ ∑ j,|Hhat i j*v j-H i j*v j| := Finset.abs_sum_le_sum_abs _ _\n  _ ≤ ∑ j,e i j*|v j| := by\n    apply Finset.sum_le_sum\n    intro j hj\n    rw [← sub_mul,abs_mul]\n    exact mul_le_mul_of_nonneg_right (h j) (abs_nonneg _)"
         }
       ]
     },

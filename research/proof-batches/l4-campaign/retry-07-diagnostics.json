@@ -1,0 +1,658 @@
+{
+  "schema_version": 1,
+  "run_id": "48717335295",
+  "commit": "394355379a7df38d5c974d1102c498dc4d40d217",
+  "certification": "exploratory_only",
+  "counts": {
+    "proved_cumulative": 1271,
+    "check_passed": 2,
+    "failed": 85,
+    "blocked": 12,
+    "heartbeat_exhaustion": 43,
+    "ordinary_lean_failure": 42
+  },
+  "needs_research": [
+    {
+      "id": "local-add-policy",
+      "failed_lean_runs_since_pass": 9,
+      "latest_status": "failed"
+    },
+    {
+      "id": "local-fma-policy",
+      "failed_lean_runs_since_pass": 9,
+      "latest_status": "failed"
+    },
+    {
+      "id": "local-square-policy",
+      "failed_lean_runs_since_pass": 9,
+      "latest_status": "failed"
+    },
+    {
+      "id": "pair-mul-policy",
+      "failed_lean_runs_since_pass": 9,
+      "latest_status": "failed"
+    },
+    {
+      "id": "local-div-policy",
+      "failed_lean_runs_since_pass": 8,
+      "latest_status": "failed"
+    },
+    {
+      "id": "local-reciprocal-policy",
+      "failed_lean_runs_since_pass": 8,
+      "latest_status": "failed"
+    },
+    {
+      "id": "local-sqrt-policy",
+      "failed_lean_runs_since_pass": 8,
+      "latest_status": "failed"
+    },
+    {
+      "id": "local-sub-policy",
+      "failed_lean_runs_since_pass": 8,
+      "latest_status": "failed"
+    }
+  ],
+  "failures": [
+    {
+      "id": "bank-input-pair-success",
+      "group": "151-native-graph-policy",
+      "kind": "lean_failure",
+      "diagnostic": "BankInputPairSuccess.lean:21:153: error: unsolved goals\ncase pos\na : exact_matvec.ActiveWord\np : Pair\nh : (literal a.value, literal a.direction) = p\nhv : ↑a.value % RoundedWordOrder.sign < RoundedWordOrder.infinity\nhd : ↑a.direction % RoundedWordOrder.sign < RoundedWordOrder.infinity\n⊢ p.1 = literal a.value ∧ p.2 = literal a.direction\n\ncase neg\na : exact_matvec.ActiveWord\np : Pair\nh :\n  ((if ↑a.direction % RoundedWordOrder.sign < RoundedWordOrder.infinity then some (literal a.direction) else none).bind\n      fun d => some (literal a.value, d)) =\n    some p\nhv : ↑a.value % RoundedWordOrder.sign < RoundedWordOrder.infinity\nhd : RoundedWordOrder.infinity ≤ ↑a.direction % RoundedWordOrder.sign\n⊢ p.1 = literal a.value ∧ p.2 = literal a.direction\n\ncase pos\na : exact_matvec.ActiveWord\np : Pair\nh :\n  ((if ↑a.value % RoundedWordOrder.sign < RoundedWordOrder.infinity then some (literal a.value) else none).bind",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank-point-success-bits",
+      "group": "151-native-graph-policy",
+      "kind": "lean_failure",
+      "diagnostic": "BankPointSuccessBits.lean:21:125: error: unsolved goals\ncase isTrue\nw : U64\nb : Bounded\nh✝ : ↑w % RoundedWordOrder.sign < RoundedWordOrder.infinity\nh : { estimate := w, lower := w, upper := w } = b\n⊢ b.estimate = w ∧ b.lower = w ∧ b.upper = w",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-beta-shape-a-derivative",
+      "group": "167-hypergeom-active-series",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3BetaShapeADerivative.lean:33:97: error: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-beta-shape-a-second",
+      "group": "167-hypergeom-active-series",
+      "kind": "lean_failure",
+      "diagnostic": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nBank3BetaShapeASecond.lean:28:154: error: unsolved goals\ncase e'_8\na b z n : ℝ\nh : a + n ≠ 0\nhd : HasDerivAt ((fun x => id x + n) ^ 2) (↑2 * (id a + n) ^ (2 - 1) * 1) a\n⊢ (fun t => n * z * (n * t ^ 2 + n ^ 2 * t * 2 + n ^ 3)⁻¹ - b * z * (n * t ^ 2 + n ^ 2 * t * 2 + n ^ 3)⁻¹) =\n    (fun x => n * z * n⁻¹ - b * z * n⁻¹) / (fun x => n + x) ^ 2",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-beta-shape-b-derivative",
+      "group": "167-hypergeom-active-series",
+      "kind": "lean_failure",
+      "diagnostic": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nBank3BetaShapeBDerivative.lean:29:128: error: unsolved goals\ncase e'_9\na b z n : ℝ\nh : HasDerivAt (fun x => ((fun x => n) - id) x / n) ((0 - 1) / n) b\n⊢ True ∨ z = 0",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-beta-shape-mixed",
+      "group": "167-hypergeom-active-series",
+      "kind": "lean_failure",
+      "diagnostic": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nBank3BetaShapeMixed.lean:28:123: error: unsolved goals\ncase e'_9\na b z n : ℝ\nh : HasDerivAt (fun x => ((fun x => n) - id) x / n) ((0 - 1) / n) b\n⊢ -(z * (n * a ^ 2 + n ^ 2 * a * 2 + n ^ 3)⁻¹) = -(z * n⁻¹ * (n * a * 2 + n ^ 2 + a ^ 2)⁻¹)",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-cell-reuse-second-live",
+      "group": "164-native-guard-composition",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3CellReuseSecondLive.lean:19:269: error: unsolved goals\nold first last next finish : Usize\nh1 : ↑old < ↑first\nh2 : ↑next ≤ ↑last\nh1' : old < first\nh2' : ¬last < next\n⊢ ↑next ≤ ↑last",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-cell-reuse-two-writes",
+      "group": "164-native-guard-composition",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3CellReuseTwoWrites.lean:19:277: error: unsolved goals\nold first last next finish : Usize\nh1 : ↑old < ↑first\nh2 : ↑last < ↑next\nh1' : old < first\nh2' : last < next\n⊢ ↑last < ↑next",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-dual-axpy-jvp",
+      "group": "169-simd-packet-and-layout",
+      "kind": "lean_failure",
+      "diagnostic": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nBank3DualAxpyJvp.lean:28:164: error: unsolved goals\ncase e'_8\na da x dx y dy t : ℝ\nha : HasDerivAt (fun x => a + id x * da) (1 * da) t\nhx : HasDerivAt (fun x_1 => x + id x_1 * dx) (1 * dx) t\nhy : HasDerivAt (fun x => y + id x * dy) (1 * dy) t\n⊢ (fun s => y + s * dy + s * a * dx + s * da * x + s ^ 2 * da * dx + a * x) =\n    (fun x => y + dy * x) + (fun x => a + da * x) * fun x_1 => x + dx * x_1",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-fold-constant-sum-jvp",
+      "group": "173-control-and-folding",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3FoldConstantSumJvp.lean:31:2: error: Tactic `apply` failed: could not unify the conclusion of `@HasDerivAt.sum`\n  HasDerivAt (∑ i ∈ ?u, ?A i) (∑ i ∈ ?u, ?A' i) ?x\nwith the goal\n  HasDerivAt (fun t => ∑ i, a i * f i t) (∑ i, a i * d i) x\n\nNote: The full type of `@HasDerivAt.sum` is\n  ∀ {𝕜 : Type ?u.39} [inst : NontriviallyNormedField 𝕜] {F : Type ?u.38} [inst_1 : NormedAddCommGroup F]\n    [inst_2 : NormedSpace 𝕜 F] {x : 𝕜} {ι : Type ?u.37} {u : Finset ι} {A : ι → 𝕜 → F} {A' : ι → F},\n    (∀ i ∈ u, HasDerivAt (A i) (A' i) x) → HasDerivAt (∑ i ∈ u, A i) (∑ i ∈ u, A' i) x\n\nn : ℕ\na : Fin n → ℝ\nf : Fin n → ℝ → ℝ\nd : Fin n → ℝ\nx : ℝ\nh : ∀ (i : Fin n), HasDerivAt (f i) (d i) x\n⊢ HasDerivAt (fun t => ∑ i, a i * f i t) (∑ i, a i * d i) x",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-gamma-tail-shape-derivative",
+      "group": "167-hypergeom-active-series",
+      "kind": "lean_failure",
+      "diagnostic": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nBank3GammaTailShapeDerivative.lean:28:126: error: unsolved goals\ncase e'_8\na z n : ℝ\nh : a + n ≠ 0\nhd : HasDerivAt (fun x => id x + n) 1 a\n⊢ (fun t => z * (t + n)⁻¹) = (fun x => z) / fun x => n + x",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-gamma-tail-shape-second",
+      "group": "167-hypergeom-active-series",
+      "kind": "lean_failure",
+      "diagnostic": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nBank3GammaTailShapeSecond.lean:28:128: error: unsolved goals\ncase e'_8\na z n : ℝ\nh : a + n ≠ 0\nhd : HasDerivAt ((fun x => id x + n) ^ 2) (↑2 * (id a + n) ^ (2 - 1) * 1) a\n⊢ (fun t => -(z * (t * n * 2 + t ^ 2 + n ^ 2)⁻¹)) = (fun x => -z) / (fun x => n + x) ^ 2",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-gram-scale-hvp-error",
+      "group": "170-compression-and-storage-errors",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3GramScaleHvpError.lean:33:68: error: Type mismatch\n  add_le_add_right (abs_add_le ?m.434 ?m.435) ?m.436\nhas type\n  ?m.436 + |?m.434 + ?m.435| ≤ ?m.436 + (|?m.434| + |?m.435|)\nbut is expected to have type\n  |dds * q - dds0 * q0 + 2 * (ds * dq - ds0 * dq0)| + |s * ddq - s0 * ddq0| ≤\n    |dds * q - dds0 * q0| + |2 * (ds * dq - ds0 * dq0)| + |s * ddq - s0 * ddq0|",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-hypergeom-differentiated-coeff",
+      "group": "167-hypergeom-active-series",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3HypergeomDifferentiatedCoeff.lean:30:6: error: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-hypergeom-ratio-uniform",
+      "group": "167-hypergeom-active-series",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3HypergeomRatioUniform.lean:37:69: error: Type mismatch: After simplification, term\n  h2\n has type\n  (b + k) / (1 + k) ≤ 1 ∨ (b + k) / (1 + k) ≤ (b + n) / (1 + n)\nbut is expected to have type\n  (b + k) / (k + 1) ≤ 1 ∨ (b + k) / (k + 1) ≤ (b + n) / (n + 1)",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-hypergeom-second-coeff",
+      "group": "167-hypergeom-active-series",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3HypergeomSecondCoeff.lean:30:6: error: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-initial-loop-exact",
+      "group": "165-native-rounded-exact-seed",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3InitialLoopExact.lean:39:20: error(lean.unknownIdentifier): Unknown constant `List.replicate_succ_eq_append`",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-inverse-first-deriv-identity",
+      "group": "171-inverse-and-tail-conditioning",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3InverseFirstDerivIdentity.lean:30:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  fun t => f (g t)\nin the target expression\n  HasDerivAt (f ∘ g) (df * dg) x\n\nf g : ℝ → ℝ\nx df dg : ℝ\nhf : HasDerivAt f df (g x)\nhg : HasDerivAt g dg x\nh : (fun t => f (g t)) = id\nhn : df ≠ 0\nhc : HasDerivAt (f ∘ g) (df * dg) x\n⊢ dg = 1 / df",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-inverse-first-error-floor",
+      "group": "171-inverse-and-tail-conditioning",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3InverseFirstErrorFloor.lean:31:46: error: No goals to be solved",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-jet-tail-finite-prefix-budget",
+      "group": "168-coupled-derivative-tail",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3JetTailFinitePrefixBudget.lean:34:11: error: unsolved goals\ncase succ.zero\ns : ℕ → ℝ\nrho : ℝ\nh0 : 0 ≤ rho\nh1 : rho < 1\nhs : ∀ (n : ℕ), s (n + 1) ≤ rho * s n\n⊢ (1 - rho) * s 0 ≤ s 0 - rho * s 0",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-jet-tail-mixed-step",
+      "group": "168-coupled-derivative-tail",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3JetTailMixedStep.lean:32:51: error: Type mismatch\n  add_le_add_right (add_le_add_right (abs_add_le ?m.263 ?m.264) ?m.265) ?m.266\nhas type\n  ?m.266 + (?m.265 + |?m.263 + ?m.264|) ≤ ?m.266 + (?m.265 + (|?m.263| + |?m.264|))\nbut is expected to have type\n  |r * hij + ri * dj| + |rj * di| + |rij * v| ≤ |r * hij| + |ri * dj| + |rj * di| + |rij * v|",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-jet-tail-second-step",
+      "group": "168-coupled-derivative-tail",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3JetTailSecondStep.lean:34:174: error: failed to prove positivity/nonnegativity/nonzeroness\nBank3JetTailSecondStep.lean:31:39: error: Type mismatch\n  add_le_add_right (abs_add_le ?m.180 ?m.181) ?m.182\nhas type\n  ?m.182 + |?m.180 + ?m.181| ≤ ?m.182 + (|?m.180| + |?m.181|)\nbut is expected to have type\n  |r * h + 2 * dr * d| + |ddr * v| ≤ |r * h| + |2 * dr * d| + |ddr * v|",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-log-complement-first",
+      "group": "171-inverse-and-tail-conditioning",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3LogComplementFirst.lean:31:51: error: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-retain-idempotent",
+      "group": "164-native-guard-composition",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3RetainIdempotent.lean:21:25: error: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nBank3RetainIdempotent.lean:21:35: error: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nBank3RetainIdempotent.lean:21:48: error: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-retain-order-independent",
+      "group": "164-native-guard-composition",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3RetainOrderIndependent.lean:21:22: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal\n\nHint: Use `set_option trace.split.failure true` to display additional diagnostic information\n\ncase isTrue.isTrue\ncurrent a b : Usize\nh✝¹ : current < a\nh✝ : current < b\n⊢ (do\n      let x ← ok a\n      if x < b then ok b else ok x) =\n    do\n    let y ← ok b\n    if y < a then ok a else ok y\nBank3RetainOrderIndependent.lean:21:22: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal\n\nHint: Use `set_option trace.split.failure true` to display additional diagnostic information\n\ncase isTrue.isFalse\ncurrent a b : Usize\nh✝¹ : current < a\nh✝ : ¬current < b\n⊢ (do\n      let x ← ok a\n      if x < b then ok b else ok x) =",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-rne-neighbor",
+      "group": "166-direct-narrowing-rne",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3RneNeighbor.lean:25:2: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal\n\nHint: Use `set_option trace.split.failure true` to display additional diagnostic information\n\nm d : ℕ\n⊢ (have q := m / d;\n      have r := m % d;\n      q + if d < 2 * r ∨ 2 * r = d ∧ q % 2 = 1 then 1 else 0) =\n      m / d ∨\n    (have q := m / d;\n      have r := m % d;\n      q + if d < 2 * r ∨ 2 * r = d ∧ q % 2 = 1 then 1 else 0) =\n      m / d + 1",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-storage-count-integer-separation",
+      "group": "170-compression-and-storage-errors",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3StorageCountIntegerSeparation.lean:23:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b - c ≥ 1\n  a ≤ 0\nwhere\n a := |x - y|\n b := y\n c := x",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-storage-two-budget-steps",
+      "group": "170-compression-and-storage-errors",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3StorageTwoBudgetSteps.lean:32:25: error: Type mismatch\n  abs_sub_le ?m.153 ?m.154 ?m.155\nhas type\n  |?m.153 - ?m.155| ≤ |?m.153 - ?m.154| + |?m.154 - ?m.155|\nbut is expected to have type\n  |x - (x - y)| ≤ |x| + |x - y|",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "bank3-transpose-inverse-address",
+      "group": "172-typed-structured-addresses",
+      "kind": "lean_failure",
+      "diagnostic": "Bank3TransposeInverseAddress.lean:29:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 0\n  f ≥ 0\n  e ≥ 0\n  d ≥ 0\n  d - f - g ≥ 1\n  c ≥ 0\n  c - d ≥ 1\n  b ≥ 1\n  a ≥ 1\n  a - e ≥ 1\nwhere\n a := ↑rows\n b := ↑cols\n c := ↑rows * ↑cols\n d := ↑i\n e := ↑(i % cols * rows + i / cols) % ↑rows\n f := ↑i % ↑cols\n g := ↑(i / cols) * ↑cols",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "campaign-bernoulli-logit-glm-two-hvp-a",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignBernoulliLogitGlmTwoHvpA.lean:93:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBernoulliLogitGlmTwoHvpA.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBernoulliLogitGlmTwoHvpA.lean:105:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bernoulli_logit_glm_two_hvp_a is not local to this module\n'AxiomADBatch.CampaignJets.campaign_bernoulli_logit_glm_two_hvp_a' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-bernoulli-logit-glm-two-hvp-b",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignBernoulliLogitGlmTwoHvpB.lean:98:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBernoulliLogitGlmTwoHvpB.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBernoulliLogitGlmTwoHvpB.lean:110:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bernoulli_logit_glm_two_hvp_b is not local to this module\n'AxiomADBatch.CampaignJets.campaign_bernoulli_logit_glm_two_hvp_b' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-bernoulli-logit-glm-two-hvp-c",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignBernoulliLogitGlmTwoHvpC.lean:98:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBernoulliLogitGlmTwoHvpC.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBernoulliLogitGlmTwoHvpC.lean:110:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bernoulli_logit_glm_two_hvp_c is not local to this module\n'AxiomADBatch.CampaignJets.campaign_bernoulli_logit_glm_two_hvp_c' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-bessel-k-integrand-hvp-a",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignBesselKIntegrandHvpA.lean:77:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBesselKIntegrandHvpA.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBesselKIntegrandHvpA.lean:159:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_a is not local to this module\n'AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_a' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-bessel-k-integrand-hvp-t",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignBesselKIntegrandHvpT.lean:77:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBesselKIntegrandHvpT.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBesselKIntegrandHvpT.lean:199:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_t is not local to this module\n'AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_t' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-bessel-k-integrand-hvp-x",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignBesselKIntegrandHvpX.lean:77:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBesselKIntegrandHvpX.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBesselKIntegrandHvpX.lean:164:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_x is not local to this module\n'AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_x' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-bessel-k-integrand-jvp",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignBesselKIntegrandJvp.lean:77:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBesselKIntegrandJvp.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignBesselKIntegrandJvp.lean:129:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_jvp is not local to this module\n'AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_jvp' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-categorical-logit-three-hvp-a",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignCategoricalLogitThreeHvpA.lean:73:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignCategoricalLogitThreeHvpA.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignCategoricalLogitThreeHvpA.lean:85:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_categorical_logit_three_hvp_a is not local to this module\n'AxiomADBatch.CampaignJets.campaign_categorical_logit_three_hvp_a' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-categorical-logit-three-hvp-b",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignCategoricalLogitThreeHvpB.lean:68:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignCategoricalLogitThreeHvpB.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignCategoricalLogitThreeHvpB.lean:80:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_categorical_logit_three_hvp_b is not local to this module\n'AxiomADBatch.CampaignJets.campaign_categorical_logit_three_hvp_b' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-categorical-logit-three-hvp-c",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignCategoricalLogitThreeHvpC.lean:68:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignCategoricalLogitThreeHvpC.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignCategoricalLogitThreeHvpC.lean:80:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_categorical_logit_three_hvp_c is not local to this module\n'AxiomADBatch.CampaignJets.campaign_categorical_logit_three_hvp_c' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-eigenvector-symmetric2-first-hvp-a",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignEigenvectorSymmetric2FirstHvpA.lean:197:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2FirstHvpA.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2FirstHvpA.lean:204:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_first_hvp_a is not local to this module\n'AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_first_hvp_a' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-eigenvector-symmetric2-first-hvp-b",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignEigenvectorSymmetric2FirstHvpB.lean:197:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2FirstHvpB.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2FirstHvpB.lean:204:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_first_hvp_b is not local to this module\n'AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_first_hvp_b' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-eigenvector-symmetric2-first-hvp-c",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignEigenvectorSymmetric2FirstHvpC.lean:212:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2FirstHvpC.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2FirstHvpC.lean:219:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_first_hvp_c is not local to this module\n'AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_first_hvp_c' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-eigenvector-symmetric2-second-hvp-a",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignEigenvectorSymmetric2SecondHvpA.lean:202:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2SecondHvpA.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2SecondHvpA.lean:209:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_second_hvp_a is not local to this module\n'AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_second_hvp_a' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-eigenvector-symmetric2-second-hvp-b",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignEigenvectorSymmetric2SecondHvpB.lean:202:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2SecondHvpB.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2SecondHvpB.lean:209:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_second_hvp_b is not local to this module\n'AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_second_hvp_b' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-eigenvector-symmetric2-second-hvp-c",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignEigenvectorSymmetric2SecondHvpC.lean:217:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2SecondHvpC.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignEigenvectorSymmetric2SecondHvpC.lean:224:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_second_hvp_c is not local to this module\n'AxiomADBatch.CampaignJets.campaign_eigenvector_symmetric2_second_hvp_c' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-gaussian-density-location-scale-hvp-mu",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignGaussianDensityLocationScaleHvpMu.lean:127:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGaussianDensityLocationScaleHvpMu.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGaussianDensityLocationScaleHvpMu.lean:134:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_gaussian_density_location_scale_hvp_mu is not local to this module\n'AxiomADBatch.CampaignJets.campaign_gaussian_density_location_scale_hvp_mu' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-gaussian-density-location-scale-hvp-s",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignGaussianDensityLocationScaleHvpS.lean:127:12: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGaussianDensityLocationScaleHvpS.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGaussianDensityLocationScaleHvpS.lean:134:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_gaussian_density_location_scale_hvp_s is not local to this module\n'AxiomADBatch.CampaignJets.campaign_gaussian_density_location_scale_hvp_s' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-gaussian-density-location-scale-hvp-x",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignGaussianDensityLocationScaleHvpX.lean:127:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGaussianDensityLocationScaleHvpX.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGaussianDensityLocationScaleHvpX.lean:134:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_gaussian_density_location_scale_hvp_x is not local to this module\n'AxiomADBatch.CampaignJets.campaign_gaussian_density_location_scale_hvp_x' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-gaussian-density-location-scale-jvp",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignGaussianDensityLocationScaleJvp.lean:82:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGaussianDensityLocationScaleJvp.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGaussianDensityLocationScaleJvp.lean:89:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_gaussian_density_location_scale_jvp is not local to this module\n'AxiomADBatch.CampaignJets.campaign_gaussian_density_location_scale_jvp' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-gp-exp-quad-one-coordinate-hvp-l",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignGpExpQuadOneCoordinateHvpL.lean:122:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGpExpQuadOneCoordinateHvpL.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGpExpQuadOneCoordinateHvpL.lean:129:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_gp_exp_quad_one_coordinate_hvp_l is not local to this module\n'AxiomADBatch.CampaignJets.campaign_gp_exp_quad_one_coordinate_hvp_l' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-gp-exp-quad-one-coordinate-hvp-x",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignGpExpQuadOneCoordinateHvpX.lean:127:12: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGpExpQuadOneCoordinateHvpX.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGpExpQuadOneCoordinateHvpX.lean:134:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_gp_exp_quad_one_coordinate_hvp_x is not local to this module\n'AxiomADBatch.CampaignJets.campaign_gp_exp_quad_one_coordinate_hvp_x' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-gp-exp-quad-one-coordinate-hvp-y",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignGpExpQuadOneCoordinateHvpY.lean:127:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGpExpQuadOneCoordinateHvpY.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignGpExpQuadOneCoordinateHvpY.lean:134:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_gp_exp_quad_one_coordinate_hvp_y is not local to this module\n'AxiomADBatch.CampaignJets.campaign_gp_exp_quad_one_coordinate_hvp_y' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-log-difference-exp-hvp-a",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignLogDifferenceExpHvpA.lean:53:12: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogDifferenceExpHvpA.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogDifferenceExpHvpA.lean:60:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_log_difference_exp_hvp_a is not local to this module\n'AxiomADBatch.CampaignJets.campaign_log_difference_exp_hvp_a' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-log-difference-exp-hvp-b",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignLogDifferenceExpHvpB.lean:58:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogDifferenceExpHvpB.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogDifferenceExpHvpB.lean:65:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_log_difference_exp_hvp_b is not local to this module\n'AxiomADBatch.CampaignJets.campaign_log_difference_exp_hvp_b' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-log-mixture-hvp-a",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignLogMixtureHvpA.lean:78:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogMixtureHvpA.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogMixtureHvpA.lean:85:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_log_mixture_hvp_a is not local to this module\n'AxiomADBatch.CampaignJets.campaign_log_mixture_hvp_a' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-log-mixture-hvp-b",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignLogMixtureHvpB.lean:78:12: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogMixtureHvpB.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogMixtureHvpB.lean:85:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_log_mixture_hvp_b is not local to this module\n'AxiomADBatch.CampaignJets.campaign_log_mixture_hvp_b' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-log-mixture-hvp-p",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignLogMixtureHvpP.lean:93:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogMixtureHvpP.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogMixtureHvpP.lean:100:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_log_mixture_hvp_p is not local to this module\n'AxiomADBatch.CampaignJets.campaign_log_mixture_hvp_p' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-logistic-joint-hvp-mu",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignLogisticJointHvpMu.lean:113:12: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogisticJointHvpMu.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogisticJointHvpMu.lean:130:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_logistic_joint_hvp_mu is not local to this module\n'AxiomADBatch.CampaignJets.campaign_logistic_joint_hvp_mu' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-logistic-joint-hvp-s",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignLogisticJointHvpS.lean:113:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogisticJointHvpS.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogisticJointHvpS.lean:130:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_logistic_joint_hvp_s is not local to this module\n'AxiomADBatch.CampaignJets.campaign_logistic_joint_hvp_s' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-logistic-joint-hvp-x",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignLogisticJointHvpX.lean:113:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogisticJointHvpX.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogisticJointHvpX.lean:130:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_logistic_joint_hvp_x is not local to this module\n'AxiomADBatch.CampaignJets.campaign_logistic_joint_hvp_x' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-logsumexp-three-hvp-a",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignLogsumexpThreeHvpA.lean:68:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogsumexpThreeHvpA.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogsumexpThreeHvpA.lean:75:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_logsumexp_three_hvp_a is not local to this module\n'AxiomADBatch.CampaignJets.campaign_logsumexp_three_hvp_a' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-logsumexp-three-hvp-b",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignLogsumexpThreeHvpB.lean:68:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogsumexpThreeHvpB.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogsumexpThreeHvpB.lean:75:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_logsumexp_three_hvp_b is not local to this module\n'AxiomADBatch.CampaignJets.campaign_logsumexp_three_hvp_b' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-logsumexp-three-hvp-c",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignLogsumexpThreeHvpC.lean:68:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogsumexpThreeHvpC.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignLogsumexpThreeHvpC.lean:75:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_logsumexp_three_hvp_c is not local to this module\n'AxiomADBatch.CampaignJets.campaign_logsumexp_three_hvp_c' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-owen-integrand-hvp-h",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignOwenIntegrandHvpH.lean:122:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignOwenIntegrandHvpH.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignOwenIntegrandHvpH.lean:139:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_owen_integrand_hvp_h is not local to this module\n'AxiomADBatch.CampaignJets.campaign_owen_integrand_hvp_h' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-owen-integrand-hvp-t",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignOwenIntegrandHvpT.lean:112:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignOwenIntegrandHvpT.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignOwenIntegrandHvpT.lean:139:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_owen_integrand_hvp_t is not local to this module\n'AxiomADBatch.CampaignJets.campaign_owen_integrand_hvp_t' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-owen-integrand-jvp",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignOwenIntegrandJvp.lean:82:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignOwenIntegrandJvp.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignOwenIntegrandJvp.lean:89:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_owen_integrand_jvp is not local to this module\n'AxiomADBatch.CampaignJets.campaign_owen_integrand_jvp' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-softmax-three-coordinate-hvp-a",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignSoftmaxThreeCoordinateHvpA.lean:67:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignSoftmaxThreeCoordinateHvpA.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignSoftmaxThreeCoordinateHvpA.lean:94:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_softmax_three_coordinate_hvp_a is not local to this module\n'AxiomADBatch.CampaignJets.campaign_softmax_three_coordinate_hvp_a' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-softmax-three-coordinate-hvp-b",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignSoftmaxThreeCoordinateHvpB.lean:77:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignSoftmaxThreeCoordinateHvpB.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignSoftmaxThreeCoordinateHvpB.lean:89:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_softmax_three_coordinate_hvp_b is not local to this module\n'AxiomADBatch.CampaignJets.campaign_softmax_three_coordinate_hvp_b' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-softmax-three-coordinate-hvp-c",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignSoftmaxThreeCoordinateHvpC.lean:77:12: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignSoftmaxThreeCoordinateHvpC.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignSoftmaxThreeCoordinateHvpC.lean:89:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_softmax_three_coordinate_hvp_c is not local to this module\n'AxiomADBatch.CampaignJets.campaign_softmax_three_coordinate_hvp_c' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-softmax-three-coordinate-jvp",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignSoftmaxThreeCoordinateJvp.lean:67:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignSoftmaxThreeCoordinateJvp.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignSoftmaxThreeCoordinateJvp.lean:74:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_softmax_three_coordinate_jvp is not local to this module\n'AxiomADBatch.CampaignJets.campaign_softmax_three_coordinate_jvp' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-structure-gradient-contraction-error",
+      "group": "181-master-structure",
+      "kind": "lean_failure",
+      "diagnostic": "CampaignStructureGradientContractionError.lean:29:22: error(lean.unknownIdentifier): Unknown identifier `i`\nCampaignStructureGradientContractionError.lean:29:26: error(lean.unknownIdentifier): Unknown identifier `i`",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "campaign-structure-hvp-row-error",
+      "group": "181-master-structure",
+      "kind": "lean_failure",
+      "diagnostic": "CampaignStructureHvpRowError.lean:29:26: error(lean.unknownIdentifier): Unknown identifier `j`\nCampaignStructureHvpRowError.lean:29:30: error(lean.unknownIdentifier): Unknown identifier `j`",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "campaign-structure-inverse-beta-scaled-residual",
+      "group": "181-master-structure",
+      "kind": "lean_failure",
+      "diagnostic": "CampaignStructureInverseBetaScaledResidual.lean:29:8: error: unexpected token '|*'; expected '|' or '|ₘ'",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "campaign-structure-prefix-sum-transpose",
+      "group": "181-master-structure",
+      "kind": "lean_failure",
+      "diagnostic": "CampaignStructurePrefixSumTranspose.lean:26:81: error: unexpected token 'then'; expected term\nCampaignStructurePrefixSumTranspose.lean:37:0: error: Registered theorem AxiomADBatch.CampaignStructure.prefix_sum_transpose is not local to this module\nCampaignStructurePrefixSumTranspose.lean:38:14: error(lean.unknownIdentifier): Unknown constant `AxiomADBatch.CampaignStructure.prefix_sum_transpose`",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "campaign-structure-squared-norm-hvp",
+      "group": "181-master-structure",
+      "kind": "lean_failure",
+      "diagnostic": "CampaignStructureSquaredNormHvp.lean:28:4: error: Type mismatch: After simplification, term\n  HasDerivAt.add (hasDerivAt_const 0 (x i)) (HasDerivAt.mul_const (hasDerivAt_id 0) (d i))\n has type\n  HasDerivAt ((fun x_1 => x i) + fun y => y * d i) (d i) 0\nbut is expected to have type\n  HasDerivAt (fun x => x * d i) (d i) 0",
+      "candidate": "repair-07"
+    },
+    {
+      "id": "campaign-weibull-joint-hvp-s",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignWeibullJointHvpS.lean:118:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignWeibullJointHvpS.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignWeibullJointHvpS.lean:130:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_weibull_joint_hvp_s is not local to this module\n'AxiomADBatch.CampaignJets.campaign_weibull_joint_hvp_s' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "campaign-weibull-joint-hvp-x",
+      "group": "180-master-reference-jets",
+      "kind": "heartbeat_exhaustion",
+      "diagnostic": "CampaignWeibullJointHvpX.lean:98:12: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignWeibullJointHvpX.lean:24:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nCampaignWeibullJointHvpX.lean:110:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_weibull_joint_hvp_x is not local to this module\n'AxiomADBatch.CampaignJets.campaign_weibull_joint_hvp_x' does not depend on any axioms",
+      "candidate": "scalar-congruence-07"
+    },
+    {
+      "id": "local-add-policy",
+      "group": "151-native-admission",
+      "kind": "lean_failure",
+      "diagnostic": "Wave1LocalAddPolicy.lean:52:47: error: `simp` made no progress",
+      "candidate": "native-explicit-result-07"
+    },
+    {
+      "id": "local-div-policy",
+      "group": "151-native-admission",
+      "kind": "lean_failure",
+      "diagnostic": "Wave1LocalDivPolicy.lean:96:47: error: `simp` made no progress",
+      "candidate": "native-explicit-result-07"
+    },
+    {
+      "id": "local-fma-policy",
+      "group": "151-native-admission",
+      "kind": "lean_failure",
+      "diagnostic": "Wave1LocalFmaPolicy.lean:71:47: error: `simp` made no progress",
+      "candidate": "native-explicit-result-07"
+    },
+    {
+      "id": "local-reciprocal-policy",
+      "group": "151-native-admission",
+      "kind": "lean_failure",
+      "diagnostic": "Wave1LocalReciprocalPolicy.lean:73:47: error: `simp` made no progress",
+      "candidate": "native-explicit-result-07"
+    },
+    {
+      "id": "local-sqrt-policy",
+      "group": "151-native-admission",
+      "kind": "lean_failure",
+      "diagnostic": "Wave1LocalSqrtPolicy.lean:68:47: error: `simp` made no progress",
+      "candidate": "native-explicit-result-07"
+    },
+    {
+      "id": "local-square-policy",
+      "group": "151-native-admission",
+      "kind": "lean_failure",
+      "diagnostic": "Wave1LocalSquarePolicy.lean:59:47: error: `simp` made no progress",
+      "candidate": "native-explicit-result-07"
+    },
+    {
+      "id": "local-sub-policy",
+      "group": "151-native-admission",
+      "kind": "lean_failure",
+      "diagnostic": "Wave1LocalSubPolicy.lean:61:47: error: `simp` made no progress",
+      "candidate": "native-explicit-result-07"
+    },
+    {
+      "id": "pair-mul-policy",
+      "group": "151-native-admission",
+      "kind": "lean_failure",
+      "diagnostic": "Wave1PairMulPolicy.lean:42:47: error: `simp` made no progress",
+      "candidate": "native-explicit-result-07"
+    }
+  ],
+  "notes": [
+    "All candidate repairs are exploratory; original statement scope is unchanged except syntactic parenthesization of the prefix-sum statement that did not parse.",
+    "Unchanged official locks and native code. Only audited prior winners are imported.",
+    "Generated manifest entries have been refined after the initial generator pass; do not overwrite them by regenerating the entire bank."
+  ]
+}

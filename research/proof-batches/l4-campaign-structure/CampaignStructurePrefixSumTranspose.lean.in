@@ -21,7 +21,7 @@ set_option linter.unnecessarySeqFocus false
 
 open scoped BigOperators
 
-theorem prefix_sum_transpose {n : Nat} (x w : Fin n → ℝ) : (∑ i, w i*(∑ j, if j≤i then x j else 0)) = ∑ j, (∑ i, if j≤i then w i else 0)*x j := by
+theorem prefix_sum_transpose {n : Nat} (x w : Fin n → ℝ) : (∑ i, w i*(∑ j, (if j ≤ i then x j else 0))) = ∑ j, (∑ i, (if j ≤ i then w i else 0))*x j := by
   {{PROOF}}
 
 end AxiomADBatch.CampaignStructure
