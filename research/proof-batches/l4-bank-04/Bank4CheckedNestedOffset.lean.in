@@ -1,0 +1,21 @@
+import Mathlib.Data.Nat.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+
+/-! Nested sub-buffer offset arithmetic preserves an admitted total extent.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem checked_nested_offset (base a b capacity : Nat) (h : base+a ≤ capacity) (hb : b ≤ capacity-(base+a)) : base+(a+b) ≤ capacity := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

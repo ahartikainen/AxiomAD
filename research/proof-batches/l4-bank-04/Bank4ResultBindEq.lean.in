@@ -1,0 +1,15 @@
+import Aeneas.Std.WP
+
+/-! Compositional equality of Aeneas weakest preconditions. No native L4 certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+open Aeneas Aeneas.Std Result
+
+theorem result_bind_eq {α β : Type} {m : Result α} {k : α → Result β}
+    {r : α} {s : β} (hm : m ⦃ o => o = r ⦄) (hk : k r ⦃ o => o = s ⦄) :
+    (m >>= k) ⦃ o => o = s ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

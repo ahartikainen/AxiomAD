@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+/-! Symmetry of softmax Jacobian establishes equality of JVP and transposed VJP bilinear pairings.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem softmax_pullback_pairing {n : Nat} (p v w : Fin n → ℝ) : (∑ i,w i*(p i*(v i-(∑ j,p j*v j)))) = ∑ i,v i*(p i*(w i-(∑ j,p j*w j))) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

@@ -384,3 +384,22 @@ When every Lean target is recorded as solved, the script writes the final
 ledger and reports `retry_created: false`; it does not dispatch an empty job
 or change the current pointer. A separate fresh integration and certification
 audit is still mandatory before any official L4 promotion.
+
+### Bank 04: interface and optimization foundations
+
+The default `l4-bank-next-05.json` combines the unresolved work from the
+298-target bank with 56 new targets in `l4-bank-04.json`. It uses the
+269-proof cumulative ledger, not the older 218-proof retry plan. The new
+contracts address eager failure preservation during optimization, operand
+remapping, JVP/VJP/HVP algebra, certified absolute/relative error, memory
+addressing and budgets, feasible provider selection, and softmax/logsumexp.
+`l4-bank-04-index.json` maps these targets to reviewed source areas and master
+backlog work items. The two Aeneas Result/Option composition lemmas support
+native policy proof repairs without claiming new native certification.
+
+All new statements and designed tactics were checked in combined Lean
+modules. These are exploratory proofs, not new official L4 locks. Native
+policy repair candidates require replay with their actual extracted program
+and all required support modules. Bank 03 remains independent; its results
+have not been imported. The expanded master inventory includes 354 targets
+in `l4-bank.json` and 116 distinct targets in Bank 03 when present.

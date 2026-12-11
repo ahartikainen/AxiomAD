@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+/-! Coordinate certificates imply a complete L1 error budget for a gradient or HVP.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem vector_l1_error {n : Nat} (a x e : Fin n → ℝ) (h : ∀ i, |a i-x i| ≤ e i) : (∑ i,|a i-x i|) ≤ ∑ i,e i := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

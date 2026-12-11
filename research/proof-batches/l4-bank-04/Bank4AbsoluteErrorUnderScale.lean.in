@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+/-! Error certificate propagation under an exact unit/coordinate scaling.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem absolute_error_under_scale (a x scale e : ℝ) (h : |a-x| ≤ e) : |scale*a-scale*x| ≤ |scale| * e := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

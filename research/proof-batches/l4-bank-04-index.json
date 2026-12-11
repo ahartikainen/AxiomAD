@@ -1,0 +1,734 @@
+{
+  "schema_version": 1,
+  "certification": "exploratory_only",
+  "targets": [
+    {
+      "id": "bank4-eager-dead-failure",
+      "group": "175-optimizer",
+      "theorem": "AxiomADBatch.L4Bank4.eager_dead_failure",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "obligation": "A discarded eager instruction still rejects execution if it fails.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-eager-dead-success",
+      "group": "175-optimizer",
+      "theorem": "AxiomADBatch.L4Bank4.eager_dead_success",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "obligation": "A successful unused eager instruction may be removed when its success is established.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-eager-dead-elimination-iff",
+      "group": "175-optimizer",
+      "theorem": "AxiomADBatch.L4Bank4.eager_dead_elimination_iff",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "obligation": "Exact conditions for removing an eager unused instruction without changing failure semantics.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-cse-option-pair",
+      "group": "175-optimizer",
+      "theorem": "AxiomADBatch.L4Bank4.cse_option_pair",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "obligation": "Deterministic CSE of repeated pure optional evaluation preserves both rejection and returned values.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-fold-immutable-value",
+      "group": "175-optimizer",
+      "theorem": "AxiomADBatch.L4Bank4.fold_immutable_value",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "obligation": "An admitted immutable precomputation can be replaced by its successful constant.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-fold-failed-fallback",
+      "group": "175-optimizer",
+      "theorem": "AxiomADBatch.L4Bank4.fold_failed_fallback",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "obligation": "Failed precomputation must preserve the baseline failure, not synthesize a constant.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-remap-binary-operand",
+      "group": "175-optimizer",
+      "theorem": "AxiomADBatch.L4Bank4.remap_binary_operand",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "obligation": "Remapped binary register reads preserve operand values and rejection in original order.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-remap-ternary-operand",
+      "group": "175-optimizer",
+      "theorem": "AxiomADBatch.L4Bank4.remap_ternary_operand",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "obligation": "Remapping a ternary/fused instruction preserves all argument identities and failure order.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-remap-composition",
+      "group": "175-optimizer",
+      "theorem": "AxiomADBatch.L4Bank4.remap_composition",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "obligation": "Composing two admitted register maps preserves the original read semantics.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-remap-duplicate-reads",
+      "group": "175-optimizer",
+      "theorem": "AxiomADBatch.L4Bank4.remap_duplicate_reads",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs"
+      ],
+      "obligation": "Aliasing two old registers is admissible only when their observable reads agree.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-jvp-chain-linear",
+      "group": "175-interface",
+      "theorem": "AxiomADBatch.L4Bank4.jvp_chain_linear",
+      "work_item": "shared:lowering",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Composition of vector-valued JVPs agrees with the product Jacobian.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-vjp-chain-linear",
+      "group": "175-interface",
+      "theorem": "AxiomADBatch.L4Bank4.vjp_chain_linear",
+      "work_item": "shared:lowering",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Composed vector cotangents agree with reverse multiplication by the product Jacobian.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-jvp-linear-combinations",
+      "group": "175-interface",
+      "theorem": "AxiomADBatch.L4Bank4.jvp_linear_combinations",
+      "work_item": "shared:lowering",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Public JVP is linear in its direction for a fixed Jacobian.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-vjp-linear-combinations",
+      "group": "175-interface",
+      "theorem": "AxiomADBatch.L4Bank4.vjp_linear_combinations",
+      "work_item": "shared:lowering",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Public VJP is linear in its cotangent seed.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-hvp-bilinear-symmetry",
+      "group": "175-interface",
+      "theorem": "AxiomADBatch.L4Bank4.hvp_bilinear_symmetry",
+      "work_item": "shared:lowering",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Hessian-vector interface obeys bilinear symmetry when classical Hessian symmetry is established.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-hvp-linear-combinations",
+      "group": "175-interface",
+      "theorem": "AxiomADBatch.L4Bank4.hvp_linear_combinations",
+      "work_item": "shared:lowering",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "HVP contract is linear in the direction at a fixed point.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-gradient-parameter-permutation",
+      "group": "175-interface",
+      "theorem": "AxiomADBatch.L4Bank4.gradient_parameter_permutation",
+      "work_item": "shared:lowering",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Simultaneous parameter and gradient permutation preserves the directional pairing.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-jacobian-permutation-pullback",
+      "group": "175-interface",
+      "theorem": "AxiomADBatch.L4Bank4.jacobian_permutation_pullback",
+      "work_item": "shared:lowering",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Reordering output coordinates and cotangent consistently preserves the VJP.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-relative-scale-lower",
+      "group": "175-tolerance",
+      "theorem": "AxiomADBatch.L4Bank4.relative_scale_lower",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/rounded_ssa.rs"
+      ],
+      "obligation": "A computed magnitude minus its certified error is a conservative lower scale for relative accuracy.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-relative-tolerance-safe",
+      "group": "175-tolerance",
+      "theorem": "AxiomADBatch.L4Bank4.relative_tolerance_safe",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/rounded_ssa.rs"
+      ],
+      "obligation": "Acceptance based on a certified lower magnitude guarantees the specified absolute-plus-relative error against truth.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-relative-tolerance-zero",
+      "group": "175-tolerance",
+      "theorem": "AxiomADBatch.L4Bank4.relative_tolerance_zero",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/rounded_ssa.rs"
+      ],
+      "obligation": "When the true value can be zero, a relative tolerance cannot replace the absolute budget.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-intersect-enclosures",
+      "group": "175-tolerance",
+      "theorem": "AxiomADBatch.L4Bank4.intersect_enclosures",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/rounded_ssa.rs"
+      ],
+      "obligation": "Independent certified enclosures can be intersected without losing the exact value.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-midpoint-error-certificate",
+      "group": "175-tolerance",
+      "theorem": "AxiomADBatch.L4Bank4.midpoint_error_certificate",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/rounded_ssa.rs"
+      ],
+      "obligation": "Midpoint and radius of a certified interval yield an explicit absolute error certificate.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-two-backend-agreement",
+      "group": "175-tolerance",
+      "theorem": "AxiomADBatch.L4Bank4.two_backend_agreement",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/rounded_ssa.rs"
+      ],
+      "obligation": "Two independently certified backends must agree within their combined budgets.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-vector-l1-error",
+      "group": "175-tolerance",
+      "theorem": "AxiomADBatch.L4Bank4.vector_l1_error",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/rounded_ssa.rs"
+      ],
+      "obligation": "Coordinate certificates imply a complete L1 error budget for a gradient or HVP.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-directional-pair-error",
+      "group": "175-tolerance",
+      "theorem": "AxiomADBatch.L4Bank4.directional_pair_error",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/rounded_ssa.rs"
+      ],
+      "obligation": "Gradient error contracts imply an error bound on directional derivative pairing.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-nonnegative-budget-split",
+      "group": "175-tolerance",
+      "theorem": "AxiomADBatch.L4Bank4.nonnegative_budget_split",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/rounded_ssa.rs"
+      ],
+      "obligation": "Composition of independently allocated numerical error budgets respects the global budget.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-absolute-error-under-scale",
+      "group": "175-tolerance",
+      "theorem": "AxiomADBatch.L4Bank4.absolute_error_under_scale",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/rounded_ssa.rs"
+      ],
+      "obligation": "Error certificate propagation under an exact unit/coordinate scaling.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-checked-span-iff",
+      "group": "175-memory",
+      "theorem": "AxiomADBatch.L4Bank4.checked_span_iff",
+      "work_item": "shared:memory",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Subtraction-based span admission is equivalent to exact offset-plus-length admission without wraparound.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-checked-product-iff",
+      "group": "175-memory",
+      "theorem": "AxiomADBatch.L4Bank4.checked_product_iff",
+      "work_item": "shared:memory",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Overflow-free byte-count guard matches the mathematical product limit.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-byte-subspan-bound",
+      "group": "175-memory",
+      "theorem": "AxiomADBatch.L4Bank4.byte_subspan_bound",
+      "work_item": "shared:memory",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "The entire byte range of each admitted element fits inside the original buffer.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-strided-last-address",
+      "group": "175-memory",
+      "theorem": "AxiomADBatch.L4Bank4.strided_last_address",
+      "work_item": "shared:memory",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Strided layout addressing stays inside the full byte span.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-strided-row-separation",
+      "group": "175-memory",
+      "theorem": "AxiomADBatch.L4Bank4.strided_row_separation",
+      "work_item": "shared:memory",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Distinct rows of a nonoverlapping strided layout cannot alias element addresses.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-arena-split-regions",
+      "group": "175-memory",
+      "theorem": "AxiomADBatch.L4Bank4.arena_split_regions",
+      "work_item": "shared:memory",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Splitting an admitted buffer preserves the full extent without gaps or duplicated bytes.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-arena-disjoint-subranges",
+      "group": "175-memory",
+      "theorem": "AxiomADBatch.L4Bank4.arena_disjoint_subranges",
+      "work_item": "shared:memory",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Disjoint live allocation spans give distinct concrete element addresses.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-zero-extent-address-impossible",
+      "group": "175-memory",
+      "theorem": "AxiomADBatch.L4Bank4.zero_extent_address_impossible",
+      "work_item": "shared:memory",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Zero-sized matrix extents have no valid element addresses, regardless of dtype.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-simultaneous-arena-budget",
+      "group": "175-memory",
+      "theorem": "AxiomADBatch.L4Bank4.simultaneous_arena_budget",
+      "work_item": "shared:memory",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "The actual simultaneous live memory budget, not the maximum of individual buffers, bounds every constituent.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-checked-nested-offset",
+      "group": "175-memory",
+      "theorem": "AxiomADBatch.L4Bank4.checked_nested_offset",
+      "work_item": "shared:memory",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/ffi.rs"
+      ],
+      "obligation": "Nested sub-buffer offset arithmetic preserves an admitted total extent.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-find-admitted-member",
+      "group": "175-planner",
+      "theorem": "AxiomADBatch.L4Bank4.find_admitted_member",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "obligation": "Selection by a feasibility predicate cannot return a candidate that violates it.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-find-selected-in-inventory",
+      "group": "175-planner",
+      "theorem": "AxiomADBatch.L4Bank4.find_selected_in_inventory",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "obligation": "A selected implementation must belong to the reviewed candidate inventory.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-find-feasible-existence",
+      "group": "175-planner",
+      "theorem": "AxiomADBatch.L4Bank4.find_feasible_existence",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "obligation": "If any reviewed candidate is feasible, ordered search finds a feasible implementation.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-fallback-only-if-none",
+      "group": "175-planner",
+      "theorem": "AxiomADBatch.L4Bank4.fallback_only_if_none",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "obligation": "Fallback cannot replace a successfully admitted execution candidate.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-memory-feasibility-monotone",
+      "group": "175-planner",
+      "theorem": "AxiomADBatch.L4Bank4.memory_feasibility_monotone",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "obligation": "Increasing an allowed memory budget never invalidates an already admitted memory bound.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-joint-feasibility",
+      "group": "175-planner",
+      "theorem": "AxiomADBatch.L4Bank4.joint_feasibility",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "obligation": "One candidate must meet all requested derivative tolerances, not just value tolerance.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-no-tradeoff-override",
+      "group": "175-planner",
+      "theorem": "AxiomADBatch.L4Bank4.no_tradeoff_override",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "obligation": "Performance preference cannot override memory admission or required certification.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-serial-budget-composition",
+      "group": "175-planner",
+      "theorem": "AxiomADBatch.L4Bank4.serial_budget_composition",
+      "work_item": "shared:optimizer",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/runtime/rust/src/v4_bulk.rs"
+      ],
+      "obligation": "Sequential workspaces may share scratch and use the maximum rather than the sum of their nonoverlapping allocations.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-softmax-jvp-zero-sum",
+      "group": "175-softmax",
+      "theorem": "AxiomADBatch.L4Bank4.softmax_jvp_zero_sum",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/checked_scalar.rs"
+      ],
+      "obligation": "Normalized softmax directional derivatives sum to zero.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-softmax-constant-direction",
+      "group": "175-softmax",
+      "theorem": "AxiomADBatch.L4Bank4.softmax_constant_direction",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/checked_scalar.rs"
+      ],
+      "obligation": "Softmax is invariant to a common additive logit shift.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-softmax-pullback-pairing",
+      "group": "175-softmax",
+      "theorem": "AxiomADBatch.L4Bank4.softmax_pullback_pairing",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/checked_scalar.rs"
+      ],
+      "obligation": "Symmetry of softmax Jacobian establishes equality of JVP and transposed VJP bilinear pairings.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-softmax-variance-identity",
+      "group": "175-softmax",
+      "theorem": "AxiomADBatch.L4Bank4.softmax_variance_identity",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/checked_scalar.rs"
+      ],
+      "obligation": "Weighted variance identity for the Hessian of logsumexp.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-softmax-variance-nonnegative",
+      "group": "175-softmax",
+      "theorem": "AxiomADBatch.L4Bank4.softmax_variance_nonnegative",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/checked_scalar.rs"
+      ],
+      "obligation": "Logsumexp Hessian quadratic form is nonnegative in the weighted-variance representation.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-softmax-probability-nonnegative",
+      "group": "175-softmax",
+      "theorem": "AxiomADBatch.L4Bank4.softmax_probability_nonnegative",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/checked_scalar.rs"
+      ],
+      "obligation": "Normalized nonnegative softmax probabilities individually lie at most one.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-logsumexp-directional",
+      "group": "175-softmax",
+      "theorem": "AxiomADBatch.L4Bank4.logsumexp_directional",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/checked_scalar.rs"
+      ],
+      "obligation": "Classical directional derivative of logsumexp as the normalized weighted exponential sum.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-softmax-normalization-empty-reject",
+      "group": "175-softmax",
+      "theorem": "AxiomADBatch.L4Bank4.softmax_normalization_empty_reject",
+      "work_item": "shared:provider",
+      "reviewed_sources": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/checked_scalar.rs"
+      ],
+      "obligation": "No normalized probability vector exists for a zero-sized softmax domain.",
+      "proof_scope": "abstract_contract_foundation",
+      "remaining_after_success": "Bind the statement to actual public lowering, provider or optimization code; prove numerical and native correspondence as applicable."
+    },
+    {
+      "id": "bank4-option-result-bind-eq",
+      "group": "175-native-policy-composition",
+      "theorem": "AxiomADBatch.L4Bank4.option_result_bind_eq",
+      "work_item": "shared:schedule",
+      "reviewed_sources": [
+        "research/runtime/rust/src/rounded_ssa.rs",
+        "research/verification/rounded-ssa-local/NativeRoundedLocal.lean"
+      ],
+      "obligation": "Compositional equality of optional or total Aeneas weakest-precondition contracts. The Option lemma proves both rejection and returned values without rewriting under monadic binds.",
+      "proof_scope": "extracted_result_model_composition",
+      "remaining_after_success": "Compose with the actual extracted helper contracts and audit each caller."
+    },
+    {
+      "id": "bank4-result-bind-eq",
+      "group": "175-native-policy-composition",
+      "theorem": "AxiomADBatch.L4Bank4.result_bind_eq",
+      "work_item": "shared:schedule",
+      "reviewed_sources": [
+        "research/runtime/rust/src/rounded_ssa.rs",
+        "research/verification/rounded-ssa-local/NativeRoundedLocal.lean"
+      ],
+      "obligation": "Compositional equality of optional or total Aeneas weakest-precondition contracts. The Option lemma proves both rejection and returned values without rewriting under monadic binds.",
+      "proof_scope": "extracted_result_model_composition",
+      "remaining_after_success": "Compose with the actual extracted helper contracts and audit each caller."
+    }
+  ]
+}

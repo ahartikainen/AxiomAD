@@ -1,0 +1,19 @@
+import Mathlib.Data.List.Basic
+import Mathlib.Data.Option.Basic
+
+/-! An admitted immutable precomputation can be replaced by its successful constant.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem fold_immutable_value {A B : Type} (f : A → Option B) (a : A) (c : B) (h : f a = some c) (k : B → Option A) : (f a).bind k = k c := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

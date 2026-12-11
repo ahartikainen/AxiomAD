@@ -1,0 +1,21 @@
+import Mathlib.Data.Nat.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+
+/-! Disjoint live allocation spans give distinct concrete element addresses.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem arena_disjoint_subranges (a b na nb i j : Nat) (h : a+na ≤ b) (hi : i < na) (hj : j < nb) : a+i ≠ b+j := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

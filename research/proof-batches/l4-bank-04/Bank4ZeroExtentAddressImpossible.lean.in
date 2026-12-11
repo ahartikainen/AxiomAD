@@ -1,0 +1,21 @@
+import Mathlib.Data.Nat.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+
+/-! Zero-sized matrix extents have no valid element addresses, regardless of dtype.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem zero_extent_address_impossible (n m : Nat) (h : n*m = 0) : ¬ (∃ i : Fin n, ∃ j : Fin m, True) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

@@ -40,3 +40,9 @@ one executable coverage check. It is not made the current manifest because the
 repeatedly failed candidates need targeted mathematical repair first. The
 ledger is bound to the exact Actions context; changing the context requires
 fresh verification under the existing planner rules. Bank 03 remains independent.
+
+Bank 04 adds 56 exploratory targets mapped to existing shared closure work
+items (`../l4-bank-04-index.json`), without changing the registered-scope
+1,341-item closure count. The current retry uses `l4-bank-progress-05.json`
+and `l4-bank-next-05.json`. Run 48700896859 reproduced the 269 prior
+successes; the later ledger keeps those results and schedules the new targets.

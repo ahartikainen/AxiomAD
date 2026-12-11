@@ -1,0 +1,19 @@
+import Mathlib.Data.List.Basic
+import Mathlib.Data.Option.Basic
+
+/-! Deterministic CSE of repeated pure optional evaluation preserves both rejection and returned values.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem cse_option_pair {A B : Type} (compute : Option A) (use : A → A → Option B) : compute.bind (fun a => compute.bind (fun b => use a b)) = compute.bind (fun a => use a a) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

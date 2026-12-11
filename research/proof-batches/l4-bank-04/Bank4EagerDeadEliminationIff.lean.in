@@ -1,0 +1,19 @@
+import Mathlib.Data.List.Basic
+import Mathlib.Data.Option.Basic
+
+/-! Exact conditions for removing an eager unused instruction without changing failure semantics.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem eager_dead_elimination_iff {A B : Type} (dead : Option A) (live : Option B) : dead.bind (fun _ => live) = live ↔ dead.isSome = true ∨ live = none := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

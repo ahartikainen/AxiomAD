@@ -1,0 +1,21 @@
+import Mathlib.Data.Nat.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+
+/-! Distinct rows of a nonoverlapping strided layout cannot alias element addresses.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem strided_row_separation (base stride width i j a b : Nat) (hij : i < j) (ha : a < width) (hb : b < width) (hw : width ≤ stride) : base+i*stride+a < base+j*stride+b := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

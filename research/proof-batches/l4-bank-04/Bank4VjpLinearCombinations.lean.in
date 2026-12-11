@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+/-! Public VJP is linear in its cotangent seed.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem vjp_linear_combinations {m n : Nat} (a : Fin m → Fin n → ℝ) (u v : Fin m → ℝ) (s t : ℝ) (j : Fin n) : (∑ i, (s*u i+t*v i)*a i j) = s*(∑ i,u i*a i j)+t*(∑ i,v i*a i j) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

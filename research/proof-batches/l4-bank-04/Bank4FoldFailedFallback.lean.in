@@ -1,0 +1,19 @@
+import Mathlib.Data.List.Basic
+import Mathlib.Data.Option.Basic
+
+/-! Failed precomputation must preserve the baseline failure, not synthesize a constant.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem fold_failed_fallback {A B : Type} (f : A → Option B) (a : A) (k : B → Option A) (h : f a = none) : (f a).bind k = none := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

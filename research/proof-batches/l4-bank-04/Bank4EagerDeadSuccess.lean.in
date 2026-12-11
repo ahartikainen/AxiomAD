@@ -1,0 +1,19 @@
+import Mathlib.Data.List.Basic
+import Mathlib.Data.Option.Basic
+
+/-! A successful unused eager instruction may be removed when its success is established.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+
+
+theorem eager_dead_success {A B : Type} (a : A) (live : Option B) : (some a).bind (fun _ => live) = live := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

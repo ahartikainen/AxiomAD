@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+/-! Composition of vector-valued JVPs agrees with the product Jacobian.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem jvp_chain_linear {m n k : Nat} (a : Fin m → Fin n → ℝ) (b : Fin k → Fin m → ℝ) (v : Fin n → ℝ) (i : Fin k) : (∑ j, b i j * (∑ q, a j q * v q)) = ∑ q, (∑ j, b i j * a j q) * v q := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4

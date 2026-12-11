@@ -1,0 +1,25 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+/-! Hessian-vector interface obeys bilinear symmetry when classical Hessian symmetry is established.
+Supporting specification theorem; not native implementation certification. -/
+namespace AxiomADBatch.L4Bank4
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem hvp_bilinear_symmetry {n : Nat} (h : Fin n → Fin n → ℝ) (u v : Fin n → ℝ) (hs : ∀ i j, h i j = h j i) : (∑ i, u i * (∑ j,h i j*v j)) = ∑ j,v j*(∑ i,h j i*u i) := by
+  {{PROOF}}
+
+end AxiomADBatch.L4Bank4
