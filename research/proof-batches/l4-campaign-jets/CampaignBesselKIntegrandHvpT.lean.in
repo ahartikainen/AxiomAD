@@ -9,7 +9,7 @@ import Mathlib.Tactic.Positivity
 /-! bessel-k-integrand. Integral integrand jets only; improper integral and quadrature error remain. Exact-real local reference, exploratory only. -/
 namespace AxiomADBatch.CampaignJets
 set_option autoImplicit false
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 15000000
 set_option maxRecDepth 8192
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

@@ -1,0 +1,207 @@
+{
+  "certification": "exploratory_only",
+  "commit": "e3da8b5b717950ce703b55553ad0bcdc254b5fb3",
+  "counts": {
+    "blocked": 10,
+    "check_passed": 2,
+    "failed": 20,
+    "heartbeat_exhaustion": 4,
+    "new_lean_proofs": 67,
+    "ordinary_lean_failure": 16,
+    "proved_cumulative": 1338,
+    "replay_prerequisites": 41,
+    "retry_targets": 32,
+    "skipped": 1297
+  },
+  "failures": [
+    {
+      "diagnostic": "BankInputPairSuccess.lean:24:21: error: `if_true` has been deprecated: Use `ite_true` instead\nBankInputPairSuccess.lean:25:4: error: Tactic `subst` failed: did not find equation for eliminating 'p'\nBankInputPairSuccess.lean:27:21: error: `if_true` has been deprecated: Use `ite_true` instead\nBankInputPairSuccess.lean:27:29: error: `if_false` has been deprecated: Use `ite_false` instead\nBankInputPairSuccess.lean:29:18: error: `if_false` has been deprecated: Use `ite_false` instead",
+      "group": "151-native-graph-policy",
+      "id": "bank-input-pair-success",
+      "kind": "lean_failure",
+      "repair": "Explicitly normalize Option bind before eliminating the constructor equality."
+    },
+    {
+      "diagnostic": "BankPointSuccessBits.lean:24:18: error: `if_true` has been deprecated: Use `ite_true` instead\nBankPointSuccessBits.lean:27:18: error: `if_false` has been deprecated: Use `ite_false` instead",
+      "group": "151-native-graph-policy",
+      "id": "bank-point-success-bits",
+      "kind": "lean_failure",
+      "repair": "Use nondeprecated Lean 4.36 conditional rewrite lemmas."
+    },
+    {
+      "diagnostic": "Bank3BetaShapeASecond.lean:34:6: error: this tactic is never executed",
+      "group": "167-hypergeom-active-series",
+      "id": "bank3-beta-shape-a-second",
+      "kind": "lean_failure",
+      "repair": "Remove unreachable terminal ring tactic; keep the already successful normalization and field simplification."
+    },
+    {
+      "diagnostic": "Bank3BetaShapeMixed.lean:28:123: error: unsolved goals\nBank3BetaShapeMixed.lean:36:0: error: AxiomADBatch.L4Bank3.beta_shape_mixed depends on unexpected axioms: [sorryAx]",
+      "group": "167-hypergeom-active-series",
+      "id": "bank3-beta-shape-mixed",
+      "kind": "lean_failure",
+      "repair": "Handle zero denominators explicitly, then use field normalization, without imposing additional assumptions."
+    },
+    {
+      "diagnostic": "Bank3GammaTailShapeSecond.lean:34:6: error: this tactic is never executed",
+      "group": "167-hypergeom-active-series",
+      "id": "bank3-gamma-tail-shape-second",
+      "kind": "lean_failure",
+      "repair": "Remove unreachable terminal ring tactic; keep the already successful normalization and field simplification."
+    },
+    {
+      "diagnostic": "Bank3InitialAdjExact.lean:43:33: error: `simp` already closes the goal",
+      "group": "165-native-rounded-exact-seed",
+      "id": "bank3-initial-adj-exact",
+      "kind": "lean_failure",
+      "repair": "Replace unnecessary simpa with simp; leave strict linting enabled."
+    },
+    {
+      "diagnostic": "Bank3InverseFirstErrorFloor.lean:31:49: error: this tactic is never executed",
+      "group": "171-inverse-and-tail-conditioning",
+      "id": "bank3-inverse-first-error-floor",
+      "kind": "lean_failure",
+      "repair": "Remove unreachable ring in the subtraction identity."
+    },
+    {
+      "diagnostic": "Bank3RetainOrderIndependent.lean:21:133: error: scalar_tac failed to prove the goal below.\nBank3RetainOrderIndependent.lean:21:133: error: scalar_tac failed to prove the goal below.\nBank3RetainOrderIndependent.lean:21:133: error: scalar_tac failed to prove the goal below.\nBank3RetainOrderIndependent.lean:21:133: error: scalar_tac failed to prove the goal below.\nBank3RetainOrderIndependent.lean:21:133: error: scalar_tac failed to prove the goal below.",
+      "group": "164-native-guard-composition",
+      "id": "bank3-retain-order-independent",
+      "kind": "lean_failure",
+      "repair": "Split on the underlying scalar comparisons actually appearing in extracted code, rather than wrapped Usize ordering."
+    },
+    {
+      "diagnostic": "CampaignBesselKIntegrandHvpA.lean:57:12: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (3000000) has been reached\nCampaignBesselKIntegrandHvpA.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\nCampaignBesselKIntegrandHvpA.lean:107:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_a is not local to this module",
+      "group": "180-master-reference-jets",
+      "id": "campaign-bessel-k-integrand-hvp-a",
+      "kind": "heartbeat_exhaustion",
+      "repair": "Infer derivative types incrementally instead of repeatedly matching expanded terms; bounded expanded fallback with larger heartbeat budget."
+    },
+    {
+      "diagnostic": "CampaignBesselKIntegrandHvpT.lean:57:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\nCampaignBesselKIntegrandHvpT.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\nCampaignBesselKIntegrandHvpT.lean:131:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_t is not local to this module",
+      "group": "180-master-reference-jets",
+      "id": "campaign-bessel-k-integrand-hvp-t",
+      "kind": "heartbeat_exhaustion",
+      "repair": "Infer derivative types incrementally instead of repeatedly matching expanded terms; bounded expanded fallback with larger heartbeat budget."
+    },
+    {
+      "diagnostic": "CampaignBesselKIntegrandHvpX.lean:57:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\nCampaignBesselKIntegrandHvpX.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\nCampaignBesselKIntegrandHvpX.lean:110:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_hvp_x is not local to this module",
+      "group": "180-master-reference-jets",
+      "id": "campaign-bessel-k-integrand-hvp-x",
+      "kind": "heartbeat_exhaustion",
+      "repair": "Infer derivative types incrementally instead of repeatedly matching expanded terms; bounded expanded fallback with larger heartbeat budget."
+    },
+    {
+      "diagnostic": "CampaignBesselKIntegrandJvp.lean:57:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\nCampaignBesselKIntegrandJvp.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached\nCampaignBesselKIntegrandJvp.lean:89:0: error: Registered theorem AxiomADBatch.CampaignJets.campaign_bessel_k_integrand_jvp is not local to this module",
+      "group": "180-master-reference-jets",
+      "id": "campaign-bessel-k-integrand-jvp",
+      "kind": "heartbeat_exhaustion",
+      "repair": "Infer derivative types incrementally instead of repeatedly matching expanded terms; bounded expanded fallback with larger heartbeat budget."
+    },
+    {
+      "diagnostic": "Wave1LocalAddPolicy.lean:54:99: error: simp_all made no progress\nWave1LocalAddPolicy.lean:58:0: error: AxiomADBatch.L4Wave1.local_add_policy depends on unexpected axioms: [sorryAx]",
+      "group": "151-native-admission",
+      "id": "local-add-policy",
+      "kind": "lean_failure",
+      "repair": "Compose native weakest-precondition proofs by explicit Result/Option cases, mirroring accepted pair-add and local-neg proofs."
+    },
+    {
+      "diagnostic": "Wave1LocalDivPolicy.lean:98:99: error: simp_all made no progress\nWave1LocalDivPolicy.lean:102:0: error: AxiomADBatch.L4Wave1.local_div_policy depends on unexpected axioms: [sorryAx]",
+      "group": "151-native-admission",
+      "id": "local-div-policy",
+      "kind": "lean_failure",
+      "repair": "Compose native weakest-precondition proofs by explicit Result/Option cases, mirroring accepted pair-add and local-neg proofs."
+    },
+    {
+      "diagnostic": "Wave1LocalFmaPolicy.lean:73:99: error: simp_all made no progress\nWave1LocalFmaPolicy.lean:77:0: error: AxiomADBatch.L4Wave1.local_fma_policy depends on unexpected axioms: [sorryAx]",
+      "group": "151-native-admission",
+      "id": "local-fma-policy",
+      "kind": "lean_failure",
+      "repair": "Compose native weakest-precondition proofs by explicit Result/Option cases, mirroring accepted pair-add and local-neg proofs."
+    },
+    {
+      "diagnostic": "Wave1LocalReciprocalPolicy.lean:75:99: error: simp_all made no progress\nWave1LocalReciprocalPolicy.lean:79:0: error: AxiomADBatch.L4Wave1.local_reciprocal_policy depends on unexpected axioms: [sorryAx]",
+      "group": "151-native-admission",
+      "id": "local-reciprocal-policy",
+      "kind": "lean_failure",
+      "repair": "Compose native weakest-precondition proofs by explicit Result/Option cases, mirroring accepted pair-add and local-neg proofs."
+    },
+    {
+      "diagnostic": "Wave1LocalSqrtPolicy.lean:70:99: error: simp_all made no progress\nWave1LocalSqrtPolicy.lean:74:0: error: AxiomADBatch.L4Wave1.local_sqrt_policy depends on unexpected axioms: [sorryAx]",
+      "group": "151-native-admission",
+      "id": "local-sqrt-policy",
+      "kind": "lean_failure",
+      "repair": "Compose native weakest-precondition proofs by explicit Result/Option cases, mirroring accepted pair-add and local-neg proofs."
+    },
+    {
+      "diagnostic": "Wave1LocalSquarePolicy.lean:61:99: error: simp_all made no progress\nWave1LocalSquarePolicy.lean:65:0: error: AxiomADBatch.L4Wave1.local_square_policy depends on unexpected axioms: [sorryAx]",
+      "group": "151-native-admission",
+      "id": "local-square-policy",
+      "kind": "lean_failure",
+      "repair": "Compose native weakest-precondition proofs by explicit Result/Option cases, mirroring accepted pair-add and local-neg proofs."
+    },
+    {
+      "diagnostic": "Wave1LocalSubPolicy.lean:63:99: error: simp_all made no progress\nWave1LocalSubPolicy.lean:67:0: error: AxiomADBatch.L4Wave1.local_sub_policy depends on unexpected axioms: [sorryAx]",
+      "group": "151-native-admission",
+      "id": "local-sub-policy",
+      "kind": "lean_failure",
+      "repair": "Compose native weakest-precondition proofs by explicit Result/Option cases, mirroring accepted pair-add and local-neg proofs."
+    },
+    {
+      "diagnostic": "Wave1PairMulPolicy.lean:44:99: error: simp_all made no progress\nWave1PairMulPolicy.lean:48:0: error: AxiomADBatch.L4Wave1.pair_mul_policy depends on unexpected axioms: [sorryAx]",
+      "group": "151-native-admission",
+      "id": "pair-mul-policy",
+      "kind": "lean_failure",
+      "repair": "Compose native weakest-precondition proofs by explicit Result/Option cases, mirroring accepted pair-add and local-neg proofs."
+    }
+  ],
+  "needs_research": [
+    {
+      "failed_lean_runs_since_pass": 10,
+      "id": "local-add-policy",
+      "latest_status": "failed"
+    },
+    {
+      "failed_lean_runs_since_pass": 10,
+      "id": "local-fma-policy",
+      "latest_status": "failed"
+    },
+    {
+      "failed_lean_runs_since_pass": 10,
+      "id": "local-square-policy",
+      "latest_status": "failed"
+    },
+    {
+      "failed_lean_runs_since_pass": 10,
+      "id": "pair-mul-policy",
+      "latest_status": "failed"
+    },
+    {
+      "failed_lean_runs_since_pass": 9,
+      "id": "local-div-policy",
+      "latest_status": "failed"
+    },
+    {
+      "failed_lean_runs_since_pass": 9,
+      "id": "local-reciprocal-policy",
+      "latest_status": "failed"
+    },
+    {
+      "failed_lean_runs_since_pass": 9,
+      "id": "local-sqrt-policy",
+      "latest_status": "failed"
+    },
+    {
+      "failed_lean_runs_since_pass": 9,
+      "id": "local-sub-policy",
+      "latest_status": "failed"
+    }
+  ],
+  "notes": [
+    "All 1338 Lean entries validated with the original proof-batch resume validator against exact original input fingerprints; the two command checks are not Lean ledger entries.",
+    "All statement scopes and official certification locks remain unchanged. The four unresolved Bessel templates only change resource options.",
+    "Candidate repairs are unverified pending strict Lean/kernel and fresh native extraction checks in Actions; no certification promotion."
+  ],
+  "run_id": "48743831308",
+  "schema_version": 1
+}
