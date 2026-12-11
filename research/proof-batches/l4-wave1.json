@@ -1,38 +1,26 @@
 {
-  "schema_version": 1,
   "batch_id": "l4-wave1",
   "description": "Exploratory native admission and rounded structured AD specification obligations. Passed candidates are not L4 certification.",
   "problems": [
     {
-      "id": "parts-unique",
-      "group": "151-native-admission",
-      "module": "Wave1PartsUnique",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.parts_unique"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1PartsUnique.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "cases a with\n| none => cases b <;> simp_all [partsPost]\n| some a =>\n  cases b with\n  | none => simp_all [partsPost]\n  | some b =>\n    simp only [partsPost] at ha hb\n    have hn : a.negative = b.negative := ha.2.1.trans hb.2.1.symm\n    have hc : a.coefficient = b.coefficient := UScalar.eq_of_val_eq (ha.2.2.1.trans hb.2.2.1.symm)\n    have hp : a.power = b.power := UScalar.eq_of_val_eq (ha.2.2.2.trans hb.2.2.2.symm)\n    cases a; cases b; simp_all"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [],
+      "group": "151-native-admission",
+      "id": "parts-unique",
+      "module": "Wave1PartsUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1PartsUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.parts_unique"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "nearest-unique",
-      "group": "151-native-admission",
-      "module": "Wave1NearestUnique",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.nearest_unique"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1NearestUnique.lean.in",
-      "depends_on": [
-        "parts-unique"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "retry1",
@@ -43,145 +31,145 @@
           "tactics": "have ordered : ∀ a b : Nat, a < b → nearestExtended x a → nearestExtended x b → False := by\n  intro a b hab ha hb\n  have hAB : (indexMagnitude a : ℝ) < (indexMagnitude b : ℝ) := by exact_mod_cast index_strictMono hab\n  have h₁ := (ha.2.2 b hb.2.1).1\n  have h₂ := (hb.2.2 a ha.2.1).1\n  have he : |x - (indexMagnitude a : ℝ)| = |x - (indexMagnitude b : ℝ)| := le_antisymm h₁ h₂\n  have hevenA : a % 2 = 0 := by\n    by_contra hn\n    exact (ne_of_lt ((ha.2.2 b hb.2.1).2 (ne_of_gt hab) hn)) he\n  have hevenB : b % 2 = 0 := by\n    by_contra hn\n    exact (ne_of_lt ((hb.2.2 a ha.2.1).2 (ne_of_lt hab) hn)) he.symm\n  have hmid : a+1 < b := by omega\n  have hm₁ : (indexMagnitude a : ℝ) < (indexMagnitude (a+1) : ℝ) := by exact_mod_cast index_strictMono (show a < a+1 by omega)\n  have hm₂ : (indexMagnitude (a+1) : ℝ) < (indexMagnitude b : ℝ) := by exact_mod_cast index_strictMono hmid\n  have hs : (x - (indexMagnitude a : ℝ))^2 = (x - (indexMagnitude b : ℝ))^2 := by\n    rw [← sq_abs (x - (indexMagnitude a : ℝ)), ← sq_abs (x - (indexMagnitude b : ℝ)), he]\n  have hfactor : ((indexMagnitude b : ℝ)-(indexMagnitude a : ℝ)) * (2*x-(indexMagnitude a : ℝ)-(indexMagnitude b : ℝ)) = 0 := by nlinarith only [hs]\n  have hx : 2*x = (indexMagnitude a : ℝ)+(indexMagnitude b : ℝ) := by\n    rcases mul_eq_zero.mp hfactor with h | h\n    · linarith\n    · linarith\n  have hxa : 0 ≤ x - (indexMagnitude a : ℝ) := by linarith\n  have hcloser : |x - (indexMagnitude (a+1) : ℝ)| < |x - (indexMagnitude a : ℝ)| := by\n    rw [abs_of_nonneg hxa, abs_lt]\n    constructor <;> linarith\n  exact (not_lt_of_ge ((ha.2.2 (a+1) (by omega)).1)) hcloser\nrcases lt_trichotomy k l with h | h | h\n· exact False.elim (ordered k l h hk hl)\n· exact h\n· exact False.elim (ordered l k h hl hk)"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "parts-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "nearest-unique",
+      "module": "Wave1NearestUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1NearestUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.nearest_unique"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "nearest-post-unique",
-      "group": "151-native-admission",
-      "module": "Wave1NearestPostUnique",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.nearest_post_unique"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1NearestPostUnique.lean.in",
-      "depends_on": [
-        "nearest-unique"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "cases a with\n| none => exact False.elim ha\n| some a =>\n  cases b with\n  | none => exact False.elim hb\n  | some b =>\n    obtain ⟨k,hk,hka⟩ := ha\n    obtain ⟨l,hl,hlb⟩ := hb\n    have he := nearest_unique x k l hk hl\n    subst l\n    congr 1\n    exact UScalar.eq_of_val_eq (hka.trans hlb.symm)"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "nearest-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "nearest-post-unique",
+      "module": "Wave1NearestPostUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1NearestPostUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.nearest_post_unique"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "raw-mul-unique",
-      "group": "151-native-admission",
-      "module": "Wave1RawMulUnique",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.raw_mul_unique"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RawMulUnique.lean.in",
-      "depends_on": [
-        "parts-unique",
-        "nearest-post-unique"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "obtain ⟨x,hx,ha⟩ := ha\nobtain ⟨x',hx',hb⟩ := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain ⟨y,hy,ha⟩ := ha\n  obtain ⟨y',hy',hb⟩ := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    exact nearest_post_unique _ _ a b ha hb"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "raw-div-unique",
-      "group": "151-native-admission",
-      "module": "Wave1RawDivUnique",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.raw_div_unique"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RawDivUnique.lean.in",
       "depends_on": [
         "parts-unique",
         "nearest-post-unique"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "raw-mul-unique",
+      "module": "Wave1RawMulUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1RawMulUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.raw_mul_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "obtain ⟨x,hx,ha⟩ := ha\nobtain ⟨x',hx',hb⟩ := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain ⟨y,hy,ha⟩ := ha\n  obtain ⟨y',hy',hb⟩ := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    by_cases hz : y.coefficient.val = 0\n    · simp [hz] at ha hb\n      exact ha.trans hb.symm\n    · simp only [hz,ite_false] at ha hb\n      exact nearest_post_unique _ _ a b ha hb"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "raw-add-unique",
-      "group": "151-native-admission",
-      "module": "Wave1RawAddUnique",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.raw_add_unique"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RawAddUnique.lean.in",
       "depends_on": [
         "parts-unique",
         "nearest-post-unique"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "raw-div-unique",
+      "module": "Wave1RawDivUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1RawDivUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.raw_div_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "obtain ⟨x,hx,ha⟩ := ha\nobtain ⟨x',hx',hb⟩ := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain ⟨y,hy,ha⟩ := ha\n  obtain ⟨y',hy',hb⟩ := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    exact nearest_post_unique _ _ a b ha hb"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "raw-sqrt-unique",
-      "group": "151-native-admission",
-      "module": "Wave1RawSqrtUnique",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.raw_sqrt_unique"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RawSqrtUnique.lean.in",
       "depends_on": [
         "parts-unique",
         "nearest-post-unique"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "raw-add-unique",
+      "module": "Wave1RawAddUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1RawAddUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.raw_add_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "obtain ⟨x,hx,ha⟩ := ha\nobtain ⟨y,hy,hb⟩ := hb\nhave he := parts_unique u x y hx hy\nsubst y\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  by_cases h : x.negative = true ∧ x.coefficient.val ≠ 0\n  · simp [h] at ha hb\n    exact ha.trans hb.symm\n  · simp only [h,ite_false] at ha hb\n    exact nearest_post_unique _ _ a b ha hb"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "raw-fma-unique",
-      "group": "151-native-admission",
-      "module": "Wave1RawFmaUnique",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.raw_fma_unique"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RawFmaUnique.lean.in",
       "depends_on": [
         "parts-unique",
         "nearest-post-unique"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "raw-sqrt-unique",
+      "module": "Wave1RawSqrtUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1RawSqrtUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.raw_sqrt_unique"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "obtain ⟨x,hx,ha⟩ := ha\nobtain ⟨x',hx',hb⟩ := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain ⟨y,hy,ha⟩ := ha\n  obtain ⟨y',hy',hb⟩ := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    obtain ⟨z,hz,ha⟩ := ha\n    obtain ⟨z',hz',hb⟩ := hb\n    have ez := parts_unique w z z' hz hz'\n    subst z'\n    cases z with\n    | none => exact ha.trans hb.symm\n    | some z =>\n      obtain ⟨p,q,hpn,hpc,hpp,hqn,hqc,hqp,hra⟩ := ha\n      obtain ⟨p',q',hpn',hpc',hpp',hqn',hqc',hqp',hrb⟩ := hb\n      have ep : p = p' := by\n        have hn := hpn.trans hpn'.symm\n        have hc : p.coefficient = p'.coefficient := UScalar.eq_of_val_eq (hpc.trans hpc'.symm)\n        have hp : p.power = p'.power := UScalar.eq_of_val_eq (hpp.trans hpp'.symm)\n        cases p; cases p'; simp_all\n      have eq : q = q' := by\n        have hn := hqn.trans hqn'.symm\n        have hc := hqc.trans hqc'.symm\n        have hp : q.power = q'.power := UScalar.eq_of_val_eq (hqp.trans hqp'.symm)\n        cases q; cases q'; simp_all\n      subst p'; subst q'\n      exact nearest_post_unique _ _ a b hra hrb"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "parts-unique",
+        "nearest-post-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "raw-fma-unique",
+      "module": "Wave1RawFmaUnique",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1RawFmaUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.raw_fma_unique"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "reference-selection",
-      "group": "151-native-admission",
-      "module": "Wave1ReferenceSelection",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.reference_selection"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ReferenceSelection.lean.in",
-      "depends_on": [
-        "parts-unique"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "retry1",
@@ -192,209 +180,209 @@
           "tactics": "unfold selectPolicy\nrw [dif_pos (show ∃ r, P r from ⟨a,h⟩)]\nexact hu a _ h (Classical.choose_spec ⟨a,h⟩)"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "parts-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "reference-selection",
+      "module": "Wave1ReferenceSelection",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1ReferenceSelection.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.reference_selection"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "word-add-policy",
-      "group": "151-native-admission",
-      "module": "Wave1WordAddPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.word_add_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1WordAddPolicy.lean.in",
-      "depends_on": [
-        "raw-add-unique",
-        "reference-selection"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "apply WP.spec_mono (wide_add_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_add_unique a.val b.val)"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "word-sub-policy",
-      "group": "151-native-admission",
-      "module": "Wave1WordSubPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.word_sub_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1WordSubPolicy.lean.in",
       "depends_on": [
         "raw-add-unique",
         "reference-selection"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "word-add-policy",
+      "module": "Wave1WordAddPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordAddPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_add_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "apply WP.spec_mono (wide_sub_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_add_unique a.val (NativeNegateWord.flipped b.val))"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "word-mul-policy",
-      "group": "151-native-admission",
-      "module": "Wave1WordMulPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.word_mul_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1WordMulPolicy.lean.in",
       "depends_on": [
-        "raw-mul-unique",
+        "raw-add-unique",
         "reference-selection"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "word-sub-policy",
+      "module": "Wave1WordSubPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordSubPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_sub_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "apply WP.spec_mono (rounded_mul_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_mul_unique a.val b.val)"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "word-div-policy",
-      "group": "151-native-admission",
-      "module": "Wave1WordDivPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.word_div_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1WordDivPolicy.lean.in",
       "depends_on": [
-        "raw-div-unique",
+        "raw-mul-unique",
         "reference-selection"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "word-mul-policy",
+      "module": "Wave1WordMulPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordMulPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_mul_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "apply WP.spec_mono (rounded_div_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_div_unique a.val b.val)"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "word-sqrt-policy",
-      "group": "151-native-admission",
-      "module": "Wave1WordSqrtPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.word_sqrt_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1WordSqrtPolicy.lean.in",
       "depends_on": [
-        "raw-sqrt-unique",
+        "raw-div-unique",
         "reference-selection"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "word-div-policy",
+      "module": "Wave1WordDivPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordDivPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_div_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "apply WP.spec_mono (rounded_sqrt_words_spec a)\nintro r hr\nexact reference_selection _ r hr (raw_sqrt_unique a.val)"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "word-fma-policy",
-      "group": "151-native-admission",
-      "module": "Wave1WordFmaPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.word_fma_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1WordFmaPolicy.lean.in",
       "depends_on": [
-        "raw-fma-unique",
+        "raw-sqrt-unique",
         "reference-selection"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "word-sqrt-policy",
+      "module": "Wave1WordSqrtPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordSqrtPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_sqrt_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "apply WP.spec_mono (wide_fma_words_spec a b c)\nintro r hr\nexact reference_selection _ r hr (raw_fma_unique a.val b.val c.val)"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "finite-word-policy",
-      "group": "151-native-admission",
-      "module": "Wave1FiniteWordPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.finite_word_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1FiniteWordPolicy.lean.in",
       "depends_on": [
+        "raw-fma-unique",
         "reference-selection"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "word-fma-policy",
+      "module": "Wave1WordFmaPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1WordFmaPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.word_fma_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact finite_spec w"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "reference-selection"
+      ],
+      "group": "151-native-admission",
+      "id": "finite-word-policy",
+      "module": "Wave1FiniteWordPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1FiniteWordPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.finite_word_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "endpoint-policy",
-      "group": "151-native-admission",
-      "module": "Wave1EndpointPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.endpoint_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1EndpointPolicy.lean.in",
-      "depends_on": [
-        "word-mul-policy",
-        "word-div-policy",
-        "finite-word-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "cases divide with\n| false =>\n  unfold rounded_ssa.endpoint endpointRef\n  simp only [Bool.false_eq_true,ite_false]\n  apply WP.spec_bind (word_mul_policy a b)\n  intro r hr\n  rw [← hr]\n  cases r with\n  | none => simp [WP.spec_ok]\n  | some w => exact finite_word_policy w\n| true =>\n  unfold rounded_ssa.endpoint endpointRef\n  simp only [ite_true]\n  apply WP.spec_bind (word_div_policy a b)\n  intro r hr\n  rw [← hr]\n  cases r with\n  | none => simp [WP.spec_ok]\n  | some w => exact finite_word_policy w"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "fma-endpoint-policy",
-      "group": "151-native-admission",
-      "module": "Wave1FmaEndpointPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.fma_endpoint_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1FmaEndpointPolicy.lean.in",
       "depends_on": [
-        "word-fma-policy",
+        "word-mul-policy",
+        "word-div-policy",
         "finite-word-policy"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "endpoint-policy",
+      "module": "Wave1EndpointPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1EndpointPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.endpoint_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "unfold rounded_ssa.fma_endpoint fmaEndpointRef\napply WP.spec_bind (word_fma_policy a b c)\nintro r hr\nrw [← hr]\ncases r with\n| none => simp [WP.spec_ok]\n| some w => exact finite_word_policy w"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "bounds-policy",
-      "group": "151-native-admission",
-      "module": "Wave1BoundsPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.bounds_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1BoundsPolicy.lean.in",
       "depends_on": [
+        "word-fma-policy",
         "finite-word-policy"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "fma-endpoint-policy",
+      "module": "Wave1FmaEndpointPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1FmaEndpointPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.fma_endpoint_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "retry2",
@@ -409,577 +397,596 @@
           "tactics": "unfold rounded_ssa.BoundedWord.bounds boundsRef\nrepeat (first | split | simp_all [WP.spec_ok])"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "finite-word-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "bounds-policy",
+      "module": "Wave1BoundsPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1BoundsPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.bounds_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "interval-add-policy",
-      "group": "151-native-admission",
-      "module": "Wave1IntervalAddPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.interval_add_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntervalAddPolicy.lean.in",
-      "depends_on": [
-        "bounds-policy",
-        "word-add-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "unfold rounded_ssa.BoundedWord.add interval_add\napply WP.spec_bind (word_add_policy a.estimate b.estimate)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some w0 =>\n  apply WP.spec_bind (word_add_policy a.lower b.lower)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w1 =>\n    apply WP.spec_bind (word_add_policy a.upper b.upper)\n    intro r2 h2\n    rw [← h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w2 =>\n      exact bounds_policy w0 w1 w2"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "interval-sub-policy",
-      "group": "151-native-admission",
-      "module": "Wave1IntervalSubPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.interval_sub_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntervalSubPolicy.lean.in",
       "depends_on": [
         "bounds-policy",
-        "word-sub-policy"
+        "word-add-policy"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "interval-add-policy",
+      "module": "Wave1IntervalAddPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalAddPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_add_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "unfold rounded_ssa.BoundedWord.sub interval_sub\napply WP.spec_bind (word_sub_policy a.estimate b.estimate)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some w0 =>\n  apply WP.spec_bind (word_sub_policy a.lower b.upper)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w1 =>\n    apply WP.spec_bind (word_sub_policy a.upper b.lower)\n    intro r2 h2\n    rw [← h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w2 =>\n      exact bounds_policy w0 w1 w2"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "bounds-policy",
+        "word-sub-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-sub-policy",
+      "module": "Wave1IntervalSubPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalSubPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_sub_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "division-zero-policy",
-      "group": "151-native-admission",
-      "module": "Wave1DivisionZeroPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.division_zero_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1DivisionZeroPolicy.lean.in",
-      "depends_on": [
-        "parts-unique"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simpa [NativeRoundedBoundsProof.containsRank] using NativeRoundedBoundsProof.contains_zero_complete b"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "sqrt-domain-policy",
-      "group": "151-native-admission",
-      "module": "Wave1SqrtDomainPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.sqrt_domain_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1SqrtDomainPolicy.lean.in",
       "depends_on": [
         "parts-unique"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "division-zero-policy",
+      "module": "Wave1DivisionZeroPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1DivisionZeroPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.division_zero_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact NativeRoundedBoundsProof.positive_complete b"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "parts-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "sqrt-domain-policy",
+      "module": "Wave1SqrtDomainPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1SqrtDomainPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.sqrt_domain_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "min-word-policy",
-      "group": "151-native-admission",
-      "module": "Wave1MinWordPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.min_word_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MinWordPolicy.lean.in",
-      "depends_on": [
-        "bounds-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "apply WP.spec_mono (min_spec a b)\nintro r h\ncases r\nsimp_all [minRef,fromWord]"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "max-word-policy",
-      "group": "151-native-admission",
-      "module": "Wave1MaxWordPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.max_word_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MaxWordPolicy.lean.in",
       "depends_on": [
         "bounds-policy"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "min-word-policy",
+      "module": "Wave1MinWordPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1MinWordPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.min_word_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "apply WP.spec_mono (max_spec a b)\nintro r h\ncases r\nsimp_all [maxRef,fromWord]"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "bounds-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "max-word-policy",
+      "module": "Wave1MaxWordPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1MaxWordPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.max_word_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "interval-hull-policy",
-      "group": "151-native-admission",
-      "module": "Wave1IntervalHullPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.interval_hull_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntervalHullPolicy.lean.in",
-      "depends_on": [
-        "endpoint-policy",
-        "bounds-policy",
-        "min-word-policy",
-        "max-word-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "unfold rounded_ssa.BoundedWord.binary_hull interval_hull\ntry dsimp only\napply WP.spec_bind (endpoint_policy a.estimate b.estimate divide)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some e =>\n  try dsimp only\n  apply WP.spec_bind (endpoint_policy a.lower b.lower divide)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w0 =>\n    try dsimp only\n    apply WP.spec_bind (endpoint_policy a.lower b.upper divide)\n    intro r2 h2\n    rw [← h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w1 =>\n      try dsimp only\n      apply WP.spec_bind (endpoint_policy a.upper b.lower divide)\n      intro r3 h3\n      rw [← h3]\n      cases r3 with\n      | none => simp [WP.spec_ok]\n      | some w2 =>\n        try dsimp only\n        apply WP.spec_bind (endpoint_policy a.upper b.upper divide)\n        intro r4 h4\n        rw [← h4]\n        cases r4 with\n        | none => simp [WP.spec_ok]\n        | some w3 =>\n          try dsimp only\n          apply WP.spec_bind (min_word_policy w0 w1)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (min_word_policy w2 w3)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (min_word_policy (minRef w0 w1) (minRef w2 w3))\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (max_word_policy w0 w1)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (max_word_policy w2 w3)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (max_word_policy (maxRef w0 w1) (maxRef w2 w3))\n          intro z hz\n          subst z\n          try dsimp only\n          exact bounds_policy e (minRef (minRef w0 w1) (minRef w2 w3)) (maxRef (maxRef w0 w1) (maxRef w2 w3))"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "interval-fma-policy",
-      "group": "151-native-admission",
-      "module": "Wave1IntervalFmaPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.interval_fma_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntervalFmaPolicy.lean.in",
       "depends_on": [
-        "fma-endpoint-policy",
+        "endpoint-policy",
         "bounds-policy",
         "min-word-policy",
         "max-word-policy"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "interval-hull-policy",
+      "module": "Wave1IntervalHullPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalHullPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_hull_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "unfold rounded_ssa.BoundedWord.fma interval_fma\ntry dsimp only\napply WP.spec_bind (fma_endpoint_policy a.estimate b.estimate c.estimate)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some e =>\n  try dsimp only\n  apply WP.spec_bind (fma_endpoint_policy a.lower b.lower c.lower)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w0 =>\n    try dsimp only\n    apply WP.spec_bind (fma_endpoint_policy a.lower b.lower c.upper)\n    intro r2 h2\n    rw [← h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w1 =>\n      try dsimp only\n      apply WP.spec_bind (fma_endpoint_policy a.lower b.upper c.lower)\n      intro r3 h3\n      rw [← h3]\n      cases r3 with\n      | none => simp [WP.spec_ok]\n      | some w2 =>\n        try dsimp only\n        apply WP.spec_bind (fma_endpoint_policy a.lower b.upper c.upper)\n        intro r4 h4\n        rw [← h4]\n        cases r4 with\n        | none => simp [WP.spec_ok]\n        | some w3 =>\n          try dsimp only\n          apply WP.spec_bind (fma_endpoint_policy a.upper b.lower c.lower)\n          intro r5 h5\n          rw [← h5]\n          cases r5 with\n          | none => simp [WP.spec_ok]\n          | some w4 =>\n            try dsimp only\n            apply WP.spec_bind (fma_endpoint_policy a.upper b.lower c.upper)\n            intro r6 h6\n            rw [← h6]\n            cases r6 with\n            | none => simp [WP.spec_ok]\n            | some w5 =>\n              try dsimp only\n              apply WP.spec_bind (fma_endpoint_policy a.upper b.upper c.lower)\n              intro r7 h7\n              rw [← h7]\n              cases r7 with\n              | none => simp [WP.spec_ok]\n              | some w6 =>\n                try dsimp only\n                apply WP.spec_bind (fma_endpoint_policy a.upper b.upper c.upper)\n                intro r8 h8\n                rw [← h8]\n                cases r8 with\n                | none => simp [WP.spec_ok]\n                | some w7 =>\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w0 w1)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w2 w3)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy (minRef w0 w1) (minRef w2 w3))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w4 w5)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w6 w7)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy (minRef w4 w5) (minRef w6 w7))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy (minRef (minRef w0 w1) (minRef w2 w3)) (minRef (minRef w4 w5) (minRef w6 w7)))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w0 w1)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w2 w3)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy (maxRef w0 w1) (maxRef w2 w3))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w4 w5)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w6 w7)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy (maxRef w4 w5) (maxRef w6 w7))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy (maxRef (maxRef w0 w1) (maxRef w2 w3)) (maxRef (maxRef w4 w5) (maxRef w6 w7)))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  exact bounds_policy e (minRef (minRef (minRef w0 w1) (minRef w2 w3)) (minRef (minRef w4 w5) (minRef w6 w7))) (maxRef (maxRef (maxRef w0 w1) (maxRef w2 w3)) (maxRef (maxRef w4 w5) (maxRef w6 w7)))"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "fma-endpoint-policy",
+        "bounds-policy",
+        "min-word-policy",
+        "max-word-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-fma-policy",
+      "module": "Wave1IntervalFmaPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalFmaPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_fma_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "interval-mul-policy",
-      "group": "151-native-admission",
-      "module": "Wave1IntervalMulPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.interval_mul_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntervalMulPolicy.lean.in",
-      "depends_on": [
-        "interval-hull-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact interval_hull_policy a b false"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "interval-hull-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-mul-policy",
+      "module": "Wave1IntervalMulPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalMulPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_mul_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "interval-div-policy",
-      "group": "151-native-admission",
-      "module": "Wave1IntervalDivPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.interval_div_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntervalDivPolicy.lean.in",
-      "depends_on": [
-        "interval-hull-policy",
-        "division-zero-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "unfold rounded_ssa.BoundedWord.div interval_div\napply WP.spec_bind (division_zero_policy b)\nintro r hr\ncases r with\n| false =>\n  have h : ¬ (RoundedWordOrder.rank b.lower.bv ≤ 0 ∧ 0 ≤ RoundedWordOrder.rank b.upper.bv) := by simpa using hr\n  simp only [h,ite_false,Bool.false_eq_true]\n  exact interval_hull_policy a b true\n| true =>\n  have h : RoundedWordOrder.rank b.lower.bv ≤ 0 ∧ 0 ≤ RoundedWordOrder.rank b.upper.bv := hr.mp rfl\n  simp [h,WP.spec_ok]"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "interval-hull-policy",
+        "division-zero-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-div-policy",
+      "module": "Wave1IntervalDivPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalDivPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_div_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "interval-sqrt-policy",
-      "group": "151-native-admission",
-      "module": "Wave1IntervalSqrtPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.interval_sqrt_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntervalSqrtPolicy.lean.in",
-      "depends_on": [
-        "bounds-policy",
-        "word-sqrt-policy",
-        "sqrt-domain-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "unfold rounded_ssa.BoundedWord.sqrt interval_sqrt\napply WP.spec_bind (sqrt_domain_policy a)\nintro r hr\ncases r with\n| false =>\n  have h : ¬ 0 < RoundedWordOrder.rank a.lower.bv := by simpa using hr\n  simp [h,WP.spec_ok]\n| true =>\n  have h : 0 < RoundedWordOrder.rank a.lower.bv := hr.mp rfl\n  simp only [h,ite_true]\n  try dsimp only\n  apply WP.spec_bind (word_sqrt_policy a.estimate)\n  intro r0 h0\n  rw [← h0]\n  cases r0 with\n  | none => simp [WP.spec_ok]\n  | some e =>\n    try dsimp only\n    apply WP.spec_bind (word_sqrt_policy a.lower)\n    intro r1 h1\n    rw [← h1]\n    cases r1 with\n    | none => simp [WP.spec_ok]\n    | some l =>\n      try dsimp only\n      apply WP.spec_bind (word_sqrt_policy a.upper)\n      intro r2 h2\n      rw [← h2]\n      cases r2 with\n      | none => simp [WP.spec_ok]\n      | some u =>\n        try dsimp only\n        exact bounds_policy e l u"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "bounds-policy",
+        "word-sqrt-policy",
+        "sqrt-domain-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-sqrt-policy",
+      "module": "Wave1IntervalSqrtPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalSqrtPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_sqrt_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "neg-word-policy",
-      "group": "151-native-admission",
-      "module": "Wave1NegWordPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.neg_word_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1NegWordPolicy.lean.in",
-      "depends_on": [
-        "bounds-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "retry3",
           "tactics": "apply WP.spec_mono (NativeNegateWord.negate_word_spec a)\nintro r hr\napply UScalar.eq_of_val_eq\nrw [hr]\nunfold negWordRef fromIndex fromWord\nchange NativeNegateWord.flipped a.val = (BitVec.ofNat 64 (NativeNegateWord.flipped a.val)).toNat\nsimp only [BitVec.toNat_ofNat]\nrw [Nat.mod_eq_of_lt]\nexact NativeNegateWord.flipped_bounds a.val (show a.val < 18446744073709551616 from a.hBounds)"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "bounds-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "neg-word-policy",
+      "module": "Wave1NegWordPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1NegWordPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.neg_word_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "interval-neg-policy",
-      "group": "151-native-admission",
-      "module": "Wave1IntervalNegPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.interval_neg_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntervalNegPolicy.lean.in",
-      "depends_on": [
-        "neg-word-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "unfold rounded_ssa.BoundedWord.neg interval_neg\napply WP.spec_bind (neg_word_policy a.estimate)\nintro e he; subst e\napply WP.spec_bind (neg_word_policy a.upper)\nintro u hu; subst u\napply WP.spec_bind (neg_word_policy a.lower)\nintro l hl; subst l\nsimp [WP.spec_ok]"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "neg-word-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "interval-neg-policy",
+      "module": "Wave1IntervalNegPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalNegPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_neg_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "pair-add-policy",
-      "group": "151-native-admission",
-      "module": "Wave1PairAddPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.pair_add_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1PairAddPolicy.lean.in",
-      "depends_on": [
-        "interval-add-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "rcases a with ⟨av,ad⟩\nrcases b with ⟨bv,bd⟩\nunfold rounded_ssa.pair_add pairAddRef\ntry dsimp only\napply WP.spec_bind (interval_add_policy av bv)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some v =>\n  try dsimp only\n  apply WP.spec_bind (interval_add_policy ad bd)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some d =>\n    try dsimp only\n    simp [WP.spec_ok]"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "interval-add-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "pair-add-policy",
+      "module": "Wave1PairAddPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1PairAddPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.pair_add_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "pair-mul-policy",
+      "candidates": [
+        {
+          "id": "case-equality-10",
+          "tactics": "rcases a with ⟨av,ad⟩\nrcases b with ⟨bv,bd⟩\nunfold rounded_ssa.pair_mul pairMulRef\ntry dsimp only\napply WP.spec_bind (interval_mul_policy av bv)\nintro opt_v h_v\nsubst opt_v\ncases eq_v : interval_mul av bv with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_v, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd])\n| some v =>\n  try dsimp only\n  apply WP.spec_bind (interval_mul_policy ad bv)\n  intro opt_da h_da\n  subst opt_da\n  cases eq_da : interval_mul ad bv with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_v, eq_da, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd])\n  | some da =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy av bd)\n    intro opt_db h_db\n    subst opt_db\n    cases eq_db : interval_mul av bd with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_v, eq_da, eq_db, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd])\n    | some db =>\n      try dsimp only\n      apply WP.spec_bind (interval_add_policy da db)\n      intro opt_d h_d\n      subst opt_d\n      cases eq_d : interval_add da db with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_v, eq_da, eq_db, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd])\n      | some d =>\n        exact (WP.spec_ok _).mpr (by simp [eq_v, eq_da, eq_db, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd])"
+        }
+      ],
+      "depends_on": [
+        "interval-mul-policy",
+        "interval-add-policy",
+        "bank4-option-result-bind-eq"
+      ],
       "group": "151-native-admission",
+      "id": "pair-mul-policy",
       "module": "Wave1PairMulPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1PairMulPolicy.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.pair_mul_policy"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1PairMulPolicy.lean.in",
-      "depends_on": [
-        "interval-mul-policy",
-        "interval-add-policy"
-      ],
-      "timeout_seconds": 480,
-      "candidates": [
-        {
-          "id": "retry3",
-          "tactics": "rcases a with ⟨av,ad⟩\nrcases b with ⟨bv,bd⟩\nunfold rounded_ssa.pair_mul pairMulRef\ntry dsimp only\napply WP.spec_bind (interval_mul_policy av bv)\nintro r0 h0\nrw [← h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some v =>\n  try dsimp only\n  apply WP.spec_bind (interval_mul_policy ad bv)\n  intro r1 h1\n  rw [← h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some da =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy av bd)\n    intro r2 h2\n    rw [← h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some db =>\n      try dsimp only\n      apply WP.spec_bind (interval_add_policy da db)\n      intro r3 h3\n      simp only [Option.bind_some]\n      rw [← h3]\n      cases r3 with\n      | none => simp [WP.spec_ok]\n      | some d =>\n        try dsimp only\n        simp [WP.spec_ok]"
-        }
-      ],
-      "support": "rounded-graph"
+      "timeout_seconds": 480
     },
     {
-      "id": "get-policy",
-      "group": "151-native-admission",
-      "module": "Wave1GetPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.get_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1GetPolicy.lean.in",
-      "depends_on": [
-        "parts-unique"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "designed",
           "tactics": "unfold rounded_ssa.get getRef\ntry dsimp only\nsplit\nnext hi =>\n  have hb : i.val < tr.val.length := by scalar_tac\n  apply WP.spec_bind (Slice.index_usize_spec tr i hb)\n  intro p hp\n  subst p\n  simp [WP.spec_ok,hb]\nnext hi =>\n  have hb : ¬ i.val < tr.val.length := by scalar_tac\n  simp [WP.spec_ok,hb]"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "constant-policy",
-      "group": "151-native-admission",
-      "module": "Wave1ConstantPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.constant_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ConstantPolicy.lean.in",
       "depends_on": [
         "parts-unique"
       ],
-      "timeout_seconds": 480,
+      "group": "151-native-admission",
+      "id": "get-policy",
+      "module": "Wave1GetPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1GetPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.get_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp [rounded_ssa.constant,literal,WP.spec_ok]"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "parts-unique"
+      ],
+      "group": "151-native-admission",
+      "id": "constant-policy",
+      "module": "Wave1ConstantPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1ConstantPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.constant_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "local-add-policy",
-      "group": "151-native-admission",
-      "module": "Wave1LocalAddPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.local_add_policy"
+      "candidates": [
+        {
+          "id": "case-equality-10",
+          "tactics": "unfold rounded_ssa.local local_add\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr l with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  subst opt_b\n  cases eq_b : getRef tr r with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some b =>\n    try dsimp only\n    apply WP.spec_bind (pair_add_policy a b)\n    intro opt_p h_p\n    subst opt_p\n    cases eq_p : pairAddRef a b with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_p, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some p =>\n      try unfold rounded_ssa.binary\n      try unfold binaryRef\n      try dsimp only\n      exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_p, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+        }
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1LocalAddPolicy.lean.in",
       "depends_on": [
         "get-policy",
         "constant-policy",
-        "pair-add-policy"
+        "pair-add-policy",
+        "bank4-option-result-bind-eq"
       ],
-      "timeout_seconds": 480,
-      "candidates": [
-        {
-          "id": "retry3",
-          "tactics": "unfold rounded_ssa.local local_add\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  try simp only [Option.bind_some]\n  rw [← h_b]\n  cases opt_b with\n  | none => simp [WP.spec_ok]\n  | some b =>\n    try dsimp only\n    apply WP.spec_bind (pair_add_policy a b)\n    intro opt_p h_p\n    try simp only [Option.bind_some]\n    rw [← h_p]\n    cases opt_p with\n    | none => simp [WP.spec_ok]\n    | some p =>\n      try simp only [Option.bind_some]\n      try dsimp only\n      unfold rounded_ssa.binary binaryRef\n      apply (WP.spec_ok _).mpr\n      rfl"
-        }
+      "group": "151-native-admission",
+      "id": "local-add-policy",
+      "module": "Wave1LocalAddPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalAddPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_add_policy"
       ],
-      "support": "rounded-graph"
+      "timeout_seconds": 480
     },
     {
-      "id": "local-sub-policy",
-      "group": "151-native-admission",
-      "module": "Wave1LocalSubPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.local_sub_policy"
+      "candidates": [
+        {
+          "id": "case-equality-10",
+          "tactics": "unfold rounded_ssa.local local_sub\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr l with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  subst opt_b\n  cases eq_b : getRef tr r with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some b =>\n    rcases b with ⟨bv,bd⟩\n    try dsimp only\n    apply WP.spec_bind (interval_sub_policy av bv)\n    intro opt_v h_v\n    subst opt_v\n    cases eq_v : interval_sub av bv with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_v, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some v =>\n      try dsimp only\n      apply WP.spec_bind (interval_sub_policy ad bd)\n      intro opt_d h_d\n      subst opt_d\n      cases eq_d : interval_sub ad bd with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_v, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n      | some d =>\n        apply WP.spec_bind (interval_neg_policy (literal rounded_ssa.ONE))\n        intro minus hminus\n        subst minus\n        try unfold rounded_ssa.binary\n        try unfold binaryRef\n        try dsimp only\n        exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_v, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+        }
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1LocalSubPolicy.lean.in",
       "depends_on": [
         "get-policy",
         "constant-policy",
         "interval-sub-policy",
-        "interval-neg-policy"
+        "interval-neg-policy",
+        "bank4-option-result-bind-eq"
       ],
-      "timeout_seconds": 480,
-      "candidates": [
-        {
-          "id": "retry3",
-          "tactics": "unfold rounded_ssa.local local_sub\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  try simp only [Option.bind_some]\n  rw [← h_b]\n  cases opt_b with\n  | none => simp [WP.spec_ok]\n  | some b =>\n    rcases b with ⟨bv,bd⟩\n    try dsimp only\n    apply WP.spec_bind (interval_sub_policy av bv)\n    intro opt_v h_v\n    try simp only [Option.bind_some]\n    rw [← h_v]\n    cases opt_v with\n    | none => simp [WP.spec_ok]\n    | some v =>\n      try dsimp only\n      apply WP.spec_bind (interval_sub_policy ad bd)\n      intro opt_d h_d\n      try simp only [Option.bind_some]\n      rw [← h_d]\n      cases opt_d with\n      | none => simp [WP.spec_ok]\n      | some d =>\n        try dsimp only\n        apply WP.spec_bind (interval_neg_policy (literal rounded_ssa.ONE))\n        intro minus hminus\n        subst minus\n        try simp only [Option.bind_some]\n        try dsimp only\n        unfold rounded_ssa.binary binaryRef\n        apply (WP.spec_ok _).mpr\n        rfl"
-        }
+      "group": "151-native-admission",
+      "id": "local-sub-policy",
+      "module": "Wave1LocalSubPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalSubPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_sub_policy"
       ],
-      "support": "rounded-graph"
+      "timeout_seconds": 480
     },
     {
-      "id": "local-mul-policy",
+      "candidates": [
+        {
+          "id": "case-equality-10",
+          "tactics": "unfold rounded_ssa.local local_mul\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr l with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  subst opt_b\n  cases eq_b : getRef tr r with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some b =>\n    try dsimp only\n    apply WP.spec_bind (pair_mul_policy a b)\n    intro opt_p h_p\n    subst opt_p\n    cases eq_p : pairMulRef a b with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_p, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some p =>\n      try unfold rounded_ssa.binary\n      try unfold binaryRef\n      try dsimp only\n      exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_p, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+        }
+      ],
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "pair-mul-policy",
+        "bank4-option-result-bind-eq"
+      ],
       "group": "151-native-admission",
+      "id": "local-mul-policy",
       "module": "Wave1LocalMulPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalMulPolicy.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.local_mul_policy"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1LocalMulPolicy.lean.in",
-      "depends_on": [
-        "get-policy",
-        "constant-policy",
-        "pair-mul-policy"
-      ],
-      "timeout_seconds": 480,
-      "candidates": [
-        {
-          "id": "retry3",
-          "tactics": "unfold rounded_ssa.local local_mul\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  try simp only [Option.bind_some]\n  rw [← h_b]\n  cases opt_b with\n  | none => simp [WP.spec_ok]\n  | some b =>\n    try dsimp only\n    apply WP.spec_bind (pair_mul_policy a b)\n    intro opt_p h_p\n    try simp only [Option.bind_some]\n    rw [← h_p]\n    cases opt_p with\n    | none => simp [WP.spec_ok]\n    | some p =>\n      try simp only [Option.bind_some]\n      try dsimp only\n      unfold rounded_ssa.binary binaryRef\n      apply (WP.spec_ok _).mpr\n      rfl"
-        }
-      ],
-      "support": "rounded-graph"
+      "timeout_seconds": 480
     },
     {
-      "id": "local-neg-policy",
-      "group": "151-native-admission",
-      "module": "Wave1LocalNegPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.local_neg_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1LocalNegPolicy.lean.in",
-      "depends_on": [
-        "get-policy",
-        "constant-policy",
-        "interval-neg-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
           "id": "retry3",
           "tactics": "unfold rounded_ssa.local local_neg\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (interval_neg_policy av)\n  intro v hv\n  subst v\n  try dsimp only\n  apply WP.spec_bind (interval_neg_policy ad)\n  intro d hd\n  subst d\n  try dsimp only\n  apply WP.spec_bind (interval_neg_policy (literal rounded_ssa.ONE))\n  intro minus hminus\n  subst minus\n  try simp only [Option.bind_some]\n  try dsimp only\n  unfold rounded_ssa.unary unaryRef\n  apply (WP.spec_ok _).mpr\n  rfl"
         }
       ],
-      "support": "rounded-graph"
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-neg-policy"
+      ],
+      "group": "151-native-admission",
+      "id": "local-neg-policy",
+      "module": "Wave1LocalNegPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalNegPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_neg_policy"
+      ],
+      "timeout_seconds": 480
     },
     {
-      "id": "local-square-policy",
+      "candidates": [
+        {
+          "id": "case-equality-10",
+          "tactics": "unfold rounded_ssa.local local_square\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr i with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) av)\n  intro opt_g h_g\n  subst opt_g\n  cases eq_g : interval_mul (literal rounded_ssa.TWO) av with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_g, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some g =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy av av)\n    intro opt_v h_v\n    subst opt_v\n    cases eq_v : interval_mul av av with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_g, eq_v, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some v =>\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy g ad)\n      intro opt_d h_d\n      subst opt_d\n      cases eq_d : interval_mul g ad with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_g, eq_v, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n      | some d =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) ad)\n        intro opt_dg h_dg\n        subst opt_dg\n        cases eq_dg : interval_mul (literal rounded_ssa.TWO) ad with\n        | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_g, eq_v, eq_d, eq_dg, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n        | some dg =>\n          try unfold rounded_ssa.unary\n          try unfold unaryRef\n          try dsimp only\n          exact (WP.spec_ok _).mpr (by simp [eq_a, eq_g, eq_v, eq_d, eq_dg, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+        }
+      ],
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-mul-policy",
+        "bank4-option-result-bind-eq"
+      ],
       "group": "151-native-admission",
+      "id": "local-square-policy",
       "module": "Wave1LocalSquarePolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalSquarePolicy.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.local_square_policy"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1LocalSquarePolicy.lean.in",
-      "depends_on": [
-        "get-policy",
-        "constant-policy",
-        "interval-mul-policy"
-      ],
-      "timeout_seconds": 480,
-      "candidates": [
-        {
-          "id": "retry3",
-          "tactics": "unfold rounded_ssa.local local_square\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) av)\n  intro opt_g h_g\n  try simp only [Option.bind_some]\n  rw [← h_g]\n  cases opt_g with\n  | none => simp [WP.spec_ok]\n  | some g =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy av av)\n    intro opt_v h_v\n    try simp only [Option.bind_some]\n    rw [← h_v]\n    cases opt_v with\n    | none => simp [WP.spec_ok]\n    | some v =>\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy g ad)\n      intro opt_d h_d\n      try simp only [Option.bind_some]\n      rw [← h_d]\n      cases opt_d with\n      | none => simp [WP.spec_ok]\n      | some d =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) ad)\n        intro opt_dg h_dg\n        try simp only [Option.bind_some]\n        rw [← h_dg]\n        cases opt_dg with\n        | none => simp [WP.spec_ok]\n        | some dg =>\n          try simp only [Option.bind_some]\n          try dsimp only\n          unfold rounded_ssa.unary unaryRef\n          apply (WP.spec_ok _).mpr\n          rfl"
-        }
-      ],
-      "support": "rounded-graph"
+      "timeout_seconds": 480
     },
     {
-      "id": "local-reciprocal-policy",
-      "group": "151-native-admission",
-      "module": "Wave1LocalReciprocalPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.local_reciprocal_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1LocalReciprocalPolicy.lean.in",
-      "depends_on": [
-        "get-policy",
-        "constant-policy",
-        "interval-div-policy",
-        "interval-mul-policy",
-        "interval-neg-policy"
-      ],
-      "timeout_seconds": 480,
       "candidates": [
         {
-          "id": "retry3",
-          "tactics": "unfold rounded_ssa.local local_reciprocal\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (interval_div_policy (literal rounded_ssa.ONE) av)\n  intro opt_q h_q\n  try simp only [Option.bind_some]\n  rw [← h_q]\n  cases opt_q with\n  | none => simp [WP.spec_ok]\n  | some q =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy q q)\n    intro opt_g0 h_g0\n    try simp only [Option.bind_some]\n    rw [← h_g0]\n    cases opt_g0 with\n    | none => simp [WP.spec_ok]\n    | some g0 =>\n      try dsimp only\n      apply WP.spec_bind (interval_neg_policy g0)\n      intro g hg\n      subst g\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) q)\n      intro opt_q2 h_q2\n      try simp only [Option.bind_some]\n      rw [← h_q2]\n      cases opt_q2 with\n      | none => simp [WP.spec_ok]\n      | some q2 =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy q2 q)\n        intro opt_q3 h_q3\n        try simp only [Option.bind_some]\n        rw [← h_q3]\n        cases opt_q3 with\n        | none => simp [WP.spec_ok]\n        | some q3 =>\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy q3 q)\n          intro opt_q4 h_q4\n          try simp only [Option.bind_some]\n          rw [← h_q4]\n          cases opt_q4 with\n          | none => simp [WP.spec_ok]\n          | some q4 =>\n            try dsimp only\n            apply WP.spec_bind (interval_mul_policy q4 ad)\n            intro opt_dg h_dg\n            try simp only [Option.bind_some]\n            rw [← h_dg]\n            cases opt_dg with\n            | none => simp [WP.spec_ok]\n            | some dg =>\n              try dsimp only\n              apply WP.spec_bind (interval_mul_policy (interval_neg g0) ad)\n              intro opt_d h_d\n              try simp only [Option.bind_some]\n              rw [← h_d]\n              cases opt_d with\n              | none => simp [WP.spec_ok]\n              | some d =>\n                try simp only [Option.bind_some]\n                try dsimp only\n                unfold rounded_ssa.unary unaryRef\n                apply (WP.spec_ok _).mpr\n                rfl"
+          "id": "case-equality-10",
+          "tactics": "unfold rounded_ssa.local local_reciprocal\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr i with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (interval_div_policy (literal rounded_ssa.ONE) av)\n  intro opt_q h_q\n  subst opt_q\n  cases eq_q : interval_div (literal rounded_ssa.ONE) av with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some q =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy q q)\n    intro opt_g0 h_g0\n    subst opt_g0\n    cases eq_g0 : interval_mul q q with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some g0 =>\n      apply WP.spec_bind (interval_neg_policy g0)\n      intro g hg\n      subst g\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) q)\n      intro opt_q2 h_q2\n      subst opt_q2\n      cases eq_q2 : interval_mul (literal rounded_ssa.TWO) q with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n      | some q2 =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy q2 q)\n        intro opt_q3 h_q3\n        subst opt_q3\n        cases eq_q3 : interval_mul q2 q with\n        | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, eq_q3, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n        | some q3 =>\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy q3 q)\n          intro opt_q4 h_q4\n          subst opt_q4\n          cases eq_q4 : interval_mul q3 q with\n          | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, eq_q3, eq_q4, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n          | some q4 =>\n            try dsimp only\n            apply WP.spec_bind (interval_mul_policy q4 ad)\n            intro opt_dg h_dg\n            subst opt_dg\n            cases eq_dg : interval_mul q4 ad with\n            | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, eq_q3, eq_q4, eq_dg, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n            | some dg =>\n              try dsimp only\n              apply WP.spec_bind (interval_mul_policy (interval_neg g0) ad)\n              intro opt_d h_d\n              subst opt_d\n              cases eq_d : interval_mul (interval_neg g0) ad with\n              | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, eq_q3, eq_q4, eq_dg, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n              | some d =>\n                try unfold rounded_ssa.unary\n                try unfold unaryRef\n                try dsimp only\n                exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, eq_q3, eq_q4, eq_dg, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
         }
       ],
-      "support": "rounded-graph"
-    },
-    {
-      "id": "local-div-policy",
-      "group": "151-native-admission",
-      "module": "Wave1LocalDivPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.local_div_policy"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1LocalDivPolicy.lean.in",
       "depends_on": [
         "get-policy",
         "constant-policy",
         "interval-div-policy",
         "interval-mul-policy",
         "interval-neg-policy",
-        "interval-add-policy"
+        "bank4-option-result-bind-eq"
       ],
-      "timeout_seconds": 480,
-      "candidates": [
-        {
-          "id": "retry3",
-          "tactics": "unfold rounded_ssa.local local_div\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  try simp only [Option.bind_some]\n  rw [← h_b]\n  cases opt_b with\n  | none => simp [WP.spec_ok]\n  | some b =>\n    rcases b with ⟨bv,bd⟩\n    try dsimp only\n    apply WP.spec_bind (interval_div_policy av bv)\n    intro opt_q h_q\n    try simp only [Option.bind_some]\n    rw [← h_q]\n    cases opt_q with\n    | none => simp [WP.spec_ok]\n    | some q =>\n      try dsimp only\n      apply WP.spec_bind (interval_div_policy (literal rounded_ssa.ONE) bv)\n      intro opt_ga h_ga\n      try simp only [Option.bind_some]\n      rw [← h_ga]\n      cases opt_ga with\n      | none => simp [WP.spec_ok]\n      | some ga =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy q ga)\n        intro opt_g0 h_g0\n        try simp only [Option.bind_some]\n        rw [← h_g0]\n        cases opt_g0 with\n        | none => simp [WP.spec_ok]\n        | some g0 =>\n          try dsimp only\n          apply WP.spec_bind (interval_neg_policy g0)\n          intro gb hgb\n          subst gb\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy ga ad)\n          intro opt_da h_da\n          try simp only [Option.bind_some]\n          rw [← h_da]\n          cases opt_da with\n          | none => simp [WP.spec_ok]\n          | some da =>\n            try dsimp only\n            apply WP.spec_bind (interval_mul_policy (interval_neg g0) bd)\n            intro opt_db h_db\n            try simp only [Option.bind_some]\n            rw [← h_db]\n            cases opt_db with\n            | none => simp [WP.spec_ok]\n            | some db =>\n              try dsimp only\n              apply WP.spec_bind (interval_add_policy da db)\n              intro opt_dq h_dq\n              try simp only [Option.bind_some]\n              rw [← h_dq]\n              cases opt_dq with\n              | none => simp [WP.spec_ok]\n              | some dq =>\n                try dsimp only\n                apply WP.spec_bind (interval_mul_policy ga ga)\n                intro opt_ga2 h_ga2\n                try simp only [Option.bind_some]\n                rw [← h_ga2]\n                cases opt_ga2 with\n                | none => simp [WP.spec_ok]\n                | some ga2 =>\n                  try dsimp only\n                  apply WP.spec_bind (interval_mul_policy ga2 bd)\n                  intro opt_dga0 h_dga0\n                  try simp only [Option.bind_some]\n                  rw [← h_dga0]\n                  cases opt_dga0 with\n                  | none => simp [WP.spec_ok]\n                  | some dga0 =>\n                    try dsimp only\n                    apply WP.spec_bind (interval_neg_policy dga0)\n                    intro dga hdga\n                    subst dga\n                    try dsimp only\n                    apply WP.spec_bind (interval_mul_policy dq ga)\n                    intro opt_dgb1 h_dgb1\n                    try simp only [Option.bind_some]\n                    rw [← h_dgb1]\n                    cases opt_dgb1 with\n                    | none => simp [WP.spec_ok]\n                    | some dgb1 =>\n                      try dsimp only\n                      apply WP.spec_bind (interval_mul_policy q (interval_neg dga0))\n                      intro opt_dgb2 h_dgb2\n                      try simp only [Option.bind_some]\n                      rw [← h_dgb2]\n                      cases opt_dgb2 with\n                      | none => simp [WP.spec_ok]\n                      | some dgb2 =>\n                        try dsimp only\n                        apply WP.spec_bind (interval_add_policy dgb1 dgb2)\n                        intro opt_dgb0 h_dgb0\n                        try simp only [Option.bind_some]\n                        rw [← h_dgb0]\n                        cases opt_dgb0 with\n                        | none => simp [WP.spec_ok]\n                        | some dgb0 =>\n                          try dsimp only\n                          apply WP.spec_bind (interval_neg_policy dgb0)\n                          intro dgb hdgb\n                          subst dgb\n                          try simp only [Option.bind_some]\n                          try dsimp only\n                          unfold rounded_ssa.binary binaryRef\n                          apply (WP.spec_ok _).mpr\n                          rfl"
-        }
+      "group": "151-native-admission",
+      "id": "local-reciprocal-policy",
+      "module": "Wave1LocalReciprocalPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalReciprocalPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_reciprocal_policy"
       ],
-      "support": "rounded-graph"
+      "timeout_seconds": 480
     },
     {
-      "id": "local-sqrt-policy",
-      "group": "151-native-admission",
-      "module": "Wave1LocalSqrtPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.local_sqrt_policy"
+      "candidates": [
+        {
+          "id": "case-equality-10",
+          "tactics": "unfold rounded_ssa.local local_div\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr l with\n| none => exact (WP.spec_ok _).mpr (by simp only [eq_a, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  subst opt_b\n  cases eq_b : getRef tr r with\n  | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n  | some b =>\n    rcases b with ⟨bv,bd⟩\n    try dsimp only\n    apply WP.spec_bind (interval_div_policy av bv)\n    intro opt_q h_q\n    subst opt_q\n    cases eq_q : interval_div av bv with\n    | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n    | some q =>\n      try dsimp only\n      apply WP.spec_bind (interval_div_policy (literal rounded_ssa.ONE) bv)\n      intro opt_ga h_ga\n      subst opt_ga\n      cases eq_ga : interval_div (literal rounded_ssa.ONE) bv with\n      | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n      | some ga =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy q ga)\n        intro opt_g0 h_g0\n        subst opt_g0\n        cases eq_g0 : interval_mul q ga with\n        | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n        | some g0 =>\n          apply WP.spec_bind (interval_neg_policy g0)\n          intro gb hgb\n          subst gb\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy ga ad)\n          intro opt_da h_da\n          subst opt_da\n          cases eq_da : interval_mul ga ad with\n          | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n          | some da =>\n            try dsimp only\n            apply WP.spec_bind (interval_mul_policy (interval_neg g0) bd)\n            intro opt_db h_db\n            subst opt_db\n            cases eq_db : interval_mul (interval_neg g0) bd with\n            | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n            | some db =>\n              try dsimp only\n              apply WP.spec_bind (interval_add_policy da db)\n              intro opt_dq h_dq\n              subst opt_dq\n              cases eq_dq : interval_add da db with\n              | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n              | some dq =>\n                try dsimp only\n                apply WP.spec_bind (interval_mul_policy ga ga)\n                intro opt_ga2 h_ga2\n                subst opt_ga2\n                cases eq_ga2 : interval_mul ga ga with\n                | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n                | some ga2 =>\n                  try dsimp only\n                  apply WP.spec_bind (interval_mul_policy ga2 bd)\n                  intro opt_dga0 h_dga0\n                  subst opt_dga0\n                  cases eq_dga0 : interval_mul ga2 bd with\n                  | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, eq_dga0, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n                  | some dga0 =>\n                    apply WP.spec_bind (interval_neg_policy dga0)\n                    intro dga hdga\n                    subst dga\n                    try dsimp only\n                    apply WP.spec_bind (interval_mul_policy dq ga)\n                    intro opt_dgb1 h_dgb1\n                    subst opt_dgb1\n                    cases eq_dgb1 : interval_mul dq ga with\n                    | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, eq_dga0, eq_dgb1, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n                    | some dgb1 =>\n                      try dsimp only\n                      apply WP.spec_bind (interval_mul_policy q (interval_neg dga0))\n                      intro opt_dgb2 h_dgb2\n                      subst opt_dgb2\n                      cases eq_dgb2 : interval_mul q (interval_neg dga0) with\n                      | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, eq_dga0, eq_dgb1, eq_dgb2, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n                      | some dgb2 =>\n                        try dsimp only\n                        apply WP.spec_bind (interval_add_policy dgb1 dgb2)\n                        intro opt_dgb0 h_dgb0\n                        subst opt_dgb0\n                        cases eq_dgb0 : interval_add dgb1 dgb2 with\n                        | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, eq_dga0, eq_dgb1, eq_dgb2, eq_dgb0, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n                        | some dgb0 =>\n                          apply WP.spec_bind (interval_neg_policy dgb0)\n                          intro dgb hdgb\n                          subst dgb\n                          try unfold rounded_ssa.binary\n                          try unfold binaryRef\n                          try dsimp only\n                          exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, eq_dga0, eq_dgb1, eq_dgb2, eq_dgb0, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])"
+        }
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1LocalSqrtPolicy.lean.in",
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-div-policy",
+        "interval-mul-policy",
+        "interval-neg-policy",
+        "interval-add-policy",
+        "bank4-option-result-bind-eq"
+      ],
+      "group": "151-native-admission",
+      "id": "local-div-policy",
+      "module": "Wave1LocalDivPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalDivPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_div_policy"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "candidates": [
+        {
+          "id": "case-equality-10",
+          "tactics": "unfold rounded_ssa.local local_sqrt\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr i with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (interval_sqrt_policy av)\n  intro opt_q h_q\n  subst opt_q\n  cases eq_q : interval_sqrt av with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some q =>\n    try dsimp only\n    apply WP.spec_bind (interval_div_policy (literal rounded_ssa.HALF) q)\n    intro opt_g h_g\n    subst opt_g\n    cases eq_g : interval_div (literal rounded_ssa.HALF) q with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some g =>\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy g ad)\n      intro opt_dq h_dq\n      subst opt_dq\n      cases eq_dq : interval_mul g ad with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g, eq_dq, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n      | some dq =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy g dq)\n        intro opt_v h_v\n        subst opt_v\n        cases eq_v : interval_mul g dq with\n        | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g, eq_dq, eq_v, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n        | some v =>\n          try dsimp only\n          apply WP.spec_bind (interval_div_policy v q)\n          intro opt_dg0 h_dg0\n          subst opt_dg0\n          cases eq_dg0 : interval_div v q with\n          | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g, eq_dq, eq_v, eq_dg0, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n          | some dg0 =>\n            apply WP.spec_bind (interval_neg_policy dg0)\n            intro dg hdg\n            subst dg\n            try unfold rounded_ssa.unary\n            try unfold unaryRef\n            try dsimp only\n            exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g, eq_dq, eq_v, eq_dg0, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+        }
+      ],
       "depends_on": [
         "get-policy",
         "constant-policy",
         "interval-sqrt-policy",
         "interval-div-policy",
         "interval-mul-policy",
-        "interval-neg-policy"
+        "interval-neg-policy",
+        "bank4-option-result-bind-eq"
       ],
-      "timeout_seconds": 480,
-      "candidates": [
-        {
-          "id": "retry3",
-          "tactics": "unfold rounded_ssa.local local_sqrt\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (interval_sqrt_policy av)\n  intro opt_q h_q\n  try simp only [Option.bind_some]\n  rw [← h_q]\n  cases opt_q with\n  | none => simp [WP.spec_ok]\n  | some q =>\n    try dsimp only\n    apply WP.spec_bind (interval_div_policy (literal rounded_ssa.HALF) q)\n    intro opt_g h_g\n    try simp only [Option.bind_some]\n    rw [← h_g]\n    cases opt_g with\n    | none => simp [WP.spec_ok]\n    | some g =>\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy g ad)\n      intro opt_dq h_dq\n      try simp only [Option.bind_some]\n      rw [← h_dq]\n      cases opt_dq with\n      | none => simp [WP.spec_ok]\n      | some dq =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy g dq)\n        intro opt_v h_v\n        try simp only [Option.bind_some]\n        rw [← h_v]\n        cases opt_v with\n        | none => simp [WP.spec_ok]\n        | some v =>\n          try dsimp only\n          apply WP.spec_bind (interval_div_policy v q)\n          intro opt_dg0 h_dg0\n          try simp only [Option.bind_some]\n          rw [← h_dg0]\n          cases opt_dg0 with\n          | none => simp [WP.spec_ok]\n          | some dg0 =>\n            try dsimp only\n            apply WP.spec_bind (interval_neg_policy dg0)\n            intro dg hdg\n            subst dg\n            try simp only [Option.bind_some]\n            try dsimp only\n            unfold rounded_ssa.unary unaryRef\n            apply (WP.spec_ok _).mpr\n            rfl"
-        }
+      "group": "151-native-admission",
+      "id": "local-sqrt-policy",
+      "module": "Wave1LocalSqrtPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalSqrtPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_sqrt_policy"
       ],
-      "support": "rounded-graph"
+      "timeout_seconds": 480
     },
     {
-      "id": "local-fma-policy",
-      "group": "151-native-admission",
-      "module": "Wave1LocalFmaPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.local_fma_policy"
+      "candidates": [
+        {
+          "id": "case-equality-10",
+          "tactics": "unfold rounded_ssa.local local_fma\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr l with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  subst opt_b\n  cases eq_b : getRef tr r with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some b =>\n    rcases b with ⟨bv,bd⟩\n    try dsimp only\n    apply WP.spec_bind (get_policy tr t)\n    intro opt_c h_c\n    subst opt_c\n    cases eq_c : getRef tr t with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some c =>\n      rcases c with ⟨cv,cd⟩\n      try dsimp only\n      apply WP.spec_bind (interval_fma_policy av bv cv)\n      intro opt_v h_v\n      subst opt_v\n      cases eq_v : interval_fma av bv cv with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n      | some v =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy ad bv)\n        intro opt_d1 h_d1\n        subst opt_d1\n        cases eq_d1 : interval_mul ad bv with\n        | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, eq_d1, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n        | some d1 =>\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy av bd)\n          intro opt_d2 h_d2\n          subst opt_d2\n          cases eq_d2 : interval_mul av bd with\n          | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, eq_d1, eq_d2, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n          | some d2 =>\n            try dsimp only\n            apply WP.spec_bind (interval_add_policy d1 d2)\n            intro opt_d3 h_d3\n            subst opt_d3\n            cases eq_d3 : interval_add d1 d2 with\n            | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, eq_d1, eq_d2, eq_d3, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n            | some d3 =>\n              try dsimp only\n              apply WP.spec_bind (interval_add_policy d3 cd)\n              intro opt_d h_d\n              subst opt_d\n              cases eq_d : interval_add d3 cd with\n              | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, eq_d1, eq_d2, eq_d3, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n              | some d =>\n                try dsimp only\n                exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, eq_d1, eq_d2, eq_d3, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+        }
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1LocalFmaPolicy.lean.in",
       "depends_on": [
         "get-policy",
         "constant-policy",
         "interval-fma-policy",
         "interval-add-policy",
-        "interval-mul-policy"
+        "interval-mul-policy",
+        "bank4-option-result-bind-eq"
       ],
-      "timeout_seconds": 480,
-      "candidates": [
-        {
-          "id": "retry3",
-          "tactics": "unfold rounded_ssa.local local_fma\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [← h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with ⟨av,ad⟩\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  try simp only [Option.bind_some]\n  rw [← h_b]\n  cases opt_b with\n  | none => simp [WP.spec_ok]\n  | some b =>\n    rcases b with ⟨bv,bd⟩\n    try dsimp only\n    apply WP.spec_bind (get_policy tr t)\n    intro opt_c h_c\n    try simp only [Option.bind_some]\n    rw [← h_c]\n    cases opt_c with\n    | none => simp [WP.spec_ok]\n    | some c =>\n      rcases c with ⟨cv,cd⟩\n      try dsimp only\n      apply WP.spec_bind (interval_fma_policy av bv cv)\n      intro opt_v h_v\n      try simp only [Option.bind_some]\n      rw [← h_v]\n      cases opt_v with\n      | none => simp [WP.spec_ok]\n      | some v =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy ad bv)\n        intro opt_d1 h_d1\n        try simp only [Option.bind_some]\n        rw [← h_d1]\n        cases opt_d1 with\n        | none => simp [WP.spec_ok]\n        | some d1 =>\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy av bd)\n          intro opt_d2 h_d2\n          try simp only [Option.bind_some]\n          rw [← h_d2]\n          cases opt_d2 with\n          | none => simp [WP.spec_ok]\n          | some d2 =>\n            try dsimp only\n            apply WP.spec_bind (interval_add_policy d1 d2)\n            intro opt_d3 h_d3\n            try simp only [Option.bind_some]\n            rw [← h_d3]\n            cases opt_d3 with\n            | none => simp [WP.spec_ok]\n            | some d3 =>\n              try dsimp only\n              apply WP.spec_bind (interval_add_policy d3 cd)\n              intro opt_d h_d\n              try simp only [Option.bind_some]\n              rw [← h_d]\n              cases opt_d with\n              | none => simp [WP.spec_ok]\n              | some d =>\n                try simp only [Option.bind_some]\n                try dsimp only\n                apply (WP.spec_ok _).mpr\n                rfl"
-        }
+      "group": "151-native-admission",
+      "id": "local-fma-policy",
+      "module": "Wave1LocalFmaPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalFmaPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_fma_policy"
       ],
-      "support": "rounded-graph"
+      "timeout_seconds": 480
     },
     {
-      "id": "local-dispatch-policy",
-      "group": "151-native-admission",
-      "module": "Wave1LocalDispatchPolicy",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.local_dispatch_policy"
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "cases n <;> simp only [localRef] <;> first\n  | apply local_add_policy\n  | apply local_sub_policy\n  | apply local_mul_policy\n  | apply local_neg_policy\n  | apply local_square_policy\n  | apply local_reciprocal_policy\n  | apply local_div_policy\n  | apply local_sqrt_policy\n  | apply local_fma_policy"
+        }
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1LocalDispatchPolicy.lean.in",
       "depends_on": [
         "local-add-policy",
         "local-sub-policy",
@@ -991,42 +998,34 @@
         "local-sqrt-policy",
         "local-fma-policy"
       ],
-      "timeout_seconds": 480,
-      "candidates": [
-        {
-          "id": "designed",
-          "tactics": "cases n <;> simp only [localRef] <;> first\n  | apply local_add_policy\n  | apply local_sub_policy\n  | apply local_mul_policy\n  | apply local_neg_policy\n  | apply local_square_policy\n  | apply local_reciprocal_policy\n  | apply local_div_policy\n  | apply local_sqrt_policy\n  | apply local_fma_policy"
-        }
+      "group": "151-native-admission",
+      "id": "local-dispatch-policy",
+      "module": "Wave1LocalDispatchPolicy",
+      "support": "rounded-graph",
+      "template": "research/proof-batches/l4-wave1/Wave1LocalDispatchPolicy.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.local_dispatch_policy"
       ],
-      "support": "rounded-graph"
+      "timeout_seconds": 480
     },
     {
-      "id": "error-add",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorAdd",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_add"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorAdd.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "rw [show (a+b)-(x+y) = (a-x)+(b-y) by ring]\nexact (abs_add_le ..).trans (add_le_add ha hb)"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "152-rounded-contraction-error",
+      "id": "error-add",
+      "module": "Wave1ErrorAdd",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorAdd.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_add"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "error-sub",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorSub",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_sub"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorSub.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "retry1",
@@ -1036,18 +1035,18 @@
           "id": "designed",
           "tactics": "rw [show (a-b)-(x-y) = (a-x)+(-(b-y)) by ring]\nexact (abs_add_le ..).trans (by simpa using add_le_add ha hb)"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "152-rounded-contraction-error",
+      "id": "error-sub",
+      "module": "Wave1ErrorSub",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorSub.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_sub"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "error-mul",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorMul",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_mul"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorMul.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "retry1",
@@ -1057,114 +1056,114 @@
           "id": "designed",
           "tactics": "rw [show a*b-x*y = a*(b-y)+(a-x)*y by ring]\ncalc\n  _ ≤ |a*(b-y)|+|(a-x)*y| := abs_add_le ..\n  _ ≤ _ := by\n    rw [abs_mul, abs_mul]\n    exact add_le_add (mul_le_mul_of_nonneg_left hb (abs_nonneg _)) (mul_le_mul_of_nonneg_right ha (abs_nonneg _))"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "152-rounded-contraction-error",
+      "id": "error-mul",
+      "module": "Wave1ErrorMul",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorMul.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_mul"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "error-square",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorSquare",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_square"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorSquare.lean.in",
-      "depends_on": [
-        "error-mul"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "have h' := error_mul a a x x e e h h\nsimpa only [add_mul] using h'"
         }
-      ]
+      ],
+      "depends_on": [
+        "error-mul"
+      ],
+      "group": "152-rounded-contraction-error",
+      "id": "error-square",
+      "module": "Wave1ErrorSquare",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorSquare.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_square"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "error-fma",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorFma",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_fma"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorFma.lean.in",
-      "depends_on": [
-        "error-mul",
-        "error-add"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact error_add (a*b) c (x*y) z _ ec (error_mul a b x y ea eb ha hb) hc"
         }
-      ]
+      ],
+      "depends_on": [
+        "error-mul",
+        "error-add"
+      ],
+      "group": "152-rounded-contraction-error",
+      "id": "error-fma",
+      "module": "Wave1ErrorFma",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorFma.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_fma"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "error-round-compose",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorRoundCompose",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_round_compose"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorRoundCompose.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "rw [show rounded-truth = (rounded-estimate)+(estimate-truth) by ring]\nexact (abs_add_le ..).trans (add_le_add hr ht)"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "152-rounded-contraction-error",
+      "id": "error-round-compose",
+      "module": "Wave1ErrorRoundCompose",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorRoundCompose.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_round_compose"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "error-rounded-mul",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorRoundedMul",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_rounded_mul"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorRoundedMul.lean.in",
-      "depends_on": [
-        "error-round-compose",
-        "error-mul"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact error_round_compose out (a*b) (x*y) er _ hr (error_mul a b x y ea eb ha hb)"
         }
-      ]
-    },
-    {
-      "id": "error-rounded-fma",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorRoundedFma",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_rounded_fma"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorRoundedFma.lean.in",
       "depends_on": [
         "error-round-compose",
-        "error-fma"
+        "error-mul"
       ],
-      "timeout_seconds": 180,
+      "group": "152-rounded-contraction-error",
+      "id": "error-rounded-mul",
+      "module": "Wave1ErrorRoundedMul",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorRoundedMul.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_rounded_mul"
+      ],
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact error_round_compose out (a*b+c) (x*y+z) er _ hr (error_fma a b c x y z ea eb ec ha hb hc)"
         }
-      ]
+      ],
+      "depends_on": [
+        "error-round-compose",
+        "error-fma"
+      ],
+      "group": "152-rounded-contraction-error",
+      "id": "error-rounded-fma",
+      "module": "Wave1ErrorRoundedFma",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorRoundedFma.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_rounded_fma"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "error-finite-sum",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorFiniteSum",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_finite_sum"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorFiniteSum.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
@@ -1174,205 +1173,203 @@
           "id": "alternative-1",
           "tactics": "rw [← Finset.sum_sub_distrib]\nexact le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum fun i _ => h i)"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "152-rounded-contraction-error",
+      "id": "error-finite-sum",
+      "module": "Wave1ErrorFiniteSum",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorFiniteSum.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_finite_sum"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "error-dot-products",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorDotProducts",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_dot_products"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorDotProducts.lean.in",
-      "depends_on": [
-        "error-finite-sum",
-        "error-rounded-mul"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "apply error_finite_sum\nintro i\nexact error_rounded_mul (p i) (a i) (b i) (x i) (y i) (er i) (ea i) (eb i) (hr i) (ha i) (hb i)"
         }
-      ]
+      ],
+      "depends_on": [
+        "error-finite-sum",
+        "error-rounded-mul"
+      ],
+      "group": "152-rounded-contraction-error",
+      "id": "error-dot-products",
+      "module": "Wave1ErrorDotProducts",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorDotProducts.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_dot_products"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "error-dot-reduction",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorDotReduction",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_dot_reduction"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorDotReduction.lean.in",
-      "depends_on": [
-        "error-dot-products"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact error_round_compose out _ _ es _ hs (error_dot_products p a b x y er ea eb hr ha hb)"
         }
-      ]
+      ],
+      "depends_on": [
+        "error-dot-products"
+      ],
+      "group": "152-rounded-contraction-error",
+      "id": "error-dot-reduction",
+      "module": "Wave1ErrorDotReduction",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorDotReduction.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_dot_reduction"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "error-reduction-prefix",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorReductionPrefix",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_reduction_prefix"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorReductionPrefix.lean.in",
-      "depends_on": [
-        "error-add",
-        "error-round-compose"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact error_round_compose out (s+v) (t+u) er _ hr (error_add s v t u es ev hs hv)"
         }
-      ]
+      ],
+      "depends_on": [
+        "error-add",
+        "error-round-compose"
+      ],
+      "group": "152-rounded-contraction-error",
+      "id": "error-reduction-prefix",
+      "module": "Wave1ErrorReductionPrefix",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorReductionPrefix.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_reduction_prefix"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "error-dot-matvec",
-      "group": "152-rounded-contraction-error",
-      "module": "Wave1ErrorDotMatvec",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.error_dot_matvec"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ErrorDotMatvec.lean.in",
-      "depends_on": [
-        "error-dot-reduction"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "intro j\nexact error_dot_reduction (out j) (p j) (a j) b (x j) y (er j) (ea j) eb (es j) (hs j) (hr j) (ha j) hb"
         }
-      ]
+      ],
+      "depends_on": [
+        "error-dot-reduction"
+      ],
+      "group": "152-rounded-contraction-error",
+      "id": "error-dot-matvec",
+      "module": "Wave1ErrorDotMatvec",
+      "template": "research/proof-batches/l4-wave1/Wave1ErrorDotMatvec.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_dot_matvec"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-jvp-polynomial",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecJvpPolynomial",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_jvp_polynomial"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecJvpPolynomial.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp only [Finset.mul_sum, ← Finset.sum_add_distrib]\napply Finset.sum_congr rfl\nintro i hi\nring"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "153-matrix-jets",
+      "id": "matvec-jvp-polynomial",
+      "module": "Wave1MatvecJvpPolynomial",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecJvpPolynomial.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_jvp_polynomial"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-vjp-x",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecVjpX",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_vjp_x"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecVjpX.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]\nrw [Finset.sum_comm]"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "153-matrix-jets",
+      "id": "matvec-vjp-x",
+      "module": "Wave1MatvecVjpX",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecVjpX.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_vjp_x"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-vjp-a",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecVjpA",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_vjp_a"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecVjpA.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp only [Finset.mul_sum]\napply Finset.sum_congr rfl; intro j hj\napply Finset.sum_congr rfl; intro i hi\nring"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "153-matrix-jets",
+      "id": "matvec-vjp-a",
+      "module": "Wave1MatvecVjpA",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecVjpA.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_vjp_a"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-vjp-both",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecVjpBoth",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_vjp_both"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecVjpBoth.lean.in",
-      "depends_on": [
-        "matvec-vjp-a",
-        "matvec-vjp-x"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp only [Finset.sum_add_distrib, mul_add]\nrw [matvec_vjp_a, matvec_vjp_x]"
         }
-      ]
+      ],
+      "depends_on": [
+        "matvec-vjp-a",
+        "matvec-vjp-x"
+      ],
+      "group": "153-matrix-jets",
+      "id": "matvec-vjp-both",
+      "module": "Wave1MatvecVjpBoth",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecVjpBoth.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_vjp_both"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-hvp-x",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecHvpX",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_hvp_x"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecHvpX.lean.in",
-      "depends_on": [
-        "matvec-jvp-polynomial"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact matvec_jvp_polynomial (fun i j => A j i) (fun i j => D j i) s ds t i"
         }
-      ]
+      ],
+      "depends_on": [
+        "matvec-jvp-polynomial"
+      ],
+      "group": "153-matrix-jets",
+      "id": "matvec-hvp-x",
+      "module": "Wave1MatvecHvpX",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecHvpX.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_hvp_x"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-hvp-a",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecHvpA",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_hvp_a"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecHvpA.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "ring"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "153-matrix-jets",
+      "id": "matvec-hvp-a",
+      "module": "Wave1MatvecHvpA",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecHvpA.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_hvp_a"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-hvp-x-adjoint",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecHvpXAdjoint",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_hvp_x_adjoint"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecHvpXAdjoint.lean.in",
-      "depends_on": [
-        "matvec-vjp-x"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "retry1",
@@ -1382,137 +1379,139 @@
           "id": "designed",
           "tactics": "simp only [Finset.sum_add_distrib, add_mul]\nrw [← matvec_vjp_x D s v, ← matvec_vjp_x A ds v]\ncongr 2 <;> (apply Finset.sum_congr rfl; intro i hi; ring)"
         }
-      ]
+      ],
+      "depends_on": [
+        "matvec-vjp-x"
+      ],
+      "group": "153-matrix-jets",
+      "id": "matvec-hvp-x-adjoint",
+      "module": "Wave1MatvecHvpXAdjoint",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecHvpXAdjoint.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_hvp_x_adjoint"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-zero-seed",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecZeroSeed",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_zero_seed"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecZeroSeed.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "153-matrix-jets",
+      "id": "matvec-zero-seed",
+      "module": "Wave1MatvecZeroSeed",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecZeroSeed.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_zero_seed"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-seed-add",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecSeedAdd",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_seed_add"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecSeedAdd.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp [add_mul, Finset.sum_add_distrib]"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "153-matrix-jets",
+      "id": "matvec-seed-add",
+      "module": "Wave1MatvecSeedAdd",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecSeedAdd.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_seed_add"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-seed-scale",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecSeedScale",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_seed_scale"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecSeedScale.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp [Finset.mul_sum,mul_assoc]"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "153-matrix-jets",
+      "id": "matvec-seed-scale",
+      "module": "Wave1MatvecSeedScale",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecSeedScale.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_seed_scale"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-constant-a-jvp",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecConstantAJvp",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_constant_a_jvp"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecConstantAJvp.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]\ncongr 1; apply Finset.sum_congr rfl; intro i hi; ring"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "153-matrix-jets",
+      "id": "matvec-constant-a-jvp",
+      "module": "Wave1MatvecConstantAJvp",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecConstantAJvp.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_constant_a_jvp"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "matvec-constant-x-jvp",
-      "group": "153-matrix-jets",
-      "module": "Wave1MatvecConstantXJvp",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.matvec_constant_x_jvp"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1MatvecConstantXJvp.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp [add_mul,Finset.sum_add_distrib,Finset.mul_sum,mul_assoc]"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "153-matrix-jets",
+      "id": "matvec-constant-x-jvp",
+      "module": "Wave1MatvecConstantXJvp",
+      "template": "research/proof-batches/l4-wave1/Wave1MatvecConstantXJvp.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.matvec_constant_x_jvp"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "dot-direction-pair",
-      "group": "153-matrix-jets",
-      "module": "Wave1DotDirectionPair",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.dot_direction_pair"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1DotDirectionPair.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact Finset.sum_add_distrib"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "153-matrix-jets",
+      "id": "dot-direction-pair",
+      "module": "Wave1DotDirectionPair",
+      "template": "research/proof-batches/l4-wave1/Wave1DotDirectionPair.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.dot_direction_pair"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "dot-second-direction-pair",
-      "group": "153-matrix-jets",
-      "module": "Wave1DotSecondDirectionPair",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.dot_second_direction_pair"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1DotSecondDirectionPair.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "rw [Finset.sum_add_distrib]; ring"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "153-matrix-jets",
+      "id": "dot-second-direction-pair",
+      "module": "Wave1DotSecondDirectionPair",
+      "template": "research/proof-batches/l4-wave1/Wave1DotSecondDirectionPair.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.dot_second_direction_pair"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "row-major-bounds",
-      "group": "156-index-layout",
-      "module": "Wave1RowMajorBounds",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.row_major_bounds"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RowMajorBounds.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
@@ -1522,35 +1521,35 @@
           "id": "alternative-1",
           "tactics": "omega"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "156-index-layout",
+      "id": "row-major-bounds",
+      "module": "Wave1RowMajorBounds",
+      "template": "research/proof-batches/l4-wave1/Wave1RowMajorBounds.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.row_major_bounds"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "row-major-column",
-      "group": "156-index-layout",
-      "module": "Wave1RowMajorColumn",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.row_major_column"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RowMajorColumn.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp [Nat.add_mod,Nat.mul_mod_right,Nat.mod_eq_of_lt hj]"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "156-index-layout",
+      "id": "row-major-column",
+      "module": "Wave1RowMajorColumn",
+      "template": "research/proof-batches/l4-wave1/Wave1RowMajorColumn.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.row_major_column"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "row-major-row",
-      "group": "156-index-layout",
-      "module": "Wave1RowMajorRow",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.row_major_row"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RowMajorRow.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
@@ -1560,327 +1559,327 @@
           "id": "alternative-1",
           "tactics": "rw [Nat.mul_comm i n, Nat.mul_add_div (by omega : 0<n), Nat.div_eq_of_lt hj]; omega"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "156-index-layout",
+      "id": "row-major-row",
+      "module": "Wave1RowMajorRow",
+      "template": "research/proof-batches/l4-wave1/Wave1RowMajorRow.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.row_major_row"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "row-major-injective",
-      "group": "156-index-layout",
-      "module": "Wave1RowMajorInjective",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.row_major_injective"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RowMajorInjective.lean.in",
-      "depends_on": [
-        "row-major-column",
-        "row-major-row"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "constructor\n· have h' := congrArg (fun x : ℕ => x/n) h\n  simpa [row_major_row n i j hj,row_major_row n k l hl] using h'\n· have h' := congrArg (fun x : ℕ => x%n) h\n  simpa [row_major_column n i j hj,row_major_column n k l hl] using h'"
         }
-      ]
+      ],
+      "depends_on": [
+        "row-major-column",
+        "row-major-row"
+      ],
+      "group": "156-index-layout",
+      "id": "row-major-injective",
+      "module": "Wave1RowMajorInjective",
+      "template": "research/proof-batches/l4-wave1/Wave1RowMajorInjective.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.row_major_injective"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "row-major-inverse",
-      "group": "156-index-layout",
-      "module": "Wave1RowMajorInverse",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.row_major_inverse"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RowMajorInverse.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simpa [Nat.mul_comm,Nat.add_comm] using Nat.mod_add_div k n"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "156-index-layout",
+      "id": "row-major-inverse",
+      "module": "Wave1RowMajorInverse",
+      "template": "research/proof-batches/l4-wave1/Wave1RowMajorInverse.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.row_major_inverse"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "row-major-inverse-bounds",
-      "group": "156-index-layout",
-      "module": "Wave1RowMajorInverseBounds",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.row_major_inverse_bounds"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RowMajorInverseBounds.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact ⟨(Nat.div_lt_iff_lt_mul hn).2 hk,Nat.mod_lt _ hn⟩"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "156-index-layout",
+      "id": "row-major-inverse-bounds",
+      "module": "Wave1RowMajorInverseBounds",
+      "template": "research/proof-batches/l4-wave1/Wave1RowMajorInverseBounds.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.row_major_inverse_bounds"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "offset-within-span",
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "omega"
+        }
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "offset-within-span",
       "module": "Wave1OffsetWithinSpan",
+      "template": "research/proof-batches/l4-wave1/Wave1OffsetWithinSpan.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.offset_within_span"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1OffsetWithinSpan.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "omega"
         }
-      ]
-    },
-    {
-      "id": "span-disjoint",
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "span-disjoint",
       "module": "Wave1SpanDisjoint",
+      "template": "research/proof-batches/l4-wave1/Wave1SpanDisjoint.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.span_disjoint"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1SpanDisjoint.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "omega"
         }
-      ]
-    },
-    {
-      "id": "span-alignment",
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "span-alignment",
       "module": "Wave1SpanAlignment",
+      "template": "research/proof-batches/l4-wave1/Wave1SpanAlignment.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.span_alignment"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1SpanAlignment.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "omega"
         }
-      ]
-    },
-    {
-      "id": "prefix-slot-bounds",
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "prefix-slot-bounds",
       "module": "Wave1PrefixSlotBounds",
+      "template": "research/proof-batches/l4-wave1/Wave1PrefixSlotBounds.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.prefix_slot_bounds"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1PrefixSlotBounds.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "omega"
         }
-      ]
-    },
-    {
-      "id": "allocation-append-bounds",
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "allocation-append-bounds",
       "module": "Wave1AllocationAppendBounds",
+      "template": "research/proof-batches/l4-wave1/Wave1AllocationAppendBounds.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.allocation_append_bounds"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1AllocationAppendBounds.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "omega"
         }
-      ]
-    },
-    {
-      "id": "allocation-preserves-prefix",
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "allocation-preserves-prefix",
       "module": "Wave1AllocationPreservesPrefix",
+      "template": "research/proof-batches/l4-wave1/Wave1AllocationPreservesPrefix.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.allocation_preserves_prefix"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1AllocationPreservesPrefix.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "omega"
         }
-      ]
-    },
-    {
-      "id": "chronological-edge-acyclic",
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "chronological-edge-acyclic",
       "module": "Wave1ChronologicalEdgeAcyclic",
+      "template": "research/proof-batches/l4-wave1/Wave1ChronologicalEdgeAcyclic.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.chronological_edge_acyclic"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1ChronologicalEdgeAcyclic.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "omega"
         }
-      ]
-    },
-    {
-      "id": "reverse-index-remaining",
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "reverse-index-remaining",
       "module": "Wave1ReverseIndexRemaining",
+      "template": "research/proof-batches/l4-wave1/Wave1ReverseIndexRemaining.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.reverse_index_remaining"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1ReverseIndexRemaining.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "omega"
         }
-      ]
-    },
-    {
-      "id": "reverse-index-involution",
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "reverse-index-involution",
       "module": "Wave1ReverseIndexInvolution",
+      "template": "research/proof-batches/l4-wave1/Wave1ReverseIndexInvolution.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.reverse_index_involution"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1ReverseIndexInvolution.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "omega"
         }
-      ]
-    },
-    {
-      "id": "reverse-edge-unprocessed",
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "reverse-edge-unprocessed",
       "module": "Wave1ReverseEdgeUnprocessed",
+      "template": "research/proof-batches/l4-wave1/Wave1ReverseEdgeUnprocessed.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.reverse_edge_unprocessed"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1ReverseEdgeUnprocessed.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "omega"
         }
-      ]
-    },
-    {
-      "id": "integer-add-admission",
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "integer-add-admission",
       "module": "Wave1IntegerAddAdmission",
+      "template": "research/proof-batches/l4-wave1/Wave1IntegerAddAdmission.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.integer_add_admission"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntegerAddAdmission.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "omega"
         }
-      ]
-    },
-    {
-      "id": "integer-sub-admission",
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "integer-sub-admission",
       "module": "Wave1IntegerSubAdmission",
+      "template": "research/proof-batches/l4-wave1/Wave1IntegerSubAdmission.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.integer_sub_admission"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntegerSubAdmission.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
-      "candidates": [
-        {
-          "id": "designed",
-          "tactics": "omega"
-        }
-      ]
+      "timeout_seconds": 180
     },
     {
-      "id": "integer-mul-admission",
-      "group": "156-index-layout",
-      "module": "Wave1IntegerMulAdmission",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.integer_mul_admission"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntegerMulAdmission.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact (Nat.le_div_iff_mul_le hb).symm"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "156-index-layout",
+      "id": "integer-mul-admission",
+      "module": "Wave1IntegerMulAdmission",
+      "template": "research/proof-batches/l4-wave1/Wave1IntegerMulAdmission.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.integer_mul_admission"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "category-lookup-fin",
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "rfl"
+        }
+      ],
+      "depends_on": [],
       "group": "156-index-layout",
+      "id": "category-lookup-fin",
       "module": "Wave1CategoryLookupFin",
+      "template": "research/proof-batches/l4-wave1/Wave1CategoryLookupFin.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.category_lookup_fin"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1CategoryLookupFin.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "rfl"
         }
-      ]
-    },
-    {
-      "id": "gather-jvp",
+      ],
+      "depends_on": [],
       "group": "154-gather-scatter",
+      "id": "gather-jvp",
       "module": "Wave1GatherJvp",
+      "template": "research/proof-batches/l4-wave1/Wave1GatherJvp.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.gather_jvp"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1GatherJvp.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
-      "candidates": [
-        {
-          "id": "designed",
-          "tactics": "rfl"
-        }
-      ]
+      "timeout_seconds": 180
     },
     {
-      "id": "scatter-adjoint",
-      "group": "154-gather-scatter",
-      "module": "Wave1ScatterAdjoint",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.scatter_adjoint"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ScatterAdjoint.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
@@ -1890,243 +1889,241 @@
           "id": "alternative-1",
           "tactics": "classical\nsimp only [Finset.sum_mul]\nrw [Finset.sum_comm]\napply Finset.sum_congr rfl; intro j hj\nsimp [ite_mul,eq_comm]"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "154-gather-scatter",
+      "id": "scatter-adjoint",
+      "module": "Wave1ScatterAdjoint",
+      "template": "research/proof-batches/l4-wave1/Wave1ScatterAdjoint.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.scatter_adjoint"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "scatter-seed-add",
-      "group": "154-gather-scatter",
-      "module": "Wave1ScatterSeedAdd",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.scatter_seed_add"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ScatterSeedAdd.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "rw [← Finset.sum_add_distrib]\napply Finset.sum_congr rfl; intro j hj\nsplit <;> simp_all"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "154-gather-scatter",
+      "id": "scatter-seed-add",
+      "module": "Wave1ScatterSeedAdd",
+      "template": "research/proof-batches/l4-wave1/Wave1ScatterSeedAdd.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.scatter_seed_add"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "scatter-seed-scale",
-      "group": "154-gather-scatter",
-      "module": "Wave1ScatterSeedScale",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.scatter_seed_scale"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ScatterSeedScale.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "rw [Finset.mul_sum]\napply Finset.sum_congr rfl; intro j hj\nsplit <;> simp_all"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "154-gather-scatter",
+      "id": "scatter-seed-scale",
+      "module": "Wave1ScatterSeedScale",
+      "template": "research/proof-batches/l4-wave1/Wave1ScatterSeedScale.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.scatter_seed_scale"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "scatter-zero-seed",
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "simp"
+        }
+      ],
+      "depends_on": [],
       "group": "154-gather-scatter",
+      "id": "scatter-zero-seed",
       "module": "Wave1ScatterZeroSeed",
+      "template": "research/proof-batches/l4-wave1/Wave1ScatterZeroSeed.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.scatter_zero_seed"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1ScatterZeroSeed.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp"
         }
-      ]
-    },
-    {
-      "id": "scatter-repeated-target",
+      ],
+      "depends_on": [],
       "group": "154-gather-scatter",
+      "id": "scatter-repeated-target",
       "module": "Wave1ScatterRepeatedTarget",
+      "template": "research/proof-batches/l4-wave1/Wave1ScatterRepeatedTarget.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.scatter_repeated_target"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1ScatterRepeatedTarget.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
-      "candidates": [
-        {
-          "id": "designed",
-          "tactics": "simp"
-        }
-      ]
+      "timeout_seconds": 180
     },
     {
-      "id": "scatter-absent-target",
-      "group": "154-gather-scatter",
-      "module": "Wave1ScatterAbsentTarget",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.scatter_absent_target"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ScatterAbsentTarget.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp [h]"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "154-gather-scatter",
+      "id": "scatter-absent-target",
+      "module": "Wave1ScatterAbsentTarget",
+      "template": "research/proof-batches/l4-wave1/Wave1ScatterAbsentTarget.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.scatter_absent_target"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "scatter-error-coordinate",
-      "group": "154-gather-scatter",
-      "module": "Wave1ScatterErrorCoordinate",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.scatter_error_coordinate"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1ScatterErrorCoordinate.lean.in",
-      "depends_on": [
-        "error-finite-sum"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "apply error_finite_sum\nintro j; split <;> simp_all"
         }
-      ]
+      ],
+      "depends_on": [
+        "error-finite-sum"
+      ],
+      "group": "154-gather-scatter",
+      "id": "scatter-error-coordinate",
+      "module": "Wave1ScatterErrorCoordinate",
+      "template": "research/proof-batches/l4-wave1/Wave1ScatterErrorCoordinate.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.scatter_error_coordinate"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "broadcast-adjoint",
-      "group": "154-gather-scatter",
-      "module": "Wave1BroadcastAdjoint",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.broadcast_adjoint"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1BroadcastAdjoint.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "exact (Finset.sum_mul ..).symm"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "154-gather-scatter",
+      "id": "broadcast-adjoint",
+      "module": "Wave1BroadcastAdjoint",
+      "template": "research/proof-batches/l4-wave1/Wave1BroadcastAdjoint.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.broadcast_adjoint"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "broadcast-hvp",
-      "group": "154-gather-scatter",
-      "module": "Wave1BroadcastHvp",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.broadcast_hvp"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1BroadcastHvp.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp [Finset.sum_add_distrib,Finset.mul_sum]"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "154-gather-scatter",
+      "id": "broadcast-hvp",
+      "module": "Wave1BroadcastHvp",
+      "template": "research/proof-batches/l4-wave1/Wave1BroadcastHvp.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.broadcast_hvp"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "triangular-row-unique",
-      "group": "154-triangular-solve",
-      "module": "Wave1TriangularRowUnique",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.triangular_row_unique"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1TriangularRowUnique.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "have h : a*(x-y)=0 := by linarith only [hx,hy,show a*(x-y)=a*x-a*y by ring]\nexact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left ha)"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "154-triangular-solve",
+      "id": "triangular-row-unique",
+      "module": "Wave1TriangularRowUnique",
+      "template": "research/proof-batches/l4-wave1/Wave1TriangularRowUnique.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.triangular_row_unique"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "triangular-row-solve",
+      "candidates": [
+        {
+          "id": "designed",
+          "tactics": "field_simp <;> ring"
+        }
+      ],
+      "depends_on": [],
       "group": "154-triangular-solve",
+      "id": "triangular-row-solve",
       "module": "Wave1TriangularRowSolve",
+      "template": "research/proof-batches/l4-wave1/Wave1TriangularRowSolve.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.triangular_row_solve"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1TriangularRowSolve.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "field_simp <;> ring"
         }
-      ]
-    },
-    {
-      "id": "triangular-row-jvp",
+      ],
+      "depends_on": [],
       "group": "154-triangular-solve",
+      "id": "triangular-row-jvp",
       "module": "Wave1TriangularRowJvp",
+      "template": "research/proof-batches/l4-wave1/Wave1TriangularRowJvp.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.triangular_row_jvp"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1TriangularRowJvp.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
+      "timeout_seconds": 180
+    },
+    {
       "candidates": [
         {
           "id": "designed",
           "tactics": "field_simp <;> ring"
         }
-      ]
-    },
-    {
-      "id": "triangular-row-second",
+      ],
+      "depends_on": [],
       "group": "154-triangular-solve",
+      "id": "triangular-row-second",
       "module": "Wave1TriangularRowSecond",
+      "template": "research/proof-batches/l4-wave1/Wave1TriangularRowSecond.lean.in",
       "theorems": [
         "AxiomADBatch.L4Wave1.triangular_row_second"
       ],
-      "template": "research/proof-batches/l4-wave1/Wave1TriangularRowSecond.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
-      "candidates": [
-        {
-          "id": "designed",
-          "tactics": "field_simp <;> ring"
-        }
-      ]
+      "timeout_seconds": 180
     },
     {
-      "id": "triangular-residual-error",
-      "group": "154-triangular-solve",
-      "module": "Wave1TriangularResidualError",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.triangular_residual_error"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1TriangularResidualError.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "congr 1\napply (eq_div_iff ha).2\nlinarith only [h, show (estimate-x)*a=a*estimate-a*x by ring]"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "154-triangular-solve",
+      "id": "triangular-residual-error",
+      "module": "Wave1TriangularResidualError",
+      "template": "research/proof-batches/l4-wave1/Wave1TriangularResidualError.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.triangular_residual_error"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "triangular-residual-bound",
-      "group": "154-triangular-solve",
-      "module": "Wave1TriangularResidualBound",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.triangular_residual_bound"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1TriangularResidualBound.lean.in",
-      "depends_on": [
-        "triangular-residual-error"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
@@ -2136,35 +2133,37 @@
           "id": "alternative-1",
           "tactics": "rw [triangular_residual_error a b s x estimate ha h, abs_div]\nexact (div_le_div_of_nonneg_right hr (abs_nonneg a)).trans (div_le_div_of_nonneg_left ((abs_nonneg _).trans hr) hl hl')"
         }
-      ]
+      ],
+      "depends_on": [
+        "triangular-residual-error"
+      ],
+      "group": "154-triangular-solve",
+      "id": "triangular-residual-bound",
+      "module": "Wave1TriangularResidualBound",
+      "template": "research/proof-batches/l4-wave1/Wave1TriangularResidualBound.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.triangular_residual_bound"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "triangular-row-product-jvp",
-      "group": "154-triangular-solve",
-      "module": "Wave1TriangularRowProductJvp",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.triangular_row_product_jvp"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1TriangularRowProductJvp.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp only [Finset.mul_sum, ← Finset.sum_add_distrib]\napply Finset.sum_congr rfl; intro i hi; ring"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "154-triangular-solve",
+      "id": "triangular-row-product-jvp",
+      "module": "Wave1TriangularRowProductJvp",
+      "template": "research/proof-batches/l4-wave1/Wave1TriangularRowProductJvp.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.triangular_row_product_jvp"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "positive-interval-reciprocal-error",
-      "group": "provider-error-composition",
-      "module": "Wave1PositiveIntervalReciprocalError",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.positive_interval_reciprocal_error"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1PositiveIntervalReciprocalError.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "retry1",
@@ -2174,127 +2173,127 @@
           "id": "designed",
           "tactics": "have ha0 : 0<a := hl.trans_le ha\nhave hb0 : 0<b := hl.trans_le hb\nrw [show a⁻¹-b⁻¹ = (b-a)/(a*b) by field_simp; ring, abs_div, abs_of_pos (mul_pos ha0 hb0), abs_sub_comm]\nexact div_le_div_of_nonneg_left (abs_nonneg _) (mul_pos hl hl) (mul_le_mul ha hb hl.le ha0.le)"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "provider-error-composition",
+      "id": "positive-interval-reciprocal-error",
+      "module": "Wave1PositiveIntervalReciprocalError",
+      "template": "research/proof-batches/l4-wave1/Wave1PositiveIntervalReciprocalError.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.positive_interval_reciprocal_error"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "positive-interval-division-error",
-      "group": "provider-error-composition",
-      "module": "Wave1PositiveIntervalDivisionError",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.positive_interval_division_error"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1PositiveIntervalDivisionError.lean.in",
-      "depends_on": [
-        "positive-interval-reciprocal-error",
-        "error-mul"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "simp only [div_eq_mul_inv]\nexact error_mul a b⁻¹ x y⁻¹ |a-x| _ le_rfl (positive_interval_reciprocal_error b y el hl hb hy)"
         }
-      ]
+      ],
+      "depends_on": [
+        "positive-interval-reciprocal-error",
+        "error-mul"
+      ],
+      "group": "provider-error-composition",
+      "id": "positive-interval-division-error",
+      "module": "Wave1PositiveIntervalDivisionError",
+      "template": "research/proof-batches/l4-wave1/Wave1PositiveIntervalDivisionError.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.positive_interval_division_error"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "interval-difference-radius",
-      "group": "provider-error-composition",
-      "module": "Wave1IntervalDifferenceRadius",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.interval_difference_radius"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1IntervalDifferenceRadius.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "rw [abs_le]\nconstructor\n· linarith [le_max_right (estimate-lower) (upper-estimate)]\n· linarith [le_max_left (estimate-lower) (upper-estimate)]"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "provider-error-composition",
+      "id": "interval-difference-radius",
+      "module": "Wave1IntervalDifferenceRadius",
+      "template": "research/proof-batches/l4-wave1/Wave1IntervalDifferenceRadius.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.interval_difference_radius"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "range-magnitude-bound",
-      "group": "provider-error-composition",
-      "module": "Wave1RangeMagnitudeBound",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.range_magnitude_bound"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1RangeMagnitudeBound.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "rw [abs_le]; constructor\n· linarith [neg_abs_le a,le_max_left |a| |b|]\n· linarith [le_abs_self b,le_max_right |a| |b|]"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "provider-error-composition",
+      "id": "range-magnitude-bound",
+      "module": "Wave1RangeMagnitudeBound",
+      "template": "research/proof-batches/l4-wave1/Wave1RangeMagnitudeBound.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.range_magnitude_bound"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "weighted-reduction-error",
-      "group": "provider-error-composition",
-      "module": "Wave1WeightedReductionError",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.weighted_reduction_error"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1WeightedReductionError.lean.in",
-      "depends_on": [
-        "error-finite-sum"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "apply error_finite_sum\nintro i\nrw [← mul_sub,abs_mul]\nexact mul_le_mul_of_nonneg_left (h i) (abs_nonneg _)"
         }
-      ]
+      ],
+      "depends_on": [
+        "error-finite-sum"
+      ],
+      "group": "provider-error-composition",
+      "id": "weighted-reduction-error",
+      "module": "Wave1WeightedReductionError",
+      "template": "research/proof-batches/l4-wave1/Wave1WeightedReductionError.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.weighted_reduction_error"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "normal-quadratic-error",
-      "group": "provider-error-composition",
-      "module": "Wave1NormalQuadraticError",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.normal_quadratic_error"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1NormalQuadraticError.lean.in",
-      "depends_on": [
-        "error-square"
-      ],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "have hs := error_square x y e h\nrw [show -x*x/2 - -y*y/2 = -(x*x-y*y)/2 by ring,abs_div,abs_neg,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]\nlinarith"
         }
-      ]
+      ],
+      "depends_on": [
+        "error-square"
+      ],
+      "group": "provider-error-composition",
+      "id": "normal-quadratic-error",
+      "module": "Wave1NormalQuadraticError",
+      "template": "research/proof-batches/l4-wave1/Wave1NormalQuadraticError.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.normal_quadratic_error"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "bernoulli-logit-score-error",
-      "group": "provider-error-composition",
-      "module": "Wave1BernoulliLogitScoreError",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.bernoulli_logit_score_error"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1BernoulliLogitScoreError.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "rw [show (y-p)-(y-q) = -(p-q) by ring,abs_neg]; exact h"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "provider-error-composition",
+      "id": "bernoulli-logit-score-error",
+      "module": "Wave1BernoulliLogitScoreError",
+      "template": "research/proof-batches/l4-wave1/Wave1BernoulliLogitScoreError.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.bernoulli_logit_score_error"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "bernoulli-logit-curvature-error",
-      "group": "provider-error-composition",
-      "module": "Wave1BernoulliLogitCurvatureError",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.bernoulli_logit_curvature_error"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1BernoulliLogitCurvatureError.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "retry1",
@@ -2304,41 +2303,51 @@
           "id": "designed",
           "tactics": "rw [show p*(1-p)-q*(1-q) = (p-q)*(1-p-q) by ring,abs_mul]\nhave h : |1-p-q|≤1 := by rw [abs_le]; constructor <;> linarith\ncalc\n  _ ≤ |p-q|*1 := mul_le_mul_of_nonneg_left h (abs_nonneg _)\n  _ ≤ e := by simpa using he"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "provider-error-composition",
+      "id": "bernoulli-logit-curvature-error",
+      "module": "Wave1BernoulliLogitCurvatureError",
+      "template": "research/proof-batches/l4-wave1/Wave1BernoulliLogitCurvatureError.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.bernoulli_logit_curvature_error"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "poisson-log-score-error",
-      "group": "provider-error-composition",
-      "module": "Wave1PoissonLogScoreError",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.poisson_log_score_error"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1PoissonLogScoreError.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "rw [show (count-rate)-(count-approx) = -(rate-approx) by ring,abs_neg]; exact h"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "provider-error-composition",
+      "id": "poisson-log-score-error",
+      "module": "Wave1PoissonLogScoreError",
+      "template": "research/proof-batches/l4-wave1/Wave1PoissonLogScoreError.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.poisson_log_score_error"
+      ],
+      "timeout_seconds": 180
     },
     {
-      "id": "poisson-log-curvature-error",
-      "group": "provider-error-composition",
-      "module": "Wave1PoissonLogCurvatureError",
-      "theorems": [
-        "AxiomADBatch.L4Wave1.poisson_log_curvature_error"
-      ],
-      "template": "research/proof-batches/l4-wave1/Wave1PoissonLogCurvatureError.lean.in",
-      "depends_on": [],
-      "timeout_seconds": 180,
       "candidates": [
         {
           "id": "designed",
           "tactics": "rw [show -rate - -approx = -(rate-approx) by ring,abs_neg]; exact h"
         }
-      ]
+      ],
+      "depends_on": [],
+      "group": "provider-error-composition",
+      "id": "poisson-log-curvature-error",
+      "module": "Wave1PoissonLogCurvatureError",
+      "template": "research/proof-batches/l4-wave1/Wave1PoissonLogCurvatureError.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.poisson_log_curvature_error"
+      ],
+      "timeout_seconds": 180
     }
-  ]
+  ],
+  "schema_version": 1
 }

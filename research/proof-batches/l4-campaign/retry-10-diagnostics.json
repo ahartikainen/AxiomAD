@@ -1,0 +1,146 @@
+{
+  "certification": "exploratory_only",
+  "commit": "78beaaa44100fbcdde91f10cb9c8b2acc5db9d3a",
+  "conditional_replay_passed_targets": [
+    "local-sub-policy",
+    "local-add-policy",
+    "pair-mul-policy",
+    "local-square-policy",
+    "local-reciprocal-policy",
+    "local-div-policy",
+    "local-sqrt-policy",
+    "local-fma-policy",
+    "local-mul-policy",
+    "bank-accumulate-policy",
+    "local-dispatch-policy",
+    "bank-accumulate-list-length",
+    "bank-accumulate-list-frame",
+    "bank-reverse-node-policy"
+  ],
+  "counts": {
+    "blocked": 6,
+    "check_passed": 2,
+    "failed": 8,
+    "new_lean_proofs": 8,
+    "proved_cumulative": 1354,
+    "replay_prerequisites": 37,
+    "retry_targets": 16,
+    "scheduled": 53,
+    "skipped": 1317
+  },
+  "failures": [
+    {
+      "attempts": 2,
+      "diagnostic": "Wave1LocalAddPolicy.lean:57:8: error: don't know how to synthesize implicit argument `b`\nWave1LocalAddPolicy.lean:57:8: error: don't know how to synthesize implicit argument `a`\nWave1LocalAddPolicy.lean:57:27: error: don't know how to synthesize implicit argument `a`\nWave1LocalAddPolicy.lean:57:9: error: don't know how to synthesize implicit argument `p`\nWave1LocalAddPolicy.lean:57:20: error: don't know how to synthesize placeholder for argument `x`\nWave1LocalAddPolicy.lean:52:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalAddPolicy.lean:52:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalAddPolicy.lean:49:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalAddPolicy.lean:49:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalAddPolicy.lean:46:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalAddPolicy.lean:46:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalAddPolicy.lean:30:158: error: unsolved goals\nWave1LocalAddPolicy.lean:61:0: error: AxiomADBatch.L4Wave1.local_add_policy depends on unexpected axioms: [sorryAx]\nWave1LocalAddPolicy.lean:61:6: error: `simp` made no progress\nWave1LocalAddPolicy.lean:72:0: error: AxiomADBatch.L4Wave1.local_add_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-add-policy"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "Wave1LocalDivPolicy.lean:111:2: error: Type mismatch\nWave1LocalDivPolicy.lean:115:0: error: AxiomADBatch.L4Wave1.local_div_policy depends on unexpected axioms: [sorryAx]\nWave1LocalDivPolicy.lean:76:6: error: `simp` made no progress\nWave1LocalDivPolicy.lean:166:0: error: AxiomADBatch.L4Wave1.local_div_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-div-policy"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "Wave1LocalFmaPolicy.lean:81:8: error: don't know how to synthesize implicit argument `b`\nWave1LocalFmaPolicy.lean:81:8: error: don't know how to synthesize implicit argument `a`\nWave1LocalFmaPolicy.lean:81:27: error: don't know how to synthesize implicit argument `a`\nWave1LocalFmaPolicy.lean:81:9: error: don't know how to synthesize implicit argument `p`\nWave1LocalFmaPolicy.lean:81:20: error: don't know how to synthesize placeholder for argument `x`\nWave1LocalFmaPolicy.lean:78:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalFmaPolicy.lean:78:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalFmaPolicy.lean:75:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalFmaPolicy.lean:75:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalFmaPolicy.lean:72:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalFmaPolicy.lean:72:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalFmaPolicy.lean:69:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalFmaPolicy.lean:69:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalFmaPolicy.lean:66:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalFmaPolicy.lean:66:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalFmaPolicy.lean:37:164: error: unsolved goals\nWave1LocalFmaPolicy.lean:85:0: error: AxiomADBatch.L4Wave1.local_fma_policy depends on unexpected axioms: [sorryAx]\nWave1LocalFmaPolicy.lean:79:8: error: `simp` made no progress\nWave1LocalFmaPolicy.lean:116:0: error: AxiomADBatch.L4Wave1.local_fma_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-fma-policy"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "Wave1LocalReciprocalPolicy.lean:83:8: error: don't know how to synthesize implicit argument `b`\nWave1LocalReciprocalPolicy.lean:83:8: error: don't know how to synthesize implicit argument `a`\nWave1LocalReciprocalPolicy.lean:83:27: error: don't know how to synthesize implicit argument `a`\nWave1LocalReciprocalPolicy.lean:83:9: error: don't know how to synthesize implicit argument `p`\nWave1LocalReciprocalPolicy.lean:83:20: error: don't know how to synthesize placeholder for argument `x`\nWave1LocalReciprocalPolicy.lean:78:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalReciprocalPolicy.lean:78:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalReciprocalPolicy.lean:75:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalReciprocalPolicy.lean:75:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalReciprocalPolicy.lean:72:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalReciprocalPolicy.lean:72:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalReciprocalPolicy.lean:69:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalReciprocalPolicy.lean:69:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalReciprocalPolicy.lean:66:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalReciprocalPolicy.lean:66:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalReciprocalPolicy.lean:37:173: error: unsolved goals\nWave1LocalReciprocalPolicy.lean:87:0: error: AxiomADBatch.L4Wave1.local_reciprocal_policy depends on unexpected axioms: [sorryAx]\nWave1LocalReciprocalPolicy.lean:62:4: error: `simp` made no progress\nWave1LocalReciprocalPolicy.lean:118:0: error: AxiomADBatch.L4Wave1.local_reciprocal_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-reciprocal-policy"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "Wave1LocalSqrtPolicy.lean:76:2: error: Type mismatch\nWave1LocalSqrtPolicy.lean:80:0: error: AxiomADBatch.L4Wave1.local_sqrt_policy depends on unexpected axioms: [sorryAx]\nWave1LocalSqrtPolicy.lean:61:4: error: `simp` made no progress\nWave1LocalSqrtPolicy.lean:103:0: error: AxiomADBatch.L4Wave1.local_sqrt_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-sqrt-policy"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "Wave1LocalSquarePolicy.lean:66:8: error: don't know how to synthesize implicit argument `b`\nWave1LocalSquarePolicy.lean:66:8: error: don't know how to synthesize implicit argument `a`\nWave1LocalSquarePolicy.lean:66:27: error: don't know how to synthesize implicit argument `a`\nWave1LocalSquarePolicy.lean:66:9: error: don't know how to synthesize implicit argument `p`\nWave1LocalSquarePolicy.lean:66:20: error: don't know how to synthesize placeholder for argument `x`\nWave1LocalSquarePolicy.lean:61:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalSquarePolicy.lean:61:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalSquarePolicy.lean:58:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalSquarePolicy.lean:58:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalSquarePolicy.lean:55:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalSquarePolicy.lean:55:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalSquarePolicy.lean:52:8: error: don't know how to synthesize implicit argument `f`\nWave1LocalSquarePolicy.lean:52:8: error: don't know how to synthesize implicit argument `k`\nWave1LocalSquarePolicy.lean:32:161: error: unsolved goals\nWave1LocalSquarePolicy.lean:70:0: error: AxiomADBatch.L4Wave1.local_square_policy depends on unexpected axioms: [sorryAx]\nWave1LocalSquarePolicy.lean:57:4: error: `simp` made no progress\nWave1LocalSquarePolicy.lean:89:0: error: AxiomADBatch.L4Wave1.local_square_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-square-policy"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "Wave1LocalSubPolicy.lean:67:2: error: Type mismatch\nWave1LocalSubPolicy.lean:71:0: error: AxiomADBatch.L4Wave1.local_sub_policy depends on unexpected axioms: [sorryAx]\nWave1LocalSubPolicy.lean:65:6: error: `simp` made no progress\nWave1LocalSubPolicy.lean:86:0: error: AxiomADBatch.L4Wave1.local_sub_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "local-sub-policy"
+    },
+    {
+      "attempts": 2,
+      "diagnostic": "Wave1PairMulPolicy.lean:46:8: error: don't know how to synthesize implicit argument `b`\nWave1PairMulPolicy.lean:46:8: error: don't know how to synthesize implicit argument `a`\nWave1PairMulPolicy.lean:46:27: error: don't know how to synthesize implicit argument `a`\nWave1PairMulPolicy.lean:46:9: error: don't know how to synthesize implicit argument `p`\nWave1PairMulPolicy.lean:46:20: error: don't know how to synthesize placeholder for argument `x`\nWave1PairMulPolicy.lean:44:8: error: don't know how to synthesize implicit argument `f`\nWave1PairMulPolicy.lean:44:8: error: don't know how to synthesize implicit argument `k`\nWave1PairMulPolicy.lean:41:8: error: don't know how to synthesize implicit argument `f`\nWave1PairMulPolicy.lean:41:8: error: don't know how to synthesize implicit argument `k`\nWave1PairMulPolicy.lean:38:8: error: don't know how to synthesize implicit argument `f`\nWave1PairMulPolicy.lean:38:8: error: don't know how to synthesize implicit argument `k`\nWave1PairMulPolicy.lean:35:8: error: don't know how to synthesize implicit argument `f`\nWave1PairMulPolicy.lean:35:8: error: don't know how to synthesize implicit argument `k`\nWave1PairMulPolicy.lean:30:95: error: unsolved goals\nWave1PairMulPolicy.lean:50:0: error: AxiomADBatch.L4Wave1.pair_mul_policy depends on unexpected axioms: [sorryAx]\nWave1PairMulPolicy.lean:58:8: error: `simp` made no progress\nWave1PairMulPolicy.lean:66:0: error: AxiomADBatch.L4Wave1.pair_mul_policy depends on unexpected axioms: [sorryAx]",
+      "failure_kinds": [
+        "lean_failure"
+      ],
+      "id": "pair-mul-policy"
+    }
+  ],
+  "new_lean_targets": [
+    "bank3-beta-shape-mixed",
+    "bank3-inverse-cube-error-floor",
+    "bank3-inverse-gaussian-curvature-error",
+    "bank3-retain-order-independent",
+    "campaign-bessel-k-integrand-hvp-a",
+    "campaign-bessel-k-integrand-hvp-t",
+    "campaign-bessel-k-integrand-hvp-x",
+    "campaign-bessel-k-integrand-jvp"
+  ],
+  "notes": [
+    "The exact original input digest, previous ledger digest, archived context inventory digest and resume/artifact runner source blob hashes match retry-09. Archived verification context used offline because non-batch checkout is incomplete.",
+    "All 1354 carried entries pass existing ledger identity/dependency and shard evidence checks. No locally checked candidate has been promoted into the carried ledger.",
+    "All 14 remaining candidate proofs compiled with Lean 4.36.0 and Aeneas nightly-2026.12.07-7d2dc39 under warningAsError=true in an isolated conditional replay harness. The actual recorded native function bodies (pair_mul, pair_add, local, binary, unary, accumulate and reverse_node, and their matchers) were restored from Actions audit JSON; native structure declarations were recreated, already audited primitive contract statements assumed, and locally compiled dependencies chained. This is not a fresh native extraction, whole-checkout compilation, or final axiom audit; assumptions and harness files are NOT included in the repository patch. The already accepted local-neg-policy needed a harness-only defeq change because restored matcher lacks generated equation lemmas. Its official source is unchanged.",
+    "Division uses explicit Bind.bind/Option.bind simplification to avoid costly global simplification. Accumulation corrects out-of-range inequality and destructures vector update result; reverse node simplifies from established reference equalities in the correct direction. Statements, audit policy and official certification locks unchanged. Both command checks rerun."
+  ],
+  "remaining_targets": [
+    "l4-all-group-coverage",
+    "l4-master-campaign-integrity",
+    "local-sub-policy",
+    "local-add-policy",
+    "pair-mul-policy",
+    "local-square-policy",
+    "local-reciprocal-policy",
+    "local-div-policy",
+    "local-sqrt-policy",
+    "local-fma-policy",
+    "local-mul-policy",
+    "bank-accumulate-policy",
+    "local-dispatch-policy",
+    "bank-accumulate-list-length",
+    "bank-accumulate-list-frame",
+    "bank-reverse-node-policy"
+  ],
+  "repaired_targets": [
+    "bank-accumulate-policy",
+    "bank-reverse-node-policy",
+    "local-add-policy",
+    "local-div-policy",
+    "local-fma-policy",
+    "local-mul-policy",
+    "local-reciprocal-policy",
+    "local-sqrt-policy",
+    "local-square-policy",
+    "local-sub-policy",
+    "pair-mul-policy"
+  ],
+  "run_id": 48846070723,
+  "schema_version": 1
+}
