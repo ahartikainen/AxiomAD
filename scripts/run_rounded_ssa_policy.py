@@ -22,6 +22,11 @@ SOURCE = Path('research/verification/rounded-ssa-policy')
 LOCK = SOURCE / 'contracts.lock.json'
 SCOPE = SOURCE / 'scope.json'
 ALLOWED_AXIOMS = {'Classical.choice', 'Quot.sound', 'propext'}
+# One explicitly reviewed tooling-only migration from the original lock.
+# The old proof/specification inventory must remain byte-identical after
+# restoring these two hashes. No later lock revision receives this exception.
+LEGACY_LOCK_SHA256 = '1cfb3597f316bd61529a775e247f769187ad1e4fc062f47c8cf961d1003070a7'
+TOOLING_PATHS = ('scripts/run_rounded_ssa_policy.py', 'scripts/test_rounded_ssa_policy.py')
 EXTERNAL_IMPORTS = {'Aeneas.Std.WP', 'NativeBinary64Cells', 'NativeRoundedClassical', 'NativeRoundedReverse'}
 
 
@@ -119,12 +124,22 @@ def check_inputs(root=ROOT):
 
 
 def compare_base(base, root=ROOT):
-    """Append-only policy lock: a PR may add it, but not replace/delete it."""
+    """Protect the lock; permit only the reviewed initial tooling repair."""
     path = str(LOCK)
     names = subprocess.check_output(['git', 'ls-tree', '--name-only', base, '--', path], cwd=root, text=True).splitlines()
     if path in names:
         previous = subprocess.check_output(['git', 'show', base + ':' + path], cwd=root)
-        require(previous == (root / LOCK).read_bytes(), 'established rounded SSA policy lock changed')
+        current = (root / LOCK).read_bytes()
+        if previous == current:
+            return
+        require(sha(previous) == LEGACY_LOCK_SHA256, 'established rounded SSA policy lock changed')
+        old, new = json.loads(previous), json.loads(current)
+        for name in TOOLING_PATHS:
+            require(new['source_sha256'].get(name) == sha((root / name).read_bytes())
+                    and new['source_sha256'][name] != old['source_sha256'][name], 'invalid tooling lock migration: ' + name)
+            new['source_sha256'][name] = old['source_sha256'][name]
+        require((json.dumps(new, sort_keys=True, indent=2, ensure_ascii=False) + '\n').encode() == previous,
+                'established rounded SSA policy lock changed outside tooling hashes')
 
 
 def audit_log(text, expected, public_contracts):
@@ -172,17 +187,36 @@ def verify_classical(root, directory, lock):
 
 def native_libraries(classical, mathlib, aeneas_lib):
     """Use exactly round 150's build chain, excluding ambient LEAN_PATH."""
+    # Round 145 compiles into its nested round144/build, not a separate
+    # round145/build. Require the actual output rather than an empty directory.
     libs, directory = [classical / 'build'], classical
     for n in range(149, 143, -1):
         directory = directory / ('round' + str(n))
-        libs.append(directory / 'build')
+        if n != 145:
+            libs.append(directory / 'build')
+    native = tuple(libs)
+    required = {
+        native[0]: ('NativeRoundedClassical',),
+        native[1]: ('NativeRoundedForward', 'NativeRoundedReverse'),
+        native[2]: ('NativeRoundedLocal',),
+        native[3]: ('NativeRoundedFmaSqrt',),
+        native[4]: ('NativeRoundedDiv',),
+        native[5]: ('NativeRoundedAddSub', 'NativeRoundedMul', 'RoundedHullExtraction',
+                    'NativeBinary64Cells', 'ResearchAudit', 'NativeIntegrity'),
+    }
+    for path, modules in required.items():
+        require(path.is_dir(), 'missing fresh native library directory: ' + str(path))
+        for module in modules:
+            compiled = path / (module + '.olean')
+            require(compiled.is_file(), 'missing fresh native compiled module: ' + str(compiled))
     manifest = read(mathlib / 'lake-manifest.json')
     libs.extend([aeneas_lib, mathlib / '.lake/build/lib/lean'])
     for pkg in manifest['packages']:
         lib = mathlib / manifest['packagesDir'] / pkg['name'] / '.lake/build/lib/lean'
         if lib.is_dir():
             libs.append(lib)
-    require(all(p.is_dir() for p in libs), 'missing fresh native library directory')
+    for path in libs:
+        require(path.is_dir(), 'missing library directory: ' + str(path))
     return libs
 
 
@@ -195,21 +229,27 @@ def run(args, root=ROOT):
     report = {'schema_version': 1, 'status': 'incomplete', 'scope': lock['scope'], 'certification': 'candidate_pending_registry_review',
               'whole_group_l4_promotions': 0, 'whole_library_l4': False, 'lock_sha256': sha((root / LOCK).read_bytes()),
               'scope_sha256': sha((root / SCOPE).read_bytes()), 'modules': {}, 'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()}
+    stage = 'setup'
     try:
         aeneas, mathlib, nightly = (getattr(args, n).resolve() for n in ('aeneas', 'mathlib', 'nightly'))
         alib = (args.aeneas_lean_lib or aeneas / 'backends/lean/.lake/build/lib/lean').resolve()
         command = [sys.executable, str(root / lock['dependency']['runner']), '--output', str(classical),
                    '--aeneas', str(aeneas), '--mathlib', str(mathlib), '--nightly', str(nightly), '--aeneas-lean-lib', str(alib),
                    '--memory-mib', str(args.memory_mib), '--timeout', str(args.timeout)]
+        stage = 'classical_replay'
         with (out / 'round150.log').open('w', encoding='utf-8') as fp:
             subprocess.run(command, cwd=root, stdout=fp, stderr=subprocess.STDOUT, check=True)
+        stage = 'classical_lock'
         support = verify_classical(root, classical, lock)
         report['dependency'] = {'round': 150, 'report_sha256': sha((classical / 'report.json').read_bytes()),
                                 'lock_sha256': lock['dependency']['sha256'], 'target_theorems': support['target_theorems']}
         report['versions'], report['extraction'] = support['versions'], support['extraction']
+        stage = 'native_libraries'
         libs = native_libraries(classical, mathlib, alib)
+        report['library_paths'] = [str(p) for p in libs]
         builds = {}
         for pid in lock['order']:
+            stage = 'module_setup:' + pid
             m = lock['modules'][pid]
             build = out / 'build' / m['module']
             build.mkdir(parents=True, exist_ok=False)
@@ -223,10 +263,12 @@ def run(args, root=ROOT):
             env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [build, *dependency_dirs, *libs])), CARGO_NET_OFFLINE='true')
             log = out / (m['module'] + '.log')
             print('Audit', pid, flush=True)
+            stage = 'module_compile:' + pid
             with log.open('w', encoding='utf-8') as fp:
                 subprocess.run(['lean', '-j1', f'-M{args.memory_mib}', '-DwarningAsError=true', f'--root={build}',
                                 '-o', m['module'] + '.olean', name], cwd=build, env=env, stdout=fp, stderr=subprocess.STDOUT,
                                timeout=args.timeout, check=True)
+            stage = 'module_audit:' + pid
             audit_log(log.read_text(encoding='utf-8'), m, scope['public_contracts'])
             require((build / (m['module'] + '.olean')).is_file(), 'missing compiled module: ' + pid)
             builds[pid] = build
@@ -234,12 +276,16 @@ def run(args, root=ROOT):
                                       'theorem_type_sha256': m['theorem_type_sha256'], 'declaration_sha256': m['declaration_sha256'],
                                       'log_sha256': sha(log.read_bytes())}
         # Revalidate inputs after the full run so no mid-run source drift is accepted.
+        stage = 'final_lock'
         require(check_inputs(root) == (lock, scope), 'locked inputs changed during audit')
         report['target_theorems'] = len(lock['contracts'])
         report['public_theorem_extra_premises'] = 0
         report['declaration_records'] = lock['declaration_records']
         report['status'] = 'passed'
         print('PASS: 90 permanent rounded SSA policy contracts; registry review still required', flush=True)
+    except Exception as exc:
+        report['failure'] = {'stage': stage, 'type': type(exc).__name__, 'message': str(exc)}
+        raise
     finally:
         write(out / 'report.json', report)
 

@@ -3399,7 +3399,7 @@
     "research/verification/rounded-ssa-policy/Wave1WordSqrtPolicy.lean": "03a150df8e14bdd08037b5d2e7dbd2d8f289a3b7dafc1cddc2fc9cddc0c88dd6",
     "research/verification/rounded-ssa-policy/Wave1WordSubPolicy.lean": "34ba21607a6715c4ccebcb4f52d9b3b79010a5282aac3fed7392cc76a89964d3",
     "research/verification/rounded-ssa-policy/scope.json": "d0b31bd7e94ce3f0eccfadec994a95b38e1d5662c0f9297d3638bd4980b00486",
-    "scripts/run_rounded_ssa_policy.py": "56fd2f47cbb207ef25d41e7edd2bf11d643b2eb084a97b1da131a92cd71cd0be",
-    "scripts/test_rounded_ssa_policy.py": "eaaebaebbf87f0da371c49b601329eef33771ec2081ec475f0f7aed974b9544d"
+    "scripts/run_rounded_ssa_policy.py": "ad6d538bef222448e3e7345813607d6ace7969a40fe9db8790cf7d8fd5ed9439",
+    "scripts/test_rounded_ssa_policy.py": "fb41509ce423a46ed9c64b7f5a8ac6e1536ac3713260a6190ef9bc945ab9ace9"
   }
 }

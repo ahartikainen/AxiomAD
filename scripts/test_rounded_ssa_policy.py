@@ -6,6 +6,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from types import SimpleNamespace
 
 import run_rounded_ssa_policy as policy
@@ -80,6 +81,98 @@ class PolicyTests(unittest.TestCase):
             args = SimpleNamespace(output=Path(d), classical_output=None)
             with self.assertRaisesRegex(ValueError, 'directories must be fresh'):
                 policy.run(args)
+
+    def test_round145_shared_build_layout(self):
+        # Match the actual fresh round-150 output: round 145 deliberately
+        # compiles its modules inside round144/build.
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            classical, mathlib, alib = root / 'classical', root / 'mathlib', root / 'aeneas'
+            directory = classical
+            native = []
+            for n, names in (
+                (150, ('NativeRoundedClassical',)),
+                (149, ('NativeRoundedForward', 'NativeRoundedReverse')),
+                (148, ('NativeRoundedLocal',)),
+                (147, ('NativeRoundedFmaSqrt',)),
+                (146, ('NativeRoundedDiv',)),
+                (145, ()),
+                (144, ('NativeRoundedAddSub', 'NativeRoundedMul', 'RoundedHullExtraction',
+                       'NativeBinary64Cells', 'ResearchAudit', 'NativeIntegrity')),
+            ):
+                if n != 150:
+                    directory /= 'round' + str(n)
+                if names:
+                    build = directory / 'build'
+                    build.mkdir(parents=True)
+                    native.append(build)
+                    for name in names:
+                        (build / (name + '.olean')).touch()
+            self.assertFalse((directory.parent / 'build').exists())
+            alib.mkdir()
+            mlib = mathlib / '.lake/build/lib/lean'
+            mlib.mkdir(parents=True)
+            pkg = mathlib / '.lake/packages/testpkg/.lake/build/lib/lean'
+            pkg.mkdir(parents=True)
+            policy.write(mathlib / 'lake-manifest.json', {'packagesDir': '.lake/packages', 'packages': [{'name': 'testpkg'}]})
+            self.assertEqual(policy.native_libraries(classical, mathlib, alib), [*native, alib, mlib, pkg])
+            (native[-1] / 'NativeRoundedMul.olean').unlink()
+            with self.assertRaisesRegex(ValueError, 'missing fresh native compiled module: .*NativeRoundedMul.olean'):
+                policy.native_libraries(classical, mathlib, alib)
+
+    def test_legacy_tooling_only_migration(self):
+        with TemporaryDirectory() as d:
+            root = self.fixture(Path(d))
+            p = root / policy.LOCK
+            current = p.read_bytes()
+            original = json.loads(current)
+            original['source_sha256'].update({
+                'scripts/run_rounded_ssa_policy.py': '56fd2f47cbb207ef25d41e7edd2bf11d643b2eb084a97b1da131a92cd71cd0be',
+                'scripts/test_rounded_ssa_policy.py': 'eaaebaebbf87f0da371c49b601329eef33771ec2081ec475f0f7aed974b9544d',
+            })
+            policy.write(p, original)
+            self.assertEqual(policy.sha(p.read_bytes()), policy.LEGACY_LOCK_SHA256)
+            def git(*args):
+                subprocess.run(['git', *args], cwd=root, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            git('init'); git('add', str(policy.LOCK)); git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-m', 'legacy lock')
+            p.write_bytes(current)
+            policy.compare_base('HEAD', root)
+            for key in ('contracts', 'modules', 'dependency', 'source_sha256'):
+                modified = json.loads(current)
+                if key == 'source_sha256':
+                    modified[key][str(policy.SCOPE)] = '0' * 64
+                else:
+                    modified[key]['unexpected'] = True
+                policy.write(p, modified)
+                with self.assertRaisesRegex(ValueError, 'changed outside tooling hashes'):
+                    policy.compare_base('HEAD', root)
+            p.write_bytes(current)
+            (root / policy.TOOLING_PATHS[0]).write_text('# unreviewed runner change')
+            with self.assertRaisesRegex(ValueError, 'invalid tooling lock migration'):
+                policy.compare_base('HEAD', root)
+
+    def test_failed_setup_preserves_diagnostics(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            args = SimpleNamespace(output=root / 'out', classical_output=root / 'classical',
+                                   aeneas=root / 'aeneas', mathlib=root / 'mathlib', nightly=root / 'nightly',
+                                   aeneas_lean_lib=None, memory_mib=8192, timeout=600)
+            # The output must start fresh. The fake subprocess creates the
+            # dependency report but must not be allowed to fake a proof pass.
+            def fake_classical(*unused, **kwargs):
+                args.classical_output.mkdir()
+                policy.write(args.classical_output / 'report.json', {})
+            with patch.object(policy.subprocess, 'check_output', return_value='test-commit\n'), \
+                    patch.object(policy.subprocess, 'run', side_effect=fake_classical), \
+                    patch.object(policy, 'verify_classical', return_value={
+                        'versions': {}, 'extraction': {}, 'target_theorems': 38}):
+                with self.assertRaisesRegex(ValueError, 'missing fresh native library directory'):
+                    policy.run(args)
+            report = policy.read(args.output / 'report.json')
+            self.assertEqual(report['status'], 'incomplete')
+            self.assertEqual(report['modules'], {})
+            self.assertEqual(report['failure']['stage'], 'native_libraries')
+            self.assertIn('missing fresh native library directory', report['failure']['message'])
 
     def test_audit_mutations(self):
         name = 'Test.theorem'
