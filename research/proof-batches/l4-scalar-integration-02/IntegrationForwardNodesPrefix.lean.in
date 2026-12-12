@@ -1,0 +1,26 @@
+import NativeRoundedReverse
+import IntegrationLocalContract
+
+/-! Integration over the actual extracted rounded SSA traversal. These are
+    exploratory contracts, not new official L4 certification locks. -/
+namespace AxiomADBatch.ScalarIntegration02
+open AxiomADResearch
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+open AxiomADBatch.ScalarIntegration01
+set_option autoImplicit false
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 8192
+
+/-- The actual native forward loop extends the initial tape without changing
+    any original word. The numerical invariant is the audited forwardMatches;
+    it is lifted through the repaired exact local contract. -/
+theorem forward_nodes_prefix (x : Inputs) (c : Code) (tr : Tape)
+    (hcap : x.length+c.length ≤ exact_ssa.MAX_NODES.val)
+    (hinit : tr.length=x.length ∧ listMatches pairMatches tr.val (inputReal x)) :
+    rounded_ssa.forward_nodes tr c ⦃ r => success r (fun v =>
+      forwardMatches x c c.length v.1 v.2 ∧
+      ∃ suffix : List Pair, v.1.val = tr.val ++ suffix) ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.ScalarIntegration02

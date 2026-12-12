@@ -1,0 +1,222 @@
+{
+  "archive_sha256": "802c4afc44a94a234ece26da648620621105c1135afcea131d582a2c8667b585",
+  "archived_context_evidence_entries_revalidated": 55,
+  "batch_id": "l4-scalar-integration-01",
+  "commit": "0dbee74187239d2c9974845921d61519ce3c3636",
+  "complete": false,
+  "counts": {
+    "blocked": 0,
+    "check_passed": 0,
+    "failed": 1,
+    "not_run": 0,
+    "proved": 55,
+    "running": 0
+  },
+  "kind": "partial-integration-run-receipt",
+  "missing_shards": [],
+  "plan_sha256": "074236dc6f63bdecf6e76e600daabb87cc83cf090c393ffe30d1793eba4d328d",
+  "prior_master_ledger_unchanged": true,
+  "replay_required": true,
+  "results": {
+    "integration-accumulate-frame": {
+      "audited_entry": {
+        "axioms": {
+          "AxiomADBatch.ScalarIntegration01.accumulate_frame": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "candidate": {
+          "id": "compositional",
+          "tactics": "apply WP.spec_mono (accumulate_policy adj edge seed)\nintro r h\nrefine \u27e8h, ?_\u27e9\nintro out hr\nhave h' : accumulateListRef adj.val edge seed = some out.val := by\n  rw [hr] at h\n  exact h.symm\nexact \u27e8accumulate_list_length adj.val out.val edge seed h',\n  fun i hi => accumulate_list_frame adj.val out.val edge seed i hi h'\u27e9"
+        },
+        "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+        "dependencies": {
+          "bank-accumulate-list-frame": "5ee537f3ad8d2c8b826b7b4fa05bb4fee7fa0a244ae283ac79d23f6cdc03c428",
+          "bank-accumulate-list-length": "c4f2a171b0c3a000c30587c00eb508b2c1b806d3008377524af45101290c1c16"
+        },
+        "evidence": {
+          "artifact_sha256": "fbcab0af3fa99c7e4cb5b119a6d12107503e1f16bbb4fcaf184c2658f64d1eed",
+          "commit": "0dbee74187239d2c9974845921d61519ce3c3636",
+          "lean_log_sha256": "8038aaf2e7fc798b15a9b8137042854ebabddaac3719fd3c30c0b08bcbc488b4",
+          "legacy_context_unbound": false,
+          "run_attempt": "1",
+          "run_id": "48954659637",
+          "shard": 0,
+          "toolchain": {
+            "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+            "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+          },
+          "winner_path": "problems/integration-accumulate-frame/001-compositional"
+        },
+        "key": "286ab6bec98bd2a741e0a21a4fa77d0bf373907103ca9f8c0cff0456f3364052",
+        "source_sha256": "e268b5f4582195efde7e3d000035d098e6ff2b5d0ec1b0c9ec7bdcc1c68fedf1",
+        "spec_sha256": "847afac65293633884ca1fc0663f805d47c0a1f602a093b1070010ef592f8cf4",
+        "theorem_type_sha256": {
+          "AxiomADBatch.ScalarIntegration01.accumulate_frame": "a036df2c3a4b001542f583d3b9e2de0023a3986c27840c00af84b785758d0fb0"
+        }
+      },
+      "files_sha256": {
+        "results/problems/integration-accumulate-frame/001-compositional/IntegrationAccumulateFrame.lean": "e268b5f4582195efde7e3d000035d098e6ff2b5d0ec1b0c9ec7bdcc1c68fedf1",
+        "results/problems/integration-accumulate-frame/001-compositional/attempt.json": "9def578c51964ac52a01c5603eb9aa6d22a56d94db1e96c1a2b31e5bd0f592df",
+        "results/problems/integration-accumulate-frame/001-compositional/audited.lean.txt": "b7dfbba505752701648362884401b2d8e65adfe9e2b2c961e8192acfa8895e97",
+        "results/problems/integration-accumulate-frame/001-compositional/lean.log": "8038aaf2e7fc798b15a9b8137042854ebabddaac3719fd3c30c0b08bcbc488b4"
+      },
+      "status": "proved"
+    },
+    "integration-local-contract": {
+      "diagnostic": "Unknown namespace AxiomADBatch.L4Bank1; local contract only imports the wave-1 dispatch module.",
+      "status": "failed"
+    },
+    "integration-reverse-node-contract": {
+      "audited_entry": {
+        "axioms": {
+          "AxiomADBatch.ScalarIntegration01.reverse_node_contract": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "candidate": {
+          "id": "compositional",
+          "tactics": "exact WP.spec_and (reverse_node_frame adj es seed)\n  (reverse_node_spec adj es seed real edges realSeed ha he hs)"
+        },
+        "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+        "dependencies": {
+          "integration-reverse-node-frame": "3ecd1be86dc759d5b04e0e5d4536cb1240daa17dfe63fd69d2026e19f7fbfc5e"
+        },
+        "evidence": {
+          "artifact_sha256": "fbcab0af3fa99c7e4cb5b119a6d12107503e1f16bbb4fcaf184c2658f64d1eed",
+          "commit": "0dbee74187239d2c9974845921d61519ce3c3636",
+          "lean_log_sha256": "11a651bcb2ba2400a9d4afd233930d1288f5986a8f6a943cb38fe8f4eb02a3cc",
+          "legacy_context_unbound": false,
+          "run_attempt": "1",
+          "run_id": "48954659637",
+          "shard": 0,
+          "toolchain": {
+            "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+            "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+          },
+          "winner_path": "problems/integration-reverse-node-contract/001-compositional"
+        },
+        "key": "c53f3543375b860ef7ca4929dd7c8ad3912ee61d5b25b494469506eb7c60f519",
+        "source_sha256": "79f035c4282b16352077e6c5b8d03bceda8fa198f01959f573272f098a8e0cb4",
+        "spec_sha256": "834b166d5f66b561c3edf02a0f25c5589863f5f6383abbf80ac857a5008e9589",
+        "theorem_type_sha256": {
+          "AxiomADBatch.ScalarIntegration01.reverse_node_contract": "4913eaa950397437a17dcec17f3bc9798d11ca353d6f69abc343a6b25b912ccf"
+        }
+      },
+      "files_sha256": {
+        "results/problems/integration-reverse-node-contract/001-compositional/IntegrationReverseNodeContract.lean": "79f035c4282b16352077e6c5b8d03bceda8fa198f01959f573272f098a8e0cb4",
+        "results/problems/integration-reverse-node-contract/001-compositional/attempt.json": "3b85a07415e646de5189c20997481cc56a7b1bfcd769b0f72cd751c63c971b1c",
+        "results/problems/integration-reverse-node-contract/001-compositional/audited.lean.txt": "d0e7fe6548aa738ac14514ff2a0ef159e35b498cf72e8dc11ab034d1b9ee4c62",
+        "results/problems/integration-reverse-node-contract/001-compositional/lean.log": "11a651bcb2ba2400a9d4afd233930d1288f5986a8f6a943cb38fe8f4eb02a3cc"
+      },
+      "status": "proved"
+    },
+    "integration-reverse-node-frame": {
+      "audited_entry": {
+        "axioms": {
+          "AxiomADBatch.ScalarIntegration01.reverse_node_frame": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "candidate": {
+          "id": "compositional",
+          "tactics": "apply WP.spec_mono (reverse_node_policy adj es seed)\nintro r h\nrefine \u27e8h, ?_\u27e9\nintro out hr\nhave h' : reverseNodeListRef adj.val es seed = some out.val := by\n  rw [hr] at h\n  exact h.symm\nexact reverse_ref_frame adj.val out.val es seed h'"
+        },
+        "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+        "dependencies": {
+          "bank-reverse-node-policy": "c40649ddd020e008b0f96b38d20ea06d28e1bc1b70fce1432aa5f3c8f360de6a",
+          "integration-reverse-ref-frame": "93b9f9f252ef4bdc69830039a5bf2bdff88f51d35e980d221eae7f20fcf11de6"
+        },
+        "evidence": {
+          "artifact_sha256": "fbcab0af3fa99c7e4cb5b119a6d12107503e1f16bbb4fcaf184c2658f64d1eed",
+          "commit": "0dbee74187239d2c9974845921d61519ce3c3636",
+          "lean_log_sha256": "ef7800e986bfa4cbf420f092eed4e17c738ad5f2cb12118f1a3b1bfe35c0cb92",
+          "legacy_context_unbound": false,
+          "run_attempt": "1",
+          "run_id": "48954659637",
+          "shard": 0,
+          "toolchain": {
+            "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+            "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+          },
+          "winner_path": "problems/integration-reverse-node-frame/001-compositional"
+        },
+        "key": "3ecd1be86dc759d5b04e0e5d4536cb1240daa17dfe63fd69d2026e19f7fbfc5e",
+        "source_sha256": "2b0744d477e443f956872cb4067c20fbedbe9478b7537fe9278fb223d954280d",
+        "spec_sha256": "84f95536384b0e64cd21eb0e54f99d663548a14c4d0cd75c11c44873d96a4012",
+        "theorem_type_sha256": {
+          "AxiomADBatch.ScalarIntegration01.reverse_node_frame": "1bde1ea4d7ca6a450de8fa88a66fceceedefc9f99ddc95d2fef3bbc5300caa52"
+        }
+      },
+      "files_sha256": {
+        "results/problems/integration-reverse-node-frame/001-compositional/IntegrationReverseNodeFrame.lean": "2b0744d477e443f956872cb4067c20fbedbe9478b7537fe9278fb223d954280d",
+        "results/problems/integration-reverse-node-frame/001-compositional/attempt.json": "1ce6a20a0abd196205370ad31fbbc64d5dd3aff2edee5b33a43f145577c195ca",
+        "results/problems/integration-reverse-node-frame/001-compositional/audited.lean.txt": "78e91de771d883ff3d87c495d33b85dd9fdc7a79c9e54fab7d4856bfe89ff318",
+        "results/problems/integration-reverse-node-frame/001-compositional/lean.log": "ef7800e986bfa4cbf420f092eed4e17c738ad5f2cb12118f1a3b1bfe35c0cb92"
+      },
+      "status": "proved"
+    },
+    "integration-reverse-ref-frame": {
+      "audited_entry": {
+        "axioms": {
+          "AxiomADBatch.ScalarIntegration01.reverse_ref_frame": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "candidate": {
+          "id": "compositional",
+          "tactics": "have optional_frame : \u2200 (a b : List Pair) (edge : Option rounded_ssa.Edge),\n    optionalEdgeRef a edge seed = some b \u2192 b.length = a.length \u2227\n      \u2200 i : Nat, (\u2200 e, edge = some e \u2192 i \u2260 e.target.val) \u2192 b[i]? = a[i]? := by\n  intro a b edge he\n  cases edge with\n  | none =>\n    change some a = some b at he\n    cases he\n    exact \u27e8rfl, fun _ _ => rfl\u27e9\n  | some e =>\n    change accumulateListRef a e seed = some b at he\n    exact \u27e8accumulate_list_length a b e seed he,\n      fun i hi => accumulate_list_frame a b e seed i (hi e rfl) he\u27e9\ncases h1 : accumulateListRef adj es.first seed with\n| none => simp [reverseNodeListRef, h1] at h\n| some a =>\n  cases h2 : optionalEdgeRef a es.second seed with\n  | none => simp [reverseNodeListRef, h1, h2] at h\n  | some b =>\n    have h3 : optionalEdgeRef b es.third seed = some out := by\n      simpa [reverseNodeListRef, h1, h2] using h\n    obtain \u27e8hlen2, hframe2\u27e9 := optional_frame a b es.second h2\n    obtain \u27e8hlen3, hframe3\u27e9 := optional_frame b out es.third h3\n    refine \u27e8hlen3.trans (hlen2.trans (accumulate_list_length adj a es.first seed h1)), ?_\u27e9\n    intro i hi\n    exact (hframe3 i hi.2.2).trans ((hframe2 i hi.2.1).trans\n      (accumulate_list_frame adj a es.first seed i hi.1 h1))"
+        },
+        "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+        "dependencies": {
+          "bank-accumulate-list-frame": "5ee537f3ad8d2c8b826b7b4fa05bb4fee7fa0a244ae283ac79d23f6cdc03c428",
+          "bank-accumulate-list-length": "c4f2a171b0c3a000c30587c00eb508b2c1b806d3008377524af45101290c1c16",
+          "bank-reverse-node-policy": "c40649ddd020e008b0f96b38d20ea06d28e1bc1b70fce1432aa5f3c8f360de6a"
+        },
+        "evidence": {
+          "artifact_sha256": "fbcab0af3fa99c7e4cb5b119a6d12107503e1f16bbb4fcaf184c2658f64d1eed",
+          "commit": "0dbee74187239d2c9974845921d61519ce3c3636",
+          "lean_log_sha256": "5f0339e57d5def7610cd92a1b311107698bbb9a3b73d44c5f48d99bddb25e6a0",
+          "legacy_context_unbound": false,
+          "run_attempt": "1",
+          "run_id": "48954659637",
+          "shard": 0,
+          "toolchain": {
+            "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+            "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+          },
+          "winner_path": "problems/integration-reverse-ref-frame/001-compositional"
+        },
+        "key": "93b9f9f252ef4bdc69830039a5bf2bdff88f51d35e980d221eae7f20fcf11de6",
+        "source_sha256": "a62aca754482d4788a1d372781b1b72981a9d8e139a7e37a98c301bc2b2c0ab2",
+        "spec_sha256": "207490c2c9826e2a6aa3943c434eb7b4e7e21fa7a27e631a502d3aef1e118836",
+        "theorem_type_sha256": {
+          "AxiomADBatch.ScalarIntegration01.reverse_ref_frame": "0868f522d95493300ff4875388f9b2548ab0ed659792bb9de7d4de706b9739be"
+        }
+      },
+      "files_sha256": {
+        "results/problems/integration-reverse-ref-frame/001-compositional/IntegrationReverseRefFrame.lean": "a62aca754482d4788a1d372781b1b72981a9d8e139a7e37a98c301bc2b2c0ab2",
+        "results/problems/integration-reverse-ref-frame/001-compositional/attempt.json": "6058edd80fcb02de082e6a9bfadb3f22547ddc97fc358fe71bbe71d498f39fbb",
+        "results/problems/integration-reverse-ref-frame/001-compositional/audited.lean.txt": "e7a4c404a03c1b84a4867df997defa13a34039de7e8dd9a79e8eba24d91062cc",
+        "results/problems/integration-reverse-ref-frame/001-compositional/lean.log": "5f0339e57d5def7610cd92a1b311107698bbb9a3b73d44c5f48d99bddb25e6a0"
+      },
+      "status": "proved"
+    }
+  },
+  "run_id": 48954659637,
+  "schema_version": 1,
+  "shard_sha256": "fbcab0af3fa99c7e4cb5b119a6d12107503e1f16bbb4fcaf184c2658f64d1eed",
+  "verification_context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74"
+}
