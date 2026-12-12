@@ -34,6 +34,7 @@ jobs:
           python3 scripts/test_rounded_ssa_local.py
           python3 scripts/test_rounded_ssa_graph.py
           python3 scripts/test_rounded_ssa_classical.py
+          python3 scripts/test_rounded_ssa_policy.py
           python3 scripts/test_float_trace.py
           python3 scripts/native_integrity.py check-scope
       - name: Compare established contracts against PR base
@@ -43,6 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/native_integrity.py compare-base --base "$BASE_SHA"
+          python3 scripts/run_rounded_ssa_policy.py --compare-base "$BASE_SHA"
           lock=research/verification/exact-negation/contracts.lock.json
           if git cat-file -e "$BASE_SHA:$lock" 2>/dev/null; then
             git show "$BASE_SHA:$lock" > "$RUNNER_TEMP/exact-negation-base.lock.json"
@@ -178,14 +180,14 @@ jobs:
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
             --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/rounded-ssa-bounds" \
             --timeout 600
-      - name: Fresh rounded SSA arithmetic, graph and classical derivative audit
+      - name: Fresh rounded SSA classical derivatives and exact admission policy audit
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/run_rounded_ssa_classical.py \
+          python3 scripts/run_rounded_ssa_policy.py \
             --mathlib "$RUNNER_TEMP/mathlib4" --aeneas "$RUNNER_TEMP/aeneas" \
-            --nightly "$CHARON_SYSROOT" --output "$RUNNER_TEMP/native-report/rounded-ssa-classical" \
-            --timeout 600
+            --nightly "$CHARON_SYSROOT" --classical-output "$RUNNER_TEMP/native-report/rounded-ssa-classical" \
+            --output "$RUNNER_TEMP/native-report/rounded-ssa-policy" --timeout 600
       - name: Challenge extracted proofs with real Rust mutations
         shell: bash
         run: |

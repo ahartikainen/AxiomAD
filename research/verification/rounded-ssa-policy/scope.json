@@ -1,0 +1,77 @@
+{
+  "additional_error_theorems": [
+    "AxiomADResearch.NativeRoundedClassical.word_error",
+    "AxiomADResearch.NativeRoundedClassical.pair_error"
+  ],
+  "audit": "scripts/run_rounded_ssa_policy.py",
+  "closure_groups": {
+    "acceptance-and-rejection": [
+      "closure-ad-outcomes",
+      "closure-ad-rejection",
+      "closure-public-guard-rejection",
+      "closure-public-consistency"
+    ],
+    "classical-numerical": [
+      "closure-public-forward-classical",
+      "closure-public-ad-classical"
+    ],
+    "input": [
+      "closure-input-finite",
+      "closure-input-shape",
+      "closure-public-input-rejection"
+    ],
+    "reference-shape": [
+      "closure-forward-shape",
+      "closure-reverse-shape",
+      "closure-forward-reference-shape",
+      "closure-ad-reference-shape"
+    ]
+  },
+  "complete_policy_admission_within_scope": true,
+  "dependency_proof_lock": "research/verification/rounded-ssa-classical/contracts.lock.json",
+  "excluded": [
+    "all finite inputs accepted",
+    "optimal/tight interval widths",
+    "arbitrary output selection or multiple outputs",
+    "other opcodes, structured tensor graphs, distributions and special functions",
+    "Python/FFI/importer/other runtime dispatch paths",
+    "allocator or OS failure, compiler/ISA/machine-code correctness",
+    "whole-group or whole-library L4 promotion"
+  ],
+  "numerical_success_conditional": true,
+  "operation": "typed-ssa",
+  "proof_lock": "research/verification/rounded-ssa-policy/contracts.lock.json",
+  "proposed_path_id": "bounded_rounded_ssa_exact_policy_words",
+  "public_contracts": {
+    "AxiomADBatch.ScalarIntegration05.public_ad_classical_exact": [
+      "native_guards.rounded_ssa.rounded_ssa_ad",
+      "AxiomADBatch.ScalarIntegration04.adGraphRef",
+      "AxiomADResearch.NativeRoundedClassical.partialCurve",
+      "AxiomADResearch.NativeRoundedClassicalForward.curveOK",
+      "AxiomADResearch.NativeRoundedClassical.pairCertified",
+      "AxiomADResearch.NativeRoundedClassical.primalCurves"
+    ],
+    "AxiomADBatch.ScalarIntegration05.public_consistency": [
+      "native_guards.rounded_ssa.rounded_ssa_forward",
+      "native_guards.rounded_ssa.rounded_ssa_ad"
+    ],
+    "AxiomADBatch.ScalarIntegration05.public_forward_classical_exact": [
+      "native_guards.rounded_ssa.rounded_ssa_forward",
+      "AxiomADBatch.ScalarIntegration04.forwardGraphRef",
+      "AxiomADResearch.NativeRoundedClassicalForward.curveOK",
+      "AxiomADResearch.NativeRoundedClassical.pairCertified",
+      "AxiomADResearch.NativeRoundedClassical.primalCurves"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Rust bounded rounded binary64 typed scalar SSA, final-position seed, nine opcodes (add/sub/mul/neg/square/reciprocal/div/sqrt/fma), values/JVP and input gradient/HVP, exact declared rounded policy including rejection and success-conditional real error radii.",
+  "status": "pending_standard_native_audit",
+  "theorems": [
+    "AxiomADBatch.ScalarIntegration05.public_ad_classical_exact",
+    "AxiomADBatch.ScalarIntegration05.public_consistency",
+    "AxiomADBatch.ScalarIntegration05.public_forward_classical_exact"
+  ],
+  "total_finite_admission": false,
+  "whole_group_l4": false,
+  "whole_library_l4": false
+}

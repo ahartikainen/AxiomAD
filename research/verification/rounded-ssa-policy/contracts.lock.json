@@ -1,0 +1,3405 @@
+{
+  "contracts": {
+    "AxiomADBatch.L4Bank1.accumulate_list_frame": "1fe690b549a9920cc4343b44d07396726777c181b1ce891aca624641178b9738",
+    "AxiomADBatch.L4Bank1.accumulate_list_length": "763f081611f86a2bcf2c4ce20af77a4f450bc31c6ed0008037386bc5387245b8",
+    "AxiomADBatch.L4Bank1.accumulate_policy": "d6aac4cbb576be6da5368db133557ed65fbbedf69a72c47d50262e503cf2270e",
+    "AxiomADBatch.L4Bank1.input_pair_admission": "b3c939aa958e6dc2e1d1a1f3363327f9e2309f380370fdd022d7f4d105e176d1",
+    "AxiomADBatch.L4Bank1.point_policy": "fdf995c83cbafab504a199bb421481a0b7069632449db508c633c08d5b50444a",
+    "AxiomADBatch.L4Bank1.reverse_node_policy": "5e76a79f05a03d0d479026c25d91c238e1a79acaeb733d9e309adb626e67b91a",
+    "AxiomADBatch.L4Bank3.initial_adj_exact": "5306cd9df51811737de195406fc969adfb0e7c865338f650b8089efa3b45c804",
+    "AxiomADBatch.L4Bank3.initial_loop_exact": "1a8d1503c1787dc53b01ed22efec5ea28761020fe0891a13713a18bfa3da70b9",
+    "AxiomADBatch.L4Bank3.literal_bits": "714cb72c2fbb921dc6fce8d3d3e4ace10907d89b2e8e51e09f7bbad51e243dbd",
+    "AxiomADBatch.L4Bank4.option_result_bind_eq": "49d22dd798ddf838296c9af0fc94466bc2203715f93de4f7877cb5ba2b456bc7",
+    "AxiomADBatch.L4Wave1.bounds_policy": "6d08e816969a225838fa5e8df48a2078b4c7db2398bd6d02a13f9a32d090b03e",
+    "AxiomADBatch.L4Wave1.constant_policy": "8843036eaf9ddfdcf13de3f923ad53dc6d8fa6501b25f184902161e97107befc",
+    "AxiomADBatch.L4Wave1.division_zero_policy": "6cfef41971c6fb6f1e6b65a03924c77a10abf10a4c814db0fa09349727858bd9",
+    "AxiomADBatch.L4Wave1.endpoint_policy": "ca22ab55609f3e7207094aa0b7a29548041838536b99da5e1debaab9c9c7851f",
+    "AxiomADBatch.L4Wave1.finite_word_policy": "d22806a591513918e2687a51c83d431bfe84f59b8bc8d245de939d92a793bb32",
+    "AxiomADBatch.L4Wave1.fma_endpoint_policy": "0e30f93f75e7519af8868acfeda7bc63b44f05727109ab7b3f1f869d69637356",
+    "AxiomADBatch.L4Wave1.get_policy": "e8e5c59034689092e464e1d61bd0131bf684abe4561b0a9034b04acba80d4818",
+    "AxiomADBatch.L4Wave1.interval_add_policy": "3fa5ef589757c9f481133a36ea9289dc5daaf0cc8dbeae8709175199b48b9773",
+    "AxiomADBatch.L4Wave1.interval_div_policy": "630a8b1f17888e350c46d350f7ba4bea4824a92b7efe53445f700be6309d068d",
+    "AxiomADBatch.L4Wave1.interval_fma_policy": "03efa9e8b1afce0baf6feb048ee377b96320dd469379d5b696b5804ca47a191e",
+    "AxiomADBatch.L4Wave1.interval_hull_policy": "482a75c879fadeb817c10f59bf8f1fb06bc73e458aa4fd06c7e0f14ddb920a75",
+    "AxiomADBatch.L4Wave1.interval_mul_policy": "d2feebd4a4d054d1ee53db8e88e6e932f041614ec77b67db6554e476cc28e6d8",
+    "AxiomADBatch.L4Wave1.interval_neg_policy": "44070cf2682b7168216a8e957edcc588d1f01c0f41a4a8481f0dda91056f0e7a",
+    "AxiomADBatch.L4Wave1.interval_sqrt_policy": "560a69830cf3828dc57407d6e8f0d77bb82bad356b0dfe35b0b24464b98a69e7",
+    "AxiomADBatch.L4Wave1.interval_sub_policy": "a6567d1b7cdae8550aa9b3a8a0e9fc7fa35a12345bdbc7fa9ddaa32d2844923a",
+    "AxiomADBatch.L4Wave1.local_add_policy": "f86648c4c83ecfa3074f903d0457f2989ca5db155b81aaf574d5a7745d3ff557",
+    "AxiomADBatch.L4Wave1.local_dispatch_policy": "a53806cbebaffe3f4437b8e13cb208d5f3f7ebc9b588ae677c020e3190a1bbe5",
+    "AxiomADBatch.L4Wave1.local_div_policy": "2bcf36eae1314d7ba592b0d9d1b6f1ba462a275a4fb63718b8a5abaaaf3b7cca",
+    "AxiomADBatch.L4Wave1.local_fma_policy": "c19becc32f0f2385a1d9746a41905603655eb7459e3a2674d52be907d15de902",
+    "AxiomADBatch.L4Wave1.local_mul_policy": "98ad9c50d0ea1b623dc40fc6c7320f8f018d6bcfe977e2ab878b45fe55c92e5d",
+    "AxiomADBatch.L4Wave1.local_neg_policy": "c5c9751bfcb3d9d48f74b229ee04b48a74ae9b229d0f398cab16a3a7cfc20149",
+    "AxiomADBatch.L4Wave1.local_reciprocal_policy": "5d100f27de5f089e1afb9bc4797d41f95fec51aa9b84e6c42d40504c177e74b2",
+    "AxiomADBatch.L4Wave1.local_sqrt_policy": "bef16d6b1da7914f037a31023c2a61aa24eba52d58b8ae389ddda6e1db7f2751",
+    "AxiomADBatch.L4Wave1.local_square_policy": "c58c9da0b0a462e5056b42ca97ad0033af01bf7501832b468bae38ed98dffe21",
+    "AxiomADBatch.L4Wave1.local_sub_policy": "cc5052f78372a4ae6bd992b96f3bd1caaeecefa7acf12249cf383955e4f280ef",
+    "AxiomADBatch.L4Wave1.max_word_policy": "53ce758a471d0fd8b8419188504bfee45a62125c3aa9ae4d5170ffd87c6077c4",
+    "AxiomADBatch.L4Wave1.min_word_policy": "8c6b1bed79d997921a4d27a36663de5bbecea6e5f04a06b3902428d62f081a35",
+    "AxiomADBatch.L4Wave1.nearest_post_unique": "03cf4207510ac2bbfed033b93d0dc7762f3a171a590ef0dfb894c3df17a42e3f",
+    "AxiomADBatch.L4Wave1.nearest_unique": "328b2c400dccf798997c00e42a572e682b1d694fa63bd1e14f14ba640119fd33",
+    "AxiomADBatch.L4Wave1.neg_word_policy": "14c1b1506dd6f5ed06a8f5b33d797d0a8923026e34c01203fd96d89ec5d90f6a",
+    "AxiomADBatch.L4Wave1.pair_add_policy": "79e1a591ac5f0471ee070a022cd93c726a9138277ee42112c9ced16c99d8782b",
+    "AxiomADBatch.L4Wave1.pair_mul_policy": "74a82d7f1cf12967afe782af842b224cc6e1461b987dde783f8fa10809e165a0",
+    "AxiomADBatch.L4Wave1.parts_unique": "beec142453782a7b7e562a75282d48e7ae3e102b966b33f510fd4fbb8a8795b7",
+    "AxiomADBatch.L4Wave1.raw_add_unique": "ade349b4f1a5678dd97401aeb96a8e71f8728eaad7ee1173aba3a0f1d732c125",
+    "AxiomADBatch.L4Wave1.raw_div_unique": "5f74680add17e1bb6e48e38dfffc3627c86a7be70df7a2bc57fa99322c4c4053",
+    "AxiomADBatch.L4Wave1.raw_fma_unique": "a60a57095687bb69ade8f6afaf88e278649094396c345f0367bd4aaa98c71325",
+    "AxiomADBatch.L4Wave1.raw_mul_unique": "cee0b56d8044d108bd3774028648727cc446c77fd455df017f357afca12cb296",
+    "AxiomADBatch.L4Wave1.raw_sqrt_unique": "f4b007bca230a8c281d9dee805dcd38faf3d300b3a920e6ca5757ab3b6b6fdaa",
+    "AxiomADBatch.L4Wave1.reference_selection": "9d79a367abe8ee8cc5a1d084af2b69f1ef31f644c67e0f07fe25d91c55e75961",
+    "AxiomADBatch.L4Wave1.sqrt_domain_policy": "37100cf16525c05b6777f30317aee1793bdb87660edf6261ad0b96ba26ed6f1f",
+    "AxiomADBatch.L4Wave1.word_add_policy": "15c505419c5f081a945acd7ee9652a1530a1ef613be939bf10a0ca3d2d32ec29",
+    "AxiomADBatch.L4Wave1.word_div_policy": "dd8dce3f7e28e870aa06f79aa67c904ffedbd2556d27edb7976e34812d8c3ba8",
+    "AxiomADBatch.L4Wave1.word_fma_policy": "347091663c136d4cc8782b9a90e9e71867d24f3a3cbfa9bcaa2e5e2891492af0",
+    "AxiomADBatch.L4Wave1.word_mul_policy": "88063b889411b8ea5ba82c045f38e22a0dcb8bfa1dcbbb3d70e368b09a33ab15",
+    "AxiomADBatch.L4Wave1.word_sqrt_policy": "6cb397ef6a190020bea3b1104bc35b13eaf9e8919c36c44257d2efc375f64168",
+    "AxiomADBatch.L4Wave1.word_sub_policy": "9c63cfa7c49896a307a8f0b1dae9226d2d81a430fd0099690250db1c135939a1",
+    "AxiomADBatch.ScalarIntegration01.accumulate_frame": "a036df2c3a4b001542f583d3b9e2de0023a3986c27840c00af84b785758d0fb0",
+    "AxiomADBatch.ScalarIntegration01.local_contract": "30d9bf57aed72c5d4ab46e8268956d87f787cd66cf4c25d5d7a9d47f48ff167f",
+    "AxiomADBatch.ScalarIntegration01.reverse_node_contract": "4913eaa950397437a17dcec17f3bc9798d11ca353d6f69abc343a6b25b912ccf",
+    "AxiomADBatch.ScalarIntegration01.reverse_node_frame": "1bde1ea4d7ca6a450de8fa88a66fceceedefc9f99ddc95d2fef3bbc5300caa52",
+    "AxiomADBatch.ScalarIntegration01.reverse_ref_frame": "0868f522d95493300ff4875388f9b2548ab0ed659792bb9de7d4de706b9739be",
+    "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix": "1fc71d755f8bba2f648b16fa24701de162c4e9b92d07a480810663ae83a24897",
+    "AxiomADBatch.ScalarIntegration02.reverse_contract": "f3e18d5bb0af550d80e280f771dab0938c79aeb347aab0553e46d3ebb2839176",
+    "AxiomADBatch.ScalarIntegration02.reverse_frame": "c1a600c41c6c3b1e28fc290afb5129281aa2b27afa83342b757ad12c1e23ad14",
+    "AxiomADBatch.ScalarIntegration02.reverse_loop_frame": "c0b4ff6f93c6cf2fa025f86cb97e5eeea786340807d7e06708bd9a86f7760059",
+    "AxiomADBatch.ScalarIntegration03.forward_exact_contract": "e3b403722c4d4319747a6aec324995bc1edf03624907bd324fab33149a157493",
+    "AxiomADBatch.ScalarIntegration03.forward_nodes_policy": "4209db19dc13141107aac2d93f121c572c98f34c6aabaf66d1bf107f2962c863",
+    "AxiomADBatch.ScalarIntegration03.reverse_exact_contract": "6bcbb1c0a46685ba04b9b96ef4eff14b4372b101cbd382081738f0361605df85",
+    "AxiomADBatch.ScalarIntegration03.reverse_loop_policy": "3b84f1491d25e78c9f72f85cbba865c54ccc042af920b048224b4e4110eb3f76",
+    "AxiomADBatch.ScalarIntegration03.reverse_policy": "0a095e0c3bcd734b63ac13fade1fa69010cfcc9de040dc7335b206228eaefc28",
+    "AxiomADBatch.ScalarIntegration04.guarded_forward_policy": "ff83b7fa4c63c93a254d43a3d0a5803bc51bdf1c3e02f134130e9d371e836ecd",
+    "AxiomADBatch.ScalarIntegration04.initial_adj_contract": "0cd5af4678da12d1fa70187e4298c06098745c0b7166fb24b6f30c1493eb5651",
+    "AxiomADBatch.ScalarIntegration04.input_trace_contract": "9b9de9c392556015490e923f204744b156ac4775878629d7fa32bccd94adc8a1",
+    "AxiomADBatch.ScalarIntegration04.input_trace_policy": "cb49478131df428d7def10ce811375547279405ed2af27a2433626ac97a52cd8",
+    "AxiomADBatch.ScalarIntegration04.public_ad_contract": "1b43407344b0b03c0a55104d16b75f1d4f161d6991ff6a07e703f18231878873",
+    "AxiomADBatch.ScalarIntegration04.public_ad_policy": "09fa786b7da8bd4cdacb93f62941948729c1dd1e450e6dbf1982e7956d0d1314",
+    "AxiomADBatch.ScalarIntegration04.public_forward_policy": "6bf605529d28c6eb320a4c32cc349794121cbfe0076221f1dba3d94e4a6b4712",
+    "AxiomADBatch.ScalarIntegration05.ad_reference_outcomes": "91afd952a8640f48d5dbe9e49dc4e4a3cbea23e8dfdf267d380fefd53e2744db",
+    "AxiomADBatch.ScalarIntegration05.ad_reference_rejection": "bb216d958ab8b7f7323e820762fe1b290bddb1892c8a56ea89ca5534475de0c2",
+    "AxiomADBatch.ScalarIntegration05.ad_reference_shape": "1770d5e4ca8786fb399a182c098697c6f54b12ed8158a36773b03eecd5b89124",
+    "AxiomADBatch.ScalarIntegration05.forward_list_shape": "291a495b1e2b4ad1f7edbdeff5b57b99e56070b80f4360228b275e386edb99ee",
+    "AxiomADBatch.ScalarIntegration05.forward_reference_shape": "2642e08873592110734adf1bcdc29a145a21f5e9aaa3779f8df1a4bc3dae276d",
+    "AxiomADBatch.ScalarIntegration05.input_list_admission": "5c3a23132c588b65ffc931c57ab8ea185577e0c1c6256d46900c4cad03d4c220",
+    "AxiomADBatch.ScalarIntegration05.input_list_shape": "eb8c217d775c8804213a7a877cdf7af215c261b244b2bc2d9672e203d6fb6905",
+    "AxiomADBatch.ScalarIntegration05.public_ad_classical_exact": "2c8137bd22faf528cec03dfb856a6f18708930d8fdfb4ad43add90bbea94836d",
+    "AxiomADBatch.ScalarIntegration05.public_consistency": "5f4cacc8135ced21f0c18f20afd6921f5e2731421ad476f970ee892446e6a9c3",
+    "AxiomADBatch.ScalarIntegration05.public_forward_classical_exact": "d5223de1169b874bb6fb5c313040e44ad9a87699abda4a7dfe467b44ad30e0f2",
+    "AxiomADBatch.ScalarIntegration05.public_guard_rejection": "01b07585cf76ff26a0e5bb27b78c8099517bece60ad4cb1615ca0ecb15707131",
+    "AxiomADBatch.ScalarIntegration05.public_input_rejection": "5936e707b6f610cd103a5edad1d38211b5b535df0864cc8d4bdcb8ddd4f5de4f",
+    "AxiomADBatch.ScalarIntegration05.reverse_list_shape": "e74b70cb8b5c994920cc7df336a45419892e401221b64251206639ef0ce4d37b"
+  },
+  "declaration_records": 396,
+  "dependency": {
+    "extraction": {
+      "projected_blocks": 19,
+      "projection_sha256": "165349e640eead1f5a9845aa6e342c757e08ec39ad39f951ce67d937133a0937",
+      "reviewed_blocks_unchanged": 461
+    },
+    "path": "research/verification/rounded-ssa-classical/contracts.lock.json",
+    "runner": "scripts/run_rounded_ssa_classical.py",
+    "runner_sha256": "807e6adeb2de79d995fdc5d9fd7b01ea7072f669c981231ce7b2305c7c057297",
+    "sha256": "e13321840dc5af5a285c4a80fdae5aa7dc8ffed7e76b2f3fd9715b3bb7b27d45",
+    "target_theorems": 38,
+    "versions": {
+      "aeneas-version": "aeneas nightly-2026.12.07-7d2dc39",
+      "charon-version": "0.1.336 (e24d723784bbaf54f33165d3b50ef1fe056de168)",
+      "lean-version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "rustc-version": "rustc 1.102.0-nightly (739adecd4 2026-11-24)"
+    }
+  },
+  "distinct_declaration_names": 348,
+  "modules": {
+    "bank-accumulate-list-frame": {
+      "archived_log_sha256": "0b6903262221a16a1e6110a733ebb41a9a303b3516cc238977825ec02c624a67",
+      "audited_source_sha256": "83b18f5fe8999c7ae10d875140192869bbf432f420eaa1a239833a8454a5d1b9",
+      "axioms": {
+        "AxiomADBatch.L4Bank1.accumulate_list_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank1.accumulate_list_frame": "ac48ef306cdd22ec5c7eabb28d12d5d7aaaa2631c5ffed9b27749d235b7e6e51"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "bank-accumulate-policy"
+      ],
+      "local_theorems": 1,
+      "module": "BankAccumulateListFrame",
+      "registered_premises": {
+        "AxiomADBatch.L4Bank1.accumulate_list_frame": [
+          {
+            "binder": "hne",
+            "kind": "proposition",
+            "type": "i ≠ ↑edge.target"
+          },
+          {
+            "binder": "h",
+            "kind": "proposition",
+            "type": "AxiomADBatch.L4Bank1.accumulateListRef adj edge seed = some out"
+          }
+        ]
+      },
+      "source_sha256": "a2501e9a37b8e8ca51539ee44a5b4425bb31366380a1bf48f203d471dfc4ab96",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.accumulate_list_frame": "1fe690b549a9920cc4343b44d07396726777c181b1ce891aca624641178b9738"
+      }
+    },
+    "bank-accumulate-list-length": {
+      "archived_log_sha256": "a0947f83727d1eb6e7b802ec87ad8dae13680ee1df2c5a8187359aa374cca09d",
+      "audited_source_sha256": "ee8688c2f25beed399ceaa56f57766c8b6352eea78570f89c89b182ab4cdcafc",
+      "axioms": {
+        "AxiomADBatch.L4Bank1.accumulate_list_length": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank1.accumulate_list_length": "720060d593518e43bc68de8afccc644492724280c78bb17356c5af1e25f93abf"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "bank-accumulate-policy"
+      ],
+      "local_theorems": 1,
+      "module": "BankAccumulateListLength",
+      "registered_premises": {
+        "AxiomADBatch.L4Bank1.accumulate_list_length": [
+          {
+            "binder": "h",
+            "kind": "proposition",
+            "type": "AxiomADBatch.L4Bank1.accumulateListRef adj edge seed = some out"
+          }
+        ]
+      },
+      "source_sha256": "fec08a07d1f4f95b5334b990137a2da5d3c7c1f6510cb4e4bafe04969b7e42bf",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.accumulate_list_length": "763f081611f86a2bcf2c4ce20af77a4f450bc31c6ed0008037386bc5387245b8"
+      }
+    },
+    "bank-accumulate-policy": {
+      "archived_log_sha256": "9185fbf23ba82fd7409c174f2296505922168ecb78fea00fb123a4f9f62c691f",
+      "audited_source_sha256": "5ea02b101c8a356ca22bc8767a8e923c6c3bbc625fb506e4ddeb532e2cafdeb1",
+      "axioms": {
+        "AxiomADBatch.L4Bank1.accumulate_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank1.accumulateListRef": "eb4de24c94abfb4f42ef7f78d0e5e0533a2a81011538b79c70ca0b7a0f0d5f81",
+        "AxiomADBatch.L4Bank1.accumulate_policy": "596223e95d22638f1b9eaafbd3f09c185ea81ec6c6c2258a75cd23eeb51b975b",
+        "AxiomADBatch.L4Bank1.accumulate_policy._proof_1_1": "2a02ff6a7a9040239f4f3d40045cdaabe82f67acce513f804c2707f9030bad5e",
+        "AxiomADBatch.L4Bank1.accumulate_policy._proof_1_2": "f1bc4bd931f2d49fb60556d0ae64f81a7324f85c0deb7fa9a76b5f45296a6dc6"
+      },
+      "declarations": 4,
+      "depends_on": [
+        "pair-add-policy",
+        "pair-mul-policy"
+      ],
+      "local_theorems": 3,
+      "module": "BankAccumulatePolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Bank1.accumulate_policy": []
+      },
+      "source_sha256": "9bba64c13c8ffe7a8dea5727befc80f107446b438f54eb8651c58dce5e240d34",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.accumulate_policy": "d6aac4cbb576be6da5368db133557ed65fbbedf69a72c47d50262e503cf2270e"
+      }
+    },
+    "bank-input-pair-admission": {
+      "archived_log_sha256": "e2b933136b1bedf664d334be23a95b25c1b1bbd4e625b605ebd1068871dcb7db",
+      "audited_source_sha256": "9a117a344116fc44a7879ec466c7fc2f765fefd7b0344a0e6ab3dca7c160554e",
+      "axioms": {
+        "AxiomADBatch.L4Bank1.input_pair_admission": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank1.inputPairRef": "9b38868d6553299941857d0d0e136968a033e84a749fc3e74ac7c1638259537d",
+        "AxiomADBatch.L4Bank1.input_pair_admission": "061f9bc8d5f6f5bf7672701d35cf1c7d29c44e28efb894eb72796606ec577cc4"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "bank-point-policy"
+      ],
+      "local_theorems": 1,
+      "module": "BankInputPairAdmission",
+      "registered_premises": {
+        "AxiomADBatch.L4Bank1.input_pair_admission": []
+      },
+      "source_sha256": "d89e9e9e7e525e12fed55cb97addbd7798c22c8c412c8fd3c3c6842597dde895",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.input_pair_admission": "b3c939aa958e6dc2e1d1a1f3363327f9e2309f380370fdd022d7f4d105e176d1"
+      }
+    },
+    "bank-point-policy": {
+      "archived_log_sha256": "4222249e2dfb11caaee5695fc4308140a74725d6c8c411b8507a86afe37a18b4",
+      "audited_source_sha256": "2ec150eaccb07961b4a12acfca7c461055640ed7a9db318b368cb57f89e018f7",
+      "axioms": {
+        "AxiomADBatch.L4Bank1.point_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank1.pointRef": "52b4fd747c759f3f4cfd62f8d73ffa7f0ef754ec63bbbb326b4105712db54508",
+        "AxiomADBatch.L4Bank1.point_policy": "64a4dc9a9e961a3f7c06a50e6e08aeb1ad93de38df85e9f1e0ab891cae604909"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "finite-word-policy",
+        "constant-policy"
+      ],
+      "local_theorems": 1,
+      "module": "BankPointPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Bank1.point_policy": []
+      },
+      "source_sha256": "4b0b12caa2d348cc90be4a31b32aef4d8ecaaf03f294f76f719c9e0c5c384a4e",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.point_policy": "fdf995c83cbafab504a199bb421481a0b7069632449db508c633c08d5b50444a"
+      }
+    },
+    "bank-reverse-node-policy": {
+      "archived_log_sha256": "2b9c9cfcdb4261b5c9816882be9f0034d3db96f144a04b3cbd03fd34e802f675",
+      "audited_source_sha256": "9e9a7326b16d2e4fdbd6714469275266e24762ba9d2cdcb9bb38dbb2352b5a64",
+      "axioms": {
+        "AxiomADBatch.L4Bank1.reverse_node_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank1.optionalEdgeRef": "d336ae66e955fa7512c5dff5589a4db843354095d9f380e2c3b3b3d4e20d161c",
+        "AxiomADBatch.L4Bank1.optionalEdgeRef.eq_1": "16a196c1ae2ad3792f019e1be145ee7e3761dd05fb70da1eb2ff0c0fe7d3b8d5",
+        "AxiomADBatch.L4Bank1.optionalEdgeRef.eq_2": "0cb6a72b837114b0b1487f055aff4de32e07cfcd63c30efbe4d4545fe537706c",
+        "AxiomADBatch.L4Bank1.optionalEdgeRef.match_1": "8606807477cd14880f4f3a05e70c61eefc164ba8d5f2c6deb3427e4d2ceec219",
+        "AxiomADBatch.L4Bank1.reverseNodeListRef": "0e668ea3038ad85904e437cdadb8f28a70260be1396019761b0a49ef433b2f41",
+        "AxiomADBatch.L4Bank1.reverse_node_policy": "3efe96167a60d762284189c02c8a8917bf38a29066200b441328d16adabb46ce",
+        "_private.BankReverseNodePolicy.0.native_guards.rounded_ssa.forward.match_1.eq_1": "ee2daecfdf2e52a3544149e4e57eb7ed38f213db71b66e02d22d65bdc9ffc740",
+        "_private.BankReverseNodePolicy.0.native_guards.rounded_ssa.forward.match_1.eq_2": "7471f3dd4c5fcc1bd3808412aca843f27b8323524e1dff6425c9288d05876b1b",
+        "_private.BankReverseNodePolicy.0.native_guards.rounded_ssa.forward.match_1.splitter": "57bde0bd9c1c64f717e602b82e3fbf2fcbed50e1f54b7bd7dd637945c3b77d3f"
+      },
+      "declarations": 9,
+      "depends_on": [
+        "bank-accumulate-policy"
+      ],
+      "local_theorems": 5,
+      "module": "BankReverseNodePolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Bank1.reverse_node_policy": []
+      },
+      "source_sha256": "4bc70cef38ebddd55edd2f21b011af3f400176a618ed0cc7a3d148f981c0aa52",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.reverse_node_policy": "5e76a79f05a03d0d479026c25d91c238e1a79acaeb733d9e309adb626e67b91a"
+      }
+    },
+    "bank3-initial-adj-exact": {
+      "archived_log_sha256": "9667bd656aca15f982423edb67a86018b24a06898a03bb33591b434081ee2770",
+      "audited_source_sha256": "c93baa48fd3597ecf4f6a20bd9d7bac82dc9615e0629854cbad33a3bb022a69a",
+      "axioms": {
+        "AxiomADBatch.L4Bank3.initial_adj_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank3.initial_adj_exact": "7c422298516698b9d5b3db974a2d1a11a4e056fac2d8d839ba35d2633064d957",
+        "AxiomADBatch.L4Bank3.initial_adj_exact._proof_1_1": "f14a8aa4e29fff173abfec3a3b7b0848b917fac7488ddb6c59d3fc6eadc1da29",
+        "AxiomADBatch.L4Bank3.initial_adj_exact._proof_1_2": "3576526484692e0f9bc3b4dfeeb3c945612851b4da02f83073b31f1de2120860",
+        "AxiomADBatch.L4Bank3.initial_adj_exact._proof_1_3": "a8167b7d70285c6e41a2523d603ae7643baeefa49bf04b827aaac825ecf9b59f",
+        "AxiomADBatch.L4Bank3.initial_adj_exact._proof_1_4": "4a2d308398c9ce510e530c42a562f875dd54d2ea1b928529f978fab79b993330"
+      },
+      "declarations": 5,
+      "depends_on": [
+        "bank3-literal-bits",
+        "bank3-initial-loop-exact"
+      ],
+      "local_theorems": 5,
+      "module": "Bank3InitialAdjExact",
+      "registered_premises": {
+        "AxiomADBatch.L4Bank3.initial_adj_exact": []
+      },
+      "source_sha256": "aec7ca4373bdaea1b6f52bd20da7aa345ea0c0056d1d19a7193bb0d0067b0686",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank3.initial_adj_exact": "5306cd9df51811737de195406fc969adfb0e7c865338f650b8089efa3b45c804"
+      }
+    },
+    "bank3-initial-loop-exact": {
+      "archived_log_sha256": "7a908a08048f76c254a2dd6a8d1f0f7c2e3a8cd7fe08406d557485f1a81f4f0c",
+      "audited_source_sha256": "38dd21cdbe56e8d163861acacc3bf83dc09106e99296948ea4f03e3540f534a3",
+      "axioms": {
+        "AxiomADBatch.L4Bank3.initial_loop_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank3.initial_loop_exact": "9fe01206217cf6c9557dd859b9bb00784f08d8f82fe192a0e9e2a6335c74cbff",
+        "AxiomADBatch.L4Bank3.initial_loop_exact._proof_1_1": "4d784dc7d7ef3c2b6f3dddaa5093d2a24ddde0ef39a83ba678fdb697b6d9bc65",
+        "AxiomADBatch.L4Bank3.initial_loop_exact._proof_1_2": "fd22583eafb76e2e97aaeae05d30ed0347592b6d046aba886e8f47d3fa6b0a94",
+        "AxiomADBatch.L4Bank3.initial_loop_exact._proof_1_3": "e1ca45a4a651fa91a8bfa9b39694a977104372af445c3e75525e8edee5af4a3b",
+        "AxiomADBatch.L4Bank3.initial_loop_exact._proof_1_4": "8042937c49b063d08e9da610ccb5e05d7f3bb0c6b154ccf8af995a4d916640ac",
+        "AxiomADBatch.L4Bank3.initial_loop_exact._proof_1_5": "4b17ba24a5c7237f137f15beefb6eb1c2024ea7b7dd87ffec5bbb7483828582a",
+        "AxiomADBatch.L4Bank3.initial_loop_exact._proof_1_6": "e881203d73a85cb7e612535e1f5cd43c64c9a54e2c3a2816d29db08bf6a7bd94",
+        "AxiomADBatch.L4Bank3.initial_loop_exact._proof_1_7": "e8fdd7081256c4ba375ca8a77afafe4955b58f83b16485e22db3c8dc2e90f5f5"
+      },
+      "declarations": 8,
+      "depends_on": [],
+      "local_theorems": 8,
+      "module": "Bank3InitialLoopExact",
+      "registered_premises": {
+        "AxiomADBatch.L4Bank3.initial_loop_exact": []
+      },
+      "source_sha256": "350b01146fc385161e1d8d8af704196d985f241d1223c3d58a52d38c822cc44b",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank3.initial_loop_exact": "1a8d1503c1787dc53b01ed22efec5ea28761020fe0891a13713a18bfa3da70b9"
+      }
+    },
+    "bank3-literal-bits": {
+      "archived_log_sha256": "18b7ead636bf5672271a039918a28251e03f7bb561ab867bcd28d35910af2686",
+      "audited_source_sha256": "c4da093d778091f8e418796a40772e3039d0a586960de603a34d555b53ea6cf8",
+      "axioms": {
+        "AxiomADBatch.L4Bank3.literal_bits": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank3.literal_bits": "fd739dffaf2ab0d4745b7f67ff8853d1f05d16b923f3cfa525954aad7664b31f",
+        "AxiomADBatch.L4Bank3.seedLiteral": "eeba78d57ba28c16132d32bd3805dbd468e1532dcf7c40257febc4198f6e4879",
+        "AxiomADBatch.L4Bank3.seedLiteral.eq_1": "a81619245132a15172fe3f92e27f54a30589af7d7f367897894dc2bb4e5f9eef",
+        "native_guards.rounded_ssa.constant.eq_1": "a46c9996571f8402966f518471c7b58a9b5ca0ab7cd459e0f77574b9ff815ae6"
+      },
+      "declarations": 4,
+      "depends_on": [],
+      "local_theorems": 3,
+      "module": "Bank3LiteralBits",
+      "registered_premises": {
+        "AxiomADBatch.L4Bank3.literal_bits": []
+      },
+      "source_sha256": "8612798373115f6674909dc0f49b6348e21557dd0a01a9c7c23634dfdca44527",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank3.literal_bits": "714cb72c2fbb921dc6fce8d3d3e4ace10907d89b2e8e51e09f7bbad51e243dbd"
+      }
+    },
+    "bank4-option-result-bind-eq": {
+      "archived_log_sha256": "7fc4041a153cd61ae3ddb0fbc969d9fc0a329dc37a77de828410249a5257c7bc",
+      "audited_source_sha256": "0a01b670820cc757be317019855750d3759edd2208b0f7baeff1f92da534beca",
+      "axioms": {
+        "AxiomADBatch.L4Bank4.option_result_bind_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank4.option_result_bind_eq": "97b413cae1bf6811c17b0d6cc884b23683936bb9cb7665c48e28a8f74f78e55f",
+        "AxiomADBatch.L4Bank4.option_result_bind_eq.match_1": "898036c722301bb6e2ec08a00dc24e49603169eb17052adf5832aa8d1e3bdc12"
+      },
+      "declarations": 2,
+      "depends_on": [],
+      "local_theorems": 1,
+      "module": "Bank4OptionResultBindEq",
+      "registered_premises": {
+        "AxiomADBatch.L4Bank4.option_result_bind_eq": [
+          {
+            "binder": "hm",
+            "kind": "proposition",
+            "type": "Aeneas.Std.WP.spec m fun o => o = r"
+          },
+          {
+            "binder": "hk",
+            "kind": "proposition",
+            "type": "∀ (a : α), Aeneas.Std.WP.spec (k a) fun o => o = f a"
+          }
+        ]
+      },
+      "source_sha256": "97a8f1849048a18ddfc2323c082652abc60b77c09193e296bcab1dc65d4c4554",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank4.option_result_bind_eq": "49d22dd798ddf838296c9af0fc94466bc2203715f93de4f7877cb5ba2b456bc7"
+      }
+    },
+    "bounds-policy": {
+      "archived_log_sha256": "7707c09939f1238d472aa07d26a050497e15c2cbd63c248aab9f29f5cdcbf1b8",
+      "audited_source_sha256": "6e879a0369612da090865ac011f371e7cc2fac7fd7cdf628734930d8a06b739b",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.bounds_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.boundsRef": "3bac28bea81df831a62ac0356245c905ed2b8f0f73d481886460313900cf30b8",
+        "AxiomADBatch.L4Wave1.bounds_policy": "c99e4ce7a495773247b0333b114bb964e972f381d2b1219fe2b3455f12fbbb09",
+        "AxiomADBatch.L4Wave1.fromIndex": "5817fc848a1860acabdad7e3332427914f7571ec335bdd5cac495b9fef2bb4ed",
+        "AxiomADBatch.L4Wave1.fromIndex.eq_1": "2cb5cb5537a112ace547e429cfceb58ee635f67454e05a51dd64b3df5e813356",
+        "AxiomADBatch.L4Wave1.fromWord": "c0120beceb39411d530b29713ee6b7573a0f2df1ea365f6e4335d93f4f1aa61e",
+        "AxiomADBatch.L4Wave1.fromWord.eq_1": "c2ac7d3af400e0e9c26a275c5eac78eae1b091470c108ff0758c780a429d5e5d"
+      },
+      "declarations": 6,
+      "depends_on": [
+        "finite-word-policy"
+      ],
+      "local_theorems": 3,
+      "module": "Wave1BoundsPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.bounds_policy": []
+      },
+      "source_sha256": "a301e33223fe5c9563b1446aea627dba36ec1a49bde80c2ac38b1f702399048d",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.bounds_policy": "6d08e816969a225838fa5e8df48a2078b4c7db2398bd6d02a13f9a32d090b03e"
+      }
+    },
+    "closure-ad-outcomes": {
+      "archived_log_sha256": "43e45a4a72148ba331e2fc6ba3e738fdae604f248e2b1b396ff51d2ed3dccfcf",
+      "audited_source_sha256": "c67a1378cc660208961522992d96ef4125b48c17c49a03c3bb16fc5a96bf6313",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.ad_reference_outcomes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration05.ad_reference_outcomes": "6bf7ff531593a2cca4828f7dd0241e27b2b08f095378924f4c05dc6eca7b4ee4"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-public-ad-policy"
+      ],
+      "local_theorems": 1,
+      "module": "ClosureADOutcomes",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.ad_reference_outcomes": []
+      },
+      "source_sha256": "a6efdb30c0ff123bcfd9f76e81687781b4f2f448bfe7adcbe40ddafdad911cf0",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.ad_reference_outcomes": "91afd952a8640f48d5dbe9e49dc4e4a3cbea23e8dfdf267d380fefd53e2744db"
+      }
+    },
+    "closure-ad-reference-shape": {
+      "archived_log_sha256": "a3964c063b5eb09bbbda813eaa8c2adf81aa723ddd7aee1c9206aa6fc1860f3d",
+      "audited_source_sha256": "79801b7ad04b201b6209164f72c71e0fafd54db086954a682685b4e444747e87",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.ad_reference_shape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration04.initialAdjListRef.eq_1": "4b9addcb26adc64853e5795f31191abe2df4cdd66d89166580c64a2fba9063e5",
+        "AxiomADBatch.ScalarIntegration05.ad_reference_shape": "10fff6be66a77a06d2c5a1201cfdb089cdc000f77b4a8eb7c022df4e8f3af1ca"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "closure-ad-outcomes",
+        "closure-forward-reference-shape",
+        "closure-reverse-shape"
+      ],
+      "local_theorems": 2,
+      "module": "ClosureADReferenceShape",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.ad_reference_shape": [
+          {
+            "binder": "h",
+            "kind": "proposition",
+            "type": "AxiomADBatch.ScalarIntegration04.adGraphRef x c = some (t, a)"
+          }
+        ]
+      },
+      "source_sha256": "44feceeaebf9aab9333cf5e6a07fe8143e303da535d4e6e19c54c90785e9f566",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.ad_reference_shape": "1770d5e4ca8786fb399a182c098697c6f54b12ed8158a36773b03eecd5b89124"
+      }
+    },
+    "closure-ad-rejection": {
+      "archived_log_sha256": "a00b42f25327d31c7c6f86d7f040897a952019d1533c946b8aa6a5893ff4283e",
+      "audited_source_sha256": "03c82ccbd39f51b3dfc15ed5c4d35c0d2d098f837803bdbbf045a63891476dd5",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.ad_reference_rejection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration05.ad_reference_rejection": "1c698a9d61fe3c27644f9f5f8eedf632ce98ac1f7c022dd1062d422175c1e585"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-public-ad-policy"
+      ],
+      "local_theorems": 1,
+      "module": "ClosureADRejection",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.ad_reference_rejection": []
+      },
+      "source_sha256": "6b9aad4d3e541de4083da0e11c561090e00997b66cabf67911d6d0120999d844",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.ad_reference_rejection": "bb216d958ab8b7f7323e820762fe1b290bddb1892c8a56ea89ca5534475de0c2"
+      }
+    },
+    "closure-forward-reference-shape": {
+      "archived_log_sha256": "2aa2241a28151fe2a717abac746933d13d14785b8a6a3e8c923ed0a18b83e27b",
+      "audited_source_sha256": "113b92916c375f645c42c9e23971e0dd4d19c32040289f16e0cca04049b8b0be",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.forward_reference_shape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration05.forward_reference_shape": "3a1214873b3297ace81f2da613e6b4ac5bbb89b3a45e7a72b1eaff0d2844f192"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-guarded-forward-policy",
+        "closure-input-shape",
+        "closure-forward-shape"
+      ],
+      "local_theorems": 1,
+      "module": "ClosureForwardReferenceShape",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.forward_reference_shape": [
+          {
+            "binder": "h",
+            "kind": "proposition",
+            "type": "AxiomADBatch.ScalarIntegration04.forwardGraphRef x c = some (t, es)"
+          }
+        ]
+      },
+      "source_sha256": "248d600fb25a6b8d25556088b524e74962e26cb0682051073d3a4fc34b4c8973",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.forward_reference_shape": "2642e08873592110734adf1bcdc29a145a21f5e9aaa3779f8df1a4bc3dae276d"
+      }
+    },
+    "closure-forward-shape": {
+      "archived_log_sha256": "e91d53dc213238f49ee32dc4d4a604872f0f3c81aa8838be7a7979b2eeb21c69",
+      "audited_source_sha256": "d265537ce679b6024f484acb24e63e52f14ce3e4248b6e33b0a0edbdeeb05cc6",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.forward_list_shape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration05.forward_list_shape": "b13ea6559b803839afaf10d0de5f1dd25289fb9d4b9c2432f820962aa2cb7666",
+        "AxiomADBatch.ScalarIntegration05.forward_list_shape._proof_1_1": "fea77b1d65cdb35c4a58582f0011a9c05f2ff8193629f6ddcf06b59d3cc94c32",
+        "AxiomADBatch.ScalarIntegration05.forward_list_shape._proof_1_2": "90c322fc94d5f0431db0d5065321358347fe4d92bc5008568980d2ce366c1db2"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "integration-forward-nodes-policy"
+      ],
+      "local_theorems": 3,
+      "module": "ClosureForwardShape",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.forward_list_shape": [
+          {
+            "binder": "h",
+            "kind": "proposition",
+            "type": "AxiomADBatch.ScalarIntegration03.forwardListRef c fuel i tr es = some (out, saved)"
+          }
+        ]
+      },
+      "source_sha256": "d7cede13a28d6bd2f93fafdc9ead9ae51195390764cc0dd3163ed4fc469319c4",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.forward_list_shape": "291a495b1e2b4ad1f7edbdeff5b57b99e56070b80f4360228b275e386edb99ee"
+      }
+    },
+    "closure-input-finite": {
+      "archived_log_sha256": "757a061faae575c5e6b72333e4b4ccdb94c746cbc66181b2a31ac2cb91d21005",
+      "audited_source_sha256": "80747257b53ebea38e04abbcd24ae453ea9eae83cd7c2328c135cad9b9776e9a",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.input_list_admission": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration05.inputRangeFinite": "6e2ef66f8fce546971df6295dca7eb5d160abf535755916e0e4902c6a987f068",
+        "AxiomADBatch.ScalarIntegration05.inputRangeFinite._f": "52c2e2850f45fb95aeb190bae8b74f05abc7239975d1f1b228ed1f7541c0eb6d",
+        "AxiomADBatch.ScalarIntegration05.inputRangeFinite._sunfold": "5d9b77ce346f9d6aec5cf5d3db60168a36fe44ba47b21d0ecb4d53a4a0c186f0",
+        "AxiomADBatch.ScalarIntegration05.inputRangeFinite.eq_1": "1ef0d93c98c211ca5131525c32372459a1b7540c542a719e4169c626b6f82b05",
+        "AxiomADBatch.ScalarIntegration05.inputRangeFinite.eq_2": "fdd8f2e69464f47f3f20d4f6b0136d7c917f70af981f47bd49e039ec0e8036b4",
+        "AxiomADBatch.ScalarIntegration05.inputRangeFinite.match_1": "c62381cb5f98e670d2d5e65488afab81b2c1d45ab0ef89676c077f85eea98923",
+        "AxiomADBatch.ScalarIntegration05.inputRangeFinite.match_3": "23899330c57c2783a0dd973821135975a6081e5bdd6afba642318571d20bd87a",
+        "AxiomADBatch.ScalarIntegration05.input_list_admission": "581cfaf77c7cad8e073ad312d028c5757ab36a155024e861abcdc20c1de0a5b8"
+      },
+      "declarations": 8,
+      "depends_on": [
+        "integration-input-trace-policy"
+      ],
+      "local_theorems": 3,
+      "module": "ClosureInputFinite",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.input_list_admission": []
+      },
+      "source_sha256": "0e727ca2abefbd956c416d6e53b3656ec986d7c9950acf25d15837e9a7d278d1",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.input_list_admission": "5c3a23132c588b65ffc931c57ab8ea185577e0c1c6256d46900c4cad03d4c220"
+      }
+    },
+    "closure-input-shape": {
+      "archived_log_sha256": "cc8202b0aed7630b5b0ea6a5ba1a3217607a648c4a571dca52ebb52c250bd18f",
+      "audited_source_sha256": "56717d4b311e2b4d163cce479373704ddb35d59b7ee67e62929a9b8ee9cc5caf",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.input_list_shape": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration05.input_list_shape": "e215f93571db4e2efd7ddabf04e57a5cad690340e4fc40a9d9b5c36b84ffe78b",
+        "AxiomADBatch.ScalarIntegration05.input_list_shape._proof_1_1": "623016990cba005004fd10f6a8eee47856985327c4747978b781b2ac4c603bab"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "integration-input-trace-policy"
+      ],
+      "local_theorems": 2,
+      "module": "ClosureInputShape",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.input_list_shape": [
+          {
+            "binder": "h",
+            "kind": "proposition",
+            "type": "AxiomADBatch.ScalarIntegration04.inputListRef x fuel i tr = some out"
+          }
+        ]
+      },
+      "source_sha256": "41d718ef559b72927b3b4218ab3b62135f5417391d2398495c70a34394e8691a",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.input_list_shape": "eb8c217d775c8804213a7a877cdf7af215c261b244b2bc2d9672e203d6fb6905"
+      }
+    },
+    "closure-public-ad-classical": {
+      "archived_log_sha256": "69bbed1022a44edaeac0657230bd284b260b1d3cc5b3ee2ce8ce287f71c19926",
+      "audited_source_sha256": "2c82dd5598d52ffb9d6af2f3af9a00566ccd162545cd39cea8a6aa93aa3ef77a",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.public_ad_classical_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration05.public_ad_classical_exact": "852ad84493fb8226e32cc0200e7356267a796c13cd068a7a35c32c663c339202"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-public-ad-policy"
+      ],
+      "local_theorems": 1,
+      "module": "ClosurePublicADClassical",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.public_ad_classical_exact": []
+      },
+      "source_sha256": "d8f422869b2cda5784d294d0fb09698ba668678ef4573c97732504b5a26caf23",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.public_ad_classical_exact": "2c8137bd22faf528cec03dfb856a6f18708930d8fdfb4ad43add90bbea94836d"
+      }
+    },
+    "closure-public-consistency": {
+      "archived_log_sha256": "fce2a373a0e6e85bb712b517fe9c6c7512696478dec18a1b0969bbdf71ffd02c",
+      "audited_source_sha256": "104e3da51bd7540747119bde1a641463b48e1910f15f76cdae44226fb802fca0",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.public_consistency": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration05.public_consistency": "4242cad8f9c86cbd3d957f981050c3417ae83fab594364a3aa262ce5f6f782b8"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "closure-ad-outcomes",
+        "integration-public-forward-policy",
+        "integration-public-ad-policy"
+      ],
+      "local_theorems": 1,
+      "module": "ClosurePublicConsistency",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.public_consistency": []
+      },
+      "source_sha256": "ff16df9bc85067c76de2e5b8da580bc6ac2211384fe4e5dce842cdde9ba7a6c6",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.public_consistency": "5f4cacc8135ced21f0c18f20afd6921f5e2731421ad476f970ee892446e6a9c3"
+      }
+    },
+    "closure-public-forward-classical": {
+      "archived_log_sha256": "5d0bfbb246367dedfa9ecb3c21afa3f3dfca45b4839eae17bb28b6c8317f4188",
+      "audited_source_sha256": "7c1522747c0b9ed0d339a95608f5a018148df71ac8ff59a8304d10acd359fee2",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.public_forward_classical_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration05.public_forward_classical_exact": "36ea4e501c36b78cff8bf6e7f6dc345213f600344bc544b0671f7cffae56ce0a"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-public-forward-policy"
+      ],
+      "local_theorems": 1,
+      "module": "ClosurePublicForwardClassical",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.public_forward_classical_exact": []
+      },
+      "source_sha256": "6dbfc05b3c4b97613afe3f7310d51e0c601a62dbbcdfd27e65a0227ff871e944",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.public_forward_classical_exact": "d5223de1169b874bb6fb5c313040e44ad9a87699abda4a7dfe467b44ad30e0f2"
+      }
+    },
+    "closure-public-guard-rejection": {
+      "archived_log_sha256": "60327a0ba35d4bcc14c0f8dcca11867ca3f5190b7df006b4fbdca4f653d5114b",
+      "audited_source_sha256": "a854ce27855f686a82a14b0035a4d204bd40bc53728fe0d22ad13099cc73db79",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.public_guard_rejection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration04.adGraphRef.eq_1": "4c670a65079a948552fa81a6460f4c1aa4dfd55e920ee89ff4895a2885ee5bfb",
+        "AxiomADBatch.ScalarIntegration05.public_guard_rejection": "01362efbe461257577c5411e4982de3924a922c374e0c007cc367d205dc64026"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "integration-public-forward-policy",
+        "integration-public-ad-policy"
+      ],
+      "local_theorems": 2,
+      "module": "ClosurePublicGuardRejection",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.public_guard_rejection": [
+          {
+            "binder": "h",
+            "kind": "proposition",
+            "type": "¬(0 < Aeneas.Std.Slice.length x + Aeneas.Std.Slice.length c ∧\n    Aeneas.Std.Slice.length x + Aeneas.Std.Slice.length c ≤ ↑native_guards.exact_ssa.MAX_NODES)"
+          }
+        ]
+      },
+      "source_sha256": "ae9ba76b64814b1e8b7ec1a24f5a417d68cad92b95a3d202648d04074db4377f",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.public_guard_rejection": "01b07585cf76ff26a0e5bb27b78c8099517bece60ad4cb1615ca0ecb15707131"
+      }
+    },
+    "closure-public-input-rejection": {
+      "archived_log_sha256": "f37277c74aab9f4d0025ba22b98a4ff5c4988647015105201e2d7c65479fac24",
+      "audited_source_sha256": "faa43055fba5a1e566f553c61d52260e909dfa78605ebb8a8b41d3c0391aa5a5",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.public_input_rejection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration04.adGraphRef.eq_1": "4c670a65079a948552fa81a6460f4c1aa4dfd55e920ee89ff4895a2885ee5bfb",
+        "AxiomADBatch.ScalarIntegration05.public_input_rejection": "d36b3acf5cdd94596f40d4c3947e395ca1a65cf50f92b2c87010e63503e74cfb"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "closure-input-finite",
+        "integration-public-forward-policy",
+        "integration-public-ad-policy"
+      ],
+      "local_theorems": 2,
+      "module": "ClosurePublicInputRejection",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.public_input_rejection": [
+          {
+            "binder": "h",
+            "kind": "proposition",
+            "type": "¬AxiomADBatch.ScalarIntegration05.inputRangeFinite x (Aeneas.Std.Slice.length x) 0"
+          }
+        ]
+      },
+      "source_sha256": "7a5a00c91fdfd4b79db516ae8316c7b2e187a740fa62333f69387f6e0da416ce",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.public_input_rejection": "5936e707b6f610cd103a5edad1d38211b5b535df0864cc8d4bdcb8ddd4f5de4f"
+      }
+    },
+    "closure-reverse-shape": {
+      "archived_log_sha256": "3fd1ff86e39de2e0bba8d29ee73ea21c8d61cd7fb296f9666801e61d765f6881",
+      "audited_source_sha256": "1525c79e2a57d10419d5343f522ec38efbd1ae330400f931b132162d74a42a37",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration05.reverse_list_shape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration05.reverse_list_shape": "9d5138e67b5f1606805300927b870baebb586a03abc02064a1d2fb18c7beb2da"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-reverse-loop-policy",
+        "integration-reverse-ref-frame"
+      ],
+      "local_theorems": 1,
+      "module": "ClosureReverseShape",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration05.reverse_list_shape": [
+          {
+            "binder": "h",
+            "kind": "proposition",
+            "type": "AxiomADBatch.ScalarIntegration03.reverseListRef inputs edges fuel adj = some out"
+          }
+        ]
+      },
+      "source_sha256": "36c2461d6472d6058f1b14548764f2daae94b934419faecaf8d7d093ed31edf9",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration05.reverse_list_shape": "e74b70cb8b5c994920cc7df336a45419892e401221b64251206639ef0ce4d37b"
+      }
+    },
+    "constant-policy": {
+      "archived_log_sha256": "b0c03f82069a0f987d60f1d1212868d2f5a0d1bf1e7cfa47ed58088a2e0dce80",
+      "audited_source_sha256": "a857ced0a8ecb43edad041e39859f9a9b1f1eb92d91ea2a24d403d2f19691cee",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.constant_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.binaryRef": "50b9818fc0e44a605db82e136a92ea7e631fac0be25079e9da1183970cc93902",
+        "AxiomADBatch.L4Wave1.constant_policy": "91e8db38f361a8534cd1a8ec82a8d2591180bf05dc2335fff51028c247535bc1",
+        "AxiomADBatch.L4Wave1.constant_policy._simp_1_3": "153714a5041668532c7ed66e0845c62dd2cfd6c11d506e8f09d8f839df0dbc6d",
+        "AxiomADBatch.L4Wave1.halfRef": "e7d243223d13f3d15ebcefabf4373f2e1426e5c2e5da23c99301e93867d6f174",
+        "AxiomADBatch.L4Wave1.literal": "56a25842924124ddacfb7d297a733457b001e364f8592994d26b3c8eb24d39b2",
+        "AxiomADBatch.L4Wave1.literal.eq_1": "5b334ae83dc65f9c3a0b2bc4abaee080c76885de1b1e7e05707cfdcaeab48d70",
+        "AxiomADBatch.L4Wave1.oneRef": "6f2bdd9b0598451589290e0836acb5562a2524589b22c9268ff608742c9c2b56",
+        "AxiomADBatch.L4Wave1.twoRef": "510cb897780548b0197fa4cec583455da66a84a9430af59a999f739e5a40da7b",
+        "AxiomADBatch.L4Wave1.unaryRef": "61b13d4b40b96a53e2434cf3bc024cbf86593e164e507f4be9935d9d8e5f5861",
+        "AxiomADBatch.L4Wave1.zeroRef": "27e0ba84fdf46fc8b87c2a1b578fdbc54407d8fb314f8e23cfe6b323c4f1a62c",
+        "AxiomADBatch.L4Wave1.zeroRef._proof_1": "1c02d74232dbc7b9131917c7ac52c61380307c01b5ef3059167b84495488796a",
+        "native_guards.rounded_ssa.constant.eq_1": "a46c9996571f8402966f518471c7b58a9b5ca0ab7cd459e0f77574b9ff815ae6"
+      },
+      "declarations": 12,
+      "depends_on": [
+        "parts-unique"
+      ],
+      "local_theorems": 5,
+      "module": "Wave1ConstantPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.constant_policy": []
+      },
+      "source_sha256": "477dfdb9b3d0f353fc3395c4f224b9f6f9f5f201cae32a3f34e58730b1431b32",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.constant_policy": "8843036eaf9ddfdcf13de3f923ad53dc6d8fa6501b25f184902161e97107befc"
+      }
+    },
+    "division-zero-policy": {
+      "archived_log_sha256": "9ffc693900a4acd995de130138c5e94bad92c6d1b34493f590a61ec42ce0845f",
+      "audited_source_sha256": "90969931c1f16a8822aa6e71ea2e890427789a5e71364c4d32511ba291601179",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.division_zero_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.division_zero_policy": "7d251413167fd29f747960b7e2a21f492692ea5d33ee4241033a286d0c7c842b"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "parts-unique"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1DivisionZeroPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.division_zero_policy": []
+      },
+      "source_sha256": "649f376b74e6f13c4cdb598968c087e5d32c5837275185ec61371a66f415531a",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.division_zero_policy": "6cfef41971c6fb6f1e6b65a03924c77a10abf10a4c814db0fa09349727858bd9"
+      }
+    },
+    "endpoint-policy": {
+      "archived_log_sha256": "739659810309fb422517c4ef1f9e29b9526a1eddedfc0ee0c1b9ecc8098bc1c8",
+      "audited_source_sha256": "9575a771f16fc8ac2db6fbb2d870f14c63d00a76887fabfcc18bd7bba8426467",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.endpoint_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.endpointRef": "288884a3dae55c8f198d98dac7a39d7de733db2d7d49cbea049b2b45518b12f8",
+        "AxiomADBatch.L4Wave1.endpoint_policy": "821a6830bcc6bc7f5f8ed099f9ede0f53ef76129da41c1b69b61562ca12e1f35",
+        "AxiomADBatch.L4Wave1.endpoint_policy._simp_1_2": "6023f50f7d242b84b0650c9caf94f944035ed660ca83195489b14c4a50845553",
+        "_private.Wave1EndpointPolicy.0.native_guards.rounded_ssa.endpoint.match_1.eq_1": "51ee968bfd96846a623682629dd5251e507881450ab5a333d487da76ee4464b2",
+        "_private.Wave1EndpointPolicy.0.native_guards.rounded_ssa.endpoint.match_1.eq_2": "7f1bf65f01f156cbc3154ec51f5592403bdde5cc96efbbb6967e843ef7389e4b",
+        "_private.Wave1EndpointPolicy.0.native_guards.rounded_ssa.endpoint.match_1.splitter": "ad31221ae0fbe2780600be8d581b9cfc811275489735370a82bcb19414a36666"
+      },
+      "declarations": 6,
+      "depends_on": [
+        "word-mul-policy",
+        "word-div-policy",
+        "finite-word-policy"
+      ],
+      "local_theorems": 4,
+      "module": "Wave1EndpointPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.endpoint_policy": []
+      },
+      "source_sha256": "a3cba3ae3ab8e6c082868f131a8c95b0f4f309a3dcc649e6ad8699ca52a025be",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.endpoint_policy": "ca22ab55609f3e7207094aa0b7a29548041838536b99da5e1debaab9c9c7851f"
+      }
+    },
+    "finite-word-policy": {
+      "archived_log_sha256": "76f4c2633ce57d6be4df91229d13261f9b788c9a0461d04786e4ef1506d8b5c3",
+      "audited_source_sha256": "d99b41d2cb1da8816014c86da4ac99666c33a3c7fc73052bbc66a667e0edbc05",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.finite_word_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.finiteRef": "e31ea4b4008bdd4568d914e69f2e1fb5da27ea53409debb9f15f7802d3bf590e",
+        "AxiomADBatch.L4Wave1.finite_word_policy": "5cb378f6434dca90276bab6c1aa2b4195bf35cb5255d2b472b4b49290a02d5a4"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "reference-selection"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1FiniteWordPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.finite_word_policy": []
+      },
+      "source_sha256": "17264778d1af50c8cda20f3582950354229c4fdc4d678c74f24002eff219094f",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.finite_word_policy": "d22806a591513918e2687a51c83d431bfe84f59b8bc8d245de939d92a793bb32"
+      }
+    },
+    "fma-endpoint-policy": {
+      "archived_log_sha256": "7e0aa7eb67b5b5c531b19fdab7914182cc8f386dc51af617519db4125f5b261a",
+      "audited_source_sha256": "acbb8346b3a688627b6ec2f33566ab48d103d2ac126b19754ecb77603ce1e3fa",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.fma_endpoint_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.fmaEndpointRef": "72f6941936f3073159b5c718df5e41afaec88e3975b8f363b46e2d940d99390e",
+        "AxiomADBatch.L4Wave1.fma_endpoint_policy": "1db8a604e0888227089734124d442908b3a1be6a320deeffdeb8883b6102ed77",
+        "AxiomADBatch.L4Wave1.fma_endpoint_policy._simp_1_1": "b7376873e72c01eb841ebd04ad9943d98e20d525dd117c97198f626813a08edb"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "word-fma-policy",
+        "finite-word-policy"
+      ],
+      "local_theorems": 2,
+      "module": "Wave1FmaEndpointPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.fma_endpoint_policy": []
+      },
+      "source_sha256": "18499d1050cdfd7c087d2ba754042d29b8977b43b2c9383fcd5dcbc7fff59299",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.fma_endpoint_policy": "0e30f93f75e7519af8868acfeda7bc63b44f05727109ab7b3f1f869d69637356"
+      }
+    },
+    "get-policy": {
+      "archived_log_sha256": "cfe3069eb4bba1a0e3be963020a91cdabd469a4528246ea91802ee64d0785054",
+      "audited_source_sha256": "d72a9e680a7920ec02cccbc1a35c2a8ceb89320d156b356a16ac2d97068ae4ae",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.get_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.getRef": "ed9d0585fce4b09c937256d80889679f5cf2fd978dea22c81fb5fa3ea39c124b",
+        "AxiomADBatch.L4Wave1.get_policy": "a4cfec4ab33db78531bebac067fc805638c7b19561fd46afdd531b3d5ce0d0d1",
+        "AxiomADBatch.L4Wave1.get_policy._proof_1_1": "8ddbba8ad021e691d043c8c8d47f1666c406440acd8902bc28ea05e65d319c7f",
+        "AxiomADBatch.L4Wave1.get_policy._proof_1_3": "d5f574dac547e5eedd21dadcaa8f955d2fd95eb8a083df5bfecd427c6a768499",
+        "AxiomADBatch.L4Wave1.get_policy._simp_1_2": "903676dc577131d6689d9a0d9516388662eaba8722c20e1e1bf063b0efffc2e7"
+      },
+      "declarations": 5,
+      "depends_on": [
+        "parts-unique"
+      ],
+      "local_theorems": 4,
+      "module": "Wave1GetPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.get_policy": []
+      },
+      "source_sha256": "e7825171c67e44baea763450ae0941e3fbbfccd711465588db44bdd45dcfbc6d",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.get_policy": "e8e5c59034689092e464e1d61bd0131bf684abe4561b0a9034b04acba80d4818"
+      }
+    },
+    "integration-accumulate-frame": {
+      "archived_log_sha256": "8038aaf2e7fc798b15a9b8137042854ebabddaac3719fd3c30c0b08bcbc488b4",
+      "audited_source_sha256": "b7dfbba505752701648362884401b2d8e65adfe9e2b2c961e8192acfa8895e97",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration01.accumulate_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration01.accumulate_frame": "ad759dac3f6f3e6e5b3880fa032665e3f4e2ba6bc8586447e05cdb0af0c80110"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "bank-accumulate-list-frame",
+        "bank-accumulate-list-length"
+      ],
+      "local_theorems": 1,
+      "module": "IntegrationAccumulateFrame",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration01.accumulate_frame": []
+      },
+      "source_sha256": "e268b5f4582195efde7e3d000035d098e6ff2b5d0ec1b0c9ec7bdcc1c68fedf1",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration01.accumulate_frame": "a036df2c3a4b001542f583d3b9e2de0023a3986c27840c00af84b785758d0fb0"
+      }
+    },
+    "integration-forward-exact-contract": {
+      "archived_log_sha256": "7acc2d83897ece22b3f2b675c428659d460bb6dea3bb9ad14ac19860562a8e9a",
+      "audited_source_sha256": "8b66000f7fb3bb7e2d8b694d7b0896632a8bc96f91e2d09ef3ee637a01d58293",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration03.forward_exact_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration03.forward_exact_contract": "165d2ca926aa626a61e0c51b3c8fa1838869af84f4281cbe93774b57ecdb6380"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-forward-nodes-policy",
+        "integration-forward-nodes-prefix"
+      ],
+      "local_theorems": 1,
+      "module": "IntegrationForwardExactContract",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration03.forward_exact_contract": [
+          {
+            "binder": "hcap",
+            "kind": "proposition",
+            "type": "Aeneas.Std.Slice.length x + Aeneas.Std.Slice.length c ≤ ↑native_guards.exact_ssa.MAX_NODES"
+          },
+          {
+            "binder": "hinit",
+            "kind": "proposition",
+            "type": "Aeneas.Std.alloc.vec.Vec.length tr = Aeneas.Std.Slice.length x ∧\n  AxiomADResearch.NativeRoundedForward.listMatches AxiomADResearch.NativeRoundedLocal.pairMatches (↑tr)\n    (AxiomADResearch.NativeRoundedForward.inputReal x)"
+          }
+        ]
+      },
+      "source_sha256": "22478b6cf55f07d870dfa93ac18b9885d909bd8136476167391f2bb529e80a2e",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration03.forward_exact_contract": "e3b403722c4d4319747a6aec324995bc1edf03624907bd324fab33149a157493"
+      }
+    },
+    "integration-forward-nodes-policy": {
+      "archived_log_sha256": "ebabb5ab6f4fd31c78ed10ddda6814a0d04f7b0c35a3309d91e146f04c9f8953",
+      "audited_source_sha256": "ad44a38940bf2f9e624a3d451abfd0512cc77af9a57042e7c627f8d5897a3422",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration03.forwardListRef": "7ef75079dfd1db484557d3be8519c24323fa1e9d0d81c61b38a1c65e070b2b81",
+        "AxiomADBatch.ScalarIntegration03.forwardListRef._f": "5b4b678f4d55fcd3fbfd2b1227e8c146b3ddbf59a99fa0a4d000e81b683f2a23",
+        "AxiomADBatch.ScalarIntegration03.forwardListRef._sunfold": "48f8310c8a5657f1e6ce819d0c70f80a41b9ea9cbb8c8a4d2bbda303ea0fb966",
+        "AxiomADBatch.ScalarIntegration03.forwardListRef.eq_1": "755a2d34ca83850eecd402eda5cf35b2140c687c35ba91c91641ef0564bf9e85",
+        "AxiomADBatch.ScalarIntegration03.forwardListRef.eq_2": "48587d770138b69f628479e06290127ae8b5922c630fea368960ceb428345779",
+        "AxiomADBatch.ScalarIntegration03.forwardListRef.match_1": "094082f7011e11800c3dccea811301ae5817b9070ff71c11794d95e8300cdc53",
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy": "cca33f9f902ea0f054b133c7848e9646054d96d376a8c82c50cdacc17d085775",
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy._proof_1_1": "0cd193007b282239d31c2a213ab26b4ddda6ba7e35f5184b4ce6e763738853f9",
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy._proof_1_10": "9e6582b06a04fad03dfd4bcfa280a2da7cffabb53cd7b94f1a7d79af9c6938b6",
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy._proof_1_11": "ca0c6f1ee361891cb5f11e5ecef15b0e2bf20adf460d8f3abf20e0e408b6982c",
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy._proof_1_12": "05dea534b9d20cd0db919f05d3fd27b0570cb56952939611f16c99a7d3f2dfde",
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy._proof_1_2": "74f2388419016abb5f2cfb2cda0481cc714245b332b0266b69bc7d6ae3dc5b15",
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy._proof_1_5": "671375e741b3d93a1f71bfd446fe35c6ffb48aebb40159fefc2726790c7c8e3a",
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy._proof_1_6": "795845bf934a69f4d4313201525b57bf914984343d0992bbcedb57c69cb1c9b9",
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy._proof_1_7": "e0520e1c5dff667bb0724470e96c04ce96a7bb6c46050adf8b152bc7a883a00a",
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy._proof_1_8": "cfbde9b3c77769b7b0417d272ba26c7d54f920e19a0a372519ee0868c0fa0622",
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy._proof_1_9": "f73c4befb8279587b4f1b04dd4b106bd078d7fe62c8003ecbd6e997f127e69c1"
+      },
+      "declarations": 17,
+      "depends_on": [
+        "local-dispatch-policy"
+      ],
+      "local_theorems": 13,
+      "module": "IntegrationForwardNodesPolicy",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy": [
+          {
+            "binder": "hcap",
+            "kind": "proposition",
+            "type": "Aeneas.Std.alloc.vec.Vec.length tr + Aeneas.Std.Slice.length c ≤ ↑native_guards.exact_ssa.MAX_NODES"
+          }
+        ]
+      },
+      "source_sha256": "ce7cd92b9afd59691c17d78054e4234a70c8cfc2b2b39514445a322af4aa6a5b",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy": "4209db19dc13141107aac2d93f121c572c98f34c6aabaf66d1bf107f2962c863"
+      }
+    },
+    "integration-forward-nodes-prefix": {
+      "archived_log_sha256": "b1257b5c1a46ee682dd38292c6ccca7ff3a617adb152cc90235d43dd7ed59a63",
+      "audited_source_sha256": "4b2cf2617bb2c10e24ea4a3282a58563c3c7820cb7a3a0de5781c7bcd8a45d8b",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix": "3667bd37f38044be0b56e1bebe27ab964d3290efadc6cabd472ceee049ec2c52",
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix._proof_1_1": "772f05b08259d7e576e9ca5e05031302e68a52463695a1f1bfcae68de3770880",
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix._proof_1_2": "24a78e5b80fefa92a9da0a50e235637210c79600a0d9010704780a76e2a225d5",
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix._proof_1_3": "05af19c1619d4402de26f8ff0bdb6113dc1ba2fd1aeff110ed71dd7a88e87f4a",
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix._proof_1_4": "303f77ffde2ca34840f2066198aa879702171bd91fbd4ac6e9fb217f3ef58e3c",
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix._proof_1_5": "b938b9fb9425a1294cf441d2303cf37d65a59c490e846d21ac93d943d193ff7d",
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix._proof_1_6": "a97612ee799c39c92a327cdcc2bec59617fe35619da3d25d9ea50d8cfb7c0b4f",
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix._proof_1_7": "5e901e493fb8d74bc5dccb307b852eac59dc4cc20d13bb9a83160e25affb418b",
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix._proof_1_8": "d052b44d98a2836f5be3918a53c1c8f0b8dd64b2b56f7e5da25f63ec0435a303"
+      },
+      "declarations": 9,
+      "depends_on": [
+        "integration-local-contract"
+      ],
+      "local_theorems": 9,
+      "module": "IntegrationForwardNodesPrefix",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix": [
+          {
+            "binder": "hcap",
+            "kind": "proposition",
+            "type": "Aeneas.Std.Slice.length x + Aeneas.Std.Slice.length c ≤ ↑native_guards.exact_ssa.MAX_NODES"
+          },
+          {
+            "binder": "hinit",
+            "kind": "proposition",
+            "type": "Aeneas.Std.alloc.vec.Vec.length tr = Aeneas.Std.Slice.length x ∧\n  AxiomADResearch.NativeRoundedForward.listMatches AxiomADResearch.NativeRoundedLocal.pairMatches (↑tr)\n    (AxiomADResearch.NativeRoundedForward.inputReal x)"
+          }
+        ]
+      },
+      "source_sha256": "0d3a03491d61cd730e6838f07eaccf06d95cd900d519082745a9d3d1aa456c3d",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix": "1fc71d755f8bba2f648b16fa24701de162c4e9b92d07a480810663ae83a24897"
+      }
+    },
+    "integration-guarded-forward-policy": {
+      "archived_log_sha256": "10c7dfab1f4f6c335eeefd25ea46929d8eac2861814edb3df4b853e91d160ca3",
+      "audited_source_sha256": "c794f5af0692667f76f1b920d09fcc111b1498d82080082fd35a316feb8b851c",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration04.forwardGraphRef": "7c7d45dab331d149112f7a53b76dfd55bca463a832662f4df44287d6e66f2642",
+        "AxiomADBatch.ScalarIntegration04.forwardGraphRef.eq_1": "cb8f7188b0e6886ad06a1b9836d8dfcd6c124bf2601ba5ba2c634ac6abd8d351",
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy": "0c2f16c19f9c76d83bd3d808995f195abd479c6f57ee632023b69c14e4afd908",
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy._proof_1_1": "4cc72d56e5949352c2404316e0000b880a641f01c3e714b14031f39471d8b0e9",
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy._proof_1_10": "2d869adb3118c2ac3abd54666371c3021e59272a76c47a7c8638749b1c821c37",
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy._proof_1_3": "e03432829d370e60f98c61d02482599c7cf5c47db1fb9dc0a91c8ef14874dbb5",
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy._proof_1_4": "37e33d0153a0ec26092443570f5aa5c75bc033c63848b1548caef1b7d18b8d6a",
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy._proof_1_5": "ae8e97218779dc80a29e177f4884c384d9d84476b4c601ec46c80bda8ac108ae",
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy._proof_1_6": "b4546e55db1446ac6c26fa0a183cc95daef378130378e7412108e91677a79627",
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy._proof_1_7": "1993a3ae9cf05e7a83c1e6b23d2401684cb8b2d8fbe6eadb996f2bc8d61ca0c2",
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy._proof_1_8": "d8582734179bd10a07299e437d2284c5d9835d4d7eed333a347c5a903fad45c5",
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy._proof_1_9": "639f05b37f80bbeeff6d70444adf082d3c685d1bdf2f12108e6942bd895c4f37"
+      },
+      "declarations": 12,
+      "depends_on": [
+        "integration-input-trace-contract",
+        "integration-forward-nodes-policy"
+      ],
+      "local_theorems": 11,
+      "module": "IntegrationGuardedForwardPolicy",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy": []
+      },
+      "source_sha256": "20eaf2d8e4b31e42d3679e977a9c43fca8d6dc7dbd27f09e58d724928b9dce3c",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration04.guarded_forward_policy": "ff83b7fa4c63c93a254d43a3d0a5803bc51bdf1c3e02f134130e9d371e836ecd"
+      }
+    },
+    "integration-initial-adj-contract": {
+      "archived_log_sha256": "34161fc11b0b52b8f89d3ab9a126751c4d2af3c69684db91a71d2003fc1e4409",
+      "audited_source_sha256": "94528b5c7fa8952c78923c0e223f11ff00c4d933e5545eada5ae8184ed1b21ed",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration04.initial_adj_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration04.initialAdjListRef": "df0dbad1b7eac6720b4b6d8e40f92bd3cbb3fbfba6beb40b41d5d829dc10bff6",
+        "AxiomADBatch.ScalarIntegration04.initialAdjListRef._proof_1": "680e9e720570dc99e119cf2934a28f2358010ec164cbde0ef4c3d7fc09fb6047",
+        "AxiomADBatch.ScalarIntegration04.initial_adj_contract": "a7804fbef606d37b2156efcd9e811f1540f050a23960839676e620f6c170bb4a"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "bank3-initial-adj-exact"
+      ],
+      "local_theorems": 2,
+      "module": "IntegrationInitialAdjContract",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration04.initial_adj_contract": []
+      },
+      "source_sha256": "d38182bc50b2d3be3ea3ec4014b8409017ea6be392b9d2e654ca26d6c0c297dc",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration04.initial_adj_contract": "0cd5af4678da12d1fa70187e4298c06098745c0b7166fb24b6f30c1493eb5651"
+      }
+    },
+    "integration-input-trace-contract": {
+      "archived_log_sha256": "f82a1a749a1018115d1a06a2a052e36deb2d984079fe409cc2eef474ca14d3c6",
+      "audited_source_sha256": "e02f021126ab5f9a1e6c1ea73a97186e6d1a1db5f9d68c23a84cfc8e5bd28468",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration04.input_trace_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration04.input_trace_contract": "c0e06fb68644fa5e38396dcba7992d5a1da625d24cfc056226930f02576fe9da"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-input-trace-policy"
+      ],
+      "local_theorems": 1,
+      "module": "IntegrationInputTraceContract",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration04.input_trace_contract": []
+      },
+      "source_sha256": "106c215b15e115b053a919f1807bd1f8e5f03d482d4aedfb427dccda69b4512b",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration04.input_trace_contract": "9b9de9c392556015490e923f204744b156ac4775878629d7fa32bccd94adc8a1"
+      }
+    },
+    "integration-input-trace-policy": {
+      "archived_log_sha256": "9ffdce8c15285a2fa817198d24e2d1b697044ecbad3a7cbe127988440021d539",
+      "audited_source_sha256": "2593a75bac458d7bf2e077895633d25db99bad0e620c3a24644b911048423d16",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank1.inputPairRef.eq_1": "ae08529415bcc0c03ceaeebf5fd9bc16f9e05b2565a477afdd089cd693d19ef4",
+        "AxiomADBatch.ScalarIntegration04.inputListRef": "590081c36ef4285e7a54c1e5583f9dad1b0f38a45b3e0f77d0029fd24fcede90",
+        "AxiomADBatch.ScalarIntegration04.inputListRef._f": "51a9a5fec90262cf6fb12ef779af95c693d0833bb0a9ff57fd64c0a2c6bec376",
+        "AxiomADBatch.ScalarIntegration04.inputListRef._sunfold": "b9b6684e3c2b660ed22002da7b1ac01834a11c352a493962f333e4cf46a7aa6c",
+        "AxiomADBatch.ScalarIntegration04.inputListRef.eq_1": "f2011cc3ba9664f78c59f1b0108a5120aea253738854d3bfec15fcc7433e2d9d",
+        "AxiomADBatch.ScalarIntegration04.inputListRef.eq_2": "1b437064f5184cf91db5ab3ae0cb3908e05e57a7892fa08ab098157c409cafb2",
+        "AxiomADBatch.ScalarIntegration04.inputListRef.match_1": "daed1b4ab79755053d0bf18cb7c6799a85d9cfcb5e905a3144b5c59ab620c93f",
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy": "d89c6b47f6770d6c76ba41d9e300dfc206fe8c79abcaf871f805627b3cb6343b",
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy._proof_1_1": "2f1292448aa4a27881076c7b125c31b78874d9c51d63c3c1061c208f863cb682",
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy._proof_1_10": "b4c026b3e57e7dc0aaa65d10a46991b78df82a3c1b145ac4b0932934299e3d6b",
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy._proof_1_11": "1554cd0c7daaa65663b58c5968aa085bfea12f1c8db954e2891387a37ac3aa95",
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy._proof_1_2": "4064bda8e3817bddb1c84ac8bd3787ca0bc23f97d96bac04c5e355e6086e4453",
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy._proof_1_6": "fa98981c05e06517e22a0964bdf292fe06403cbc0d5560aa576133f9c271eb3a",
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy._proof_1_7": "370f416c32b21f6573be4be3563f451f09f522e53f3a63ebf35656259ea0b6fc",
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy._proof_1_8": "f0edd7a5e30622f7ae636d10e75ca0a746d7f735a656620fab34e789cc0f8733",
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy._proof_1_9": "df7ebd41a349799c981c31dadd46da7507636baf27898b2c25658f421025ea18"
+      },
+      "declarations": 16,
+      "depends_on": [
+        "bank-input-pair-admission"
+      ],
+      "local_theorems": 12,
+      "module": "IntegrationInputTracePolicy",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy": []
+      },
+      "source_sha256": "41a3da4ef68a9506db6526e0495ff7edbd429f3fac39fd311ba14aa7e6cd7f8c",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration04.input_trace_policy": "cb49478131df428d7def10ce811375547279405ed2af27a2433626ac97a52cd8"
+      }
+    },
+    "integration-local-contract": {
+      "archived_log_sha256": "2ea58f664bd60e20725aba5489c36450724f14aadd43a16f1e25f68e55195286",
+      "audited_source_sha256": "88747408889d87db4fe26e6921973499035c9a2ab09ecaa49845706d643db01e",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration01.local_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration01.local_contract": "90f9b572d0dcd4ed1077c834ced97ab56b0dcd6331b1ad8b2d1fb4555240e7a4"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "local-dispatch-policy"
+      ],
+      "local_theorems": 1,
+      "module": "IntegrationLocalContract",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration01.local_contract": []
+      },
+      "source_sha256": "320984df8629294dc12f97a44cda423f2770ee322f9c79cc9aca27577381d802",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration01.local_contract": "30d9bf57aed72c5d4ab46e8268956d87f787cd66cf4c25d5d7a9d47f48ff167f"
+      }
+    },
+    "integration-public-ad-contract": {
+      "archived_log_sha256": "a75513b6aeb1205c908f4e34493c6380b936dbe358f8491229c138551db1b314",
+      "audited_source_sha256": "5a9195397611f323bb8b43e9b9a9777593ef708005de3ce438405a1085758274",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration04.public_ad_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration04.public_ad_contract": "f0bba099c6c4decfcb616ec84343b112c7fd1cb86f19819fe2fc5408fe2f42ef"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-public-ad-policy"
+      ],
+      "local_theorems": 1,
+      "module": "IntegrationPublicADContract",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration04.public_ad_contract": []
+      },
+      "source_sha256": "7f4fef04ccebe488accd8b33246902413b16c13df090f28fb1418a09db6e2966",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration04.public_ad_contract": "1b43407344b0b03c0a55104d16b75f1d4f161d6991ff6a07e703f18231878873"
+      }
+    },
+    "integration-public-ad-policy": {
+      "archived_log_sha256": "e2cbfeda0667648b6b94e71afb98bcf7e03aeea54c1d5092889d2cc7580cbc0d",
+      "audited_source_sha256": "8d129f77bddb39d02f04c7b9cebad08b2720b98354460930c0cfb4b2826673fa",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration04.public_ad_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration04.adGraphRef": "1f97573cf88e31afcba7562082dc1ff74317bb797bf6cdebea7d56a991c71705",
+        "AxiomADBatch.ScalarIntegration04.public_ad_policy": "f605f1f4fdf50b38b6fb3610c80292c27608a115ee5d8ee0d7f3e1978687b425",
+        "_private.IntegrationPublicADPolicy.0.native_guards.rounded_ssa.forward.match_1.eq_1": "f65b1321a9e871bf554dd08adef688aa0696297d304dcdae5085411a76f6819a",
+        "_private.IntegrationPublicADPolicy.0.native_guards.rounded_ssa.forward.match_1.eq_2": "0f976986e3e2b3f4f8e4ea51fa177d2292e393e52f048176e3e5cc6dededd5e7",
+        "_private.IntegrationPublicADPolicy.0.native_guards.rounded_ssa.forward.match_1.splitter": "414b7c8de1ae79388120132adef068cdf51adb5ba0f9b76f90aeb642b2dfef39"
+      },
+      "declarations": 5,
+      "depends_on": [
+        "integration-guarded-forward-policy",
+        "integration-initial-adj-contract",
+        "integration-reverse-policy"
+      ],
+      "local_theorems": 3,
+      "module": "IntegrationPublicADPolicy",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration04.public_ad_policy": []
+      },
+      "source_sha256": "baadace9cb3b96ebdd85a2960264b8f39214038df1ac064cef6cf9a42d1bd4ce",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration04.public_ad_policy": "09fa786b7da8bd4cdacb93f62941948729c1dd1e450e6dbf1982e7956d0d1314"
+      }
+    },
+    "integration-public-forward-policy": {
+      "archived_log_sha256": "a62fa5176d1a2a15fb662f654341aa35b13721678b19dd7e3e4873342b3a7879",
+      "audited_source_sha256": "c9f7b47718fd0e271314ae6259db29a1a6abf2575727d0a0a2be1bbe06bbda84",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration04.public_forward_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration04.public_forward_policy": "db34f4dac18976e5580f001e31cc54287c278e4e32541bc1025ac9493e07a091"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-guarded-forward-policy"
+      ],
+      "local_theorems": 1,
+      "module": "IntegrationPublicForwardPolicy",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration04.public_forward_policy": []
+      },
+      "source_sha256": "0ac1e1b6d1035b1bf470618be46d0d97108efc3c0ab78d11562fc0cef6dc0d43",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration04.public_forward_policy": "6bf605529d28c6eb320a4c32cc349794121cbfe0076221f1dba3d94e4a6b4712"
+      }
+    },
+    "integration-reverse-contract": {
+      "archived_log_sha256": "16ea273749564aef7e324e4f34449881b74d92c6cb2ad35291fa7f3f072ba113",
+      "audited_source_sha256": "0a249c934559602f355abde9db9588599517a03a05a599fc4358b81d0b9837d6",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration02.reverse_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration02.reverse_contract": "f51b55674e680740d87afca5a5e7224ac0fd3fd0884524938bbcc4db73c8e864"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-reverse-frame"
+      ],
+      "local_theorems": 1,
+      "module": "IntegrationReverseContract",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration02.reverse_contract": [
+          {
+            "binder": "hv",
+            "kind": "proposition",
+            "type": "↑inputs + edges.length = Aeneas.Std.alloc.vec.Vec.length adj"
+          },
+          {
+            "binder": "he",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedForward.listMatches AxiomADResearch.NativeRoundedLocal.edgesMatch (↑edges) es"
+          },
+          {
+            "binder": "ha",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedForward.listMatches AxiomADResearch.NativeRoundedLocal.pairMatches (↑adj) a"
+          }
+        ]
+      },
+      "source_sha256": "085a6aa2e81a829c4ed4f8cf1df6e5447ab39395c434353010aeec88c85f8657",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration02.reverse_contract": "f3e18d5bb0af550d80e280f771dab0938c79aeb347aab0553e46d3ebb2839176"
+      }
+    },
+    "integration-reverse-exact-contract": {
+      "archived_log_sha256": "84f4256717210634f99b58b17281faed8386ea2f757259c079901c4636fb2909",
+      "audited_source_sha256": "893f311914b276fa492505ec942da72072d0c47e9923def8e7dd68e65417e01d",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration03.reverse_exact_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration03.reverse_exact_contract": "44ccff5aa03852739ed1829e8dfce2802d0316f6cad52eb7a32cfa6779d77069"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-reverse-policy",
+        "integration-reverse-contract"
+      ],
+      "local_theorems": 1,
+      "module": "IntegrationReverseExactContract",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration03.reverse_exact_contract": [
+          {
+            "binder": "hv",
+            "kind": "proposition",
+            "type": "↑inputs + edges.length = Aeneas.Std.alloc.vec.Vec.length adj"
+          },
+          {
+            "binder": "he",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedForward.listMatches AxiomADResearch.NativeRoundedLocal.edgesMatch (↑edges) es"
+          },
+          {
+            "binder": "ha",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedForward.listMatches AxiomADResearch.NativeRoundedLocal.pairMatches (↑adj) a"
+          }
+        ]
+      },
+      "source_sha256": "b6301fddeca1825bfb98f2e5345179c583be74eec71e68fd82b10942b464c7a2",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration03.reverse_exact_contract": "6bcbb1c0a46685ba04b9b96ef4eff14b4372b101cbd382081738f0361605df85"
+      }
+    },
+    "integration-reverse-frame": {
+      "archived_log_sha256": "1eeeb80f465c4f33be79fa824570677be82a42b8803fc2ed2729f4336f3ed2a6",
+      "audited_source_sha256": "1b52a66fa0b855ab7e8a6121f6ace69797c7cf6efcad3f792ae2e7443e2e4a83",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration02.reverse_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration02.reverse_frame": "76038e70d51eae0e1ee9d0a1626842356481c0b50466e85e0c3ab99c6a2622e5",
+        "AxiomADBatch.ScalarIntegration02.reverse_frame._proof_1_1": "acf6ae8256b121482e2119e4c1683a0ceb7d87a1c4d2ebb02eb997b90ab4b5f5"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "integration-reverse-loop-frame"
+      ],
+      "local_theorems": 2,
+      "module": "IntegrationReverseFrame",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration02.reverse_frame": [
+          {
+            "binder": "hv",
+            "kind": "proposition",
+            "type": "↑inputs + edges.length = Aeneas.Std.alloc.vec.Vec.length adj"
+          }
+        ]
+      },
+      "source_sha256": "5fbf1dec20e3c50ebef3ec656535d35b6451cfe36f9dc2bb5e5294a0877ce1ff",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration02.reverse_frame": "c1a600c41c6c3b1e28fc290afb5129281aa2b27afa83342b757ad12c1e23ad14"
+      }
+    },
+    "integration-reverse-loop-frame": {
+      "archived_log_sha256": "62edbbffaac9906a1fbbcd72f10187c7f0feac4e81f8ef414da37665abc4b6bb",
+      "audited_source_sha256": "5759976203d8d9f91119115da10f70717445a9e632dd0984a7d95d1296b3e6bb",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame": "69019eeb30269a0b53bae8fa6f92d83a8d7e4263ec08e2fd733f96b736f65cfa",
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame._proof_1_1": "0425c9635a5b5af5b9c7f244ba6db8027b0a38c74849c3977720193721f9a156",
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame._proof_1_2": "d1fde28c16f644db5cd70fe68a0f711f11067c9154b1f7f05299453e975a9c34",
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame._proof_1_3": "9caa1cb29e3c35099716a59b97ba2e687319bdb1161356ce457c7a0354cded09",
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame._proof_1_4": "8f932d848350150901e4e9c81bed91099be840c792a57ca93becc12bfedb7174",
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame._proof_1_5": "c309334faa831e87768d8abe14b5aa66ec94dc28a83ca25b52faec0836f378b3",
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame._proof_1_6": "946ac2b8c68abebe5ebc0f8c59798c50fe067f14f69a5b23b31733d0f4d03751",
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame._proof_1_7": "14d3e92554a308419327bf3555efd584517c9bd7821b2d97d958f87c632e454d",
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame._proof_1_8": "fc49eda80b0846ae16546f0c8f7fbbfcfe2031cc74b9d03d5b705fee66007914",
+        "AxiomADBatch.ScalarIntegration02.untouchedAcross": "99ac415b2b87d605087a63597ebec10bdde41f2617016e8def1ac0381e25f926"
+      },
+      "declarations": 10,
+      "depends_on": [
+        "integration-reverse-node-frame"
+      ],
+      "local_theorems": 9,
+      "module": "IntegrationReverseLoopFrame",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame": [
+          {
+            "binder": "hv",
+            "kind": "proposition",
+            "type": "↑inputs + edges.length = Aeneas.Std.alloc.vec.Vec.length adj"
+          }
+        ]
+      },
+      "source_sha256": "d0da51445dc37b44919046d1f13ce5b4189d7448b8f7018933c108ded0de2a07",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame": "c0b4ff6f93c6cf2fa025f86cb97e5eeea786340807d7e06708bd9a86f7760059"
+      }
+    },
+    "integration-reverse-loop-policy": {
+      "archived_log_sha256": "24a71041d1467447e054bf0c246b02d85b20a1607f3504043b30e9dc3fd6a8a2",
+      "audited_source_sha256": "c32d49a3ae4942dd3ff7b789919772e545e1ef57f7ae383cc38f4e16bc650fc7",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration03.reverseListRef": "e45b21aa3723a15894f21160f48e09258a34b36e6b6a72bed4a17258bd6b8ebc",
+        "AxiomADBatch.ScalarIntegration03.reverseListRef._f": "4ff8d34f56a06789448310dc89b871e6cdc08e0c23523e8f057ba32313af0802",
+        "AxiomADBatch.ScalarIntegration03.reverseListRef._sunfold": "e844e7cf10c6ee4ef773747d86553ed43e5cced0be4d33c5d28b21e4dec57829",
+        "AxiomADBatch.ScalarIntegration03.reverseListRef.eq_1": "67ab1965c3bfe17b68b493de5961aaa91e31fa634b5af3c94579c04165c39041",
+        "AxiomADBatch.ScalarIntegration03.reverseListRef.eq_2": "af44402bd0081504bddc63f898ce6f0b6fee7be7a447e251b97f8c3532c4e741",
+        "AxiomADBatch.ScalarIntegration03.reverseListRef.match_1": "44a838dc014f2f72d3caf86866760f6006c22b4b80fbc2ae521f89b038bfb8a9",
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy": "884b0515f75264a65ea28fe03854bdf8b5b3a29ab0f708a62569ec42407d66ad",
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy._proof_1_1": "73d9538c06b2b077936c473607ace71017eb5a38d46f999d253d9c9f71936d96",
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy._proof_1_10": "c70db857d110c64c52450e90390e54ebc17502a4f05c68e13fd0e30880686876",
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy._proof_1_11": "2dcd550e89c269806d32f50edab26a05c43a5d3e50075e6aa0a7871fdfc17607",
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy._proof_1_12": "11eb729854bcddc0fe4147f7413313bb75e6cd4d6606ccd7d9ceeb7e8419248b",
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy._proof_1_2": "56002653e923933d6b7f6e835645ba0e5703f0a514b0976e8c2cc8409d216407",
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy._proof_1_3": "7161f747e11ff77b899e41c1490a902c1b50a117aa1078c7bfb24c67e37070a7",
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy._proof_1_4": "58caf584dfcd125be1c7b2f72dc4ce11d44835feb7c7d9e1d35b2cac068ec2af",
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy._proof_1_5": "8f27084bb22a1fd1ee06d9e9ff427bd97fd623acb71af25c23f12e7e3070c97f",
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy._proof_1_6": "ce13ecc4d41a62f6b6a4ad9256ab4c6a7b28761de8659f4216e5f45e58f3f6fa",
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy._proof_1_7": "2056805c30f572eb77dfd324c8954e834ffec5f6efed8dfa52c564c01dfef159"
+      },
+      "declarations": 17,
+      "depends_on": [
+        "integration-reverse-node-frame"
+      ],
+      "local_theorems": 13,
+      "module": "IntegrationReverseLoopPolicy",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy": [
+          {
+            "binder": "hv",
+            "kind": "proposition",
+            "type": "↑inputs + edges.length = Aeneas.Std.alloc.vec.Vec.length adj"
+          }
+        ]
+      },
+      "source_sha256": "9386277ed4a2e98bf9c0bd7b85be6b4f513f20bc4bd3db40eff72affa4637197",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy": "3b84f1491d25e78c9f72f85cbba865c54ccc042af920b048224b4e4110eb3f76"
+      }
+    },
+    "integration-reverse-node-contract": {
+      "archived_log_sha256": "11a651bcb2ba2400a9d4afd233930d1288f5986a8f6a943cb38fe8f4eb02a3cc",
+      "audited_source_sha256": "d0e7fe6548aa738ac14514ff2a0ef159e35b498cf72e8dc11ab034d1b9ee4c62",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_contract": "0938e36b010a98c50e63dfdbd772201ea71e58c0ea36b73af6216e3fe0a4635a"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-reverse-node-frame"
+      ],
+      "local_theorems": 1,
+      "module": "IntegrationReverseNodeContract",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_contract": [
+          {
+            "binder": "ha",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedForward.listMatches AxiomADResearch.NativeRoundedLocal.pairMatches (↑adj) real"
+          },
+          {
+            "binder": "he",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedLocal.edgesMatch es edges"
+          },
+          {
+            "binder": "hs",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedLocal.pairMatches seed realSeed"
+          }
+        ]
+      },
+      "source_sha256": "79f035c4282b16352077e6c5b8d03bceda8fa198f01959f573272f098a8e0cb4",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_contract": "4913eaa950397437a17dcec17f3bc9798d11ca353d6f69abc343a6b25b912ccf"
+      }
+    },
+    "integration-reverse-node-frame": {
+      "archived_log_sha256": "ef7800e986bfa4cbf420f092eed4e17c738ad5f2cb12118f1a3b1bfe35c0cb92",
+      "audited_source_sha256": "78e91de771d883ff3d87c495d33b85dd9fdc7a79c9e54fab7d4856bfe89ff318",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_frame": "39f179b3ab50e29b26ac026045059ddfc304525cba550e3b265997000d785885"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "integration-reverse-ref-frame",
+        "bank-reverse-node-policy"
+      ],
+      "local_theorems": 1,
+      "module": "IntegrationReverseNodeFrame",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_frame": []
+      },
+      "source_sha256": "2b0744d477e443f956872cb4067c20fbedbe9478b7537fe9278fb223d954280d",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_frame": "1bde1ea4d7ca6a450de8fa88a66fceceedefc9f99ddc95d2fef3bbc5300caa52"
+      }
+    },
+    "integration-reverse-policy": {
+      "archived_log_sha256": "a067700da80701a6b89997628ba38d1d4dffa5e7b7304f048f46dc07a7162f9d",
+      "audited_source_sha256": "d929ec9144d01b3ffce3945f7ec221382fe01cfa4e798a1a7ecb98a631285f7e",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration03.reverse_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.ScalarIntegration03.reverseGraphRef": "83362fa7d4e80ffcabff4fba9f9cb22756ccf1afe6df349c05007680c021d325",
+        "AxiomADBatch.ScalarIntegration03.reverseGraphRef.eq_1": "88f5b456691d7a7529a6e63224e2d93e4c7f61b995f64c6be9325991db028d34",
+        "AxiomADBatch.ScalarIntegration03.reverse_policy": "b572ab7e5e58c1dd47544676747818c5de7ae0b76cb3c3d76f6cda1929da2dd7",
+        "AxiomADBatch.ScalarIntegration03.reverse_policy._proof_1_1": "f22fd690f6283845eeac52bafb513f5578c0805ef480109410956e2eb341fd6e",
+        "AxiomADBatch.ScalarIntegration03.reverse_policy._proof_1_3": "1424668e18043be11a33572eae247ec3c12eaebf370fc076e925678bf0ddc740",
+        "AxiomADBatch.ScalarIntegration03.reverse_policy._proof_1_4": "c8bfff4d9e9eba09ce84cde86dd205494fd5eb070508ad9e16b945c237836578",
+        "AxiomADBatch.ScalarIntegration03.reverse_policy._proof_1_5": "6c62f5affa9a77f86e721a3df59e34a918da9529aa21262c03f2264b6dead9d5"
+      },
+      "declarations": 7,
+      "depends_on": [
+        "integration-reverse-loop-policy"
+      ],
+      "local_theorems": 6,
+      "module": "IntegrationReversePolicy",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration03.reverse_policy": []
+      },
+      "source_sha256": "18c218c567cedb5632481e88c57ffb8724c85f6d96bebaa8c016616b1de6555b",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration03.reverse_policy": "0a095e0c3bcd734b63ac13fade1fa69010cfcc9de040dc7335b206228eaefc28"
+      }
+    },
+    "integration-reverse-ref-frame": {
+      "archived_log_sha256": "5f0339e57d5def7610cd92a1b311107698bbb9a3b73d44c5f48d99bddb25e6a0",
+      "audited_source_sha256": "e7a4c404a03c1b84a4867df997defa13a34039de7e8dd9a79e8eba24d91062cc",
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration01.reverse_ref_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Bank1.reverseNodeListRef.eq_1": "b90a4719144badece874391d011ff242f4b911388c59e4b9d692ad95a4a76375",
+        "AxiomADBatch.ScalarIntegration01.reverse_ref_frame": "d036991cfae3e83d2edd0da04f17bbaea094e92f8e9847bce47f74d41ba51e01",
+        "AxiomADBatch.ScalarIntegration01.untouched": "9f60dd6abf3ef294dbcfa8ed9974322efefb3e6aff4f2d13733c71f67ee739e5"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "bank-reverse-node-policy",
+        "bank-accumulate-list-frame",
+        "bank-accumulate-list-length"
+      ],
+      "local_theorems": 2,
+      "module": "IntegrationReverseRefFrame",
+      "registered_premises": {
+        "AxiomADBatch.ScalarIntegration01.reverse_ref_frame": [
+          {
+            "binder": "h",
+            "kind": "proposition",
+            "type": "AxiomADBatch.L4Bank1.reverseNodeListRef adj es seed = some out"
+          }
+        ]
+      },
+      "source_sha256": "a62aca754482d4788a1d372781b1b72981a9d8e139a7e37a98c301bc2b2c0ab2",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration01.reverse_ref_frame": "0868f522d95493300ff4875388f9b2548ab0ed659792bb9de7d4de706b9739be"
+      }
+    },
+    "interval-add-policy": {
+      "archived_log_sha256": "c9d5aeb90726d831d826aea9d0c174f8bda2affb98b015bc88271715f66dc34c",
+      "audited_source_sha256": "f530d53e97ff6bea547464c8b79de6e6d67119d56d945cbb100e9f94c2fbb8c8",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_add_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.interval_add": "80eef5eb62f1f62154ae74e87b4dbaefa9c308676589c6775124b3484874300d",
+        "AxiomADBatch.L4Wave1.interval_add_policy": "03b9b29aaaed28249a249b2b020ca1a75ef6e5bacaa94f989718733f3e9bac16",
+        "AxiomADBatch.L4Wave1.interval_add_policy._simp_1_1": "191a78be03dde6c90044ae26c28926a458bfb070c3edd8ea5eaf849528475ca4"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "bounds-policy",
+        "word-add-policy"
+      ],
+      "local_theorems": 2,
+      "module": "Wave1IntervalAddPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.interval_add_policy": []
+      },
+      "source_sha256": "e4c52d0893d0aa903fd47d120087d06ae93d8d5fc38a9426f13fcfbad9881b2f",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_add_policy": "3fa5ef589757c9f481133a36ea9289dc5daaf0cc8dbeae8709175199b48b9773"
+      }
+    },
+    "interval-div-policy": {
+      "archived_log_sha256": "6af3989d445b35c96eb18decf80745afa91e058ddb2a793a3b8fb80fe8f12ce8",
+      "audited_source_sha256": "bf94d330635f0ff7a8ed76f119ef22053907d974c60e5242951efa46f5974ddf",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_div_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.interval_div": "c1422ebb09a17889dcfb0643c25abe3f93c2457f07c9d2ad77162cd84ac2752b",
+        "AxiomADBatch.L4Wave1.interval_div_policy": "74b3fd17dfdbbe5a6643c46a2d1196dca740ed4c7e80c33cdca1f47ee0b37b34",
+        "AxiomADBatch.L4Wave1.interval_div_policy._simp_1_1": "237d1bbca3abd959a836199a25ddf5a49ff83163a0f7d93041b95f0787df4225"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "interval-hull-policy",
+        "division-zero-policy"
+      ],
+      "local_theorems": 2,
+      "module": "Wave1IntervalDivPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.interval_div_policy": []
+      },
+      "source_sha256": "0a8ea2c9deb4d32ea822c68ce7235567f52462716c6444f2f6331de5118ad00a",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_div_policy": "630a8b1f17888e350c46d350f7ba4bea4824a92b7efe53445f700be6309d068d"
+      }
+    },
+    "interval-fma-policy": {
+      "archived_log_sha256": "65e80aeb14d66cfc55b8b4b795c8fe1e709bf05a337d1d5d8460a74e6e7a47ba",
+      "audited_source_sha256": "0fbb841875a73b4b26186f435e92f156d7cc9335143365fcae695b0fb535ffd8",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_fma_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.interval_fma": "782f372683d20d2cfa5a4ff1e2ed4b1c9da12dfbee8a595bce63032f45b5dbea",
+        "AxiomADBatch.L4Wave1.interval_fma_policy": "844e87a5aba1ff90ad8b197e2470977b2342c58e977acf029af75820bfa53cef",
+        "AxiomADBatch.L4Wave1.interval_fma_policy._simp_1_1": "c984ce2ee83b10890aad962fb5b87fca2bebc4996a0039b09f5a3d29fffe4e9b"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "fma-endpoint-policy",
+        "bounds-policy",
+        "min-word-policy",
+        "max-word-policy"
+      ],
+      "local_theorems": 2,
+      "module": "Wave1IntervalFmaPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.interval_fma_policy": []
+      },
+      "source_sha256": "1d8c04c72055361efc6be10d9556ebe7780794dc16a9d59ddce504ccecdc40a1",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_fma_policy": "03efa9e8b1afce0baf6feb048ee377b96320dd469379d5b696b5804ca47a191e"
+      }
+    },
+    "interval-hull-policy": {
+      "archived_log_sha256": "72dc872f063bb8013a6772511b7163615eba1d7f59882ac614fac02c64913f71",
+      "audited_source_sha256": "3b8794617c5406990094b90b9c83331c677bf15d3e3d70a5f5a6753df052f5f3",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_hull_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.interval_hull": "154f73ba8970f8be298877fae453525c50d29cef87c6478a40de8605d493a0de",
+        "AxiomADBatch.L4Wave1.interval_hull_policy": "1b7a37296420cce2120250e4233eb0cb44805875687f4332cf94d3a5ffa7a147",
+        "AxiomADBatch.L4Wave1.interval_hull_policy._simp_1_1": "b9dca139cee8563e7c1441ef6fd675c17380ba0760b404c0b159801a447d31f2"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "endpoint-policy",
+        "bounds-policy",
+        "min-word-policy",
+        "max-word-policy"
+      ],
+      "local_theorems": 2,
+      "module": "Wave1IntervalHullPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.interval_hull_policy": []
+      },
+      "source_sha256": "3787655c9255e9e01dcbd2bf23ba7ad0be950c2f930b92901a7e79770f4f5467",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_hull_policy": "482a75c879fadeb817c10f59bf8f1fb06bc73e458aa4fd06c7e0f14ddb920a75"
+      }
+    },
+    "interval-mul-policy": {
+      "archived_log_sha256": "e8f75ee957a57fe131f2d5e01fbb0b0ca39a50246e88e9b661b6bc1be463edf6",
+      "audited_source_sha256": "54c3ae0d370b9824ff2d1993bc2253796a0d81b9d92e73dc1c8b672dcacaa7a7",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_mul_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.interval_mul": "9bc3ab3ac3bcff88e22ff74bb8b20c437e266d987cfcb720a89b0973da6e44d4",
+        "AxiomADBatch.L4Wave1.interval_mul_policy": "8b04686e2061dfc833cf2ba2d7cd13843b2a7934163a329e2b3dc26730676876"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "interval-hull-policy"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1IntervalMulPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.interval_mul_policy": []
+      },
+      "source_sha256": "30979b31ce5a4557682de39f59d2df4ea8537584e15076b34adb9d8063fff4dd",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_mul_policy": "d2feebd4a4d054d1ee53db8e88e6e932f041614ec77b67db6554e476cc28e6d8"
+      }
+    },
+    "interval-neg-policy": {
+      "archived_log_sha256": "929e96e891e61507ae922edf05471c00ad43dc7685e01be19a45a85326953831",
+      "audited_source_sha256": "015fb42fd57e02ee3bfa1c98b163b6eb4d7c0a283e5533f491bf178f5b1ea40c",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_neg_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.interval_neg": "5059d946449e98062c257da2f8a96d415f8274d9e026aaeae7aadeddfa28de68",
+        "AxiomADBatch.L4Wave1.interval_neg_policy": "12931cc6795b635b6479e1757c6e1fdcac6b9a47799a40972721ba824efc5a96",
+        "AxiomADBatch.L4Wave1.interval_neg_policy._simp_1_1": "09a5c78f0e079bf07fbf3cc7ccc85585450512243bb8801c6d5ffd1af3cfb09e"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "neg-word-policy"
+      ],
+      "local_theorems": 2,
+      "module": "Wave1IntervalNegPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.interval_neg_policy": []
+      },
+      "source_sha256": "119f2709fe85bae1d681a68638f6c2abd0ec005e58dbcfdf503fdc3d79ef1419",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_neg_policy": "44070cf2682b7168216a8e957edcc588d1f01c0f41a4a8481f0dda91056f0e7a"
+      }
+    },
+    "interval-sqrt-policy": {
+      "archived_log_sha256": "6a32e62851bb7ac4a8d9b3d7d9f8d4b4817955658284378bd1a46cfc22ff3213",
+      "audited_source_sha256": "c7c01c0f6b9516bd5165c56633dc413d57f03c5e2f0a2ba5fec98434be78bb94",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_sqrt_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.interval_sqrt": "b361581acaf03b9b678a3e40b68a4f6d8547cc05c728303d67c25c51a70ab5d8",
+        "AxiomADBatch.L4Wave1.interval_sqrt_policy": "a01d9337f558e8448a45520bcea979429dbe1c6b1ac856e1be45c0dfa71d9246",
+        "AxiomADBatch.L4Wave1.interval_sqrt_policy._simp_1_1": "ac2d94f530d8240fd96db7356060194191b300dc7a7758ddaf22097408854882",
+        "_private.Wave1IntervalSqrtPolicy.0.native_guards.rounded_ssa.BoundedWord.sqrt.match_1.eq_1": "737ac10e3a928eb74229e19edd3a5cffebe2ca64719dd1309f76127156fdaccb",
+        "_private.Wave1IntervalSqrtPolicy.0.native_guards.rounded_ssa.BoundedWord.sqrt.match_1.eq_2": "2c0cb0e42342e6593cb23df69d8f71388cce812cead9f50c99c059bd9f5419c0",
+        "_private.Wave1IntervalSqrtPolicy.0.native_guards.rounded_ssa.BoundedWord.sqrt.match_1.splitter": "d813b8775f0ee7c4b017a315d14d7c54da50866628347a3f9ea670e2c223564f"
+      },
+      "declarations": 6,
+      "depends_on": [
+        "bounds-policy",
+        "word-sqrt-policy",
+        "sqrt-domain-policy"
+      ],
+      "local_theorems": 4,
+      "module": "Wave1IntervalSqrtPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.interval_sqrt_policy": []
+      },
+      "source_sha256": "6b556fe23b201158bc698815cae27c0baf6015536ebeaf225fec244562fbc0d1",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_sqrt_policy": "560a69830cf3828dc57407d6e8f0d77bb82bad356b0dfe35b0b24464b98a69e7"
+      }
+    },
+    "interval-sub-policy": {
+      "archived_log_sha256": "20b825136225029e792b1d5f51ab0f55f530ed48e9f7ef78539d9f3ac0ec1d0c",
+      "audited_source_sha256": "3e0e9c63bcbde16bc32cc4370d68c64170a3292c37d22757a5934da49310a5d8",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_sub_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.interval_sub": "002d7bf15e2559f18c1434614fc79fb012cc463e10d59266a7bd3dd46e3704ec",
+        "AxiomADBatch.L4Wave1.interval_sub_policy": "4fb95524473124068acbae74a794e3e1c3270c6665040232d82e6947ce1ba955",
+        "AxiomADBatch.L4Wave1.interval_sub_policy._simp_1_1": "03270c961c93349ff037609f6d98f6dc08099c921c05b4dad7a8b5820a72323d"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "bounds-policy",
+        "word-sub-policy"
+      ],
+      "local_theorems": 2,
+      "module": "Wave1IntervalSubPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.interval_sub_policy": []
+      },
+      "source_sha256": "c7bd2bf04ac53735c5107b28e6adf4106320598cb2dc74504baf2114db5bd078",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_sub_policy": "a6567d1b7cdae8550aa9b3a8a0e9fc7fa35a12345bdbc7fa9ddaa32d2844923a"
+      }
+    },
+    "local-add-policy": {
+      "archived_log_sha256": "a15ebebf5f344732b461fae046b49c30101bed105c93f9c226504ecf8de5249c",
+      "audited_source_sha256": "8fe21098879bff50611c180be1fc381e664fbc8a5dcb5a6512de518c3e931bcb",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_add_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.binaryRef.eq_1": "9e54a888b800ecd3f14dd54773752cff7bc270894b35edac093b241d9c025e0b",
+        "AxiomADBatch.L4Wave1.halfRef.eq_1": "0f2501e4fc6eb27cb840a576b7284316d2340199f82ef72c82fa746c09f4fb04",
+        "AxiomADBatch.L4Wave1.local_add": "a150be07b6d0e98941bb07d871ef79b89922067d5ebbfd5922b76a9541047794",
+        "AxiomADBatch.L4Wave1.local_add_policy": "c1059c2a264957077e84662b276f473b1fb822bb42cd99cd5ef6f909f072f122",
+        "AxiomADBatch.L4Wave1.oneRef.eq_1": "f243ae29ccf65ba5a410625d648ff3fcc93b4807404c75a269a2a995b48539ea",
+        "AxiomADBatch.L4Wave1.twoRef.eq_1": "e38532de44f7f14af896c6305ac4bc725f8f0a1042bb0075403db2eb7ccd4675",
+        "AxiomADBatch.L4Wave1.unaryRef.eq_1": "577de606166bcac6269a0a3422de1c830500ed1898be8f8d468a2a1351508a85",
+        "AxiomADBatch.L4Wave1.zeroRef.eq_1": "8befbff0c3517795487f280d13e490d000688aa813a87561d6efdd928e68e007",
+        "_private.Wave1LocalAddPolicy.0.native_guards.rounded_ssa.local.match_2.eq_1": "f42001e00fb3ba02a75d8a3ffdeb605503ae3285ea74524680223ac85c42da28",
+        "_private.Wave1LocalAddPolicy.0.native_guards.rounded_ssa.local.match_2.eq_2": "5a4b4e9e34e66907e689a263347beb541109f190dedb33a6e30958d7daa4efdf",
+        "_private.Wave1LocalAddPolicy.0.native_guards.rounded_ssa.local.match_2.splitter": "ddd0cd31b8a8cb1dc635af6b8fba19488db6de97da635d095758b73dfcd5da2a"
+      },
+      "declarations": 11,
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "pair-add-policy",
+        "bank4-option-result-bind-eq"
+      ],
+      "local_theorems": 9,
+      "module": "Wave1LocalAddPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.local_add_policy": []
+      },
+      "source_sha256": "7b06e94986a018f975c0188719e740f0105c6745d78ece832414551e68eeb276",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_add_policy": "f86648c4c83ecfa3074f903d0457f2989ca5db155b81aaf574d5a7745d3ff557"
+      }
+    },
+    "local-dispatch-policy": {
+      "archived_log_sha256": "e0aed4305805f2f17ebf943c16cc09b1cab1c80f80ed8c224f89a597b7cb4b48",
+      "audited_source_sha256": "33b119b257ab1c904fdef967d173d3c0029ad5ef26255e91226ab6d4969885ac",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_dispatch_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.localRef": "44167603d09bcc9fcea3b2b68babbe7e1ea5a6f98a4507457da15a1bb1ff481c",
+        "AxiomADBatch.L4Wave1.localRef.match_1": "b6a5ed28ad6cb43863bea2bcd2d9a5b02fd5bb7e9c21636a8deb500e10f5b974",
+        "AxiomADBatch.L4Wave1.local_dispatch_policy": "5312378e98c16680f824f1b30f0f531d2b3d327b33d88818c29bc08007c21e14"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "local-add-policy",
+        "local-sub-policy",
+        "local-mul-policy",
+        "local-neg-policy",
+        "local-square-policy",
+        "local-reciprocal-policy",
+        "local-div-policy",
+        "local-sqrt-policy",
+        "local-fma-policy"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1LocalDispatchPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.local_dispatch_policy": []
+      },
+      "source_sha256": "eea7a3d637726293c2997c7845ee4463f62d12a3d92d12907e9671bd25c56e25",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_dispatch_policy": "a53806cbebaffe3f4437b8e13cb208d5f3f7ebc9b588ae677c020e3190a1bbe5"
+      }
+    },
+    "local-div-policy": {
+      "archived_log_sha256": "6370cdf66cf6f7f8e42cc3ef3f811be7bb2f9b9190128ba42444c8d80898b8d2",
+      "audited_source_sha256": "59e540dd972a81659605d76642b0c9065f05c205afedda7d85cf73754ced7ff5",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_div_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.binaryRef.eq_1": "9e54a888b800ecd3f14dd54773752cff7bc270894b35edac093b241d9c025e0b",
+        "AxiomADBatch.L4Wave1.halfRef.eq_1": "0f2501e4fc6eb27cb840a576b7284316d2340199f82ef72c82fa746c09f4fb04",
+        "AxiomADBatch.L4Wave1.local_div": "a1056f084cf6f192a8020227917133ff7dcabe8a45643f5de2e76613f88a45d6",
+        "AxiomADBatch.L4Wave1.local_div_policy": "b94d555425ce0ee5bda12154e673b1f64cc09924faf42d5304f0fe2f1273317b",
+        "AxiomADBatch.L4Wave1.oneRef.eq_1": "f243ae29ccf65ba5a410625d648ff3fcc93b4807404c75a269a2a995b48539ea",
+        "AxiomADBatch.L4Wave1.twoRef.eq_1": "e38532de44f7f14af896c6305ac4bc725f8f0a1042bb0075403db2eb7ccd4675",
+        "AxiomADBatch.L4Wave1.unaryRef.eq_1": "577de606166bcac6269a0a3422de1c830500ed1898be8f8d468a2a1351508a85",
+        "AxiomADBatch.L4Wave1.zeroRef.eq_1": "8befbff0c3517795487f280d13e490d000688aa813a87561d6efdd928e68e007",
+        "_private.Wave1LocalDivPolicy.0.Option.bind.match_1.eq_1": "fc169133a64859ff7b125851fa8524658fbe7179836600a33c5db897b6c96af3",
+        "_private.Wave1LocalDivPolicy.0.Option.bind.match_1.eq_2": "0382ea0f8307b6c18a60070654863228aa77ff9a1ab99d17e0177fdd47b59cbc",
+        "_private.Wave1LocalDivPolicy.0.Option.bind.match_1.splitter": "6b12128a9e11e275dcd103567b43a0e609bc2bc290782f0f4f8cbc33fa2d0697",
+        "_private.Wave1LocalDivPolicy.0.native_guards.rounded_ssa.local.match_2.eq_1": "17f2b31b6bc602778d4a1d6031e2896bb05dc0eb5236f3985f2322402d8f1380",
+        "_private.Wave1LocalDivPolicy.0.native_guards.rounded_ssa.local.match_2.eq_2": "2f7d781235964e221cb4221b294b929a5b3822cff5489b18ad43fec02cbe5c60",
+        "_private.Wave1LocalDivPolicy.0.native_guards.rounded_ssa.local.match_2.splitter": "829f60f9921c9921c6975b5e5af48df0037ce2671f8931a43acda3fb8d9d59e8",
+        "_private.Wave1LocalDivPolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_1": "42bde57497aeeee8b8eb21b5692e9d9bae6a90cc71a6cf041d841fd4f8cfd3a1",
+        "_private.Wave1LocalDivPolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_2": "f24d2b15776ecd1a2f82e6dae17a8bce99a72414a1e4142e72907f623cf010d0",
+        "_private.Wave1LocalDivPolicy.0.native_guards.rounded_ssa.pair_add.match_1.splitter": "8a6e34f12fb88e8d46699a5c8555052cd64dd31d10e9eca2b69219a5c7330409"
+      },
+      "declarations": 17,
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-div-policy",
+        "interval-mul-policy",
+        "interval-neg-policy",
+        "interval-add-policy",
+        "bank4-option-result-bind-eq"
+      ],
+      "local_theorems": 13,
+      "module": "Wave1LocalDivPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.local_div_policy": []
+      },
+      "source_sha256": "a58e16b4097006eaab309a50b83daf8cf607f39f45e93dde3ff0a0a2a69e38be",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_div_policy": "2bcf36eae1314d7ba592b0d9d1b6f1ba462a275a4fb63718b8a5abaaaf3b7cca"
+      }
+    },
+    "local-fma-policy": {
+      "archived_log_sha256": "fe19fe873ba206039ab8d8a91961c15565b0c4a11f31f512815c7b5736dd1e50",
+      "audited_source_sha256": "85dcc8974a3f36c84ae6ef4420d8a112c7e8e0e2d78105440d7c3ba56e8332f7",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_fma_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.binaryRef.eq_1": "9e54a888b800ecd3f14dd54773752cff7bc270894b35edac093b241d9c025e0b",
+        "AxiomADBatch.L4Wave1.halfRef.eq_1": "0f2501e4fc6eb27cb840a576b7284316d2340199f82ef72c82fa746c09f4fb04",
+        "AxiomADBatch.L4Wave1.local_fma": "0a7eae387290d27d694fbb4d1e4aeffd0b0838d685ab725705ab5337d676da61",
+        "AxiomADBatch.L4Wave1.local_fma_policy": "0f111219a5e3b34a06c8c8d56a83b87a9279a08f4194b3b842f2c0d22f7f8f2e",
+        "AxiomADBatch.L4Wave1.oneRef.eq_1": "f243ae29ccf65ba5a410625d648ff3fcc93b4807404c75a269a2a995b48539ea",
+        "AxiomADBatch.L4Wave1.twoRef.eq_1": "e38532de44f7f14af896c6305ac4bc725f8f0a1042bb0075403db2eb7ccd4675",
+        "AxiomADBatch.L4Wave1.unaryRef.eq_1": "577de606166bcac6269a0a3422de1c830500ed1898be8f8d468a2a1351508a85",
+        "AxiomADBatch.L4Wave1.zeroRef.eq_1": "8befbff0c3517795487f280d13e490d000688aa813a87561d6efdd928e68e007",
+        "_private.Wave1LocalFmaPolicy.0.native_guards.rounded_ssa.local.match_2.eq_1": "5ee50383473ded96029dbde64691f0409d0bad1dfbf6518492697a2459dcd156",
+        "_private.Wave1LocalFmaPolicy.0.native_guards.rounded_ssa.local.match_2.eq_2": "4b1992ba8e71c1b79b5c6ad657951a192115cb3c3a56e8d4889953c76dade67e",
+        "_private.Wave1LocalFmaPolicy.0.native_guards.rounded_ssa.local.match_2.splitter": "c662b66b7c4787a512eac93cd20bc609e3deab547249ad6fc22802fd33fa9e91",
+        "_private.Wave1LocalFmaPolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_1": "b025e7b7d823be45907cd1ba2fb476735ce70cafa97fd54411dd615897b4dac2",
+        "_private.Wave1LocalFmaPolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_2": "dc9548fe2b13e07ce973cc9d78e193e589d4f17a2e3e307e320379be1594b197",
+        "_private.Wave1LocalFmaPolicy.0.native_guards.rounded_ssa.pair_add.match_1.splitter": "9654cfaa134250fcf9d59cc1f109bd8f4a34db3522f847db251f2b67893db055"
+      },
+      "declarations": 14,
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-fma-policy",
+        "interval-add-policy",
+        "interval-mul-policy",
+        "bank4-option-result-bind-eq"
+      ],
+      "local_theorems": 11,
+      "module": "Wave1LocalFmaPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.local_fma_policy": []
+      },
+      "source_sha256": "54a3aebc671c389f5b369501fac2e3f28792f8068751e0361739384c0633278f",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_fma_policy": "c19becc32f0f2385a1d9746a41905603655eb7459e3a2674d52be907d15de902"
+      }
+    },
+    "local-mul-policy": {
+      "archived_log_sha256": "e0a4d5d6eab305a51208fc80c27e5ce40ec1d7dd889723903f01bcc0b8859b11",
+      "audited_source_sha256": "7b538422a05e1fd976bf6a99747d0ffdd146b8f31f1cfa7653b882b1875c9996",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_mul_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.binaryRef.eq_1": "9e54a888b800ecd3f14dd54773752cff7bc270894b35edac093b241d9c025e0b",
+        "AxiomADBatch.L4Wave1.halfRef.eq_1": "0f2501e4fc6eb27cb840a576b7284316d2340199f82ef72c82fa746c09f4fb04",
+        "AxiomADBatch.L4Wave1.local_mul": "cc0c245d10ac045710016a2e07b4ad798ac69ecec84c3f584ee385403da7f996",
+        "AxiomADBatch.L4Wave1.local_mul_policy": "ef8fc000dc0173919df8b86dc8407f0626f35afb7efb26a2d39ca44a36a20ae4",
+        "AxiomADBatch.L4Wave1.oneRef.eq_1": "f243ae29ccf65ba5a410625d648ff3fcc93b4807404c75a269a2a995b48539ea",
+        "AxiomADBatch.L4Wave1.twoRef.eq_1": "e38532de44f7f14af896c6305ac4bc725f8f0a1042bb0075403db2eb7ccd4675",
+        "AxiomADBatch.L4Wave1.unaryRef.eq_1": "577de606166bcac6269a0a3422de1c830500ed1898be8f8d468a2a1351508a85",
+        "AxiomADBatch.L4Wave1.zeroRef.eq_1": "8befbff0c3517795487f280d13e490d000688aa813a87561d6efdd928e68e007",
+        "_private.Wave1LocalMulPolicy.0.native_guards.rounded_ssa.local.match_2.eq_1": "7e522eebb21605f989877f16af98cef0ef1b25f823c58ce0de6607df60831f90",
+        "_private.Wave1LocalMulPolicy.0.native_guards.rounded_ssa.local.match_2.eq_2": "bd90f7609a184ae3ba48c6e37ae16a9488456e6383e477207e9303fb7db41274",
+        "_private.Wave1LocalMulPolicy.0.native_guards.rounded_ssa.local.match_2.splitter": "df59481d9ec3c239fdf657c8ad62393cfc83089b972dbb5128c04fe3de7f4793"
+      },
+      "declarations": 11,
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "pair-mul-policy",
+        "bank4-option-result-bind-eq"
+      ],
+      "local_theorems": 9,
+      "module": "Wave1LocalMulPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.local_mul_policy": []
+      },
+      "source_sha256": "2729315e1b475de09424dd0e8572df452c8240fca8f01d5c59b199d03941be14",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_mul_policy": "98ad9c50d0ea1b623dc40fc6c7320f8f018d6bcfe977e2ab878b45fe55c92e5d"
+      }
+    },
+    "local-neg-policy": {
+      "archived_log_sha256": "561881b6d744357bd4eb5650a2908cbcc945d4e91e93a7c03377b317d3f05c26",
+      "audited_source_sha256": "b08709759a655dfdabe5327a3942f76a86f75011a495fb7f489d44cb419581b2",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_neg_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.halfRef.eq_1": "0f2501e4fc6eb27cb840a576b7284316d2340199f82ef72c82fa746c09f4fb04",
+        "AxiomADBatch.L4Wave1.local_neg": "d611ebac6c0f8a1f40ae8e0a475b4c14be0587984be862ad8da268aab850f9fe",
+        "AxiomADBatch.L4Wave1.local_neg_policy": "68c92e8756b4e6cde6718b667553a5c859036b83ce09a7486fd92d35f61478fe",
+        "AxiomADBatch.L4Wave1.local_neg_policy._simp_1_6": "a585ff3adfd0e32301485edc6e353dafa5ea1bf21583ce4fcf4b92eec69a2cb6",
+        "AxiomADBatch.L4Wave1.oneRef.eq_1": "f243ae29ccf65ba5a410625d648ff3fcc93b4807404c75a269a2a995b48539ea",
+        "AxiomADBatch.L4Wave1.twoRef.eq_1": "e38532de44f7f14af896c6305ac4bc725f8f0a1042bb0075403db2eb7ccd4675",
+        "AxiomADBatch.L4Wave1.zeroRef.eq_1": "8befbff0c3517795487f280d13e490d000688aa813a87561d6efdd928e68e007",
+        "_private.Wave1LocalNegPolicy.0.native_guards.rounded_ssa.local.match_2.eq_1": "502a33c68b9f86aecef357dc22058dcab75d6d6e9c7048081720253d6a09383f",
+        "_private.Wave1LocalNegPolicy.0.native_guards.rounded_ssa.local.match_2.eq_2": "8752bfb22c1efe05654bc0e1f67168503c0787f1a533ce36a554501574685dcc",
+        "_private.Wave1LocalNegPolicy.0.native_guards.rounded_ssa.local.match_2.splitter": "4c9887504ad7cd7bc28f75dd0c66f5e462b4e7705592477ed6e834ae9348800c"
+      },
+      "declarations": 10,
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-neg-policy"
+      ],
+      "local_theorems": 8,
+      "module": "Wave1LocalNegPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.local_neg_policy": []
+      },
+      "source_sha256": "07bd5b9a416681a3a68400529a23cb7a5cfd80941a54f044e5103562f1fa7d3b",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_neg_policy": "c5c9751bfcb3d9d48f74b229ee04b48a74ae9b229d0f398cab16a3a7cfc20149"
+      }
+    },
+    "local-reciprocal-policy": {
+      "archived_log_sha256": "a22a21cfa9dd238e903dc7dc7a07307a88db0f486461aa806455a76c38c10165",
+      "audited_source_sha256": "8a0c7f1fbd859e40949b4ffef0578c3684bc25c54e16b1d421d22b64e5c1d490",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_reciprocal_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.binaryRef.eq_1": "9e54a888b800ecd3f14dd54773752cff7bc270894b35edac093b241d9c025e0b",
+        "AxiomADBatch.L4Wave1.halfRef.eq_1": "0f2501e4fc6eb27cb840a576b7284316d2340199f82ef72c82fa746c09f4fb04",
+        "AxiomADBatch.L4Wave1.local_reciprocal": "22d194e3fd52b78b6c2b425df8613aa3b80bd5a3f5d657c1e03809bada84784a",
+        "AxiomADBatch.L4Wave1.local_reciprocal_policy": "cc7cb59fed1a7a4391dd7f87aa9bac787a256a217d4656b5db2ade6f9c6bb9e0",
+        "AxiomADBatch.L4Wave1.oneRef.eq_1": "f243ae29ccf65ba5a410625d648ff3fcc93b4807404c75a269a2a995b48539ea",
+        "AxiomADBatch.L4Wave1.twoRef.eq_1": "e38532de44f7f14af896c6305ac4bc725f8f0a1042bb0075403db2eb7ccd4675",
+        "AxiomADBatch.L4Wave1.unaryRef.eq_1": "577de606166bcac6269a0a3422de1c830500ed1898be8f8d468a2a1351508a85",
+        "AxiomADBatch.L4Wave1.zeroRef.eq_1": "8befbff0c3517795487f280d13e490d000688aa813a87561d6efdd928e68e007",
+        "_private.Wave1LocalReciprocalPolicy.0.native_guards.rounded_ssa.local.match_2.eq_1": "1016a884fc726b1690b5e06bbbb7cdebd8cb54690a7cf34e5ca45b87f9660f95",
+        "_private.Wave1LocalReciprocalPolicy.0.native_guards.rounded_ssa.local.match_2.eq_2": "849130a53f05af65b28cfb19ced186fa3cb9927703367afa123027c464a15b18",
+        "_private.Wave1LocalReciprocalPolicy.0.native_guards.rounded_ssa.local.match_2.splitter": "fcd1de731c57c95735020e07ab7360d7ad15bb393920c6660d7fc17301bfb47c",
+        "_private.Wave1LocalReciprocalPolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_1": "9bbaa0b1d14d9854892bd9f0c951efc85061cddbfe64c05f9389398d00247d93",
+        "_private.Wave1LocalReciprocalPolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_2": "9d943bde8fe5acc3af2fe858d361e8a51d2a983d7778ccb8d3b7b6b52e2d5b01",
+        "_private.Wave1LocalReciprocalPolicy.0.native_guards.rounded_ssa.pair_add.match_1.splitter": "53e8526c580da0d7bc322d66441dc99257d25282dac3062ffd4c7181b68c9244"
+      },
+      "declarations": 14,
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-div-policy",
+        "interval-mul-policy",
+        "interval-neg-policy",
+        "bank4-option-result-bind-eq"
+      ],
+      "local_theorems": 11,
+      "module": "Wave1LocalReciprocalPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.local_reciprocal_policy": []
+      },
+      "source_sha256": "027343509fe45ed2e0793c016685f58ce9dcf6adbcfed83154dbbb6eaf5f6690",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_reciprocal_policy": "5d100f27de5f089e1afb9bc4797d41f95fec51aa9b84e6c42d40504c177e74b2"
+      }
+    },
+    "local-sqrt-policy": {
+      "archived_log_sha256": "094677de0eab14db8c25fc7dd58448502f95d09d504b32cd8999ee01d59ea4bd",
+      "audited_source_sha256": "93460ec9eb781968e53daee8258abddb6ed07bfc7d2b1f105ad54f2db4c442bd",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_sqrt_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.binaryRef.eq_1": "9e54a888b800ecd3f14dd54773752cff7bc270894b35edac093b241d9c025e0b",
+        "AxiomADBatch.L4Wave1.halfRef.eq_1": "0f2501e4fc6eb27cb840a576b7284316d2340199f82ef72c82fa746c09f4fb04",
+        "AxiomADBatch.L4Wave1.local_sqrt": "39de912838a5a6c9bfb72e6691132c3ecb7521118d6ebbe0274c6aaeae93ee82",
+        "AxiomADBatch.L4Wave1.local_sqrt_policy": "a5d3853cbe3c292db7d8a486270ef0917adca619ca55b34112d2b675412d598e",
+        "AxiomADBatch.L4Wave1.oneRef.eq_1": "f243ae29ccf65ba5a410625d648ff3fcc93b4807404c75a269a2a995b48539ea",
+        "AxiomADBatch.L4Wave1.twoRef.eq_1": "e38532de44f7f14af896c6305ac4bc725f8f0a1042bb0075403db2eb7ccd4675",
+        "AxiomADBatch.L4Wave1.unaryRef.eq_1": "577de606166bcac6269a0a3422de1c830500ed1898be8f8d468a2a1351508a85",
+        "AxiomADBatch.L4Wave1.zeroRef.eq_1": "8befbff0c3517795487f280d13e490d000688aa813a87561d6efdd928e68e007",
+        "_private.Wave1LocalSqrtPolicy.0.native_guards.rounded_ssa.local.match_2.eq_1": "925bee15ba28c77bfbcf8dc060caae7fdd1d1996f0eba318ec5b6749c2e6648e",
+        "_private.Wave1LocalSqrtPolicy.0.native_guards.rounded_ssa.local.match_2.eq_2": "8199dc593c5bd201add6e97a5f5471470987ce38836a540169364bf609c80fa5",
+        "_private.Wave1LocalSqrtPolicy.0.native_guards.rounded_ssa.local.match_2.splitter": "a9653aefad211956b9adcb9d17df00a19917eb5de61f5fd1d8799b608e0e0e94",
+        "_private.Wave1LocalSqrtPolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_1": "db09428d0a8672682bcbe44f13485988e7cbb4b5a7b1f532d43bf640d72c93b6",
+        "_private.Wave1LocalSqrtPolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_2": "d19811ce642e8766fecbc70801f6cf93865021d3213325a70dde2f3c3b227972",
+        "_private.Wave1LocalSqrtPolicy.0.native_guards.rounded_ssa.pair_add.match_1.splitter": "451de5c6096eeffb5e982722aafc50efd074aa83361eba4a089ce50d9e22cde9"
+      },
+      "declarations": 14,
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-sqrt-policy",
+        "interval-div-policy",
+        "interval-mul-policy",
+        "interval-neg-policy",
+        "bank4-option-result-bind-eq"
+      ],
+      "local_theorems": 11,
+      "module": "Wave1LocalSqrtPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.local_sqrt_policy": []
+      },
+      "source_sha256": "b0a9f7d748b7ed5a28d86c63209712618a525a3d79e15e504aea0a986b27be9f",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_sqrt_policy": "bef16d6b1da7914f037a31023c2a61aa24eba52d58b8ae389ddda6e1db7f2751"
+      }
+    },
+    "local-square-policy": {
+      "archived_log_sha256": "4e7b1509174f1cad092055a9cdc66c4a54c890f4894296561e046acd4f8e91d3",
+      "audited_source_sha256": "d4a757ddd892f2184e48a669aeca1e801dcce1ffcf1977fb3c416e547180009b",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_square_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.binaryRef.eq_1": "9e54a888b800ecd3f14dd54773752cff7bc270894b35edac093b241d9c025e0b",
+        "AxiomADBatch.L4Wave1.halfRef.eq_1": "0f2501e4fc6eb27cb840a576b7284316d2340199f82ef72c82fa746c09f4fb04",
+        "AxiomADBatch.L4Wave1.local_square": "4d28e3c58d1af376610d64ef5cbd3d51b24f47a1cfa7d33f0ab544c6e296feaa",
+        "AxiomADBatch.L4Wave1.local_square_policy": "ee4c019750747ea753843a3232a4b015cb0dcf86271b77b6f5b69379db7977ad",
+        "AxiomADBatch.L4Wave1.oneRef.eq_1": "f243ae29ccf65ba5a410625d648ff3fcc93b4807404c75a269a2a995b48539ea",
+        "AxiomADBatch.L4Wave1.twoRef.eq_1": "e38532de44f7f14af896c6305ac4bc725f8f0a1042bb0075403db2eb7ccd4675",
+        "AxiomADBatch.L4Wave1.unaryRef.eq_1": "577de606166bcac6269a0a3422de1c830500ed1898be8f8d468a2a1351508a85",
+        "AxiomADBatch.L4Wave1.zeroRef.eq_1": "8befbff0c3517795487f280d13e490d000688aa813a87561d6efdd928e68e007",
+        "_private.Wave1LocalSquarePolicy.0.native_guards.rounded_ssa.local.match_2.eq_1": "a44ea5eaab69b14a91d0d1ff6c78891f5925eaa1747ef5904462732eca234143",
+        "_private.Wave1LocalSquarePolicy.0.native_guards.rounded_ssa.local.match_2.eq_2": "77e29eb53ede91caaf0872c3b0dced8df4f0cd9e1176446762e3b4492bc38e10",
+        "_private.Wave1LocalSquarePolicy.0.native_guards.rounded_ssa.local.match_2.splitter": "d3d69ed568d63b806e31e11af2db95c7b176cea39c9851e6da0a56bd18fe8c1a",
+        "_private.Wave1LocalSquarePolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_1": "5704a9d9fd133a76ef901f3b139d06a89537e3b8c6cf1ef1ff3e1c538d9aa683",
+        "_private.Wave1LocalSquarePolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_2": "7556cf77f0acf50bd8bc5588bb20f3d6720d35bed9f84f4078905ec0713428b9",
+        "_private.Wave1LocalSquarePolicy.0.native_guards.rounded_ssa.pair_add.match_1.splitter": "52c6c5d37042af887b533ecc9981a616daa4ad40d8a7f3905d5817ea0857460c"
+      },
+      "declarations": 14,
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-mul-policy",
+        "bank4-option-result-bind-eq"
+      ],
+      "local_theorems": 11,
+      "module": "Wave1LocalSquarePolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.local_square_policy": []
+      },
+      "source_sha256": "3f080f1aaf2eb9ae218ab7c77b0bc812bbb030b801f6e518c6959c1633f3183c",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_square_policy": "c58c9da0b0a462e5056b42ca97ad0033af01bf7501832b468bae38ed98dffe21"
+      }
+    },
+    "local-sub-policy": {
+      "archived_log_sha256": "70fa0ed7f17fb53834bbb2a9e81d1f1b23a2c2a98e1744c84208be1a4f347de2",
+      "audited_source_sha256": "7bd89f6935497dfa7722f8dfa2a1d3ae76c1f398b2a37d30529f5fd8db864664",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_sub_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.binaryRef.eq_1": "9e54a888b800ecd3f14dd54773752cff7bc270894b35edac093b241d9c025e0b",
+        "AxiomADBatch.L4Wave1.halfRef.eq_1": "0f2501e4fc6eb27cb840a576b7284316d2340199f82ef72c82fa746c09f4fb04",
+        "AxiomADBatch.L4Wave1.local_sub": "3210a093fd53a6e5708ceb52d12235ee99f2bb2eece33612ae125f0b26cbb5bf",
+        "AxiomADBatch.L4Wave1.local_sub_policy": "b73092eada27cace9e642e0bf831bf3677963950ea5e0712de1c412b7df49621",
+        "AxiomADBatch.L4Wave1.oneRef.eq_1": "f243ae29ccf65ba5a410625d648ff3fcc93b4807404c75a269a2a995b48539ea",
+        "AxiomADBatch.L4Wave1.twoRef.eq_1": "e38532de44f7f14af896c6305ac4bc725f8f0a1042bb0075403db2eb7ccd4675",
+        "AxiomADBatch.L4Wave1.unaryRef.eq_1": "577de606166bcac6269a0a3422de1c830500ed1898be8f8d468a2a1351508a85",
+        "AxiomADBatch.L4Wave1.zeroRef.eq_1": "8befbff0c3517795487f280d13e490d000688aa813a87561d6efdd928e68e007",
+        "_private.Wave1LocalSubPolicy.0.native_guards.rounded_ssa.local.match_2.eq_1": "8bcddc7302682030550cf2c9c42ebc0b6ce6a6d77ca2ff4caf01f0f2700dcde6",
+        "_private.Wave1LocalSubPolicy.0.native_guards.rounded_ssa.local.match_2.eq_2": "d04b44995e8c5fa6b205a3fcc4f19cd3f420d1fd468582826cf084b83d9af22f",
+        "_private.Wave1LocalSubPolicy.0.native_guards.rounded_ssa.local.match_2.splitter": "aa3f136a4623bd55c4794f22cc60ca61c4013e4d8085ec53be23de0b75a49b98",
+        "_private.Wave1LocalSubPolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_1": "62f626dbf3f4d8a62ce88b75f93cf4e09ab44a1999132165fe610453a359da12",
+        "_private.Wave1LocalSubPolicy.0.native_guards.rounded_ssa.pair_add.match_1.eq_2": "11e5bd8fa3ae1cba83a312114e7eeddc7b5a65e6e018ccc615b6a801e3cc6d81",
+        "_private.Wave1LocalSubPolicy.0.native_guards.rounded_ssa.pair_add.match_1.splitter": "e79ddc3090eb9b8f691c8bd939a4f5cd85ba9bff4e8e187b0d93e172bbf0f0d2"
+      },
+      "declarations": 14,
+      "depends_on": [
+        "get-policy",
+        "constant-policy",
+        "interval-sub-policy",
+        "interval-neg-policy",
+        "bank4-option-result-bind-eq"
+      ],
+      "local_theorems": 11,
+      "module": "Wave1LocalSubPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.local_sub_policy": []
+      },
+      "source_sha256": "9a25f812644fb81b5908a4acfa73ee3ad2bd9f188a60661969096ee41d0e738f",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_sub_policy": "cc5052f78372a4ae6bd992b96f3bd1caaeecefa7acf12249cf383955e4f280ef"
+      }
+    },
+    "max-word-policy": {
+      "archived_log_sha256": "c7483c6b4ca25852f54ebcbe48bee24cd0a59b3560aafd96d05ef29701d46afc",
+      "audited_source_sha256": "c4a0d1b4a15cd9a2f561ee615726edacc3b606c46131cc0f467b1fb789e49270",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.max_word_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.maxRef": "67995914fbddd64cd12e2758a86eca08c86ecb2927d8350d1da9c1d311bef11a",
+        "AxiomADBatch.L4Wave1.maxRef.eq_1": "c4393605d61b0dc224614b4ba6abe80ad7aaf916f73d5234c5ea7c5e4e20986a",
+        "AxiomADBatch.L4Wave1.max_word_policy": "99ef4d12f61544e95bda97e1e51c96fe233cab656eff7f18237ba1dc019c4ccd"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "bounds-policy"
+      ],
+      "local_theorems": 2,
+      "module": "Wave1MaxWordPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.max_word_policy": []
+      },
+      "source_sha256": "b222f4f279d3a471ed70ad60df64ab083c6685048a3886c04d2e77a263b6cc31",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.max_word_policy": "53ce758a471d0fd8b8419188504bfee45a62125c3aa9ae4d5170ffd87c6077c4"
+      }
+    },
+    "min-word-policy": {
+      "archived_log_sha256": "a6a31c3b65dbf5aa96ccc42c7d1975c5dcfa12bfe2dcae625e59670862ffcd07",
+      "audited_source_sha256": "916914f492123a84c9b7f2a0356d27f0370de0657e6f275a0500146f21c55f19",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.min_word_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.minRef": "e09a47d7334b74d04aa61ff9666b513d0d078d2d6b1eb86bb2230bf166249dec",
+        "AxiomADBatch.L4Wave1.minRef.eq_1": "974b996dc970a33d2642155124d9255ad16f2f120bf76c5681568db2d495d713",
+        "AxiomADBatch.L4Wave1.min_word_policy": "4e6daadc249feecbac37282d3de8f209505318e8b664da95374f02788d7743c3"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "bounds-policy"
+      ],
+      "local_theorems": 2,
+      "module": "Wave1MinWordPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.min_word_policy": []
+      },
+      "source_sha256": "e7806b2f94f161d0766fc8a41d123065966e0232ca1ad6c149831228d06fa636",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.min_word_policy": "8c6b1bed79d997921a4d27a36663de5bbecea6e5f04a06b3902428d62f081a35"
+      }
+    },
+    "nearest-post-unique": {
+      "archived_log_sha256": "b819a3411104875756e268a2d09b378177baf226951e4c4c5ea2f5ef2d5fac16",
+      "audited_source_sha256": "124041498f0a43e5289e155e612302b3e57c5962801aaaaf980dcc6dd76bfd56",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.nearest_post_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.nearest_post_unique": "14c24c70e656a572d9d37214f3736930d90406a175530c4f9bc01918974e068c"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "nearest-unique"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1NearestPostUnique",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.nearest_post_unique": [
+          {
+            "binder": "ha",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedArithmeticProof.nearestPost x sign a"
+          },
+          {
+            "binder": "hb",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedArithmeticProof.nearestPost x sign b"
+          }
+        ]
+      },
+      "source_sha256": "0e4d5bf5c2f79fe0b8dc8986fde822e2676008694a3996258b2e24ffe1b57768",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.nearest_post_unique": "03cf4207510ac2bbfed033b93d0dc7762f3a171a590ef0dfb894c3df17a42e3f"
+      }
+    },
+    "nearest-unique": {
+      "archived_log_sha256": "43f73c47e0f305fe89b45d8cef57ae6c2a171a4d8ea4be3b0f16fd20e3d9f972",
+      "audited_source_sha256": "76dc9cef979b08856882a9cadc4cee96752475d64727e1b0bd0bf6c0e8543173",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.nearest_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.nearest_unique": "e3772020b1e0dc1f90139ea71222da6b507a43a8abf9b04000d8bacf1b2d0cb1",
+        "AxiomADBatch.L4Wave1.nearest_unique._proof_1_1": "904f7cc0c3da667a9e81c27082fb786cdb7b05eca4f6fecb543337a7ccee4e0d",
+        "AxiomADBatch.L4Wave1.nearest_unique._proof_1_2": "ff4a43572542b565a618572610133f3443bc14a675ac171cfe81895e2a98d7af"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "parts-unique"
+      ],
+      "local_theorems": 3,
+      "module": "Wave1NearestUnique",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.nearest_unique": [
+          {
+            "binder": "hk",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedArithmeticProof.nearestExtended x k"
+          },
+          {
+            "binder": "hl",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedArithmeticProof.nearestExtended x l"
+          }
+        ]
+      },
+      "source_sha256": "b1b0760797c878bd91e772cacb51aacad81411ebe992e5cf31f6540e07a1b6e8",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.nearest_unique": "328b2c400dccf798997c00e42a572e682b1d694fa63bd1e14f14ba640119fd33"
+      }
+    },
+    "neg-word-policy": {
+      "archived_log_sha256": "d75dcf2dd889de449cb7bfaa63bcdd09b64da716392b060668c752daf549e79f",
+      "audited_source_sha256": "5f86308f50b12d72420d480c901cd89612e3b5160bd7c48449a6c0a3a264ca4b",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.neg_word_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.negWordRef": "bca390896f44601e0a1525efecf083f7923787131c2056a4263291868cedaa2f",
+        "AxiomADBatch.L4Wave1.neg_word_policy": "180588e7c2f6cc856c2e7846841b1957dd8a6c11470b1752f0b9edb35bbf91d2"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "bounds-policy"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1NegWordPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.neg_word_policy": []
+      },
+      "source_sha256": "98dd49a7dc72e7f6ba8639a4b2e1be1ae0a0ea8a60c91f5b9b7361cdf9e852f6",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.neg_word_policy": "14c1b1506dd6f5ed06a8f5b33d797d0a8923026e34c01203fd96d89ec5d90f6a"
+      }
+    },
+    "pair-add-policy": {
+      "archived_log_sha256": "4bb18d822b371474cd1b33b96b86484da909f14a834c0a5e99317d6001ee8f93",
+      "audited_source_sha256": "1d92eee923899da5da07cf1eab77e32a51969976a24d14a915f81b70728c8cf5",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.pair_add_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.pairAddRef": "1c53612ef8a49d080ae673cfbcaccdca47f26239b08253ec75b0d052393ceaf8",
+        "AxiomADBatch.L4Wave1.pair_add_policy": "1c0e0d633e362714058e937d483e5b27ea1b65ea27f51de56e303a52bc001296",
+        "AxiomADBatch.L4Wave1.pair_add_policy._simp_1_1": "35e89703c8ed5da5c49a79a33f15a73ee1d667967f57efda31c2c814db716720"
+      },
+      "declarations": 3,
+      "depends_on": [
+        "interval-add-policy"
+      ],
+      "local_theorems": 2,
+      "module": "Wave1PairAddPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.pair_add_policy": []
+      },
+      "source_sha256": "39668a82813dd301dae2bf63fadd78615b36565d332101719b394ea3cbd1c8c0",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.pair_add_policy": "79e1a591ac5f0471ee070a022cd93c726a9138277ee42112c9ced16c99d8782b"
+      }
+    },
+    "pair-mul-policy": {
+      "archived_log_sha256": "270c336e21c03e4d88dc1b1e6c6d317a7b39c0e07f826c3f2a9895d90c6c87ae",
+      "audited_source_sha256": "05e7d360d8db53f9ed1561788673ee015d377f94dd708ac837d533c52181ede6",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.pair_mul_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.pairMulRef": "ea6e65fff96195e8f534ea12bcad9f17dc94f292f89f971fcc3002c0ef298ce2",
+        "AxiomADBatch.L4Wave1.pair_mul_policy": "99b64e76a48effe9944bbef3e9168b805cd4319a4ab888ef3a735d473a619bf2"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "interval-mul-policy",
+        "interval-add-policy",
+        "bank4-option-result-bind-eq"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1PairMulPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.pair_mul_policy": []
+      },
+      "source_sha256": "9445d9d76dce2ffda75c96c74e3f470a89b70c9f322bd71d3a86cd5bdddc412a",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.pair_mul_policy": "74a82d7f1cf12967afe782af842b224cc6e1461b987dde783f8fa10809e165a0"
+      }
+    },
+    "parts-unique": {
+      "archived_log_sha256": "51db2e6e90dece2b30fefa9740826f41caae2db36e7a378371c0643ad67f71c2",
+      "audited_source_sha256": "3686811e761e0f7f20619973590f9073e2ab5a1441b464593d953309b70bb2b0",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.parts_unique": [
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.parts_unique": "4ab04329d76962d119a96ad5f3f09a6335ea46f8d9d39084c20ff6950a269305"
+      },
+      "declarations": 1,
+      "depends_on": [],
+      "local_theorems": 1,
+      "module": "Wave1PartsUnique",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.parts_unique": [
+          {
+            "binder": "ha",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeBinary64Cells.partsPost w a"
+          },
+          {
+            "binder": "hb",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeBinary64Cells.partsPost w b"
+          }
+        ]
+      },
+      "source_sha256": "955ae97dd6e6db13ecc73de8de1e78ea5c31cafb07b79b67839c458bcd50a6f0",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.parts_unique": "beec142453782a7b7e562a75282d48e7ae3e102b966b33f510fd4fbb8a8795b7"
+      }
+    },
+    "raw-add-unique": {
+      "archived_log_sha256": "5abefe43b02cfc16930d18519ce0f1975d88bc7629319eec2545b66cd8688520",
+      "audited_source_sha256": "5380d88ec2010282ec5c1e7940ee8651f422545f7fad08228962aec5c914868c",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.raw_add_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.raw_add_unique": "8de2b46b9fb784a9f817cd9e42f09c7f95614cc7370958b7bb77d686e2cb7ba2"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "parts-unique",
+        "nearest-post-unique"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1RawAddUnique",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.raw_add_unique": [
+          {
+            "binder": "ha",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeWideRoundedProof.wideAddPost u v a"
+          },
+          {
+            "binder": "hb",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeWideRoundedProof.wideAddPost u v b"
+          }
+        ]
+      },
+      "source_sha256": "11281d46a121e91fca2369603b178713eff3e6264350428471a9534792613f73",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.raw_add_unique": "ade349b4f1a5678dd97401aeb96a8e71f8728eaad7ee1173aba3a0f1d732c125"
+      }
+    },
+    "raw-div-unique": {
+      "archived_log_sha256": "b8ca546369ddfce0d80c25c3c247ac41285a7d6c2c30845446ac5c92bf6ba8f9",
+      "audited_source_sha256": "cfae8d807cd21fcfcaabec8d668f36076294186b1ae12cd0c2a950da1bbc4144",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.raw_div_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.raw_div_unique": "54b6130f2a84ca8a83ebd911b8a51e2c2bcdd2e518779e6260adcc236c5abafb"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "parts-unique",
+        "nearest-post-unique"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1RawDivUnique",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.raw_div_unique": [
+          {
+            "binder": "ha",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedArithmeticProof.divPost u v a"
+          },
+          {
+            "binder": "hb",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedArithmeticProof.divPost u v b"
+          }
+        ]
+      },
+      "source_sha256": "ccf17fac4107a836601098649dc6491f89ca905df260bd53c1251bd596539034",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.raw_div_unique": "5f74680add17e1bb6e48e38dfffc3627c86a7be70df7a2bc57fa99322c4c4053"
+      }
+    },
+    "raw-fma-unique": {
+      "archived_log_sha256": "477666cf9f2acdcb0b6310fd053e310e116fa84326ec0e5ff818ba780c2ba72a",
+      "audited_source_sha256": "5def5238a19ee648561fc18ec5696cd8018ff969d5b93f3d1d75337729f3fe0b",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.raw_fma_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.raw_fma_unique": "6a3b7ab096b11a0f6de58f862834a0651ec08178462e4d44c2f8888fbcdf68f1"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "parts-unique",
+        "nearest-post-unique"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1RawFmaUnique",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.raw_fma_unique": [
+          {
+            "binder": "ha",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeWideRoundedProof.wideFmaPost u v w a"
+          },
+          {
+            "binder": "hb",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeWideRoundedProof.wideFmaPost u v w b"
+          }
+        ]
+      },
+      "source_sha256": "b56d793ab6153fd3d6e85326745e310d54e74fb47a89cb55e2006331703a642c",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.raw_fma_unique": "a60a57095687bb69ade8f6afaf88e278649094396c345f0367bd4aaa98c71325"
+      }
+    },
+    "raw-mul-unique": {
+      "archived_log_sha256": "a0de92e3cbec4561541d64455b092db5dd6940669006fcaf6942b051e2d4ef1e",
+      "audited_source_sha256": "0702e3c2d7d7535b3c42693fd2cdf2b036135fd27dd6c9c4f59b1709654c15bb",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.raw_mul_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.raw_mul_unique": "d87dc162d2c060da87401a88ad277c3dae637ba58b9210aba20f44338f69f9ce"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "parts-unique",
+        "nearest-post-unique"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1RawMulUnique",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.raw_mul_unique": [
+          {
+            "binder": "ha",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedArithmeticProof.mulPost u v a"
+          },
+          {
+            "binder": "hb",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedArithmeticProof.mulPost u v b"
+          }
+        ]
+      },
+      "source_sha256": "234b76a5f7a75b0da9fe56812589aadd054d320d457f29f6d06399d5a6ab44c1",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.raw_mul_unique": "cee0b56d8044d108bd3774028648727cc446c77fd455df017f357afca12cb296"
+      }
+    },
+    "raw-sqrt-unique": {
+      "archived_log_sha256": "822184696b7ca0f7debaf5cfaa5924c1aefe47fa1ce99b9af01a6f8630473897",
+      "audited_source_sha256": "6a67942ab7b3231dce7a46c662dbd7180edae65a3408e8ddbf65c2f26495f6f3",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.raw_sqrt_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.raw_sqrt_unique": "6d8e11b2082dd7b54216137006bcd2a2685f22cc8298c4109f792c1d703a2a08"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "parts-unique",
+        "nearest-post-unique"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1RawSqrtUnique",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.raw_sqrt_unique": [
+          {
+            "binder": "ha",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedArithmeticProof.sqrtPost u a"
+          },
+          {
+            "binder": "hb",
+            "kind": "proposition",
+            "type": "AxiomADResearch.NativeRoundedArithmeticProof.sqrtPost u b"
+          }
+        ]
+      },
+      "source_sha256": "55e8dfc0dc2424419bf28e5f9b470ee16d02f4b2b70749f6594a3bdd30d56b59",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.raw_sqrt_unique": "f4b007bca230a8c281d9dee805dcd38faf3d300b3a920e6ca5757ab3b6b6fdaa"
+      }
+    },
+    "reference-selection": {
+      "archived_log_sha256": "fcdd5648cc4a90ab963c9537ea98ada7f51baf5e4747afcc82822e21ba672620",
+      "audited_source_sha256": "19360d13f8164360530f1ff87b97f509175642077c70e8495fa0eede68c7e246",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.reference_selection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.reference_selection": "c9a20f35c7fffd969ca66f1c948bcc7be1f1897702296ca1871ca6c384834c73",
+        "AxiomADBatch.L4Wave1.selectPolicy": "debb994bb61a480cadbde4b0472dffe3e8ec9020a2181297111aa4d6644dc14c"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "parts-unique"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1ReferenceSelection",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.reference_selection": [
+          {
+            "binder": "h",
+            "kind": "proposition",
+            "type": "P a"
+          },
+          {
+            "binder": "hu",
+            "kind": "proposition",
+            "type": "∀ (b c : Option α), P b → P c → b = c"
+          }
+        ]
+      },
+      "source_sha256": "e7b280f5d21258e696f2b2e3cd4d43dea646acd2562180763229c09d16856981",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.reference_selection": "9d79a367abe8ee8cc5a1d084af2b69f1ef31f644c67e0f07fe25d91c55e75961"
+      }
+    },
+    "sqrt-domain-policy": {
+      "archived_log_sha256": "d4dbb27d466751609a3e488f59090fe0589d93ab4feb334b479486f84ad98213",
+      "audited_source_sha256": "6aefe41a58cac491f17f9b47b1c44020ae833afa5c90dc6d182f4cdd2c048b28",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.sqrt_domain_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.sqrt_domain_policy": "260cc71a5b20842d84f89048693a6eeed0fdf2c68008a8c7739cfff19f7a757e"
+      },
+      "declarations": 1,
+      "depends_on": [
+        "parts-unique"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1SqrtDomainPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.sqrt_domain_policy": []
+      },
+      "source_sha256": "1d854e53bfe1c84f5aaba3985e770b6654a4374c659ba9b2cbb58fa67a33a907",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.sqrt_domain_policy": "37100cf16525c05b6777f30317aee1793bdb87660edf6261ad0b96ba26ed6f1f"
+      }
+    },
+    "word-add-policy": {
+      "archived_log_sha256": "aa5f1b4aadc036fe143716f6d1e3775638bee56e429af5f163c4e2b9060022e5",
+      "audited_source_sha256": "051e416057925046ea461612b535549d137e72e2df8518548668f051b10d01b3",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_add_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.ref_add": "5c160777ea9b5aaae1bcaa2720cb3beab715d6d78058812a86059d6154baa0bc",
+        "AxiomADBatch.L4Wave1.word_add_policy": "151981a4eaa8aab1609622ce12f8b0057f43047e30f1ea1e8aafc3aa65a1c96e"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "raw-add-unique",
+        "reference-selection"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1WordAddPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.word_add_policy": []
+      },
+      "source_sha256": "eaa3c82e418b7fdd035472c9bcbeeca7de9e6bd81a80d6b1d6ad0c60ac3cf291",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_add_policy": "15c505419c5f081a945acd7ee9652a1530a1ef613be939bf10a0ca3d2d32ec29"
+      }
+    },
+    "word-div-policy": {
+      "archived_log_sha256": "c9600d19ae2b418f5661b35071ccd9ca447debb1f255df1a79bfab99e05c4910",
+      "audited_source_sha256": "bda86cc7372baeb039c06b5558913ccb704f8c96edb9cce12ea0865989b4bc11",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_div_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.ref_div": "b14f5062c336b9352d42c0567b76f01f6683c807c419f9f3e7e2d0e58069b1d0",
+        "AxiomADBatch.L4Wave1.word_div_policy": "27d8f1476bc390593f5c82062790a5335385385c6343a2258fb6e244f06a8a7e"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "raw-div-unique",
+        "reference-selection"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1WordDivPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.word_div_policy": []
+      },
+      "source_sha256": "25f6e197a9e92f4d3a74971c9e2ae0516268b6fb6419b5d2776c6fe352ec717b",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_div_policy": "dd8dce3f7e28e870aa06f79aa67c904ffedbd2556d27edb7976e34812d8c3ba8"
+      }
+    },
+    "word-fma-policy": {
+      "archived_log_sha256": "59eaf4f87225a3a3051d5ccb0326af72c9b0c1a45c9e96f0b8a48094550c1157",
+      "audited_source_sha256": "9eb965ddbdac7d6a5640bb571ade44dbfaaff54fcba771e7f36fa93530137288",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_fma_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.ref_fma": "5bb58c8a5db6e03d2aa3ca045bcea412c4fd631dd89a5f01a8362fb81eb2d0c3",
+        "AxiomADBatch.L4Wave1.word_fma_policy": "485e35b669474c1b906635d83b3972417b510eadfc4e108473bb6ae2fcc6246f"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "raw-fma-unique",
+        "reference-selection"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1WordFmaPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.word_fma_policy": []
+      },
+      "source_sha256": "1dac6fc6c65d73ea4804e8b8738c0d1b937fed4325581b024c22f7028c5c7f65",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_fma_policy": "347091663c136d4cc8782b9a90e9e71867d24f3a3cbfa9bcaa2e5e2891492af0"
+      }
+    },
+    "word-mul-policy": {
+      "archived_log_sha256": "8bd94a2540e16e9a5e02ca6f5d972dcc0c2499f72cf272f35a8dccf18a841ea2",
+      "audited_source_sha256": "55b0cc62435bdc562237ba15389b09146132eb166a9820fb448b8aa116a5b499",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_mul_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.ref_mul": "77c0ea51483b14815cb13cde4f06204978aeb194ee99936ad7fbf6f304a0d134",
+        "AxiomADBatch.L4Wave1.word_mul_policy": "01b58ba5a61cbdd888dc776931e14e7a50cdfc0977da773118397d409d6a0af3"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "raw-mul-unique",
+        "reference-selection"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1WordMulPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.word_mul_policy": []
+      },
+      "source_sha256": "196006bf38d1a4d5bb235c968b28266838f65e7f5af8a696772a88c4686a4ff6",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_mul_policy": "88063b889411b8ea5ba82c045f38e22a0dcb8bfa1dcbbb3d70e368b09a33ab15"
+      }
+    },
+    "word-sqrt-policy": {
+      "archived_log_sha256": "8dd1186314de71a276e039eb38e83cc853e5da3fd310ea96dd55f07ab7adedcc",
+      "audited_source_sha256": "43a1afd1fe26917f1184612a982c6a2a4e23bbf9d5319e68f8e69027f7295b80",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_sqrt_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.ref_sqrt": "ec88d94ba70d84c2da51b8e8a0c2ba83a0124ea6418b835e7215e488b5ce0157",
+        "AxiomADBatch.L4Wave1.word_sqrt_policy": "fa591e8c9e791e778783b07f9d97f0a6c9249bf6536dbf1bcbcc06edbabd1543"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "raw-sqrt-unique",
+        "reference-selection"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1WordSqrtPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.word_sqrt_policy": []
+      },
+      "source_sha256": "03a150df8e14bdd08037b5d2e7dbd2d8f289a3b7dafc1cddc2fc9cddc0c88dd6",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_sqrt_policy": "6cb397ef6a190020bea3b1104bc35b13eaf9e8919c36c44257d2efc375f64168"
+      }
+    },
+    "word-sub-policy": {
+      "archived_log_sha256": "444b911dcb9c02d42523f3b562fadd38aa395f5c8909a7924f7eab83caddc149",
+      "audited_source_sha256": "458e339a0b802b1d7a4cab305f0554012089d6ab0ed68cc8a8e644b173d5812a",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_sub_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declaration_sha256": {
+        "AxiomADBatch.L4Wave1.ref_sub": "3bf2e6a2bb32b1715eaeda41168b23a7d9e89d5cde67e577c889b3f47d57b567",
+        "AxiomADBatch.L4Wave1.word_sub_policy": "fd9d4f13ed62b6eed4eeb10e6b85c63f4620166794186b57400bd226e7aa4393"
+      },
+      "declarations": 2,
+      "depends_on": [
+        "raw-add-unique",
+        "reference-selection"
+      ],
+      "local_theorems": 1,
+      "module": "Wave1WordSubPolicy",
+      "registered_premises": {
+        "AxiomADBatch.L4Wave1.word_sub_policy": []
+      },
+      "source_sha256": "34ba21607a6715c4ccebcb4f52d9b3b79010a5282aac3fed7392cc76a89964d3",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_sub_policy": "9c63cfa7c49896a307a8f0b1dae9226d2d81a430fd0099690250db1c135939a1"
+      }
+    }
+  },
+  "order": [
+    "parts-unique",
+    "bank4-option-result-bind-eq",
+    "bank3-literal-bits",
+    "bank3-initial-loop-exact",
+    "nearest-unique",
+    "reference-selection",
+    "division-zero-policy",
+    "sqrt-domain-policy",
+    "get-policy",
+    "constant-policy",
+    "bank3-initial-adj-exact",
+    "nearest-post-unique",
+    "finite-word-policy",
+    "integration-initial-adj-contract",
+    "raw-mul-unique",
+    "raw-div-unique",
+    "raw-add-unique",
+    "raw-sqrt-unique",
+    "raw-fma-unique",
+    "bounds-policy",
+    "bank-point-policy",
+    "word-add-policy",
+    "word-sub-policy",
+    "word-mul-policy",
+    "word-div-policy",
+    "word-sqrt-policy",
+    "word-fma-policy",
+    "min-word-policy",
+    "max-word-policy",
+    "neg-word-policy",
+    "bank-input-pair-admission",
+    "endpoint-policy",
+    "fma-endpoint-policy",
+    "interval-add-policy",
+    "interval-sub-policy",
+    "interval-sqrt-policy",
+    "interval-neg-policy",
+    "integration-input-trace-policy",
+    "interval-hull-policy",
+    "interval-fma-policy",
+    "pair-add-policy",
+    "local-sub-policy",
+    "local-neg-policy",
+    "integration-input-trace-contract",
+    "closure-input-finite",
+    "closure-input-shape",
+    "interval-mul-policy",
+    "interval-div-policy",
+    "local-add-policy",
+    "pair-mul-policy",
+    "local-square-policy",
+    "local-reciprocal-policy",
+    "local-div-policy",
+    "local-sqrt-policy",
+    "local-fma-policy",
+    "local-mul-policy",
+    "bank-accumulate-policy",
+    "local-dispatch-policy",
+    "bank-accumulate-list-length",
+    "bank-accumulate-list-frame",
+    "bank-reverse-node-policy",
+    "integration-local-contract",
+    "integration-accumulate-frame",
+    "integration-reverse-ref-frame",
+    "integration-forward-nodes-policy",
+    "integration-reverse-node-frame",
+    "integration-forward-nodes-prefix",
+    "integration-guarded-forward-policy",
+    "closure-forward-shape",
+    "integration-reverse-node-contract",
+    "integration-reverse-loop-frame",
+    "integration-reverse-loop-policy",
+    "integration-forward-exact-contract",
+    "integration-public-forward-policy",
+    "closure-forward-reference-shape",
+    "integration-reverse-frame",
+    "integration-reverse-policy",
+    "closure-reverse-shape",
+    "closure-public-forward-classical",
+    "integration-reverse-contract",
+    "integration-public-ad-policy",
+    "integration-reverse-exact-contract",
+    "integration-public-ad-contract",
+    "closure-ad-outcomes",
+    "closure-ad-rejection",
+    "closure-public-guard-rejection",
+    "closure-public-input-rejection",
+    "closure-public-ad-classical",
+    "closure-ad-reference-shape",
+    "closure-public-consistency"
+  ],
+  "provenance": {
+    "artifact_id": 16640895806,
+    "artifact_sha256": "ad19830f85c79fa4581cc7bc7829274329e534d3aa32a676467946d7b205fca3",
+    "commit": "bec8d764371f102b56efcd96acc2592f4b8d0ff1",
+    "context_sha256": "158d52072f03904da93b7fa4eca23c8b829f78764f08927c5f9b9850deac4e62",
+    "plan_sha256": "4747318ce8c7c4dc6dd606a43ee666035eb48a3af3ee256c323f5de0a04b9d8c",
+    "review_sha256": "02ad2b4b819874d2ddb68ed6f9de167e7f2902ccfdf2231a3be2f95faca85e11",
+    "run_attempt": "1",
+    "run_id": "49029773289",
+    "scope_sha256": "4f97708301b06fb68ca887c4fcdf68da292d9a51367dfe8bf739842ce649dcba",
+    "summary_sha256": "5112c9e47a5f994eb98587ac1c09a523c89dfdae84b969bdbe6b491e8fb93a1d",
+    "support_report_sha256": "8f2f5956f6cc7eb6c3874bfcb2b87ca418bcefaa92bb16a145705c54e6ef2bc9"
+  },
+  "schema_version": 1,
+  "scope": "bounded_rounded_ssa_exact_policy_words",
+  "source_sha256": {
+    "research/verification/rounded-ssa-policy/Bank3InitialAdjExact.lean": "aec7ca4373bdaea1b6f52bd20da7aa345ea0c0056d1d19a7193bb0d0067b0686",
+    "research/verification/rounded-ssa-policy/Bank3InitialLoopExact.lean": "350b01146fc385161e1d8d8af704196d985f241d1223c3d58a52d38c822cc44b",
+    "research/verification/rounded-ssa-policy/Bank3LiteralBits.lean": "8612798373115f6674909dc0f49b6348e21557dd0a01a9c7c23634dfdca44527",
+    "research/verification/rounded-ssa-policy/Bank4OptionResultBindEq.lean": "97a8f1849048a18ddfc2323c082652abc60b77c09193e296bcab1dc65d4c4554",
+    "research/verification/rounded-ssa-policy/BankAccumulateListFrame.lean": "a2501e9a37b8e8ca51539ee44a5b4425bb31366380a1bf48f203d471dfc4ab96",
+    "research/verification/rounded-ssa-policy/BankAccumulateListLength.lean": "fec08a07d1f4f95b5334b990137a2da5d3c7c1f6510cb4e4bafe04969b7e42bf",
+    "research/verification/rounded-ssa-policy/BankAccumulatePolicy.lean": "9bba64c13c8ffe7a8dea5727befc80f107446b438f54eb8651c58dce5e240d34",
+    "research/verification/rounded-ssa-policy/BankInputPairAdmission.lean": "d89e9e9e7e525e12fed55cb97addbd7798c22c8c412c8fd3c3c6842597dde895",
+    "research/verification/rounded-ssa-policy/BankPointPolicy.lean": "4b0b12caa2d348cc90be4a31b32aef4d8ecaaf03f294f76f719c9e0c5c384a4e",
+    "research/verification/rounded-ssa-policy/BankReverseNodePolicy.lean": "4bc70cef38ebddd55edd2f21b011af3f400176a618ed0cc7a3d148f981c0aa52",
+    "research/verification/rounded-ssa-policy/ClosureADOutcomes.lean": "a6efdb30c0ff123bcfd9f76e81687781b4f2f448bfe7adcbe40ddafdad911cf0",
+    "research/verification/rounded-ssa-policy/ClosureADReferenceShape.lean": "44feceeaebf9aab9333cf5e6a07fe8143e303da535d4e6e19c54c90785e9f566",
+    "research/verification/rounded-ssa-policy/ClosureADRejection.lean": "6b9aad4d3e541de4083da0e11c561090e00997b66cabf67911d6d0120999d844",
+    "research/verification/rounded-ssa-policy/ClosureForwardReferenceShape.lean": "248d600fb25a6b8d25556088b524e74962e26cb0682051073d3a4fc34b4c8973",
+    "research/verification/rounded-ssa-policy/ClosureForwardShape.lean": "d7cede13a28d6bd2f93fafdc9ead9ae51195390764cc0dd3163ed4fc469319c4",
+    "research/verification/rounded-ssa-policy/ClosureInputFinite.lean": "0e727ca2abefbd956c416d6e53b3656ec986d7c9950acf25d15837e9a7d278d1",
+    "research/verification/rounded-ssa-policy/ClosureInputShape.lean": "41d718ef559b72927b3b4218ab3b62135f5417391d2398495c70a34394e8691a",
+    "research/verification/rounded-ssa-policy/ClosurePublicADClassical.lean": "d8f422869b2cda5784d294d0fb09698ba668678ef4573c97732504b5a26caf23",
+    "research/verification/rounded-ssa-policy/ClosurePublicConsistency.lean": "ff16df9bc85067c76de2e5b8da580bc6ac2211384fe4e5dce842cdde9ba7a6c6",
+    "research/verification/rounded-ssa-policy/ClosurePublicForwardClassical.lean": "6dbfc05b3c4b97613afe3f7310d51e0c601a62dbbcdfd27e65a0227ff871e944",
+    "research/verification/rounded-ssa-policy/ClosurePublicGuardRejection.lean": "ae9ba76b64814b1e8b7ec1a24f5a417d68cad92b95a3d202648d04074db4377f",
+    "research/verification/rounded-ssa-policy/ClosurePublicInputRejection.lean": "7a5a00c91fdfd4b79db516ae8316c7b2e187a740fa62333f69387f6e0da416ce",
+    "research/verification/rounded-ssa-policy/ClosureReverseShape.lean": "36c2461d6472d6058f1b14548764f2daae94b934419faecaf8d7d093ed31edf9",
+    "research/verification/rounded-ssa-policy/IntegrationAccumulateFrame.lean": "e268b5f4582195efde7e3d000035d098e6ff2b5d0ec1b0c9ec7bdcc1c68fedf1",
+    "research/verification/rounded-ssa-policy/IntegrationForwardExactContract.lean": "22478b6cf55f07d870dfa93ac18b9885d909bd8136476167391f2bb529e80a2e",
+    "research/verification/rounded-ssa-policy/IntegrationForwardNodesPolicy.lean": "ce7cd92b9afd59691c17d78054e4234a70c8cfc2b2b39514445a322af4aa6a5b",
+    "research/verification/rounded-ssa-policy/IntegrationForwardNodesPrefix.lean": "0d3a03491d61cd730e6838f07eaccf06d95cd900d519082745a9d3d1aa456c3d",
+    "research/verification/rounded-ssa-policy/IntegrationGuardedForwardPolicy.lean": "20eaf2d8e4b31e42d3679e977a9c43fca8d6dc7dbd27f09e58d724928b9dce3c",
+    "research/verification/rounded-ssa-policy/IntegrationInitialAdjContract.lean": "d38182bc50b2d3be3ea3ec4014b8409017ea6be392b9d2e654ca26d6c0c297dc",
+    "research/verification/rounded-ssa-policy/IntegrationInputTraceContract.lean": "106c215b15e115b053a919f1807bd1f8e5f03d482d4aedfb427dccda69b4512b",
+    "research/verification/rounded-ssa-policy/IntegrationInputTracePolicy.lean": "41a3da4ef68a9506db6526e0495ff7edbd429f3fac39fd311ba14aa7e6cd7f8c",
+    "research/verification/rounded-ssa-policy/IntegrationLocalContract.lean": "320984df8629294dc12f97a44cda423f2770ee322f9c79cc9aca27577381d802",
+    "research/verification/rounded-ssa-policy/IntegrationPublicADContract.lean": "7f4fef04ccebe488accd8b33246902413b16c13df090f28fb1418a09db6e2966",
+    "research/verification/rounded-ssa-policy/IntegrationPublicADPolicy.lean": "baadace9cb3b96ebdd85a2960264b8f39214038df1ac064cef6cf9a42d1bd4ce",
+    "research/verification/rounded-ssa-policy/IntegrationPublicForwardPolicy.lean": "0ac1e1b6d1035b1bf470618be46d0d97108efc3c0ab78d11562fc0cef6dc0d43",
+    "research/verification/rounded-ssa-policy/IntegrationReverseContract.lean": "085a6aa2e81a829c4ed4f8cf1df6e5447ab39395c434353010aeec88c85f8657",
+    "research/verification/rounded-ssa-policy/IntegrationReverseExactContract.lean": "b6301fddeca1825bfb98f2e5345179c583be74eec71e68fd82b10942b464c7a2",
+    "research/verification/rounded-ssa-policy/IntegrationReverseFrame.lean": "5fbf1dec20e3c50ebef3ec656535d35b6451cfe36f9dc2bb5e5294a0877ce1ff",
+    "research/verification/rounded-ssa-policy/IntegrationReverseLoopFrame.lean": "d0da51445dc37b44919046d1f13ce5b4189d7448b8f7018933c108ded0de2a07",
+    "research/verification/rounded-ssa-policy/IntegrationReverseLoopPolicy.lean": "9386277ed4a2e98bf9c0bd7b85be6b4f513f20bc4bd3db40eff72affa4637197",
+    "research/verification/rounded-ssa-policy/IntegrationReverseNodeContract.lean": "79f035c4282b16352077e6c5b8d03bceda8fa198f01959f573272f098a8e0cb4",
+    "research/verification/rounded-ssa-policy/IntegrationReverseNodeFrame.lean": "2b0744d477e443f956872cb4067c20fbedbe9478b7537fe9278fb223d954280d",
+    "research/verification/rounded-ssa-policy/IntegrationReversePolicy.lean": "18c218c567cedb5632481e88c57ffb8724c85f6d96bebaa8c016616b1de6555b",
+    "research/verification/rounded-ssa-policy/IntegrationReverseRefFrame.lean": "a62aca754482d4788a1d372781b1b72981a9d8e139a7e37a98c301bc2b2c0ab2",
+    "research/verification/rounded-ssa-policy/Wave1BoundsPolicy.lean": "a301e33223fe5c9563b1446aea627dba36ec1a49bde80c2ac38b1f702399048d",
+    "research/verification/rounded-ssa-policy/Wave1ConstantPolicy.lean": "477dfdb9b3d0f353fc3395c4f224b9f6f9f5f201cae32a3f34e58730b1431b32",
+    "research/verification/rounded-ssa-policy/Wave1DivisionZeroPolicy.lean": "649f376b74e6f13c4cdb598968c087e5d32c5837275185ec61371a66f415531a",
+    "research/verification/rounded-ssa-policy/Wave1EndpointPolicy.lean": "a3cba3ae3ab8e6c082868f131a8c95b0f4f309a3dcc649e6ad8699ca52a025be",
+    "research/verification/rounded-ssa-policy/Wave1FiniteWordPolicy.lean": "17264778d1af50c8cda20f3582950354229c4fdc4d678c74f24002eff219094f",
+    "research/verification/rounded-ssa-policy/Wave1FmaEndpointPolicy.lean": "18499d1050cdfd7c087d2ba754042d29b8977b43b2c9383fcd5dcbc7fff59299",
+    "research/verification/rounded-ssa-policy/Wave1GetPolicy.lean": "e7825171c67e44baea763450ae0941e3fbbfccd711465588db44bdd45dcfbc6d",
+    "research/verification/rounded-ssa-policy/Wave1IntervalAddPolicy.lean": "e4c52d0893d0aa903fd47d120087d06ae93d8d5fc38a9426f13fcfbad9881b2f",
+    "research/verification/rounded-ssa-policy/Wave1IntervalDivPolicy.lean": "0a8ea2c9deb4d32ea822c68ce7235567f52462716c6444f2f6331de5118ad00a",
+    "research/verification/rounded-ssa-policy/Wave1IntervalFmaPolicy.lean": "1d8c04c72055361efc6be10d9556ebe7780794dc16a9d59ddce504ccecdc40a1",
+    "research/verification/rounded-ssa-policy/Wave1IntervalHullPolicy.lean": "3787655c9255e9e01dcbd2bf23ba7ad0be950c2f930b92901a7e79770f4f5467",
+    "research/verification/rounded-ssa-policy/Wave1IntervalMulPolicy.lean": "30979b31ce5a4557682de39f59d2df4ea8537584e15076b34adb9d8063fff4dd",
+    "research/verification/rounded-ssa-policy/Wave1IntervalNegPolicy.lean": "119f2709fe85bae1d681a68638f6c2abd0ec005e58dbcfdf503fdc3d79ef1419",
+    "research/verification/rounded-ssa-policy/Wave1IntervalSqrtPolicy.lean": "6b556fe23b201158bc698815cae27c0baf6015536ebeaf225fec244562fbc0d1",
+    "research/verification/rounded-ssa-policy/Wave1IntervalSubPolicy.lean": "c7bd2bf04ac53735c5107b28e6adf4106320598cb2dc74504baf2114db5bd078",
+    "research/verification/rounded-ssa-policy/Wave1LocalAddPolicy.lean": "7b06e94986a018f975c0188719e740f0105c6745d78ece832414551e68eeb276",
+    "research/verification/rounded-ssa-policy/Wave1LocalDispatchPolicy.lean": "eea7a3d637726293c2997c7845ee4463f62d12a3d92d12907e9671bd25c56e25",
+    "research/verification/rounded-ssa-policy/Wave1LocalDivPolicy.lean": "a58e16b4097006eaab309a50b83daf8cf607f39f45e93dde3ff0a0a2a69e38be",
+    "research/verification/rounded-ssa-policy/Wave1LocalFmaPolicy.lean": "54a3aebc671c389f5b369501fac2e3f28792f8068751e0361739384c0633278f",
+    "research/verification/rounded-ssa-policy/Wave1LocalMulPolicy.lean": "2729315e1b475de09424dd0e8572df452c8240fca8f01d5c59b199d03941be14",
+    "research/verification/rounded-ssa-policy/Wave1LocalNegPolicy.lean": "07bd5b9a416681a3a68400529a23cb7a5cfd80941a54f044e5103562f1fa7d3b",
+    "research/verification/rounded-ssa-policy/Wave1LocalReciprocalPolicy.lean": "027343509fe45ed2e0793c016685f58ce9dcf6adbcfed83154dbbb6eaf5f6690",
+    "research/verification/rounded-ssa-policy/Wave1LocalSqrtPolicy.lean": "b0a9f7d748b7ed5a28d86c63209712618a525a3d79e15e504aea0a986b27be9f",
+    "research/verification/rounded-ssa-policy/Wave1LocalSquarePolicy.lean": "3f080f1aaf2eb9ae218ab7c77b0bc812bbb030b801f6e518c6959c1633f3183c",
+    "research/verification/rounded-ssa-policy/Wave1LocalSubPolicy.lean": "9a25f812644fb81b5908a4acfa73ee3ad2bd9f188a60661969096ee41d0e738f",
+    "research/verification/rounded-ssa-policy/Wave1MaxWordPolicy.lean": "b222f4f279d3a471ed70ad60df64ab083c6685048a3886c04d2e77a263b6cc31",
+    "research/verification/rounded-ssa-policy/Wave1MinWordPolicy.lean": "e7806b2f94f161d0766fc8a41d123065966e0232ca1ad6c149831228d06fa636",
+    "research/verification/rounded-ssa-policy/Wave1NearestPostUnique.lean": "0e4d5bf5c2f79fe0b8dc8986fde822e2676008694a3996258b2e24ffe1b57768",
+    "research/verification/rounded-ssa-policy/Wave1NearestUnique.lean": "b1b0760797c878bd91e772cacb51aacad81411ebe992e5cf31f6540e07a1b6e8",
+    "research/verification/rounded-ssa-policy/Wave1NegWordPolicy.lean": "98dd49a7dc72e7f6ba8639a4b2e1be1ae0a0ea8a60c91f5b9b7361cdf9e852f6",
+    "research/verification/rounded-ssa-policy/Wave1PairAddPolicy.lean": "39668a82813dd301dae2bf63fadd78615b36565d332101719b394ea3cbd1c8c0",
+    "research/verification/rounded-ssa-policy/Wave1PairMulPolicy.lean": "9445d9d76dce2ffda75c96c74e3f470a89b70c9f322bd71d3a86cd5bdddc412a",
+    "research/verification/rounded-ssa-policy/Wave1PartsUnique.lean": "955ae97dd6e6db13ecc73de8de1e78ea5c31cafb07b79b67839c458bcd50a6f0",
+    "research/verification/rounded-ssa-policy/Wave1RawAddUnique.lean": "11281d46a121e91fca2369603b178713eff3e6264350428471a9534792613f73",
+    "research/verification/rounded-ssa-policy/Wave1RawDivUnique.lean": "ccf17fac4107a836601098649dc6491f89ca905df260bd53c1251bd596539034",
+    "research/verification/rounded-ssa-policy/Wave1RawFmaUnique.lean": "b56d793ab6153fd3d6e85326745e310d54e74fb47a89cb55e2006331703a642c",
+    "research/verification/rounded-ssa-policy/Wave1RawMulUnique.lean": "234b76a5f7a75b0da9fe56812589aadd054d320d457f29f6d06399d5a6ab44c1",
+    "research/verification/rounded-ssa-policy/Wave1RawSqrtUnique.lean": "55e8dfc0dc2424419bf28e5f9b470ee16d02f4b2b70749f6594a3bdd30d56b59",
+    "research/verification/rounded-ssa-policy/Wave1ReferenceSelection.lean": "e7b280f5d21258e696f2b2e3cd4d43dea646acd2562180763229c09d16856981",
+    "research/verification/rounded-ssa-policy/Wave1SqrtDomainPolicy.lean": "1d854e53bfe1c84f5aaba3985e770b6654a4374c659ba9b2cbb58fa67a33a907",
+    "research/verification/rounded-ssa-policy/Wave1WordAddPolicy.lean": "eaa3c82e418b7fdd035472c9bcbeeca7de9e6bd81a80d6b1d6ad0c60ac3cf291",
+    "research/verification/rounded-ssa-policy/Wave1WordDivPolicy.lean": "25f6e197a9e92f4d3a74971c9e2ae0516268b6fb6419b5d2776c6fe352ec717b",
+    "research/verification/rounded-ssa-policy/Wave1WordFmaPolicy.lean": "1dac6fc6c65d73ea4804e8b8738c0d1b937fed4325581b024c22f7028c5c7f65",
+    "research/verification/rounded-ssa-policy/Wave1WordMulPolicy.lean": "196006bf38d1a4d5bb235c968b28266838f65e7f5af8a696772a88c4686a4ff6",
+    "research/verification/rounded-ssa-policy/Wave1WordSqrtPolicy.lean": "03a150df8e14bdd08037b5d2e7dbd2d8f289a3b7dafc1cddc2fc9cddc0c88dd6",
+    "research/verification/rounded-ssa-policy/Wave1WordSubPolicy.lean": "34ba21607a6715c4ccebcb4f52d9b3b79010a5282aac3fed7392cc76a89964d3",
+    "research/verification/rounded-ssa-policy/scope.json": "d0b31bd7e94ce3f0eccfadec994a95b38e1d5662c0f9297d3638bd4980b00486",
+    "scripts/run_rounded_ssa_policy.py": "56fd2f47cbb207ef25d41e7edd2bf11d643b2eb084a97b1da131a92cd71cd0be",
+    "scripts/test_rounded_ssa_policy.py": "eaaebaebbf87f0da371c49b601329eef33771ec2081ec475f0f7aed974b9544d"
+  }
+}
