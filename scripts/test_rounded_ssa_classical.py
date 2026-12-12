@@ -2,12 +2,18 @@
 """Check the round 150 theorem inventory, scope, and dependency bindings."""
 import json
 import re
+import shlex
+import subprocess
+import sys
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
 from run_rounded_ssa_classical import GRAPH_LOCK, LOCK, PUBLIC, ROOT, SOURCE, TARGETS, audit_classical
 from run_wire_refinement import digest
+import run_rounded_ssa_policy as policy
 
 
 class RoundedClassicalScope(unittest.TestCase):
@@ -55,9 +61,63 @@ class RoundedClassicalScope(unittest.TestCase):
 
     def test_ci_replays_and_protects_classical_contract(self):
         workflow = (ROOT / '.github/workflows/native-refinement.yml').read_text()
-        self.assertIn('scripts/run_rounded_ssa_classical.py', workflow)
+        # The policy CLI now runs round 150 itself, in a fresh directory,
+        # before compiling any of its own modules. Do not require a second
+        # expensive, independent round 150 invocation in the workflow.
+        commands = [shlex.split(line) for line in workflow.replace('\\\n', ' ').splitlines()
+                    if line.lstrip().startswith('python3 scripts/run_rounded_ssa_policy.py ')]
+        fresh = [cmd for cmd in commands if '--output' in cmd]
+        self.assertEqual(len(fresh), 1)
+        for flag, value in (('--classical-output', '$RUNNER_TEMP/native-report/rounded-ssa-classical'),
+                            ('--output', '$RUNNER_TEMP/native-report/rounded-ssa-policy')):
+            self.assertIn(flag, fresh[0])
+            self.assertEqual(fresh[0][fresh[0].index(flag) + 1], value)
+        self.assertIn(['python3', 'scripts/run_rounded_ssa_policy.py', '--compare-base', '$BASE_SHA'], commands)
         self.assertIn('scripts/test_rounded_ssa_classical.py', workflow)
+        self.assertIn('scripts/test_rounded_ssa_policy.py', workflow)
         self.assertIn('research/verification/rounded-ssa-classical/contracts.lock.json', workflow)
+        self.assertRegex(workflow, r'(?m)^  native-refinement:\n    needs: proof-integrity$')
+        lock, _ = policy.check_inputs(ROOT)
+        self.assertEqual(lock['dependency']['runner'], 'scripts/run_rounded_ssa_classical.py')
+        self.assertEqual(lock['dependency']['path'], str(LOCK.relative_to(ROOT)))
+        self.assertEqual(lock['dependency']['sha256'], digest(LOCK.read_bytes()))
+        self.assertEqual(lock['dependency']['target_theorems'], sum(map(len, TARGETS.values())))
+
+    def test_policy_runner_requires_fresh_classical_success(self):
+        # Exercise the actual policy orchestrator, replacing only the external
+        # process. A failing command or an incomplete report must stop before
+        # any Lean module is compiled; neither may produce a passing report.
+        for failure in ('process', 'report'):
+            with self.subTest(failure=failure), TemporaryDirectory() as temp:
+                root = Path(temp)
+                args = SimpleNamespace(output=root / 'policy', classical_output=root / 'classical',
+                                       aeneas=root / 'aeneas', mathlib=root / 'mathlib',
+                                       nightly=root / 'nightly', aeneas_lean_lib=None,
+                                       memory_mib=8192, timeout=600)
+
+                def external(command, **kwargs):
+                    if failure == 'process':
+                        raise subprocess.CalledProcessError(1, command)
+                    args.classical_output.mkdir()
+                    (args.classical_output / 'report.json').write_text(json.dumps({'status': 'incomplete'}))
+
+                with patch.object(policy.subprocess, 'check_output', return_value='test-commit\n'), \
+                        patch.object(policy.subprocess, 'run', side_effect=external) as run:
+                    if failure == 'process':
+                        with self.assertRaises(subprocess.CalledProcessError):
+                            policy.run(args, ROOT)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'fresh classical lock not reproduced'):
+                            policy.run(args, ROOT)
+                run.assert_called_once()
+                command = run.call_args.args[0]
+                self.assertEqual(command[:2], [sys.executable, str(ROOT / 'scripts/run_rounded_ssa_classical.py')])
+                self.assertEqual(command[command.index('--output') + 1], str(args.classical_output.resolve()))
+                self.assertNotIn('--bootstrap-lock', command)
+                self.assertTrue(run.call_args.kwargs['check'])
+                report = json.loads((args.output / 'report.json').read_text())
+                self.assertEqual(report['status'], 'incomplete')
+                self.assertEqual(report['modules'], {})
 
 
 if __name__ == '__main__':
