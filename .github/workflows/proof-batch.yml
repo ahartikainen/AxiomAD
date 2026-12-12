@@ -8,26 +8,15 @@ on:
         default: current
         required: true
         type: string
-      only:
-        description: Optional comma-separated problem IDs (dependencies included)
-        default: ''
-        required: false
-        type: string
-      shards:
-        description: Maximum independent runner jobs (1-32)
-        default: 16
-        required: true
-        type: number
-      budget_minutes:
-        description: Candidate execution budget per shard (1-270 minutes)
-        default: 240
-        required: true
-        type: number
-      cleanup_shards:
-        description: Delete individual shards only after verifying the published combined artifact
-        default: true
-        required: true
-        type: boolean
+
+# Keep a single dispatch input. Share the same internal defaults across the
+# planner, solver and collector so their reproduced plans remain identical.
+env:
+  MANIFEST: ${{ inputs.manifest || 'current' }}
+  ONLY: ''
+  SHARDS: '16'
+  BUDGET: '240'
+  CLEANUP: 'true'
 
 permissions:
   contents: read
@@ -48,11 +37,6 @@ jobs:
           persist-credentials: false
       - id: plan
         name: Validate manifest and partition independent dependency groups
-        env:
-          MANIFEST: ${{ inputs.manifest }}
-          ONLY: ${{ inputs.only }}
-          SHARDS: ${{ inputs.shards }}
-          BUDGET: ${{ inputs.budget_minutes }}
         run: |
           set -euo pipefail
           python3 -c 'import os; assert 1 <= int(os.environ["BUDGET"]) <= 270'
@@ -72,11 +56,7 @@ jobs:
       max-parallel: 8
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
-      MANIFEST: ${{ inputs.manifest }}
-      ONLY: ${{ inputs.only }}
-      SHARDS: ${{ inputs.shards }}
       SHARD: ${{ matrix.shard }}
-      BUDGET: ${{ inputs.budget_minutes }}
       PLAN_SHA: ${{ needs.plan.outputs.plan_sha256 }}
       MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
       AENEAS_TAG: nightly-2026.12.07-7d2dc39
@@ -190,9 +170,6 @@ jobs:
       contents: read
       actions: write
     env:
-      MANIFEST: ${{ inputs.manifest }}
-      ONLY: ${{ inputs.only }}
-      SHARDS: ${{ inputs.shards }}
       PLAN_SHA: ${{ needs.plan.outputs.plan_sha256 }}
       ARTIFACT_PREFIX: ${{ needs.plan.outputs.artifact_label }}--${{ github.run_id }}-${{ github.run_attempt }}
     steps:
@@ -232,7 +209,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_ID: ${{ steps.combined.outputs.artifact-id }}
           ARTIFACT_DIGEST: ${{ steps.combined.outputs.artifact-digest }}
-          CLEANUP: ${{ inputs.cleanup_shards }}
         run: |
           set -euo pipefail
           flags=()

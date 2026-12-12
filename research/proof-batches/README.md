@@ -11,34 +11,39 @@ native extraction/contract-lock/certification workflows are still required.
 ## Run a batch
 
 Push the workflow and the manifest to GitHub. The workflow must exist on the
-default branch before manual dispatch is available. In **Actions → AxiomAD
-proof batch → Run workflow**, select a branch and set:
+default branch before manual dispatch is available. Open
+[Actions - AxiomAD proof batch](https://github.com/ahartikainen/AxiomAD/actions/workflows/proof-batch.yml),
+select the branch, leave the single **manifest** field at `current`, and press
+**Run workflow**. The workflow resolves `current` from the committed
+`research/proof-batches/current.txt` on that branch. To run another committed
+manifest, enter its repository-relative JSON path instead. Update the pointer
+in the same commit as each new wave; it never guesses from filenames,
+timestamps or a different branch.
 
-- `manifest`: `current` (default), resolved from the committed
-  `research/proof-batches/current.txt` on the selected branch, or an explicit
-  repository-relative JSON file. The current pointer selects `l4-wave1.json`.
-  Update the pointer in the same commit as each new wave; it never guesses
-  from filenames, timestamps or a different branch.
-- `only`: optional comma-separated problem IDs. Transitive prerequisites are
-  included automatically. Empty means the entire manifest.
-- `shards`: maximum 1–32 independent jobs (default 16; at most eight at
-  once in this workflow, subject to the GitHub account's concurrency limits).
-- `budget_minutes`: 1–270 minutes of batch execution per shard (default
-  240). Tool installation is outside this budget; native support rebuilds
-  are inside it. Individual candidate timeouts are defined in the manifest.
-- `cleanup_shards`: true by default. Keep the individual shard ZIPs only
-  if disabled or the final collection cannot be verified.
+The workflow centrally fixes the other settings to their existing defaults:
+all targets selected by the manifest (including prerequisites), up to 16
+independent shard jobs (at most eight concurrently), a 240-minute execution
+budget per shard, and individual shard cleanup only after verifying the
+published combined artifact. Tool installation is outside the budget; native
+support rebuilds are inside it. Individual candidate timeouts remain defined
+in the manifest. The batch planner still supports advanced local options such
+as `--only` and `--shards`; these are no longer manual dispatch fields.
 
 Or use GitHub CLI (`gh auth login` first, if needed):
 
 ```sh
 gh workflow run proof-batch.yml --ref main
-# Explicitly run the old pilot, retaining individual artifacts:
-gh workflow run proof-batch.yml --ref main -f manifest=research/proof-batches/round151-pilot.json -f shards=4 -f budget_minutes=120 -f cleanup_shards=false
-# A corrected subset, including all of its declared dependencies:
-gh workflow run proof-batch.yml --ref main -f manifest=research/proof-batches/round151-pilot.json -f only=two-endpoints,guarded-two-endpoints -f shards=4
+# Explicitly run the old pilot:
+gh workflow run proof-batch.yml --ref main -f manifest=research/proof-batches/round151-pilot.json
 gh run list --workflow proof-batch.yml --limit 20
 ```
+
+**Verification context:** workflow changes are tracked in the strict context
+fingerprint. Import evidence from an existing campaign against its original
+checkout before updating the workflow. A retry ledger from an earlier context
+cannot skip proofs in a changed context; the existing planner will schedule a
+fresh replay. The simplified dispatch does not exempt workflow changes from
+that rule.
 
 Separate manual dispatches may run concurrently. No branch-level cancellation
 or overwrite is configured. Dependency-connected problems stay in one shard,
@@ -310,7 +315,7 @@ by this batch. The deterministic generator is `scripts/generate_l4_wave1.py`.
 Dispatch the batch manually after committing the changes:
 
 ```sh
-gh workflow run proof-batch.yml --ref main -f manifest=research/proof-batches/l4-wave1.json -f shards=16 -f budget_minutes=240
+gh workflow run proof-batch.yml --ref main -f manifest=research/proof-batches/l4-wave1.json
 ```
 
 The native-policy connected component stays together on one runner, which
@@ -426,11 +431,11 @@ Generate the full contract mapping (all entries remain scope-closure open):
 python research/proof-batches/l4-campaign/plan.py --output l4-master-campaign.json
 ```
 
-Run the current incremental campaign using 32 shards (workflow max-parallel
-remains eight):
+Run the current incremental campaign using the workflow defaults (up to 16
+shards, with at most eight running concurrently):
 
 ```sh
-gh workflow run proof-batch.yml --ref main -f shards=32 -f budget_minutes=240
+gh workflow run proof-batch.yml --ref main
 ```
 
 The workflow imports only audited matching-context Lean results; the two
