@@ -14,7 +14,7 @@ set_option maxRecDepth 8192
 
 /-- All visited input words exist and both components are finite. The predicate
     is independent of the native input initializer and its rounding policy. -/
-def inputRangeFinite (x : Inputs) : Nat → Nat → Prop
+noncomputable def inputRangeFinite (x : Inputs) : Nat → Nat → Prop
   | 0, _ => True
   | k+1, i => match x.val[i]? with
     | none => False
