@@ -1,0 +1,141 @@
+{
+  "batch_id": "l4-integration-review",
+  "description": "Review completed historical master ledger and fresh scope inventory without certifying new native paths or reusing old proof context.",
+  "problems": [
+    {
+      "candidates": [
+        {
+          "id": "coverage",
+          "steps": [
+            [
+              "{python}",
+              "research/proof-batches/l4-coverage/check.py",
+              "--output",
+              "{scratch}/l4-coverage"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-coverage/*",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "163-l4-coverage",
+      "id": "l4-all-group-coverage",
+      "kind": "command",
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "integrity_status"
+          ],
+          "path": "l4-coverage/coverage.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 180,
+      "verify_steps": [
+        [
+          "{python}",
+          "research/proof-batches/l4-coverage/test_check.py"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "campaign-map",
+          "steps": [
+            [
+              "{python}",
+              "research/proof-batches/l4-campaign/plan.py",
+              "--output",
+              "{scratch}/l4-master-campaign.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-master-campaign.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "182-master-campaign",
+      "id": "l4-master-campaign-integrity",
+      "kind": "command",
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "integrity_status"
+          ],
+          "path": "l4-master-campaign.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 240,
+      "verify_steps": [
+        [
+          "{python}",
+          "research/proof-batches/l4-campaign/test_plan.py"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "review",
+          "steps": [
+            [
+              "{python}",
+              "research/proof-batches/l4-campaign/review.py",
+              "--output",
+              "{scratch}/l4-integration-review.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-integration-review.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "183-l4-integration-review",
+      "id": "l4-final-ledger-review",
+      "kind": "command",
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "integrity_status"
+          ],
+          "path": "l4-integration-review.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "planning_only",
+          "key": [
+            "certification"
+          ],
+          "path": "l4-integration-review.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 240,
+      "verify_steps": [
+        [
+          "{python}",
+          "research/proof-batches/l4-campaign/test_review.py"
+        ]
+      ]
+    }
+  ],
+  "schema_version": 1
+}

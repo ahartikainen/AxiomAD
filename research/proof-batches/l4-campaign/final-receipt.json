@@ -1,0 +1,4217 @@
+{
+  "certification": "exploratory_only",
+  "command_checks": {
+    "l4-all-group-coverage": "check_passed",
+    "l4-master-campaign-integrity": "check_passed"
+  },
+  "counts": {
+    "accepted_lean": 1368,
+    "blocked": 0,
+    "command_checks_passed": 2,
+    "failed": 0,
+    "missing_shards": 0,
+    "new_lean": 14,
+    "previously_accepted_lean": 1354,
+    "replayed_lean": 37,
+    "total_lean": 1368
+  },
+  "coverage": {
+    "conditional_native_obligations": 4,
+    "contract_locks": 40,
+    "helper_caller_file_associations": 103,
+    "implementation_groups": 31,
+    "maturity_groups": 39,
+    "native_helpers": 112,
+    "operation_labels": 169,
+    "research_cases": 299,
+    "scoped_l4_paths": 24,
+    "source_binding_checks": 2619,
+    "whole_group_l4": 0
+  },
+  "ledger_sha256": "9617551c8ebbb9c3a7259efde3fa3b8230ea31892849e1a8f19603c43d947df0",
+  "new_lean_targets": [
+    "bank-accumulate-list-frame",
+    "bank-accumulate-list-length",
+    "bank-accumulate-policy",
+    "bank-reverse-node-policy",
+    "local-add-policy",
+    "local-dispatch-policy",
+    "local-div-policy",
+    "local-fma-policy",
+    "local-mul-policy",
+    "local-reciprocal-policy",
+    "local-sqrt-policy",
+    "local-square-policy",
+    "local-sub-policy",
+    "pair-mul-policy"
+  ],
+  "original_inputs_sha256": "f579b158e1a651f5894a1d2ace0146b1fecbf98573ec5c3a43f57d11d3775d1e",
+  "schema_version": 1,
+  "scope_closure": {
+    "operation_labels": 169,
+    "operation_labels_with_new_or_prior_batch_support": 168,
+    "operation_labels_with_reference_case_only": [
+      "PPlus__"
+    ],
+    "readiness_counts": {
+      "certification_blocked": 240,
+      "implementation_required": 25,
+      "native_correspondence_required": 557,
+      "numerical_provider_or_trace_proof_required": 169,
+      "reference_and_native_derivatives_required": 169,
+      "shared_contract_required": 12,
+      "specification_review_required": 169
+    },
+    "total_work_items": 1341
+  },
+  "scope_closure_status": "open",
+  "source_archive": {
+    "all_shards_collected": true,
+    "artifacts": [
+      {
+        "artifact_id": 16602160280,
+        "bytes": 1516695,
+        "completion_marker_valid": true,
+        "kind": "proof-batch",
+        "name": "axiomad-proof-batch-restore-standalone-wave-1-manifest-before-final-native-proof-ret--68a0785519e0--48938942727-1-s0",
+        "remote_created_at": "2026-12-12T06:02:31Z",
+        "remote_digest": "sha256:0a37b1974911dfa6f3284893b72ca4aadc955739c99d4e82efee3858061347e0",
+        "remote_size": 1516695,
+        "repository": "ahartikainen/AxiomAD",
+        "run_attempt": 1,
+        "run_id": 48938942727,
+        "sha256": "0a37b1974911dfa6f3284893b72ca4aadc955739c99d4e82efee3858061347e0"
+      },
+      {
+        "artifact_id": 16600824116,
+        "bytes": 200368,
+        "completion_marker_valid": true,
+        "kind": "proof-batch",
+        "name": "axiomad-proof-batch-restore-standalone-wave-1-manifest-before-final-native-proof-ret--68a0785519e0--48938942727-1-s1",
+        "remote_created_at": "2026-12-12T05:57:56Z",
+        "remote_digest": "sha256:609bde7f52aec91ee8a558f506315f8e79cb30931413a19db492d7c325f865de",
+        "remote_size": 200368,
+        "repository": "ahartikainen/AxiomAD",
+        "run_attempt": 1,
+        "run_id": 48938942727,
+        "sha256": "609bde7f52aec91ee8a558f506315f8e79cb30931413a19db492d7c325f865de"
+      },
+      {
+        "artifact_id": 16600324793,
+        "bytes": 262315,
+        "completion_marker_valid": true,
+        "kind": "proof-batch",
+        "name": "axiomad-proof-batch-restore-standalone-wave-1-manifest-before-final-native-proof-ret--68a0785519e0--48938942727-1-s2",
+        "remote_created_at": "2026-12-12T05:58:03Z",
+        "remote_digest": "sha256:c6d4b6d35b9606e50e2ec245e391b2d12d3330b3ff88ab72c4fe7273d5d27699",
+        "remote_size": 262315,
+        "repository": "ahartikainen/AxiomAD",
+        "run_attempt": 1,
+        "run_id": 48938942727,
+        "sha256": "c6d4b6d35b9606e50e2ec245e391b2d12d3330b3ff88ab72c4fe7273d5d27699"
+      }
+    ],
+    "commit": "68a0785519e093bcc36bef8e05901c7e2ddb6e94",
+    "name": "axiomad-proof-batch-restore-standalone-wave-1-manifest-before-final-native-proof-ret--68a0785519e0--48938942727-1-combined.zip",
+    "plan_sha256": "fa00be334d332b0b58ae364e4d8103b6369149f42f6706ce5de3136883f76fb1",
+    "run_attempt": 1,
+    "run_id": 48938942727,
+    "sha256": "977fa32490b0be8cb90fee887adf4434c9d8805cd9858f63372681f41716c3e1"
+  },
+  "verification_context_files": {
+    ".gitattributes": {
+      "blob": "036298e5764b6e52f521f6f022d4d3f2e5d2c975",
+      "mode": "100644"
+    },
+    ".github/CODEOWNERS": {
+      "blob": "ad97d5e04bc2eac66110ba671484ae875a1c0a37",
+      "mode": "100644"
+    },
+    ".github/workflows/ci.yml": {
+      "blob": "b8e059c4e1663f998298766e771ca96860700b13",
+      "mode": "100644"
+    },
+    ".github/workflows/mathlib-research.yml": {
+      "blob": "db6d6fa39b0e668b5a6b389690e05450f140cad2",
+      "mode": "100644"
+    },
+    ".github/workflows/native-refinement.yml": {
+      "blob": "aabe57f246360cac12000e09b442cffd1a89ab9e",
+      "mode": "100644"
+    },
+    ".github/workflows/portable-runtime.yml": {
+      "blob": "862c5ff442e33b8d8166ef87d1c35a1213b7cfc3",
+      "mode": "100644"
+    },
+    ".github/workflows/proof-batch.yml": {
+      "blob": "41e0076ad13ed17259ffe31ef39017ce2991c70d",
+      "mode": "100644"
+    },
+    ".github/workflows/research-utilities.yml": {
+      "blob": "f09ece32f764618230149a272c6366b923eaa4b9",
+      "mode": "100644"
+    },
+    ".github/workflows/round141-standard.yml": {
+      "blob": "b9cd71c045875b1f49aa1844aea188e4b9639cc4",
+      "mode": "100644"
+    },
+    ".github/workflows/unified-rust.yml": {
+      "blob": "c27fb50e280dcfd20d8baa42a47cf1c5689f0378",
+      "mode": "100644"
+    },
+    ".gitignore": {
+      "blob": "5bf7638e7811b9f4dd1165531fa6b6624866c0e0",
+      "mode": "100644"
+    },
+    "ARCHITECTURE.md": {
+      "blob": "87c3cbe3ede87ca701ca1d1114fff6a8282cf525",
+      "mode": "100644"
+    },
+    "AtlasMain.lean": {
+      "blob": "b2819ee18ed6de6682a0d7e9284f5ee3ebf9d948",
+      "mode": "100644"
+    },
+    "Audit.lean": {
+      "blob": "c8d581645d328b1a3ffc8b2f86d0804a0abed500",
+      "mode": "100644"
+    },
+    "AxiomAD.lean": {
+      "blob": "e8db39f1eb64448b4c86bbe5fc19fe9f3c5a431b",
+      "mode": "100644"
+    },
+    "AxiomAD/Atlas.lean": {
+      "blob": "17d29bc4825581da669de838c74598a51de49140",
+      "mode": "100644"
+    },
+    "AxiomAD/Certificate.lean": {
+      "blob": "d5f1866052cbd6cb8968238606ed7bc1ce30d07d",
+      "mode": "100644"
+    },
+    "AxiomAD/Compiler.lean": {
+      "blob": "a8db4b3a1c4ff343e136b749402e57c06a9661d6",
+      "mode": "100644"
+    },
+    "AxiomAD/Dense.lean": {
+      "blob": "6644d903288763a642aa06146282992535ea469c",
+      "mode": "100644"
+    },
+    "AxiomAD/Dual.lean": {
+      "blob": "63f5df85efab3b2be6dd46adff50e512dfb7d292",
+      "mode": "100644"
+    },
+    "AxiomAD/Elimination.lean": {
+      "blob": "7408b77c802fd81b8121dd132b7cd6918a0fa891",
+      "mode": "100644"
+    },
+    "AxiomAD/EliminationPlan.lean": {
+      "blob": "bdfe292188f18ad679c78af8e3d6088fa232fbb7",
+      "mode": "100644"
+    },
+    "AxiomAD/Expr.lean": {
+      "blob": "f47e831947bfab019540dc1eb01862f418f36e55",
+      "mode": "100644"
+    },
+    "AxiomAD/Families.lean": {
+      "blob": "08132e6da15d002a34302523f85893fdc04b7beb",
+      "mode": "100644"
+    },
+    "AxiomAD/Graph.lean": {
+      "blob": "b3180174cffca17a94d87d1154e25ef538761f33",
+      "mode": "100644"
+    },
+    "AxiomAD/GraphEdit.lean": {
+      "blob": "056ce86d71f272f1115d22346651959f8616facc",
+      "mode": "100644"
+    },
+    "AxiomAD/HigherOrder.lean": {
+      "blob": "7a3da5cc32bcad4e50e81fa6aab619df0508e7a2",
+      "mode": "100644"
+    },
+    "AxiomAD/Linear.lean": {
+      "blob": "f6ecb9c4c985c768f19290342299828feb6f3b49",
+      "mode": "100644"
+    },
+    "AxiomAD/Plan.lean": {
+      "blob": "fd0b56876d6f4ef2cd6ad5b64cff4db281eb1d71",
+      "mode": "100644"
+    },
+    "AxiomAD/Polynomial.lean": {
+      "blob": "39ae614fb414e8f0f5f93fc7d6c59c0de0b1adce",
+      "mode": "100644"
+    },
+    "AxiomAD/Portable.lean": {
+      "blob": "26499c6f2a5d3104067d1df6275398808416ba57",
+      "mode": "100644"
+    },
+    "AxiomAD/Rewrite.lean": {
+      "blob": "2143310c274cacef2428653328a7ffc503257859",
+      "mode": "100644"
+    },
+    "AxiomAD/Runtime.lean": {
+      "blob": "99d8ef681e8740760e2f6957aa7a1e93186ab49e",
+      "mode": "100644"
+    },
+    "AxiomAD/Search.lean": {
+      "blob": "01d405da1bf95c4694ee3cccf61f465142ad5e08",
+      "mode": "100644"
+    },
+    "AxiomAD/Structure.lean": {
+      "blob": "dbae5a31c0e0d35382aeee36c13f841906211548",
+      "mode": "100644"
+    },
+    "AxiomAD/Taylor.lean": {
+      "blob": "48ab91de69c8acf33a578eeef88d3659fad57513",
+      "mode": "100644"
+    },
+    "BENCHMARKS.md": {
+      "blob": "20d1f48dfb942726227aa8c8219b4601a7f5f277",
+      "mode": "100644"
+    },
+    "Bench.lean": {
+      "blob": "d4c6c113f5af4c67af89d779b76f594f977f77d1",
+      "mode": "100644"
+    },
+    "CHANGELOG.md": {
+      "blob": "4a93cb83a70c73e635993fc42132a569ac0f96fa",
+      "mode": "100644"
+    },
+    "CONTRIBUTING.md": {
+      "blob": "72db44a23b1e6047333bbdb012f8be0e5c544694",
+      "mode": "100644"
+    },
+    "DECISIONS.md": {
+      "blob": "fdf78bb272d1dd846e3eb5e56582dd33863e2c06",
+      "mode": "100644"
+    },
+    "Demo.lean": {
+      "blob": "fd7e559893658bd5662c84f178a1351588c2c295",
+      "mode": "100644"
+    },
+    "LICENSE": {
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "mode": "100644"
+    },
+    "README.md": {
+      "blob": "e3e2cf3c065c4054094abbc2265f219a0eb6acb0",
+      "mode": "100644"
+    },
+    "ROADMAP.md": {
+      "blob": "03f14f1e5bb13575e663a0c7abfc646fa3a38fed",
+      "mode": "100644"
+    },
+    "SECURITY.md": {
+      "blob": "0c5d0a2555610df4efed58a38007e112ba85f4ef",
+      "mode": "100644"
+    },
+    "STATUS.md": {
+      "blob": "b118ab007cd7c3bae424d1e3c66b203bf5567381",
+      "mode": "100644"
+    },
+    "StructureBench.lean": {
+      "blob": "8159d49dc98ecbc23c07e212a604aa6457a9875f",
+      "mode": "100644"
+    },
+    "Tests/GraphAtlas.lean": {
+      "blob": "7732d19fa7147d360763486859019476f8893219",
+      "mode": "100644"
+    },
+    "Tests/Main.lean": {
+      "blob": "f491936b1c09052d0756d470fec2f5c98964b95b",
+      "mode": "100644"
+    },
+    "VERIFICATION.md": {
+      "blob": "b0a998a52d7815c6e0a92e13f9b3f44ad9f5f945",
+      "mode": "100644"
+    },
+    "docs/architecture.md": {
+      "blob": "2f0057fddc9c9eb9e3344f6fc90d339e8659d34b",
+      "mode": "100644"
+    },
+    "docs/graph-atlas.md": {
+      "blob": "4827707f65b0c44133d984253369e32c0c12aaf6",
+      "mode": "100644"
+    },
+    "docs/offline-mathlib.md": {
+      "blob": "718cef1f3ffb7696781e42f940727e2127ef5791",
+      "mode": "100644"
+    },
+    "docs/performance.md": {
+      "blob": "2334a940529200f208dbe530e2bdbad89f94c2ae",
+      "mode": "100644"
+    },
+    "docs/portable-format.md": {
+      "blob": "e50c69bc1d17f9861981cfe12e4584638f793ea5",
+      "mode": "100644"
+    },
+    "docs/roadmap.md": {
+      "blob": "36a8c0beaa73a3d8959bef2b3f7892fefb3e4227",
+      "mode": "100644"
+    },
+    "docs/structured-ir.md": {
+      "blob": "ed8a5099b8f1e7febc0209d9226a29c0b07a687b",
+      "mode": "100644"
+    },
+    "docs/verification.md": {
+      "blob": "dda499cac11fe8f3e3b01e10346d1890740189d6",
+      "mode": "100644"
+    },
+    "examples/factored-model.json": {
+      "blob": "5f3f36fb3d73051c1df21f73295a54c37a52b3e9",
+      "mode": "100644"
+    },
+    "lake-manifest.json": {
+      "blob": "fa0cc19085db4408cd8da64e73dc1dbedd8cc320",
+      "mode": "100644"
+    },
+    "lakefile.toml": {
+      "blob": "f11482ee9867e8d331753d5d3f177425d313d9fd",
+      "mode": "100644"
+    },
+    "lean-toolchain": {
+      "blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+      "mode": "100644"
+    },
+    "research/mathlib/README.md": {
+      "blob": "5c302f34724900b662a3c5df8a5f5171deef8304",
+      "mode": "100644"
+    },
+    "research/mathlib/cases.json": {
+      "blob": "a089b03b5511922ed30b3229b210b2bb982d163d",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/AdaptiveCertificates.lean": {
+      "blob": "6cfbd66a8472ac45929bfeef6d42a6ea271e44bc",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/AdaptiveGrid.lean": {
+      "blob": "a59ed611bec13900d1e666eb96cb6ec7acea0f5f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/AdaptiveInverse.lean": {
+      "blob": "499ca4552630db4d229ea0e26c7cb89218f100a7",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/AdaptivePi.lean": {
+      "blob": "4129bc304fa04ff59b843862f3302e30cf206a6e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/AdaptiveSqrtIntervals.lean": {
+      "blob": "b47e262f790d67998fa14cc1e3ad5aa5c5f877fe",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/AffineScan.lean": {
+      "blob": "f56d346b69fb85455d79c272182f1577d0011064",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/AppendLayoutAdjoints.lean": {
+      "blob": "7ba3dfd8acdb0c9fcba24ab9ff5fd586ed067773",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ApproximateOperatorCertificate.lean": {
+      "blob": "ba2e75e4b750eed6d25ca4a60020b8e527348dab",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/Atan2JointJets.lean": {
+      "blob": "91824e29cfea15f4a84017c0ad38adcd05858923",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/AugmentedQrContracts.lean": {
+      "blob": "86f8d4c54e31728cf8c7c0257f06fd1da27c3825",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BdfImplicitSensitivity.lean": {
+      "blob": "e29710a8f586f6fcb4845c9daf40d8b6425d70db",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BernoulliLogitAggregate.lean": {
+      "blob": "c4921fc13bba3196c15149d49889f97059d7edb0",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BesselArgumentJets.lean": {
+      "blob": "70c31ad1547d7f43000ab67caf3632ac747bb4be",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BesselKConvergence.lean": {
+      "blob": "26eb772c1b3003e5b8d9e1547226d2be063c509c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BesselKNumericalJets.lean": {
+      "blob": "142ec96b6092255e08be70d0faa61296cffdcd13",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BesselKReference.lean": {
+      "blob": "32978d44bfb5c1baf9b4781d129faeeee795d91b",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BesselNumericalJets.lean": {
+      "blob": "3df501a4accb2f5588c2f55173c35790385097c9",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BesselSeriesCertificates.lean": {
+      "blob": "a0ad3526bd740705fd1cc634ab5f523eb85cb603",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BetaAdaptiveReference.lean": {
+      "blob": "a4fef20e70de1c512487f4864cde6382ed0b8781",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BetaInverseJets.lean": {
+      "blob": "3768f3582a22b9b5206fcfc2493b1b2113d18850",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BetaInverseReference.lean": {
+      "blob": "891014239748bd9047121c63125c041dc9776f8a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BetaJointDerivative.lean": {
+      "blob": "4f9a3329839fc3c6ec74415e842ff29a20d479cb",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BetaJointHessian.lean": {
+      "blob": "f8b48c9786a9dfcd75d85ee60bdd468c93aab474",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/Binary64Certificate.lean": {
+      "blob": "fbb995c1392895b149b5b2a429bd69db12a1d894",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BinaryCurveJets.lean": {
+      "blob": "2807e4864b1c4561bab15a57af7e282b21d705f8",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BinaryRangeReduction.lean": {
+      "blob": "de5080d9553018b59bd3e6aafb33d3d37ccf875e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BlockStructureRecognition.lean": {
+      "blob": "fdb6f0029d96e4cf1d785d1edfb3c4fb46a361c3",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BlockedReductionContracts.lean": {
+      "blob": "cf2ed4357d97022e366ebb6322e2be36582547c6",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BranchDerivatives.lean": {
+      "blob": "a2e3263e53e5e109e37e6f3c32cc66a29697ee9d",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BranchDomainCertificates.lean": {
+      "blob": "3bb6c308623fadfc88c0626078739e383dc82abf",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BudgetedOperatorCompiler.lean": {
+      "blob": "b7b3eebe49863e2c55e3ca6511d062e400fc411f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BulkArenaContracts.lean": {
+      "blob": "d4ce98e2a6025e739443bb2e368b2a53b4bad096",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BulkGlmContracts.lean": {
+      "blob": "a5791a5d3919b7953ad43d60afbfa5449c27ba4c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BulkOptimizationContracts.lean": {
+      "blob": "a5d586c6628623357d58fe0b508b40a14bbdace2",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/BulkVectorContracts.lean": {
+      "blob": "7183038ca41376f42a4fd6e87ef2fa8ce78a57fc",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CacheLifetime.lean": {
+      "blob": "a17f0001fb993b0b2e0a09c5dc6f00ca16078d08",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CategoricalHistogram.lean": {
+      "blob": "342794825686ffd4796b2d238568665588d6621b",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CauchyKernel.lean": {
+      "blob": "d0c0efbbef4fdb4ad971bf11808bb46f07dd3551",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CertifiedBisection.lean": {
+      "blob": "71e588ab6f20994ba3a8fb2735ba8f27e4749fc0",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CertifiedInverseSearch.lean": {
+      "blob": "b7c1050449f479669728346af9f97026ec1fb3a8",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CertifiedJetArithmetic.lean": {
+      "blob": "0401b3f369d6c41f3ae8af039a048769ca2ccaf2",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ChronologicalArena.lean": {
+      "blob": "8f17cc4c979c54991f25388fe619b8fd9a8df4e8",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CoefficientBytecode.lean": {
+      "blob": "179d4198ea6f90dfc4b96a74bd25d7487e9acef0",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompactStorageContracts.lean": {
+      "blob": "54a5a6a81327edee1d73b13014d4f35c33ab60af",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompilerCSE.lean": {
+      "blob": "f3fd7a0c549f8ab05f18ca4fb9104636942e88c4",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompilerCalculus.lean": {
+      "blob": "c56ba93a0ddd3f390b1b616c3bf9fc172cd588fa",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompilerMatrixTangents.lean": {
+      "blob": "9dec5ad626f9eaa0a8c2f1ef3c02ab3edf45e851",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompilerMixedCalculus.lean": {
+      "blob": "435cf7081c70c3192c84656bb1755888c5e7373d",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompilerNonlinearDAG.lean": {
+      "blob": "1b9ee3344f534a6d47d12fa43010cf9747a47687",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompilerNumerical.lean": {
+      "blob": "eeeebb792bb5f54da4998dcc9ab6bf4de766bbef",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompilerPortable.lean": {
+      "blob": "d6203b756db318fd9350c02e101f810127c20fcc",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompilerReverse.lean": {
+      "blob": "7d975224143dddf6db2b8815daf9417a649cc399",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompilerScalarLaws.lean": {
+      "blob": "c4c6f5a3db60246ecc69970606de0a031fa63743",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompilerSchedule.lean": {
+      "blob": "2086b18ddf661f341810d813cfb9d09bbd8f418a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ComplementShapeJets.lean": {
+      "blob": "9bbd2b3336ce0392dc4bdbf6554c73c380c95173",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ComponentDiscovery.lean": {
+      "blob": "87d7b3f939a2e181faccc8ed79927d3b040d123f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompressionHvp.lean": {
+      "blob": "cabf3a4ef6eaf78c711610f2fa2d89f2e8dbef75",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CompressionRationalGate.lean": {
+      "blob": "e789a9355f9682ac7ee4bba2f82c010994586f04",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ComputableErrorBudget.lean": {
+      "blob": "d571da1b8ecddd7aa1dc1134f70b55099c21442d",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ConstantUnaryIdentity.lean": {
+      "blob": "1d22b2bea763ea5eccface9eb18892c8deff3e76",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ConvergentExponential.lean": {
+      "blob": "6873a85fa5dfc03f88e65d3e66ea27d2065c6ae1",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CoreBridge.lean": {
+      "blob": "b8e1d31c7ed19c719b9beca245c79bfebecea86c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/CoreRealPolynomialJet.lean": {
+      "blob": "bef993a3fac7834232f6517374421b0d9866e9c1",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/DensityExpressionReference.lean": {
+      "blob": "cf3cc612c15a4b48accb50c6997dd7b890e9bae1",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/DensitySufficientContracts.lean": {
+      "blob": "68d68021b4d2cd69fc53f448321d816b5f6f0975",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/DiagonalRecognition.lean": {
+      "blob": "3bf1c2f54b831729164b78087d16d8837c92f1db",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/DirichletDataStatistics.lean": {
+      "blob": "ca129969d5fd61c0a76c980c53716f5e75dac34c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/DiscreteGuards.lean": {
+      "blob": "4a62e09acf488351206ba5274490cd99ab4e44ab",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/DistributionJointJets.lean": {
+      "blob": "109d5a796b6e9425deae417388de4cf486725e82",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/DivisionJvp.lean": {
+      "blob": "de02e2c0a4cb3af75e002fa5c45d421cab1ea486",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ElementaryRangeCertificates.lean": {
+      "blob": "5ac2bf2713538b4b6e5aba9e8e2b59d3ec22e1f7",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ElementwiseProductAdjoint.lean": {
+      "blob": "a2cc6c5b708375e39d86e7ff0594552653a67796",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ExecutableOptimizationReference.lean": {
+      "blob": "69b0bf7406eade7dd9f245948ed4d274b51a68e8",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ExpAdd.lean": {
+      "blob": "c02096dc4c9986f718a07233dffa0991f9a9e911",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ExpDerivative.lean": {
+      "blob": "372d73212fc785a269acb8a244104f8adaccd785",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ExpLogComposedJvp.lean": {
+      "blob": "c49bc9363ec367c3a4305963666bdaa7d8ab54b8",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ExpSharedRatio.lean": {
+      "blob": "9030bd61399280605c08998acdd93d2f0787fe8d",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ExponentialFamilyAggregate.lean": {
+      "blob": "d921b3e4689c21875effa45d866d9455878ba5ee",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FiniteJetCertificates.lean": {
+      "blob": "d28bb60057a44c8e079a36512820c637e148e7ed",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FiniteLogReduction.lean": {
+      "blob": "cca6bd3cd908c0ab572261ad6fe6fe53a17b32df",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FinitePlanSearch.lean": {
+      "blob": "786b90acf943564bec8ddb408d8c781f26168194",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FixedActiveStaging.lean": {
+      "blob": "c9e2a8aa689d3bc7041e5e13c9d5d2963094c082",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FixedIntegerPowerJets.lean": {
+      "blob": "a0f8ba1ca0b8281d957e16e6fa25dba2dcbd6e6c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FixedOperatorCompiler.lean": {
+      "blob": "12dcd877dbedaf213bb34be5455abddbc903ce2c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FloatFormatCertificate.lean": {
+      "blob": "b95d564d276a0128bc34efcb022f5bfa6505b767",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FmaExactJvp.lean": {
+      "blob": "f5b02e96fcd422149d71f6a0aaffb2814b89d4fc",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FusedLogLink.lean": {
+      "blob": "f4d556c3e36d2ef43e0836db5932120eecc405d6",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FusedNormalAD.lean": {
+      "blob": "d7c70a0456f7d9d241a409909a9d697b905c8b29",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FusedNormalContract.lean": {
+      "blob": "a7512430c0ec38354eb74f875e3ba985ef2d2f9e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FusedNormalNumerical.lean": {
+      "blob": "ff59ac69ef7498dc813a1ea7b14243753ff7a805",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/FusedNormalSchedule.lean": {
+      "blob": "2c159b39b061cfb10d63b08a0371469417b4ab78",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GammaCalculusReference.lean": {
+      "blob": "166291074454dd3f26a3f8e4d1dbe346980b6f16",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GammaDerivativeCertificates.lean": {
+      "blob": "4a9f51cca97b9d705c2a116a07bce73c8386fc32",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GammaFamilyJets.lean": {
+      "blob": "9f4a0a11deadb503ab9515bb8349b4f529010f6b",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GammaIntervalJets.lean": {
+      "blob": "048284a9d9004c6625b82edab6c949db8f6dd869",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GammaIntervalReference.lean": {
+      "blob": "3119a2f11913711ab9b86cf136dfb0053c23cc06",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GammaJointHessian.lean": {
+      "blob": "a1a886e4521d6c2f5a004a1c47753a5f05a476e8",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GammaPointConvergence.lean": {
+      "blob": "36e73882de853f4257935636e7eacd777eef0677",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GaussianAdaptive.lean": {
+      "blob": "6ace889363310e5d0fbded93ca0dd97db45adb70",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GaussianInverseJetSearch.lean": {
+      "blob": "c3ae82cb5ea0cff6077c6275533921182d404453",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GaussianInverseJets.lean": {
+      "blob": "94b528832382acd72faa6c1bce09b229b4e557cd",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GaussianTailCertificates.lean": {
+      "blob": "0de1cef4f3b6223716512a46c770b676479a47c6",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GeneralGammaCertificates.lean": {
+      "blob": "9dee83c4ad0f8c23049f29d0171b0ffba4fe3327",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GeneralGammaDerivatives.lean": {
+      "blob": "164d095f5596cb6c046fd664ced8904bc0326772",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GpRegularGridLags.lean": {
+      "blob": "d66bf00efc8957b13fbcc5d37d275c1abe5ebf52",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GramFactorDifferential.lean": {
+      "blob": "57626848f604e13c666e48c0e6b49b9c3ea03c03",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GraphRealForward.lean": {
+      "blob": "d795f699b517955f512bd475ca0c2fdfcaef50fe",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GraphRealHvp.lean": {
+      "blob": "d796780a6168d8605abe1586ae7101902cea7e66",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GraphRealReverse.lean": {
+      "blob": "9fb31429f48008778e40bf3bbabf88b88579cc67",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GraphRealRewrite.lean": {
+      "blob": "6c19f82f4227b6d234a6d6bdea15185b5b61f8bc",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/GuardedNormalRewrite.lean": {
+      "blob": "49e9c2902fed4a63360e5f586b2bd383d96742a1",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/HigherPolygamma.lean": {
+      "blob": "97aabf2cc1c2c481817c1b784503bd22224fb96a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/HypergeometricArgumentJets.lean": {
+      "blob": "abd3e2274445c832ee0b0d251aeb72483cb0cb16",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/HypergeometricSeriesCertificates.lean": {
+      "blob": "3fe816d6a9548d8597af29996d74da4e41b3148a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/IncompleteBetaCertificates.lean": {
+      "blob": "3bd708891d0433a7a876665b56ad2739549e360e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/IncompleteBetaShape.lean": {
+      "blob": "80917f9b71a6c4d766e72564a9468c2dfb04dc03",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/IncompleteGammaCertificates.lean": {
+      "blob": "37c04c98a01430cde2002a6dda4c16fd8dba553d",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/IncompleteGammaShape.lean": {
+      "blob": "42020225f06d0b7802f2747c370047e8841dcdfc",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/IncompleteGammaTail.lean": {
+      "blob": "7cdb262b01b7095a7b682fdc2a9e72ba020d7d45",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/IndexedOperators.lean": {
+      "blob": "3ea5bc5d2d059571fc038d8afc362c767546547c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/IntegerDiscreteContracts.lean": {
+      "blob": "a4076b4c7cb6f6a853ac0ddb2a30f59e14472ff2",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/IntegerPowerJvp.lean": {
+      "blob": "0c2e4e4b65b6b3e64b79a67ed4bcbb249105281e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/IntervalConvergence.lean": {
+      "blob": "c7d4f576d75b033010067cc10ac366e3c2cec9f2",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/InverseBrackets.lean": {
+      "blob": "d705ce606d63cf958ae61c54e0be645e7a9d7199",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/InverseFunctionDerivatives.lean": {
+      "blob": "78eb828c7fbd49d242295be9a16f1aa467b0db8f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/InverseGammaStatistics.lean": {
+      "blob": "4b5badcf7cf1c68ab17d92e29bbc828d49248711",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/InverseHyperbolicCertificates.lean": {
+      "blob": "96eaa9dfca04b3df790dfa80c3f7c9e8b7a7051c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/InverseNormalCertificate.lean": {
+      "blob": "2e580e7d605e2d534e492456ebad2616a363b74a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/InverseTrigCertificates.lean": {
+      "blob": "f3754c60f4e5aff80c91b1c844b4f9ca54150385",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/JointJetComposition.lean": {
+      "blob": "92069216a745a8d2ffc089a6cc01ce18a108223a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/JointJetReference.lean": {
+      "blob": "d8767cf3252b1fe763574e6adde79955ba820fbe",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/JointMomentContinuity.lean": {
+      "blob": "d5a674e8487b58f39903df246dfcfae8b62a3301",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/KroneckerAction.lean": {
+      "blob": "c8d88f69b1f2cf38d2f6f041029b03fb93e0ed19",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/KroneckerRecognition.lean": {
+      "blob": "1795b62e5d49365aad4b2cec9077d3e79f879ce0",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/KroneckerShapeDiscovery.lean": {
+      "blob": "a252ffcee69b6896e723e9716f0b8fd1307ace8c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LambertWCertificates.lean": {
+      "blob": "e9e5012a120cde23343d5c4916805acdfe4fee68",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LambertWReference.lean": {
+      "blob": "fd2a2d19ba65f9f5d3ec2efac926840b07e3041f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LaplaceSharedScale.lean": {
+      "blob": "b6c881a993854d25b327d0fdf78f3eef93ea9185",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LayoutBroadcastAdjoint.lean": {
+      "blob": "1b133b1d99a98c0d612358feccdabd1614c29014",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LayoutGatherAdjoint.lean": {
+      "blob": "ca634b3cfec945c9bf917f7b3d8e765ad57968de",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LinearSolveAdjoint.lean": {
+      "blob": "0bc18027efc4696abcd155299efda902dc0f013a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LinearSolveDifferential.lean": {
+      "blob": "a3bbdcdc8feab3d36ec3e5dde49b141865f13773",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LinearSolveErrorCertificate.lean": {
+      "blob": "cda55a7e910da00bb4d934ad058453d16a859d2a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LkjCholeskyDiagonal.lean": {
+      "blob": "4d9bbd9750c2b4cc7dfb3f7019224537f9e846dc",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LmultiplyRealContract.lean": {
+      "blob": "d0cf158cfc9d8418ebec74105881b1301a171e57",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LocalBranchJvp.lean": {
+      "blob": "301014a21728cc1313f0a67b4989fafb9e43cab8",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/Log10RealJvp.lean": {
+      "blob": "bd69d227a1553b372df1479c15977254fedc5e91",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogDerivative.lean": {
+      "blob": "a71488e8c798de63350a02eed6d7cebb9086e7e2",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogExp.lean": {
+      "blob": "b7cb11ddbe76765d6ee771942da6ab7f96a79091",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogGammaCertificate.lean": {
+      "blob": "7887e286a672be2f86e646361e34730b4a4476f1",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogGammaNormalizer.lean": {
+      "blob": "54123c5ca1ba80c89505817b0a7a8321b5c5d786",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogIntegerPower.lean": {
+      "blob": "865cbc035b008b6818e15a1eb401796f97e4a145",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogOneMinusSigmoid.lean": {
+      "blob": "d03b614510ab545d0b862e0743d55a42dce3bc51",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogPowerMass.lean": {
+      "blob": "157a8129aad46475067d6a0eaf80387570c220d9",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogProbabilityJets.lean": {
+      "blob": "5108c91bd72291829c379e259b25f79d6a61189a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogProduct.lean": {
+      "blob": "7c6104d7ad8b396a35ee4ffedad4e15cbcf8c594",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogQuotient.lean": {
+      "blob": "b4a5ef6b26b1206fc27d2768a4a0dcd857312919",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogSigmoid.lean": {
+      "blob": "936955e4976899537bb94c40f03d55031385009e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogisticStableKernel.lean": {
+      "blob": "9aacf0a1173da4490178d81d6a3d197c14ca8a08",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogitComposition.lean": {
+      "blob": "caeadcfbb922942fcc7d0b8c5fe709eed8a350b7",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogitPolynomialContracts.lean": {
+      "blob": "c869aa2c696358792badf3f7ff19ea58d3aff2c6",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogitRangeContracts.lean": {
+      "blob": "e8e8b23df0416da936fb595d77361b0aff69f622",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LognormalTransform.lean": {
+      "blob": "5ca03eaa2c4457fabebbd571a2792508a760e34f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogsumexpRealJvp.lean": {
+      "blob": "99d3aa6893bcffe5e0b435d4c2dad3c3488a2671",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogsumexpSecondOrder.lean": {
+      "blob": "cbe284b634ecd75cd3b19ea4fbb8eef643ab2471",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LogsumexpShift.lean": {
+      "blob": "996fb36764b23fa2deb37f31d13cad2b342e4266",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/LowRankDecomposition.lean": {
+      "blob": "17e15d6bf144280ea91c4c6b77644cd691e93bd6",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MatrixAdjoint.lean": {
+      "blob": "33897fa45e816b44a3c311f52d255e316f0d1946",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MatrixAffineComposition.lean": {
+      "blob": "e7a0d0423d366ef5e0b510ed339360b16a140041",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MatrixChain.lean": {
+      "blob": "4a824c86c786d1cdc72185cb258482fe11922e89",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MatrixChainPlanner.lean": {
+      "blob": "5199b76c111831397e4d92e05bf57f525a4b459f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MatrixDiagonal.lean": {
+      "blob": "211b00acba407fe3f814c6782267056a4ef2e27f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MatrixGramSymmetry.lean": {
+      "blob": "2f380ab3044b7e3311b50c3671683c44455bc5b6",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MatrixLowrankResidual.lean": {
+      "blob": "e9ae2fa1ed30cfd4a39aacbbcf37cee4a2a76f07",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MatrixReductionContracts.lean": {
+      "blob": "3906cbf9738e024aa4de71e052944b197deb92c5",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MatrixTranspose.lean": {
+      "blob": "17d230438251529ed808996c68e5ba878e982738",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MinimumRankDecomposition.lean": {
+      "blob": "4e075e1bc758e2a656ee8fed88d2174dbf7b8edf",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MixedOperatorKernel.lean": {
+      "blob": "0e9a3bed80fcd3be6f8a4e1e4a5702f8091abafe",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/MixedOperatorPullback.lean": {
+      "blob": "a08f958f1aa7ccd2e41fe9e1799bc8fefbae6776",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NamedScalarJets.lean": {
+      "blob": "55ab9e6ba23609ad98bd275a45fc8f33900459f1",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NativeGraphJets.lean": {
+      "blob": "5804a56165f904e8782325e6d823ed9ed24b8fb2",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NativeIntervalGate.lean": {
+      "blob": "a88834bd5682fe12a0da5343324b543802c59680",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NativeIntervalUnary.lean": {
+      "blob": "c9379df1c738ca3198d3bdce61bc2ed8732d45e0",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NativeRangeAdmission.lean": {
+      "blob": "f6f4c60d9fdcd0285bbaaad1549f08d7a098b79a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NativeTapeReference.lean": {
+      "blob": "a702cf6321f8ea476cf0f39d85e2ff808d03dd7c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NativeUnaryAdmission.lean": {
+      "blob": "513b46cf0943eab0127011b523867a8da8055731",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NativeUnaryReference.lean": {
+      "blob": "fba58c891a315f7234f5e47d3087323628c9f459",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NativeVectorPullback.lean": {
+      "blob": "171f75464bfeb6cad34174c5d4d7e6869359d814",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NegativeBinomialKernelStatistics.lean": {
+      "blob": "889f893fe675b9611c286de78a89a8e963727e77",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NegativeInfinityMask.lean": {
+      "blob": "74dc6c954d272ce96603983bd459bcd933dea9e5",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NormalCentered.lean": {
+      "blob": "ecf457ff69e84583801ac04dceecdcb063a3bd78",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NormalCompressionCertificate.lean": {
+      "blob": "52cb82426ae2fb659b47ffb30bdac7adceb5fc0b",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NormalDistributionCertificates.lean": {
+      "blob": "d6c73ffb8d29c7d4fd4360079a138b2a7d1cab8c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NormalGlmGram.lean": {
+      "blob": "10fd6039df35045be8563c0ad53a4ec5dd8fbdab",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NormalMoments.lean": {
+      "blob": "47e02962af2f6676d39adcbcdaeccbb6e2fb7a78",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NormalParameterJets.lean": {
+      "blob": "f82ebc4e2ab9b17844a193afcb1aa7fe8b6c2bd9",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NormalQuantileExistence.lean": {
+      "blob": "cd30ae6fd57c70460b039089f45b362af89d2edb",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NormalTailJets.lean": {
+      "blob": "ad6bcd69209b7f881951dc34ecc0796212bae4a6",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NormalizedLogMixture.lean": {
+      "blob": "daf9a2c2e0afaa5c0b1e0a3f35905cbf7f1e7d7c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/NormalizedShapeMoments.lean": {
+      "blob": "45986a2bb710f311dd5e8bb0231ae935b1dee4a7",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/OptimalMatrixChain.lean": {
+      "blob": "a302a3514e1929b4a3718f6b2cd2ec5cce687dda",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/OrderedDotCertificate.lean": {
+      "blob": "1dc7057d636ca57d7195bf2e088a9977afa992bf",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/OtherSpecialFunctions.lean": {
+      "blob": "2a2ec6ed488059ead090b73f8a969f2a061b899b",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/OwenTConvergence.lean": {
+      "blob": "815551b42b36648a133cae4943a9c052d47ee51c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/OwenTJointJets.lean": {
+      "blob": "03314b3c3b77431790f99b98e9dae9155adbbe94",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/OwenTNumericalJets.lean": {
+      "blob": "35694010aced2e95016013fef9763927ee238028",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/OwenTReference.lean": {
+      "blob": "cc6d893c98b67f94336434d5c032bc7ddaca1948",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/PackedRowsWire.lean": {
+      "blob": "58994659fae688584a46f11c4e236b51d531286e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ParameterActivity.lean": {
+      "blob": "8cf4aa24fb5e4794d73024b7c1f3c1001696864c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/PointDensityContracts.lean": {
+      "blob": "930638a8b4efeb7c2a05f87f77e3617d8655a4c3",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/PoissonLogAggregate.lean": {
+      "blob": "45f2a8df8453ed2b5e3ce03be5f6a85bd84ee109",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ProductJetNoDivision.lean": {
+      "blob": "9372e5e39fed6fbe232d30810473e4bf5552f074",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/QrResidualStatistics.lean": {
+      "blob": "71c32d40887d8030fc560276fa0570989047de32",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/QuotientError.lean": {
+      "blob": "f1d748065a617cd4f2b081afdef44e8bd11c0975",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/RankOneMatvec.lean": {
+      "blob": "1df15ef62732783b6f4b629e64e0b384b53bea7e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/RankOneRecognition.lean": {
+      "blob": "e294ab602f4983a8ff764793a09b0b892ed023ed",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/RankOneSolveCertificate.lean": {
+      "blob": "6e25112ee3ee8090ffaf5e39edce9a9e010463bd",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/RationalLogBounds.lean": {
+      "blob": "ebda6aaf2aaa4a8f136c2bfb4ca67682a20dc573",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/RationalQuadrature.lean": {
+      "blob": "646bbbc376b1ab11b6c8cb24b4433b44c445be0d",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/RationalRootPowers.lean": {
+      "blob": "d4ee4f5955af32a93beb8c808f58b234e71d1365",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/RealPowerJvp.lean": {
+      "blob": "b268a90bd94cbc2161f441509beab8ef54113ce3",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ReciprocalJvp.lean": {
+      "blob": "bfd6aed267c431d7c065d0d2289dfe33c0fb3755",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ReductionTreeError.lean": {
+      "blob": "21091040d267c02809acc54a9ec6ade75580e8a0",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ReverseTracePairing.lean": {
+      "blob": "4db979fee3bea97b749e28a4266ad0437bc04d61",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/RkStageSensitivity.lean": {
+      "blob": "c891188ff43301c92a7d189c2ec93a9c2e8b7c1f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/Round58HypergeometricAdmission.lean": {
+      "blob": "b32da8db39314790980acf17f06191290cc86fac",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/Round58NativeCertificates.lean": {
+      "blob": "422021bc879554b937f561eb278d5e244da59cfb",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/RoundingExpressionBudget.lean": {
+      "blob": "9837c7af846d0ee4aa0bea2fc8f889f3df354b4a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ScalarDensityReference.lean": {
+      "blob": "b823da0e4cd39d34e969c21e0cd60f0cf4e7eef2",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ScalarJetAlgebra.lean": {
+      "blob": "92d641c9c0c82f5ae14d2230d0818ffb95b90512",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ScalarJetExpression.lean": {
+      "blob": "bd0ec0c70dd74ad5b7ba46bb202ee39a86b32b1a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ScalarJetPrimitives.lean": {
+      "blob": "2758de40484993649229757011fcdeaf8b5376f9",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ScalarJetReference.lean": {
+      "blob": "3832e7720a6d690d5ae1af9bdb4da7a956e49c1e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ScaledBesselJets.lean": {
+      "blob": "e680764cb928be5d32a786dc1be94a42912ed79c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SecondOrderOperator.lean": {
+      "blob": "4ef8333c96f1e85a8c6ca8f62ff89c0fcfb21eb1",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SeenAdjoint.lean": {
+      "blob": "140926cfd98c58be69e7fd61f79905f916657376",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SeriesJetConvergence.lean": {
+      "blob": "43567f34dcf2a2ad452ee63eb2a219e7654bb70c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SeriesTailCertificates.lean": {
+      "blob": "ca9cf397b35fe85b3996bfc3423246cd65c2a9de",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ShapeJetCertificates.lean": {
+      "blob": "6e6e67ee8fa2153b6ff1ea49d223c9caa36c618c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ShapeMomentCalculus.lean": {
+      "blob": "632eda94645dd0f2c2ca441f43bbbbcd3267835e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ShapeNumericalCertificates.lean": {
+      "blob": "aa5418da9e72cd92b00ca89d858e9b0d81c7f928",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SharedOperatorMemo.lean": {
+      "blob": "18b71831aed46912d6410983eb19cf2ca00b177f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/ShiftedExponentialRange.lean": {
+      "blob": "94a90befb43569fb82a8e2357b20f01746832700",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SigmoidJvp.lean": {
+      "blob": "45c8bf193c9070fac0f6523a9c2e0cf6a21e3672",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SigmoidSharedExp.lean": {
+      "blob": "952b19ca0e893b37e9d2120e900e1452a323e580",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SignedIntervalCertificates.lean": {
+      "blob": "d130d5d8f7d50bfd226449d97cd3181e3e0add06",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SmoothRealIR.lean": {
+      "blob": "808db0f5551f3ea8a9b6e82203e0adb0a05514c5",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SmoothSharedPlan.lean": {
+      "blob": "a953734ee56be615b4d97d69d080c783f3f7b4a7",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SoftmaxCovariance.lean": {
+      "blob": "1244e806a262db4b26fbedb6e5ff3de9ab7da82f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SoftmaxNormalization.lean": {
+      "blob": "847b462cb9799429def5789cfba4e46691357b90",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SoftmaxOperator.lean": {
+      "blob": "4b0f6004e7c26dce5452fef874a27ea23f323fb8",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SoftmaxRealJvp.lean": {
+      "blob": "4d5c9a7d99c14e949257b700ea5de3d34f97205b",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SoftplusDerivative.lean": {
+      "blob": "0306e71efe9537add0e337587d8d15a6d1d49837",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SoftplusRewrite.lean": {
+      "blob": "1d176ffeae87a71270aef8d15664bb4c78e760d2",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SparseIndexContracts.lean": {
+      "blob": "ca11dec349fe2431eb9d7774f422f43c0fb95424",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SparseRowsRecognition.lean": {
+      "blob": "29151e10699e14b95016f896a7ad2c9b16a965d4",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SpecialFunctionCertificate.lean": {
+      "blob": "b0f49b388cc9295c9f749c5b9fb408f668284e95",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SqrtJvp.lean": {
+      "blob": "f0eb2becbe4ca9f2c3b625671160d529d867b243",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SqrtSquare.lean": {
+      "blob": "abc66ee79219adb5f7f1d268b7086d23c7193784",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SquaredDistanceTranslation.lean": {
+      "blob": "39ed605be91e0f8546738463f000441f6e3baf61",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StableBoundedTransform.lean": {
+      "blob": "434adea3bb6e1fe06809f54794b9f8fce96a7e16",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StableLogDifferenceJet.lean": {
+      "blob": "85163d1c25f530cfe33952e908fe6fbd1151b04c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StableRangeCertificates.lean": {
+      "blob": "18f1a03d1fc2ee807d6aacaf6180aa699b4b620a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StableReductionCertificates.lean": {
+      "blob": "f64fba6c46db21a9419eb878741fe9ec1cda242c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StorageToleranceContracts.lean": {
+      "blob": "d6d0aae50d85115d7f6b6231ad042421596b2197",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StructuredAD.lean": {
+      "blob": "a73b323859c3fadb96d62fd66c414b6bc486b670",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StructuredBytecode.lean": {
+      "blob": "cdd5afb0baaab6588b4925edac2035047eb0bfba",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StructuredGraphReference.lean": {
+      "blob": "7663a73b8c9eecf5db65430e4009a6cfb4333952",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StructuredLogDeterminants.lean": {
+      "blob": "00847ab72cd13587e1683d254cd385cc61bcc41f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StructuredReplay.lean": {
+      "blob": "d070e8f61f132cef79d61f9f1c8b1b4e3d53be6e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StructuredTraceFixture.lean": {
+      "blob": "40e90a0ebc29cc3ad750b502a67ebb01fb489648",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StructuredWire.lean": {
+      "blob": "cdd6c019ee98d2cc2bb571e0b43c950144601d56",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StudentTSharedScale.lean": {
+      "blob": "5eb46cc0097975e0855811c5319faec23c2fe5e7",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/StudentTailCalculus.lean": {
+      "blob": "e8ea642637ff054ae3e2bca9db024fcf411ee311",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/SymmetricEigenSensitivity.lean": {
+      "blob": "a96010d9b68fd482b22b5367db63092d9c0f70e0",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TanhRealJvp.lean": {
+      "blob": "797e1fdb5cb83e0deaf132abc87d20612615f815",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TargetModeContracts.lean": {
+      "blob": "ced7540b9f46c746acd54e33bc259c3dd9471d8b",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TriangularResidual.lean": {
+      "blob": "5802318c3410f7a388adec84c3cfc5a6f9239a88",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TriangularSubstitution.lean": {
+      "blob": "384d57129154ed0f2fc2278847c9098fa3629c57",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TrigRangeCertificates.lean": {
+      "blob": "1e29b127207b4ba17ef788b654d2b34f1aec9406",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TypedArenaContracts.lean": {
+      "blob": "5ae55a79e09f3be3a49d80b3b83cff6e008d69e8",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TypedGraphAdmission.lean": {
+      "blob": "ad11bb2be15f636c9261d856eb14949814ea7a30",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TypedGraphDerivatives.lean": {
+      "blob": "2ac0304e45171693ee0c871bbf839b9640e716bb",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TypedGraphLiveness.lean": {
+      "blob": "0642b588c96c51166f3403f03640c96bf9a5fd04",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TypedGraphReverse.lean": {
+      "blob": "49549c189ba3a930cffc196905148a92315463fa",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TypedOperatorPlan.lean": {
+      "blob": "51f8ab37e8115ec88590908fd7d8c9329655e0a8",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TypedScalarGraph.lean": {
+      "blob": "261fd40bf3cf924aac17edd5e2931cb5ae381800",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/TypedShapeMetadata.lean": {
+      "blob": "9e563547fbf3f60aa686ee8ae2a6501b6ad3c04c",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/UnifiedCompiler.lean": {
+      "blob": "3c607a274e5b8d67c1cc9bdfca7b1bb85a27ce74",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/UnifiedDAGCalculus.lean": {
+      "blob": "4c4cbfb11afe9cd50ebac7d368894795475f559a",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/UnifiedDAGReverse.lean": {
+      "blob": "3ed9cdc06de581e0bf20ad4959cb3a5e4a9bb8ca",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/UnifiedDAGSchedule.lean": {
+      "blob": "6981b40a374f31940b7b32ba4afef5ad288f3224",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/UnifiedOperatorDAG.lean": {
+      "blob": "f4b70c4d7004a933cced6ff73706cc08f8bb6c60",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/UniformKernelStatistics.lean": {
+      "blob": "a1fe5aff23974dc436b9fd2781d0c2d99fb8fd11",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/UpperGammaMoments.lean": {
+      "blob": "73c2e1a5ee70cf6649cdff610cb6372691fdefa7",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/V3IndexedWire.lean": {
+      "blob": "42fcf6315325447a9770b886193f6dae35239d6e",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/VariablePowerClassical.lean": {
+      "blob": "a817fb338ad0bd93837f076acebf80122f104fd0",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/WeightedNormalTransform.lean": {
+      "blob": "87e62e8b060c536d56944a8212e229a13c374dd2",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/WeightedProbabilityIntegrals.lean": {
+      "blob": "39efd82e15aaf70892ec5a36c37b9b2495f9b83f",
+      "mode": "100644"
+    },
+    "research/mathlib/cases/WoodburySolveCertificate.lean": {
+      "blob": "9f2292c8f43a07083c90d4c6ee8677d082807f21",
+      "mode": "100644"
+    },
+    "research/mathlib/corpus_operations.csv": {
+      "blob": "acc3e5c1cafc3fe1aa2d3080af3b4747643f756f",
+      "mode": "100644"
+    },
+    "research/mathlib/imports.txt": {
+      "blob": "7741995a769fd6510065a3c421d29958d19afa10",
+      "mode": "100644"
+    },
+    "research/mathlib/operation-obligations.csv": {
+      "blob": "6e4543d11f7cffd859ff2ae96d036a07962bdb18",
+      "mode": "100644"
+    },
+    "research/mathlib/round16-proof-gates.md": {
+      "blob": "5caf1440cba765eeb3e09c831b6790500e2e5215",
+      "mode": "100644"
+    },
+    "research/mathlib/round17-proof-gates.md": {
+      "blob": "6b6cea6702470b19d6dccab79ae62d625cc68a7a",
+      "mode": "100644"
+    },
+    "research/mathlib/round18-proof-gates.md": {
+      "blob": "fcee337ab2ab103df52347ed84ed89ff0378223a",
+      "mode": "100644"
+    },
+    "research/mathlib/round19-fixtures.lean": {
+      "blob": "1e4e57980f6a9e13df1d16ce5a9de483266fa367",
+      "mode": "100644"
+    },
+    "research/mathlib/round19-proof-gates.md": {
+      "blob": "9c9676e5ac16cb22d17d6fd89e4cf23fd9618501",
+      "mode": "100644"
+    },
+    "research/mathlib/round20-fixtures.lean": {
+      "blob": "a1bd0243c1577bee76bd5440cca8d907a1cf5473",
+      "mode": "100644"
+    },
+    "research/mathlib/round20-proof-gates.md": {
+      "blob": "7688f889d006100ce4e9c613e05a2ffde9521cc2",
+      "mode": "100644"
+    },
+    "research/mathlib/round21-fixtures.lean": {
+      "blob": "2a1cd603a0927ebf4e267168ec3dace441ed1dbc",
+      "mode": "100644"
+    },
+    "research/mathlib/round21-proof-gates.md": {
+      "blob": "ed8826bfd7eed47ef7228a3ed4caf19e4aa80aa1",
+      "mode": "100644"
+    },
+    "research/mathlib/round22-fixtures.lean": {
+      "blob": "c6f9d3218fcd623bad68417e5048af517049513a",
+      "mode": "100644"
+    },
+    "research/mathlib/round22-proof-gates.md": {
+      "blob": "defd40347e9653903a7eb050403c1a5262835e88",
+      "mode": "100644"
+    },
+    "research/mathlib/round23-fixtures.lean": {
+      "blob": "3ff69d2dc5ef3cfa8e13f02ee0f586f65576c6cb",
+      "mode": "100644"
+    },
+    "research/mathlib/round23-logdiff-fixtures.lean": {
+      "blob": "0f01e144ca3aa971f24429a252ef5c612a4aa1e4",
+      "mode": "100644"
+    },
+    "research/mathlib/round23-proof-gates.md": {
+      "blob": "bc64dfe40554bea7970e7f84d4ac7d40a983b702",
+      "mode": "100644"
+    },
+    "research/mathlib/round24-fixtures.lean": {
+      "blob": "9fb20836a4bba0f554755f377b53d6c44dd66424",
+      "mode": "100644"
+    },
+    "research/mathlib/round24-obligations.csv": {
+      "blob": "02ba009baf8377b073910383dfc4730dac951cce",
+      "mode": "100644"
+    },
+    "research/mathlib/round24-proof-gates.md": {
+      "blob": "b95000cf7bfb6d8624adf2bea13e02a4e57ec2ee",
+      "mode": "100644"
+    },
+    "research/mathlib/round25-fixtures.lean": {
+      "blob": "ec01c005ea664ca72f2df088ee4dce514a77a721",
+      "mode": "100644"
+    },
+    "research/mathlib/round25-obligations.csv": {
+      "blob": "19a2271496699b0e85e2e8254978b5647b98849b",
+      "mode": "100644"
+    },
+    "research/mathlib/round25-proof-gates.md": {
+      "blob": "09b6869a69604dd6671e678c12eebef83385289e",
+      "mode": "100644"
+    },
+    "research/mathlib/round26-angle-fixtures.lean": {
+      "blob": "4414b50143cbc8854e135e2f1aa633d323024b4b",
+      "mode": "100644"
+    },
+    "research/mathlib/round26-fixtures.lean": {
+      "blob": "f5084993088fc44a5142895dd745c6a4e7f462a4",
+      "mode": "100644"
+    },
+    "research/mathlib/round26-normal-fixtures.lean": {
+      "blob": "d44f017805542d3e444568841200be3857b235c2",
+      "mode": "100644"
+    },
+    "research/mathlib/round26-obligations.csv": {
+      "blob": "481486848be812ef80a8e2cb54c64f2c496098e2",
+      "mode": "100644"
+    },
+    "research/mathlib/round26-proof-gates.md": {
+      "blob": "793bc96171843aecd37fa78bed6aefe300cc9a61",
+      "mode": "100644"
+    },
+    "research/mathlib/round27-fixtures.lean": {
+      "blob": "6bf9c3ade3e944e4222f536c14a9f11037fb709d",
+      "mode": "100644"
+    },
+    "research/mathlib/round27-obligations.csv": {
+      "blob": "fc7f920be8ad8d3fa3d84ff720db75c1fe80e498",
+      "mode": "100644"
+    },
+    "research/mathlib/round27-proof-gates.md": {
+      "blob": "871c2a25f562ba09a9c60ec6fa9f89528aaece9d",
+      "mode": "100644"
+    },
+    "research/mathlib/round28-backlog.md": {
+      "blob": "3317796b8e0b221c91b8920a2e67688d3eca9c63",
+      "mode": "100644"
+    },
+    "research/mathlib/round28-fixtures.lean": {
+      "blob": "a77ab39f41f5cc43ab927983dd05fb24d1a3240c",
+      "mode": "100644"
+    },
+    "research/mathlib/round28-obligations.csv": {
+      "blob": "357abed501c443d5d985c4b464759c6221131f36",
+      "mode": "100644"
+    },
+    "research/mathlib/round28-proof-gates.md": {
+      "blob": "fbc8712fd9c2a72c45f0fdabcc572e551391001a",
+      "mode": "100644"
+    },
+    "research/mathlib/round29-backlog.md": {
+      "blob": "caedc79b6de97f8881fe2a39f8a811af00914be3",
+      "mode": "100644"
+    },
+    "research/mathlib/round29-fixtures.lean": {
+      "blob": "f3c3626719a5bbfe5082a756b68ca88a01e343a4",
+      "mode": "100644"
+    },
+    "research/mathlib/round29-obligations.csv": {
+      "blob": "a163a5f904ec9d0497b205848b390a3692822ec8",
+      "mode": "100644"
+    },
+    "research/mathlib/round29-proof-gates.md": {
+      "blob": "95969a21d4e9f17d39bae08bf5d5a19fcb03a55a",
+      "mode": "100644"
+    },
+    "research/mathlib/round30-backlog.md": {
+      "blob": "7649873c84d660078c0593351c8ac2c7af9f0cea",
+      "mode": "100644"
+    },
+    "research/mathlib/round30-fixtures.lean": {
+      "blob": "853c662635bed06c321338bbcfc86729bc26ccab",
+      "mode": "100644"
+    },
+    "research/mathlib/round30-obligations.csv": {
+      "blob": "80eb5bca3e9159fbbfe5f83eb66b2c984a238468",
+      "mode": "100644"
+    },
+    "research/mathlib/round30-proof-gates.md": {
+      "blob": "a28e2922b0c30f2c777f4c706cc0bc9db6f307ae",
+      "mode": "100644"
+    },
+    "research/mathlib/round31-backlog.md": {
+      "blob": "62a45d0b1d5203e2d9425694551617ba9effeefa",
+      "mode": "100644"
+    },
+    "research/mathlib/round31-fixtures.lean": {
+      "blob": "bb901c8a8d7cac985b1224df9cfcebb80af426a1",
+      "mode": "100644"
+    },
+    "research/mathlib/round31-obligations.csv": {
+      "blob": "d0e49e1b0a847d631f5a78bd63c0e12b5a48539a",
+      "mode": "100644"
+    },
+    "research/mathlib/round31-proof-gates.md": {
+      "blob": "b1c9d1e2edb96db7e554173bf510f9242a615d44",
+      "mode": "100644"
+    },
+    "research/mathlib/round32-gamma-fixtures.lean": {
+      "blob": "616c020743bfbd331e8cd43a959f439cb5498357",
+      "mode": "100644"
+    },
+    "research/mathlib/round32-obligations.csv": {
+      "blob": "a0c7ae2ec274042a8dc03f4e89913c825c74a63b",
+      "mode": "100644"
+    },
+    "research/mathlib/round32-proof-gates.md": {
+      "blob": "eb4fe47110c859ce4b0dea5e1383b2f982f765d0",
+      "mode": "100644"
+    },
+    "research/mathlib/round32-stages.md": {
+      "blob": "ba5be12c1e054d80096a5619922c24c75fa0b108",
+      "mode": "100644"
+    },
+    "research/mathlib/round33-gamma-fixtures.lean": {
+      "blob": "76bfd91cf0679392b0a12556c8943fb6b1237a1c",
+      "mode": "100644"
+    },
+    "research/mathlib/round33-obligations.csv": {
+      "blob": "7e6eebd41ea12237e77fb7d61c712146925cd99d",
+      "mode": "100644"
+    },
+    "research/mathlib/round33-proof-gates.md": {
+      "blob": "5ef6078600dd12394a68560492d7e3c5e79bc9c0",
+      "mode": "100644"
+    },
+    "research/mathlib/round33-stages.md": {
+      "blob": "dfb92eadb889cf9cdfe341a07305ffa35264ff8d",
+      "mode": "100644"
+    },
+    "research/mathlib/round33-unary-fixtures.lean": {
+      "blob": "381883d5f4de13a2c8847c09fc056554f138a863",
+      "mode": "100644"
+    },
+    "research/mathlib/round34-beta-fixtures.lean": {
+      "blob": "283779d651b074164ffcc0d432671ed8816eae2d",
+      "mode": "100644"
+    },
+    "research/mathlib/round34-obligations.csv": {
+      "blob": "f273717b63a3a67fa6d73b0a322ea32a49849baf",
+      "mode": "100644"
+    },
+    "research/mathlib/round34-proof-gates.md": {
+      "blob": "488193622ee11672c368e8b56f59dc1e4f9c3584",
+      "mode": "100644"
+    },
+    "research/mathlib/round34-stages.md": {
+      "blob": "013d12e61f093c822d6d714e52b2528b0e6ef6d8",
+      "mode": "100644"
+    },
+    "research/mathlib/round35-proof-audit.md": {
+      "blob": "b4d43a4a92c7547fe4fd343aaab33f759ab24747",
+      "mode": "100644"
+    },
+    "research/mathlib/round38-proof-gates.md": {
+      "blob": "1582fae49336c63f0b5837bc64736788ae00fd8d",
+      "mode": "100644"
+    },
+    "research/mathlib/unified-compiler.md": {
+      "blob": "38d25a34aaca40f181285389cf288a5bf72daa32",
+      "mode": "100644"
+    },
+    "research/mathlib/verification-frontier.md": {
+      "blob": "c86c8c9623e961f2e3c3ecddaab48f973c813880",
+      "mode": "100644"
+    },
+    "research/runtime/README.md": {
+      "blob": "c2346f44a401c9094b3dba390e8a51abddf2f2f5",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/.gitignore": {
+      "blob": "b83d22266ac8aa2f8df2edef68082c789727841d",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/Cargo.lock": {
+      "blob": "1bbfc3eb54a0c233761197807ac73f6e7bd867aa",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/Cargo.toml": {
+      "blob": "0517dce29e6f79525d807312dcd63d91acbb4a67",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/README.md": {
+      "blob": "7a04fe17456897e153009bfa938bdcd57795ed28",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/examples/basic.rs": {
+      "blob": "c023e4f9f9a0892ebae5f3a940e645d8872db62a",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/examples/dense.rs": {
+      "blob": "dcb65fa0f72cc8fc93fbe8852df6652f7524b406",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/examples/operation_registry.rs": {
+      "blob": "359b6ff4fbc8f996ec9d8761db5f5b2c82e7ea74",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/operation-registry.csv": {
+      "blob": "f7262b3e288b6112a6b4fe5b83dc2aceb594b345",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/src/dense.rs": {
+      "blob": "2e8fc13046abcbb00cc342b33a8dc6bc0fe98d68",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/src/graph.rs": {
+      "blob": "a171df53d2d6cc4bbd1212a8a1643782411d6796",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/src/lib.rs": {
+      "blob": "36ba3706e725c3e92074c684217cc7b52efb5088",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/src/plan.rs": {
+      "blob": "90fbf82848fed2f2fa516c04e1cc94bd789fec13",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/src/registry.rs": {
+      "blob": "2978939c3d96d3ca76ed2894e17576a3ea2c0a77",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/tests/general.rs": {
+      "blob": "0dce688ccf27c718246866b31360f428f5ad2f1c",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad/tests/unified.rs": {
+      "blob": "a7149ee7dcb019c5510b70bc465054a8d48560cc",
+      "mode": "100644"
+    },
+    "research/runtime/axiomad_v2.py": {
+      "blob": "679a9bb4f923bfca2241a036abc337e104eff8b0",
+      "mode": "100644"
+    },
+    "research/runtime/bench_gradient_upgrade.py": {
+      "blob": "c486de8b5471fd4aa977f183af4cf4e2e70250b1",
+      "mode": "100644"
+    },
+    "research/runtime/bench_qr_experiment.py": {
+      "blob": "def2458bef4d1b61d258a40a07a605459aef6ece",
+      "mode": "100644"
+    },
+    "research/runtime/bench_stan_phases.py": {
+      "blob": "169c115045b70c125c1fc598bf4eba6bc1f3c49c",
+      "mode": "100644"
+    },
+    "research/runtime/check_native.py": {
+      "blob": "c20c818322cd76cb8255ad7cf7c7675547c39e10",
+      "mode": "100644"
+    },
+    "research/runtime/check_next_native.py": {
+      "blob": "0b602cb8fce9f9994525f440d82576a8b233294a",
+      "mode": "100644"
+    },
+    "research/runtime/check_round13.py": {
+      "blob": "40fe5118b051b821686b55b6f218ad6b060abe3e",
+      "mode": "100644"
+    },
+    "research/runtime/check_structured.py": {
+      "blob": "eb33f527852479cb9576140b0df234a217b71ffa",
+      "mode": "100644"
+    },
+    "research/runtime/compare_bridgestan.py": {
+      "blob": "d59a5c3d90bde5937326b7227e34bb63a719491d",
+      "mode": "100644"
+    },
+    "research/runtime/execution_cost.py": {
+      "blob": "449eb4356bb1e142ec4837c4d9007a8ec9249e4d",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/bench/regression.stan": {
+      "blob": "453abf700df6c5b7c3fe4fe30a40eefe52d47315",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/bench/v4_fixed_scale.stan": {
+      "blob": "9f12ba3304324347894cb26eea5322b330d1ed74",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/README.md": {
+      "blob": "25a6d0e40da522776b0cc3e2a6d79960c92c32e6",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/blr.sexp": {
+      "blob": "8c6a74a3b4d1a7aca5fb24a73a4843094444225e",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/bounded_loop.sexp": {
+      "blob": "923971891b05874127735f6b96f0f681b4f5256b",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/bounded_loop.stan": {
+      "blob": "c3fbfdc6b24af6e0af2765a1ac77aa2416264fd7",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/densities.sexp": {
+      "blob": "bf49ce1331f3a738a075e3bda7663f460b732d21",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/densities.stan": {
+      "blob": "762ac80dd8f3bb5c79a7e3ee170284342cc1b856",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/eight_schools_centered.sexp": {
+      "blob": "f9d03ec876e61663e1b8588a2025131298dae06b",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/eight_schools_noncentered.sexp": {
+      "blob": "6f169fe95af02ccedcb24cd165bd89a5f8978033",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/generic.sexp": {
+      "blob": "6c6d675a5158569ae3d9a8a87b39e43881baf28c",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/generic.stan": {
+      "blob": "011d29110ce09af477281376ad5bc075cdd4280a",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/target_modes.sexp": {
+      "blob": "3463365352402f9cda569675c31a247e2d5df9fd",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mir/target_modes.stan": {
+      "blob": "ce91c4e0bd042aa5ecf04520ee655379bf741c42",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/mixed.axd": {
+      "blob": "f8f52c04d9a2e527c51f38a44d48cc9c19028a8d",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/structured-expected.json": {
+      "blob": "c844035e2819d04c572fc2d0c477fdcbebce5132",
+      "mode": "100644"
+    },
+    "research/runtime/fixtures/structured.axd": {
+      "blob": "ba10228bfe0e4edaf841aa923b40bb39434a7afe",
+      "mode": "100644"
+    },
+    "research/runtime/native.py": {
+      "blob": "3f1aab59c26e1afdd1568cb50d125b9362e65644",
+      "mode": "100644"
+    },
+    "research/runtime/native_certificate.py": {
+      "blob": "41e81bcbeb31e9609dcf0969003c5d9f8cea0ea5",
+      "mode": "100644"
+    },
+    "research/runtime/normal_reference.py": {
+      "blob": "d6412c5e03f0d6a2a04ce3f4755e740140961b02",
+      "mode": "100644"
+    },
+    "research/runtime/qr_experiment.py": {
+      "blob": "34aeb8a7afce7549a7671781b908567667331671",
+      "mode": "100644"
+    },
+    "research/runtime/round15.md": {
+      "blob": "c84f03523c5d7c96669379efaca4e8e379f767e8",
+      "mode": "100644"
+    },
+    "research/runtime/rust/Cargo.lock": {
+      "blob": "fd309c265c91a82e54a77c4e4f43da3418954b1b",
+      "mode": "100644"
+    },
+    "research/runtime/rust/Cargo.toml": {
+      "blob": "e7ad3d8235e3a90b06ec0b47d94d5681be9d073c",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/certified_arithmetic.rs": {
+      "blob": "687f21663adb3f213ee9a3415ba254d2c584e5f7",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/exact_arithmetic.rs": {
+      "blob": "f9b413bba77aa3d5765e6775641fb85ae2662208",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/float_trace.rs": {
+      "blob": "53e3d9a0a28f92a5cae050358aa554141957eae7",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/fused_normal_bench.rs": {
+      "blob": "bb5c9dd5399198b1e4813bfbd991da397da958ad",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/half_storage_trace.rs": {
+      "blob": "37a55015702045e3e0d03a8209db7c80ce8dd656",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/observed_arithmetic.rs": {
+      "blob": "448dcfebffdc6f56478b7303d5f8eff982c571ff",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/rounded_ssa_probe.rs": {
+      "blob": "88090d37f5ae31822bad5226b7a2d1c21541ddaa",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/structured_bench.rs": {
+      "blob": "e77345890fc2548fc79ee032acb63c56d33f72c6",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/structured_certificate_trace.rs": {
+      "blob": "6ee2b4138c59f03837a49e9379818288ed35a22f",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/structured_next_bench.rs": {
+      "blob": "9197aca557cd8a6269f5b047407f2bb5d211fc36",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/tape_certificate_trace.rs": {
+      "blob": "b0abeec1755130ddd043e325182c4f0558ed823c",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/unary_certificate_trace.rs": {
+      "blob": "27fbddbabc3fa0e661643cd7930de71c11cc7641",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_bench.rs": {
+      "blob": "558c570c4e43895bffc31fe1de45dc123038305f",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_bulk_layout_fixture.rs": {
+      "blob": "bf735e989e2179dc0a51eb758670c16b00bf0537",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_compact_blocked_bench.rs": {
+      "blob": "fbc0e274682555f262c89b8b2212d9b7184a6100",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_density_bench.rs": {
+      "blob": "1d12e3420dc5cdebd56f571ac05fd379177308fe",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_density_trace.rs": {
+      "blob": "4e069a60d68f75cbdf71e9ed3a63b804543d470c",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_glm_bench.rs": {
+      "blob": "421fb85eb0e7b8044d2a02f3c95527454f0d481d",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_grouped_bench.rs": {
+      "blob": "354a866592eba5b29ba1183ccf697a9d5e25cc1f",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_layout_fixture.rs": {
+      "blob": "1cfd8058d6092f1b54233cf2354fb4bee655bfa1",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_logit_trace.rs": {
+      "blob": "25f8fdc0fb1de066b508125bf0a266b7bb5c8bd0",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_precision_bench.rs": {
+      "blob": "5acaec53c02ba38edfd049ea3364aaabd481474a",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_qr_certificate.rs": {
+      "blob": "68338816aa877d99745788939c605be7e8380345",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_round58_trace.rs": {
+      "blob": "667eaab121a63a3d65a0a83b99b970153ed81121",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_simd_fold_bench.rs": {
+      "blob": "77c1ed1a110b724e12b035301b01650934f5bf04",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_special_trace.rs": {
+      "blob": "95aeac9a2955a1aa64a019fd4f3bfb58414cc23c",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/v4_storage_tolerance_trace.rs": {
+      "blob": "2ab19154f78c21b3494c44fcf2b862e96567115a",
+      "mode": "100644"
+    },
+    "research/runtime/rust/examples/wide_rounding_probe.rs": {
+      "blob": "49271c21384d01abcf51ad00f55bce6cdc21c2d8",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/bin/axiomad-scalar-certificate.rs": {
+      "blob": "43988c75eec8a00cf8537bfa0354c13d15275a3a",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/bin/axiomad-structured.rs": {
+      "blob": "ba5ca26f1b7e8391a85b6f6a1c4eddcfa11d3a16",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/checked_scalar.rs": {
+      "blob": "c1d789cd9900a0ef483cb575fbfaf3e3ecf9f269",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_arithmetic.rs": {
+      "blob": "019b67e1eebe695dfbada81ff45f8c046bdb6b5a",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_dot.rs": {
+      "blob": "565e0dedaedf00cfb867686cff325bbd9a2da75f",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_extended_arithmetic.rs": {
+      "blob": "678978b189aa198032bdd09dcab67bb297d49d8c",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_matvec.rs": {
+      "blob": "8a2fc16381052e38817952a3fdbae1fc32621e3d",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_matvec_active_all.rs": {
+      "blob": "3c8f0d237cded92bf7b4960e16ea1ba3751ef38b",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_matvec_all.rs": {
+      "blob": "bdb6ea135f6c483c2ced6b80b2ca2e61bfce4afc",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_matvec_dynamic.rs": {
+      "blob": "029ff4868f4fa817c7757485415711f5409a17a4",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_matvec_graph.rs": {
+      "blob": "9a22c9ed54e282e30a93af81af0bea001b98b209",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_matvec_pullback.rs": {
+      "blob": "269036f971bb9342f61ae40ffcb8824ccf7f90b0",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_matvec_ssa.rs": {
+      "blob": "dbc96f6cb0dfdca4e8fd829b5b66ec7ef195e3d1",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_matvec_ssa_extended.rs": {
+      "blob": "747c1dd7b827955a9c42663166f79c65bc8a26aa",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_negation.rs": {
+      "blob": "f48392a550e5b79acad10709bad62a3cf089cfbd",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_ssa.rs": {
+      "blob": "966a86f064fd84541b63a15cf270933b5464e9a2",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_ssa_extended.rs": {
+      "blob": "4953496a766857a9d10ff81b3e988b54d4ac800e",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/exact_sum.rs": {
+      "blob": "9d4cceddeaaf52a33ef24b98069f870a57facae3",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/ffi.rs": {
+      "blob": "7209d553c42feb290a1eb93bcb404c9c4a961dbc",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/fused_normal.rs": {
+      "blob": "91ab24d73896b3535fdff380be2e1c7f76ed36e1",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/lib.rs": {
+      "blob": "abb47076081f6450a9665774378d30dd86bcf70c",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/main.rs": {
+      "blob": "34385369246c069aa03116bedb1f00637de08c90",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/native_guards.rs": {
+      "blob": "6dda47f4428d759b9012e28951de61b721484645",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/rounded_arithmetic.rs": {
+      "blob": "44ce796e238ed01d881c0917f5c42ae69f89ffd7",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/rounded_ssa.rs": {
+      "blob": "3ef91c76b81980af46891c021b614f078a08b2e0",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/structured/adaptive.rs": {
+      "blob": "eb0173fd88a94c4e992bd47401beed97019538aa",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/structured/execution.rs": {
+      "blob": "b7cf0482e95ec6e590bf40fbff7bb02d18ad6c7d",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/structured/first_order.rs": {
+      "blob": "b8c1dbc87644abe6cf4aeab113be0f49168ff998",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/structured/mod.rs": {
+      "blob": "3f8192bf83cfa5fca80fb69dc3eafd574e3e2da7",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/structured/recognition.rs": {
+      "blob": "23351620d6b1930158c9e20d05c605ad229b8518",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/structured/scalar_lower.rs": {
+      "blob": "adb3b1e397a3328e36894d04c2454d41a405e5b5",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/structured/simd.rs": {
+      "blob": "e0a306a71f70c6544de82d4dc0f4a0bbef7512d1",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/structured/solve.rs": {
+      "blob": "5bdc159788c0269fc2aeb2e222676257e660af32",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4.rs": {
+      "blob": "56b8f234b35b2402e056f163c1fa8ee4cf1dec4d",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_arithmetic.rs": {
+      "blob": "e238154362997ecf515eb32495db6a62b43b86f1",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk.rs": {
+      "blob": "69efa2062ffbf1be43f552bd83adbf807075ef4e",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/blocked32.rs": {
+      "blob": "d3489cc5ca3df9f4372a1f55d5ac97daa212bacc",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/blocked_glm.rs": {
+      "blob": "5e23571d6d9c8a0721577045bf9f09e2c754d2ee",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/blocked_logit.rs": {
+      "blob": "e80ab62307ab510a727a6766aa96987b59f23346",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/certified.rs": {
+      "blob": "4218c0dae91cb1d31cd0eaa62a20350783fa46e0",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/certified_wire/candidate_decimal_bytes.rs": {
+      "blob": "117ae81620aa34537a17da18578c3d9d88b8521f",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/certified_wire/descriptor.rs": {
+      "blob": "1d476061595eae151b71f53eee82ba45118f818c",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/certified_wire/framing.rs": {
+      "blob": "7da131a2b9c7b16ddca4fddb22bbca0fac83df42",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/certified_wire/group_words.rs": {
+      "blob": "9190f15115c21acdae64c40b72c8534892d09f73",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/checked.rs": {
+      "blob": "d46bd23e508bce3073e108a1a263ff43349148f2",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/fold.rs": {
+      "blob": "b9ea01f72de59762f2f5c3b0b1a36ad27885174f",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/group.rs": {
+      "blob": "895e33175678482bb3b9b5c9032376df300b439c",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/half.rs": {
+      "blob": "46b1df120bb38acafd99ec2871f15c00bde803ec",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/logit_simd.rs": {
+      "blob": "aee7b82fdc674edba01a16517c9b8ef182ef46ea",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/optimize.rs": {
+      "blob": "8a619da8d0f29bac339d4647d4605a3f07667520",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/precision.rs": {
+      "blob": "13457fde57353d0b32c88f7becb14eb1d9086a71",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_bulk/simd.rs": {
+      "blob": "3a18821a257158a5e092a5f5e2c5cd013b7e5d43",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_negation_graph.rs": {
+      "blob": "6203fa47ac429e555c0d0b3983c4db89ac38edb6",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_probability.rs": {
+      "blob": "ba2aaa050cd02aed23bf76dd51e7dd23d635e269",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_special.rs": {
+      "blob": "b327607c8be17d29bb1ff13f0f9ca64ac24b33bf",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/v4_special/round58.rs": {
+      "blob": "b5e6e117bd19555f348ff5eed5cd009ea8311ac2",
+      "mode": "100644"
+    },
+    "research/runtime/rust/src/wide_rounded_arithmetic.rs": {
+      "blob": "a530edb516de1f8150d5bfc44ab075390ab0642b",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/arithmetic_trace.rs": {
+      "blob": "4fb04080703d8a713acb7dec636fc3f92c2a4991",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/exact_arithmetic.rs": {
+      "blob": "39cec469b87f389c25dee833b632f1f1c197af8a",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/exact_dot.rs": {
+      "blob": "f946366f4d3a4e59fcd4e3780044281211b96c2b",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/exact_extended_arithmetic.rs": {
+      "blob": "6439c090bfbe7b00e73353522d04de98e297470b",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/exact_matvec.rs": {
+      "blob": "1034d895a8c6b4bf36d5c8d6347b45ae3490a122",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/exact_matvec_composition.rs": {
+      "blob": "218fd296cbabf8b9e1aa7db58d4308f2efc9f739",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/exact_matvec_pullback.rs": {
+      "blob": "3b9f35dab3eddd20067ef93cd4ec79784400f460",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/exact_negation.rs": {
+      "blob": "6468ef7735c5ff6ed0834930f0160352ee3adc0c",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/exact_ssa.rs": {
+      "blob": "2f70b73e4147445ec3a0ea913b965a70ede2c95c",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/exact_ssa_extended.rs": {
+      "blob": "04b59c3b8df60ee3752e47f07677b1d0a4eb0c14",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/exact_sum.rs": {
+      "blob": "74a05263fc0a381ae48b94f84930e4f420a6440f",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/rounded_arithmetic.rs": {
+      "blob": "b86a1ad7b736277a0887a215b5948d2980598953",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/rounded_ssa.rs": {
+      "blob": "6e568567df40a992790264605b89f11d3444a152",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/structured.rs": {
+      "blob": "a32bc5a86ef3de2957faa3a50b540bea8c599aee",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/structured_next.rs": {
+      "blob": "502edc296d9ae793d17a6237f880a2022261d63e",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/structured_solve.rs": {
+      "blob": "e43d212fab9eb49fedc078efe3f93c67e78e6cf2",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/v4.rs": {
+      "blob": "0beb8e0c6e191810976f9761e02d4a0f6caa2ac5",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/v4_bulk.rs": {
+      "blob": "a9bb790562eea1dfd4052fb83484f63d90c97388",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/v4_negation_graph.rs": {
+      "blob": "196b43d702220939031cdfb6d2cb751a9b20b78a",
+      "mode": "100644"
+    },
+    "research/runtime/rust/tests/wide_rounded_arithmetic.rs": {
+      "blob": "25b54b7e6eeab5f6aedb1a4afcecc5006e6370a8",
+      "mode": "100644"
+    },
+    "research/runtime/solve_certificate.py": {
+      "blob": "1668a8a005cada6f8912f282e89c15e01da9fc58",
+      "mode": "100644"
+    },
+    "research/runtime/stan/build_v4_glm.sh": {
+      "blob": "0f391ff7b6fc71340bf5af5363b8c49f70079123",
+      "mode": "100644"
+    },
+    "research/runtime/stan/v4_fixed_scale.stan": {
+      "blob": "9f12ba3304324347894cb26eea5322b330d1ed74",
+      "mode": "100644"
+    },
+    "research/runtime/stan/v4_glm.stan": {
+      "blob": "35eaff64c9a87e88edd943849b51729a55331958",
+      "mode": "100644"
+    },
+    "research/runtime/stan_mir.py": {
+      "blob": "daf06ed9bdf621006ed370b0a7567772d812572d",
+      "mode": "100644"
+    },
+    "research/runtime/stan_subset.py": {
+      "blob": "01b4488a0689a6fd0f62e57bdd9c26542a86d011",
+      "mode": "100644"
+    },
+    "research/runtime/structured_reference.py": {
+      "blob": "6aa919a8b6e966ad8a83e986e7c14fa85e0ec87a",
+      "mode": "100644"
+    },
+    "research/runtime/test_first_order.py": {
+      "blob": "fbe45b0f8b7469b698105fb9288024811655c35f",
+      "mode": "100644"
+    },
+    "research/runtime/test_fused_normal.py": {
+      "blob": "f9a6cf475e0f4c85a4d45e956420b6321eaee189",
+      "mode": "100644"
+    },
+    "research/runtime/test_mir_extensions.py": {
+      "blob": "cd0ce80cb6655a1b01e17ab2feaa25e7539bc729",
+      "mode": "100644"
+    },
+    "research/runtime/test_native_binding.py": {
+      "blob": "55e5b3418dc5222518a73b9fce778711eb8c2bdb",
+      "mode": "100644"
+    },
+    "research/runtime/test_runtime.py": {
+      "blob": "b6bd7a26d6525254c28bd2790c873189f1be3758",
+      "mode": "100644"
+    },
+    "research/runtime/test_solve_certificate.py": {
+      "blob": "245fe5a9ea0eb015ac4528846d9123c37ccd830b",
+      "mode": "100644"
+    },
+    "research/runtime/test_stan_mir.py": {
+      "blob": "59cffb6931f3408281be17c73c80c36689091c27",
+      "mode": "100644"
+    },
+    "research/runtime/test_structured_reference.py": {
+      "blob": "6ec1b510e23f486de56fca138f7a538858213c41",
+      "mode": "100644"
+    },
+    "research/runtime/test_target_modes.py": {
+      "blob": "77f28f4be3ece63b4f4d9848941c8bc13449b501",
+      "mode": "100644"
+    },
+    "research/runtime/validate_stan.py": {
+      "blob": "409ba83327c3e0466b4ca9f0b06c23a0879c01b9",
+      "mode": "100644"
+    },
+    "research/verification/CheckFloatTrace.lean": {
+      "blob": "a4cb368119d82790d621c43a5b115aa439531443",
+      "mode": "100644"
+    },
+    "research/verification/FloatSpecCompactPrecision.lean": {
+      "blob": "13088568d7e171a184e3bb9c662d559e0d923480",
+      "mode": "100644"
+    },
+    "research/verification/FloatSpecContracts.lean": {
+      "blob": "e07a22450c3d3c58fa1a610ab0a73c4d195f0153",
+      "mode": "100644"
+    },
+    "research/verification/FloatSpecExecutionContracts.lean": {
+      "blob": "6e80e2a20721fc3fa30c48fe3c0412eb3cb34256",
+      "mode": "100644"
+    },
+    "research/verification/FloatSpecHornerContracts.lean": {
+      "blob": "5bf77b0d3d23fb55fd11746acbe74d26eecedcff",
+      "mode": "100644"
+    },
+    "research/verification/FloatSpecLogitPacket.lean": {
+      "blob": "7892b70923d1daec5248c4d6b7f01ebc6c335dfc",
+      "mode": "100644"
+    },
+    "research/verification/FloatSpecPacketBudget.lean": {
+      "blob": "775bc06adf879c273b31b516158effd7983c1355",
+      "mode": "100644"
+    },
+    "research/verification/FloatSpecRangePrecision.lean": {
+      "blob": "c911e37e4fa73870e996fe58133535378f24ffc2",
+      "mode": "100644"
+    },
+    "research/verification/NativeArithmeticTrace.lean": {
+      "blob": "2a34b90481870ec382f57c289d2b98fcbbaa10f1",
+      "mode": "100644"
+    },
+    "research/verification/NativeBinary64Arithmetic.lean": {
+      "blob": "10dc71cfd6d4bc34ccfa1fa4863c5ccc1745db50",
+      "mode": "100644"
+    },
+    "research/verification/NativeBinary64Cells.lean": {
+      "blob": "39ced5ba80660981c731247c1ad14d7d5ce4df47",
+      "mode": "100644"
+    },
+    "research/verification/NativeBinary64Dispatch.lean": {
+      "blob": "86ea06d7ee04ca91fbec7a8dd8d5adc5d4530100",
+      "mode": "100644"
+    },
+    "research/verification/NativeBinary64Negation.lean": {
+      "blob": "27e23b3ed64159dc4d2e806b8a69a2dff0a72901",
+      "mode": "100644"
+    },
+    "research/verification/NativeBinary64OperationRounding.lean": {
+      "blob": "786e0ef0dd8f5b2e910a0f535ad72ab262b6d22c",
+      "mode": "100644"
+    },
+    "research/verification/NativeBinary64Refinement.lean": {
+      "blob": "88f796133edbbe9db187bcddc03cc1640d6eae16",
+      "mode": "100644"
+    },
+    "research/verification/NativeBinary64Rounding.lean": {
+      "blob": "0698a5eaea883928caef7f0c46aa6f383d527b13",
+      "mode": "100644"
+    },
+    "research/verification/NativeBinary64Scale.lean": {
+      "blob": "72adb8156664a9989135f5b114f81ebc2e2a28e0",
+      "mode": "100644"
+    },
+    "research/verification/NativeCertifiedGate.lean": {
+      "blob": "916e9473760487adee3b0ff6a583b1744a131be6",
+      "mode": "100644"
+    },
+    "research/verification/NativeCertifiedRequest.lean": {
+      "blob": "ecdd126cf9518cbea4036f0166b4a537ef8fd298",
+      "mode": "100644"
+    },
+    "research/verification/NativeCertifiedRounding.lean": {
+      "blob": "9efea730f1c1208eb7b696dbd500fcab04eb315b",
+      "mode": "100644"
+    },
+    "research/verification/NativeCertifiedWord.lean": {
+      "blob": "4f7de45c1a2dbabf019ccebaa6408c6bd2b2484c",
+      "mode": "100644"
+    },
+    "research/verification/NativeExecutableBudget.lean": {
+      "blob": "076dcd17e0c29ac921877d25320d1d49ae29967b",
+      "mode": "100644"
+    },
+    "research/verification/NativeGuardsProof.lean": {
+      "blob": "26b962a5352d781248b4dbac862e0f7499931da6",
+      "mode": "100644"
+    },
+    "research/verification/NativeLocalReal.lean": {
+      "blob": "ef624a6be0fa4bb3a097d949d1b460715e5cca66",
+      "mode": "100644"
+    },
+    "research/verification/NativeNearestError.lean": {
+      "blob": "4bb1cf6ab49c70704cbd9895e832d5759a0d8dc5",
+      "mode": "100644"
+    },
+    "research/verification/NativeNegateWord.lean": {
+      "blob": "5df2a74ac5b3c5d71a9c9490eeb7a69290aa0a57",
+      "mode": "100644"
+    },
+    "research/verification/NativeOutputBudget.lean": {
+      "blob": "80ce600ab66515482d9305fc049c9ac230045f84",
+      "mode": "100644"
+    },
+    "research/verification/NativeReceiptBinding.lean": {
+      "blob": "156377c58e4de84a55c1440f9009f133917ecaab",
+      "mode": "100644"
+    },
+    "research/verification/NativeScalarDAG.lean": {
+      "blob": "b610a009035e14e9bcf3e7a252234c39f1de2941",
+      "mode": "100644"
+    },
+    "research/verification/NativeScalarGraphCompiler.lean": {
+      "blob": "d8e66710dc86f666ba9e41d113d85679b2bada3d",
+      "mode": "100644"
+    },
+    "research/verification/NativeScalarGraphReal.lean": {
+      "blob": "3c6f210f084416437964e70966e4739eae40b27a",
+      "mode": "100644"
+    },
+    "research/verification/NativeScalarGraphSymbolic.lean": {
+      "blob": "5595e57db7fb81fd6299bbdf402d5aecc35eef70",
+      "mode": "100644"
+    },
+    "research/verification/NativeScalarLocal.lean": {
+      "blob": "5057ffb6c1f090f1ecab995d2027141eb1dd878e",
+      "mode": "100644"
+    },
+    "research/verification/NativeScalarSweep.lean": {
+      "blob": "57e4fbed86c75e4827e3b00b497872dd965c2c83",
+      "mode": "100644"
+    },
+    "research/verification/NativeScalarSweepBudget.lean": {
+      "blob": "7b5d60c91f5f1b6201913799ff3252456ecfa827",
+      "mode": "100644"
+    },
+    "research/verification/NativeScalarSweepDomain.lean": {
+      "blob": "816aed47ebc61cbe8bdf350e1668f83a5c8f3581",
+      "mode": "100644"
+    },
+    "research/verification/NativeShapedNormalize.lean": {
+      "blob": "b64f5a35e7f869d9406fda520fe2afe0cfe768c3",
+      "mode": "100644"
+    },
+    "research/verification/NativeShapedTape.lean": {
+      "blob": "f0a12c4bc0ef561c76704fe70724a9cdf0e7fae4",
+      "mode": "100644"
+    },
+    "research/verification/NativeSignedError.lean": {
+      "blob": "6898bc26b4c45cd8dc78b77571b4785838f1c605",
+      "mode": "100644"
+    },
+    "research/verification/NativeTraceBinding.lean": {
+      "blob": "2d80ec942ed8de35a5469eefdc72c98f9b1b9db6",
+      "mode": "100644"
+    },
+    "research/verification/NativeTraceBudget.lean": {
+      "blob": "a5d81135be0b4c3cedd7efa95f1f49a7776d51ad",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4Accumulation.lean": {
+      "blob": "d25b294a2c4804351be9f299ab97c5383931c79d",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ActivityEvents.lean": {
+      "blob": "ea6f8fd91701cd197c6787e62dcd0a19d90fd332",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4AdjointEnds.lean": {
+      "blob": "9d535c054d49df7bf2369c659fb7cf277f92e7be",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4Admission.lean": {
+      "blob": "00535495a5f2156984f965a248cfe6ea3065b4e9",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4Allocation.lean": {
+      "blob": "16c216511f0d8d8b6d48b051171d8590d6d61f43",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ArenaLoop.lean": {
+      "blob": "9832053cca18b56f040e3065f066347acda22501",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ArenaTrace.lean": {
+      "blob": "7dfd6014521d3c841bc86ff8dfc5a5f22c32f66e",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4BuildRequirements.lean": {
+      "blob": "9e6d2604304d74066b2121f7035a0bad2bd52ce5",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4Consequences.lean": {
+      "blob": "3be347eb6ab8b3aef44da7f63835e47cdb5a8c14",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ExecutionSchedule.lean": {
+      "blob": "924ca464fea9038b6f33dbaa7b17229f8b910c6a",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ExportEvents.lean": {
+      "blob": "55a7482e4f2f9940300a83552da1ef954266f13f",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ForwardLifetimes.lean": {
+      "blob": "5354196470830ace5ca95220601f9eef073a5706",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4GradientCopy.lean": {
+      "blob": "f74c74384f9d2cd73fe16c9a935b1a094240e7c1",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4GradientExport.lean": {
+      "blob": "f9b6d4a9a40b89fc606eefc05ad8533dea8d215b",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4GraphActivity.lean": {
+      "blob": "7f60033424e681e2e760e5b605635588d0a88a9f",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4InitPlan.lean": {
+      "blob": "ccd3a848bedd3d0c2a16cadbec1d773c58fddd7f",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4Initialization.lean": {
+      "blob": "6ef44d84823cef8c00f2ce02a43f6d739ebde05a",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ReadEvents.lean": {
+      "blob": "9f5a99d4a9d0882f2701e133cac7df8741f4bff6",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4RequiredAdmission.lean": {
+      "blob": "e99b962b55e25706eb7fb09de746e3da81e0a7b3",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4Requirements.lean": {
+      "blob": "2e26750faeb87252fcd9405270bf0cf0b9d7b8d2",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ReverseArrivals.lean": {
+      "blob": "b96474d81fa1d159ae274b4bf70158fddb7d0785",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ReverseBridge.lean": {
+      "blob": "0ed0bd82c71d77a45779bff097572458fa3fe574",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ReverseLifetimes.lean": {
+      "blob": "fcb21907f27402f6b664c53f12cc2dd6bf38a1c6",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ReverseReads.lean": {
+      "blob": "9a550756fc2ec3c1be8b7db654f7157a37ff2130",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ScalarFormula.lean": {
+      "blob": "ba355c8f0450b88744df40073d7a9b0ca177d01e",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4ScheduleBridge.lean": {
+      "blob": "8de06304574203001c6471a367f9f6a39b7a37c3",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4SlotBinding.lean": {
+      "blob": "dd49ab73b492a21cf9dda83f98b6848462992909",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4SpanLoop.lean": {
+      "blob": "75de06eb6c2d01acd26c9d55323ec5217dd5be8a",
+      "mode": "100644"
+    },
+    "research/verification/NativeV4WeightedAccumulation.lean": {
+      "blob": "47560839dc01ef1abb7d7d62e3ce8a3d8ff6af8a",
+      "mode": "100644"
+    },
+    "research/verification/exact-arithmetic/ExactArithmetic.lean": {
+      "blob": "eff88f724849f9a08191cf2dfceefbc8228a0ace",
+      "mode": "100644"
+    },
+    "research/verification/exact-arithmetic/NativeExactArithmeticAdmission.lean": {
+      "blob": "797005f121d74e8c29da83765a7421eaf0574c73",
+      "mode": "100644"
+    },
+    "research/verification/exact-arithmetic/NativeExactArithmeticCalculus.lean": {
+      "blob": "a8bcd845131e5ca55fbec90a37d21e2ec526ace3",
+      "mode": "100644"
+    },
+    "research/verification/exact-arithmetic/NativeExactArithmeticPolicyUnique.lean": {
+      "blob": "baf83ea7f8539920de0c044684b75414145ae4e6",
+      "mode": "100644"
+    },
+    "research/verification/exact-arithmetic/NativeExactArithmeticProof.lean": {
+      "blob": "f61fee8f66f6b40343436113e9293b24a6067185",
+      "mode": "100644"
+    },
+    "research/verification/exact-arithmetic/README.md": {
+      "blob": "6caf7b2b29795b74aa8a8f349d39942ff3bb5569",
+      "mode": "100644"
+    },
+    "research/verification/exact-arithmetic/contracts.lock.json": {
+      "blob": "601d64f8b42c7bd70d945d1d075c99b8ed5f3656",
+      "mode": "100644"
+    },
+    "research/verification/exact-arithmetic/policy-contracts.lock.json": {
+      "blob": "10fa10faf0a38b38a888d337a4831b1ab8485db6",
+      "mode": "100644"
+    },
+    "research/verification/exact-dot/ExactDot.lean": {
+      "blob": "8ec26abe988c1fe0312fbcc3e70e9815577f4fea",
+      "mode": "100644"
+    },
+    "research/verification/exact-dot/NativeExactDotCalculus.lean": {
+      "blob": "a18d977201f5abec3433b9d7bc249d3e60de77f7",
+      "mode": "100644"
+    },
+    "research/verification/exact-dot/NativeExactDotProof.lean": {
+      "blob": "ad6f6bb3cf752bc9a7f66a6e0a170f622eda46fe",
+      "mode": "100644"
+    },
+    "research/verification/exact-dot/README.md": {
+      "blob": "e3216119eee48ff5e06221ec746eb48a7448ebe4",
+      "mode": "100644"
+    },
+    "research/verification/exact-dot/contracts.lock.json": {
+      "blob": "726ef47943d3217a958417bf2ddb0eb20bfa5965",
+      "mode": "100644"
+    },
+    "research/verification/exact-extended-arithmetic/ExactExtendedArithmetic.lean": {
+      "blob": "b821358f68d9d58274d930bea8a10a65437a235b",
+      "mode": "100644"
+    },
+    "research/verification/exact-extended-arithmetic/NativeExactExtendedPolicy.lean": {
+      "blob": "5914df5e36eed0c2642f368dc7603870c7da7e34",
+      "mode": "100644"
+    },
+    "research/verification/exact-extended-arithmetic/NativeExactExtendedProof.lean": {
+      "blob": "0afdc8168573464eac25a14753bc8145b0d11a62",
+      "mode": "100644"
+    },
+    "research/verification/exact-extended-arithmetic/README.md": {
+      "blob": "8573d9b583761d7c8f5930fcb287dc99cce52070",
+      "mode": "100644"
+    },
+    "research/verification/exact-extended-arithmetic/contracts.lock.json": {
+      "blob": "9ea3158653f01b78c776c81f7b2b6cd9c24cbe98",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-active-all/ExactMatvecActiveAll.lean": {
+      "blob": "05f0fe4319f3213f276dd0ace326b1700371411b",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-active-all/NativeExactMatvecActiveAllProof.lean": {
+      "blob": "37d990264a4b92f7ee05ddf92a02138a1b2c27a6",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-active-all/README.md": {
+      "blob": "5818af1acb3c555c58ea2c1bedb0964e20b91855",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-active-all/contracts.lock.json": {
+      "blob": "ac82983f19a70cdac0e697287c736ba7259c101f",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-all/ExactMatvecAll.lean": {
+      "blob": "ddd4bc7e2bbf54177b44156ca6e831306c84252e",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-all/NativeExactMatvecAllProof.lean": {
+      "blob": "c5ef19ad8f845d945d1130bc7c7570bbb1e9fd00",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-all/README.md": {
+      "blob": "f8b5295295258d754490b9c5de77746ff92f2100",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-all/contracts.lock.json": {
+      "blob": "cf5c1a6cb4c992b19fce9e24902762a39db22ecc",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-dynamic/ExactMatvecDynamic.lean": {
+      "blob": "908522480d7a1456a48b0239d474658544fb0933",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-dynamic/NativeExactMatvecDynamicCalculus.lean": {
+      "blob": "693114a8a190aae86bb6e053046d2be57c0b75be",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-dynamic/NativeExactMatvecDynamicProof.lean": {
+      "blob": "30db4a56c09a3cfea26367d2d9c43446cfcddcd7",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-dynamic/README.md": {
+      "blob": "1854511013c1d671383892046526b28c5661bd87",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-dynamic/contracts.lock.json": {
+      "blob": "96642ccdf975fb6408bad63e34adc2847e6b48b7",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-graph/ExactMatvecGraph.lean": {
+      "blob": "047891d1c865e8a25967af7cf81f069d896efb95",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-graph/NativeExactMatvecGraphProof.lean": {
+      "blob": "5730a3017293b48940cb612e236884c6521e9331",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-graph/README.md": {
+      "blob": "7cbf9833298c63af4aa3a7523fd5148a91a66144",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-graph/contracts.lock.json": {
+      "blob": "391006737b0647479136caf282ddf43be44176ca",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-hvp/NativeExactMatvecHvpCalculus.lean": {
+      "blob": "d21999d364d046f82c8b3bf02367a8563b0e83e9",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-hvp/NativeExactMatvecHvpProof.lean": {
+      "blob": "419afd8109ef7577c3fd43c204c03e07840945d9",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-hvp/README.md": {
+      "blob": "9ab8d2e472303e9128f6943b91113f872e41302b",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-hvp/contracts.lock.json": {
+      "blob": "de072c088676eb91389fba0e18a1b3f889e713e7",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-pullback/ExactMatvecPullback.lean": {
+      "blob": "a9df0767ed9bc328255288dd91121990e1e8e996",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-pullback/NativeExactMatvecPullbackCalculus.lean": {
+      "blob": "64a8b480f5bffc6559266adaf0e4f2ab6d8ce285",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-pullback/NativeExactMatvecPullbackProof.lean": {
+      "blob": "a6d76a406d0b5c21eb2b26e717d1ee5842106272",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-pullback/README.md": {
+      "blob": "e86d57af3d75812de763d73909528ef3fdd70d4b",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-pullback/contracts.lock.json": {
+      "blob": "b791702ce6f612a9c885cb9bee5ae355b3658ccb",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-classical/NativeExactMatvecSsaCalculus.lean": {
+      "blob": "bb8891c2d23f851aa487a36198e7a474b1c86e9a",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-classical/NativeExactMatvecSsaClassicalProof.lean": {
+      "blob": "b3822bc655a5877e32c8b0a3d73c23b8212bca09",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-classical/README.md": {
+      "blob": "dc92a49b0be0ae44ec5284e5da8ace3267d6f24d",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-classical/contracts.lock.json": {
+      "blob": "1c44b698558f5c3706806b6da90d22e4a8d37336",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-extended-classical/NativeExactMatvecSsaExtendedClassicalProof.lean": {
+      "blob": "17b6ad331288257263440e586b43002eda41c682",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-extended-classical/README.md": {
+      "blob": "9d92d1d4e821bf8844d962bddab059cb04f0902c",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-extended/ExactMatvecSsaExtended.lean": {
+      "blob": "7ee2737ad907a2880006127b2257407831d4182c",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-extended/NativeExactMatvecSsaExtendedCalculus.lean": {
+      "blob": "cc7c0b75df324de7fb02a9ca4d0f3ac84b1854b7",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-extended/NativeExactMatvecSsaExtendedIOProof.lean": {
+      "blob": "029bac89bd2e32a4319eba6aefe4a67298fec9d7",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-extended/NativeExactMatvecSsaExtendedWrapperProof.lean": {
+      "blob": "25a37ebf72c40ff88d5f263db59d6f2808a829fc",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-extended/README.md": {
+      "blob": "6f0f432d1f96f5dcc2a50f1b9d941c7f16733627",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa-extended/contracts.lock.json": {
+      "blob": "e3cb22a24ec57740b8561577ae690bce4f14b450",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa/ExactMatvecSsa.lean": {
+      "blob": "c30dea8862d9009055ab382c75ee611c9e433185",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa/NativeExactMatvecSsaIOProof.lean": {
+      "blob": "7456da4403cabb3390dcc55c65cc4fba7cd2e429",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa/NativeExactMatvecSsaWrapperProof.lean": {
+      "blob": "d18c76cbbb72e5cec61cf96a20dfdff2d131a8c0",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa/README.md": {
+      "blob": "d3ef41f968b03d1f9b984e3286bc3d3aac4097e9",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec-ssa/contracts.lock.json": {
+      "blob": "458fc0b981549a9ef73823b711cfce8df6779e74",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec/ExactMatvec.lean": {
+      "blob": "82f94d96daf1da3f00b8c6af056e244bfb6e90ce",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec/NativeExactMatvecCalculus.lean": {
+      "blob": "d871d70d18244b370945ae222d4e35e8bec7d9f2",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec/NativeExactMatvecProof.lean": {
+      "blob": "f44bf7d07cae561c30095029ebbc18ba3f8dedbb",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec/README.md": {
+      "blob": "520c34d37ebc8ab7cc220fe39ddad23beabc699b",
+      "mode": "100644"
+    },
+    "research/verification/exact-matvec/contracts.lock.json": {
+      "blob": "8b3ca4b8f1619af8df979d4d38a66cc0a2aa4b9c",
+      "mode": "100644"
+    },
+    "research/verification/exact-negation/ExactNegation.lean": {
+      "blob": "87d79f74d94a4ed3eb95af24bc15dcfd8860bc16",
+      "mode": "100644"
+    },
+    "research/verification/exact-negation/NativeExactNegationProof.lean": {
+      "blob": "18c77692a54f45de4010db27f3df1a70e18ad940",
+      "mode": "100644"
+    },
+    "research/verification/exact-negation/README.md": {
+      "blob": "9074bd042c939c77fb4fb07db87fa5711b108e4a",
+      "mode": "100644"
+    },
+    "research/verification/exact-negation/contracts.lock.json": {
+      "blob": "4c97bf703b1c763643f28892f354c8c9360136ab",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-classical/NativeExactSsaClassicalProof.lean": {
+      "blob": "b80c9d85fc2cf957430281d46363fe58e9bbad19",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-classical/README.md": {
+      "blob": "238078fef3f6f6c5c7d618998fc5cf28fb43ff87",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-classical/contracts.lock.json": {
+      "blob": "1e1a2ca0d93174ffada93a6f203effe08a482fae",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-calculus/NativeExactSsaExtendedCalculus.lean": {
+      "blob": "b7e846020c3b424d24a3c0d5703fdfec3cdf2770",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-calculus/README.md": {
+      "blob": "12d16a3807f39dfa0aace0d9148b904ae638f76d",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-calculus/contracts.lock.json": {
+      "blob": "4e51c3e5c6bb664c1992a0dceefb6bb5387d1be3",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-classical/NativeExactSsaExtendedClassical.lean": {
+      "blob": "0a8a93407bffee0606eeda15babb78a4fc9019de",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-classical/NativeExactSsaExtendedCurves.lean": {
+      "blob": "09998816a887c89cd885bb371ac284517a558162",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-classical/NativeExactSsaExtendedGraphCurves.lean": {
+      "blob": "6234c6b036229ddd6e651d82d7e5d9cdcc34cef2",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-classical/README.md": {
+      "blob": "f0053c3a3c227aefaaa644057ca906a162a4fc0a",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-classical/contracts.lock.json": {
+      "blob": "a0921fae3259be6a7573964fda0f10795db04ee8",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-native/NativeExactSsaExtendedAdmission.lean": {
+      "blob": "5baa44c4dd63e57b3e923aba430a0d9df59e24ab",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-native/NativeExactSsaExtendedLocal.lean": {
+      "blob": "ee8a8f7bf0503850e2fc013b09988019313920da",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-native/NativeExactSsaExtendedReverse.lean": {
+      "blob": "7800608cbf5c7597d72ccfa100800daff7cbf69c",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-native/NativeExactSsaExtendedTraversal.lean": {
+      "blob": "5798c4c8152db277b533041a9f228eb9f42780fa",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-native/README.md": {
+      "blob": "81c2ac083cf270b6f2a969a9e2b2f3d93cad578f",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended-native/contracts.lock.json": {
+      "blob": "3e0324a87cc157c172b5b53a36aa860ce5c39b69",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended/ExactSsaExtended.lean": {
+      "blob": "b3d611a3ce410fee7ac44b1b51aa0f4ec5f8cfdc",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended/NativeExactSsaExtendedEdges.lean": {
+      "blob": "b39eeb241c5b794868f03c66c3701c9e4a1fb637",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended/README.md": {
+      "blob": "5ae3b2346f0fae792e25e7ca0ab5fb5551089e7e",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-extended/contracts.lock.json": {
+      "blob": "7950ee64359b4846e969399415583c630a61c0df",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-reverse/NativeExactSsaReverseProof.lean": {
+      "blob": "0f207083ca902bf9af7f3e2ea3f37f4da3f83eef",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-reverse/README.md": {
+      "blob": "4f960ec64b33561e143c3b1bce210d114419fac1",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-reverse/contracts.lock.json": {
+      "blob": "5814415f77f94a99b8dc67d51903bc05725e035d",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-seeds/NativeExactSsaSeedProof.lean": {
+      "blob": "0b531aec4e365b4441ec624097809d55fc359889",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-seeds/README.md": {
+      "blob": "712ef1ee94bbbbbeb11a98224053c7753bc7443a",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-seeds/contracts.lock.json": {
+      "blob": "7e09e9799bf4ab0b2454f45642d829755d23d78b",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-transpose/NativeExactSsaTransposeCalculus.lean": {
+      "blob": "a82a1f7a672d39f9153d6bf1777fb17d40a1e36c",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-transpose/README.md": {
+      "blob": "9302f7cb31978a5f12de0bd23dcebeadb9bfd919",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa-transpose/contracts.lock.json": {
+      "blob": "14154ef2aaeb0b5f0ea375a6a2e0a42909e4c97e",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa/ExactSsa.lean": {
+      "blob": "de30581fdb62e1dda305bd55ccf9ddb61bfeb63a",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa/NativeExactSsaForwardProof.lean": {
+      "blob": "b76fd74206ea0bea82fa6a47cc8a74b528c04a21",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa/README.md": {
+      "blob": "afd28652c9e68c0cbb71c37dae827cbcdc1a4211",
+      "mode": "100644"
+    },
+    "research/verification/exact-ssa/contracts.lock.json": {
+      "blob": "3828a8875afccfb6c36084330bfaf21e8e9eaff7",
+      "mode": "100644"
+    },
+    "research/verification/exact-sum/ExactSum.lean": {
+      "blob": "78faef770521f5e2777a5156c68499055f53c64e",
+      "mode": "100644"
+    },
+    "research/verification/exact-sum/NativeExactSumCalculus.lean": {
+      "blob": "4e57b3505ae77fcfbab22d0d0f61f9d8a45afa3b",
+      "mode": "100644"
+    },
+    "research/verification/exact-sum/NativeExactSumProof.lean": {
+      "blob": "1f4f1a01ad60c09680ed002003fe265eeb44020a",
+      "mode": "100644"
+    },
+    "research/verification/exact-sum/README.md": {
+      "blob": "5d1e0415abc80f6d24febfbc010fac56215a4968",
+      "mode": "100644"
+    },
+    "research/verification/exact-sum/contracts.lock.json": {
+      "blob": "81c11d8acd366982d18e8a718b93ff4a28b0c38d",
+      "mode": "100644"
+    },
+    "research/verification/fixtures/native-budget.json": {
+      "blob": "171e9cadbe118c8f062eb79272c81d6e13892b71",
+      "mode": "100644"
+    },
+    "research/verification/floatspec-compact-precision.json": {
+      "blob": "2f45e8442044c55ca06f471a68a6b4ccfd4d9f94",
+      "mode": "100644"
+    },
+    "research/verification/floatspec-contracts.json": {
+      "blob": "2b60a734f5d174f737f3ca9f69d68317f7b994e9",
+      "mode": "100644"
+    },
+    "research/verification/floatspec-execution-contracts.json": {
+      "blob": "06269b8cb302d0e3973741c451071655b6975055",
+      "mode": "100644"
+    },
+    "research/verification/floatspec-horner-contracts.json": {
+      "blob": "404e3b01852f50702ecbfd4197c3ba4449702d2a",
+      "mode": "100644"
+    },
+    "research/verification/floatspec-logit-packet.json": {
+      "blob": "bbbf42ae572231c312d99b23b80a0596790f8f1f",
+      "mode": "100644"
+    },
+    "research/verification/floatspec-packet-budget.json": {
+      "blob": "204ef8f4dc91cf0ccdeb35f6ed53983778dbbe92",
+      "mode": "100644"
+    },
+    "research/verification/floatspec-range-precision.json": {
+      "blob": "26e6ba9c820911256240a9e67978276d4283d862",
+      "mode": "100644"
+    },
+    "research/verification/floatspec-round44-pin.json": {
+      "blob": "a2ff6bd616aea1ce06f08fb9075f787585cd7701",
+      "mode": "100644"
+    },
+    "research/verification/implementation-coverage.json": {
+      "blob": "28072bbfcdfa1122427c02d83a7381ff575e92d8",
+      "mode": "100644"
+    },
+    "research/verification/maturity.json": {
+      "blob": "235b538cef7e45b3a8c4ea5b13f1d872194460d0",
+      "mode": "100644"
+    },
+    "research/verification/native-contracts.lock.json": {
+      "blob": "880b63e54114881129dbc5a822097d6c8e36000c",
+      "mode": "100644"
+    },
+    "research/verification/native-registry.json": {
+      "blob": "2e7fa15affab16a4e86c97aa1ef7235c03789d5a",
+      "mode": "100644"
+    },
+    "research/verification/native-scope.lock.json": {
+      "blob": "bbb61f9ecdf44de5f7a788ec8f6c84193ceb00ad",
+      "mode": "100644"
+    },
+    "research/verification/premise-review.md": {
+      "blob": "4d1474356a486b76f245103a5859b0e49ffd9458",
+      "mode": "100644"
+    },
+    "research/verification/round105-107-general-ad.md": {
+      "blob": "fd56532e0d1eea4e18dfec9720ab4642071c8d3c",
+      "mode": "100644"
+    },
+    "research/verification/round37-floatspec.md": {
+      "blob": "824901aaf41631c46984c297ef6a841562430ac9",
+      "mode": "100644"
+    },
+    "research/verification/round39-floatspec.md": {
+      "blob": "a95d4c7fe9138132a3fea81eeee799103f033d05",
+      "mode": "100644"
+    },
+    "research/verification/round40-floatspec-ci.md": {
+      "blob": "478741f9c0174e520e5163522c6d20fbdd97cc2a",
+      "mode": "100644"
+    },
+    "research/verification/round41-floatspec-ci.md": {
+      "blob": "02f4d0c023849f170bd3c12caec992812782efc0",
+      "mode": "100644"
+    },
+    "research/verification/round42-floatspec-local.md": {
+      "blob": "1149596e669503aad4da48feb056c829b841e544",
+      "mode": "100644"
+    },
+    "research/verification/round43-floatspec-ci.md": {
+      "blob": "29cb7d23b5ff3a889d152b017f629de3b8b42ef6",
+      "mode": "100644"
+    },
+    "research/verification/round44-floatspec-decoder.md": {
+      "blob": "a1053734035b500c804bda5a066c0b929cf994be",
+      "mode": "100644"
+    },
+    "research/verification/round45-numeric-contracts.md": {
+      "blob": "93f982c79178f2a76aa02181809d8adc8e7aae48",
+      "mode": "100644"
+    },
+    "research/verification/round46-execution-contracts.md": {
+      "blob": "0289f13dd2dd81452e28ac3ceaf0b01c3b6e0699",
+      "mode": "100644"
+    },
+    "research/verification/round47-v4.md": {
+      "blob": "5fe61967c7b6856f3929e65b158ff5acc8c65a93",
+      "mode": "100644"
+    },
+    "research/verification/round48-v4-bulk.md": {
+      "blob": "3e2e597e8d40fdd00546a3b62148d612656bdd9d",
+      "mode": "100644"
+    },
+    "research/verification/round49-v4-glm.md": {
+      "blob": "244d04479cac67614d49b848d58e56678d87530d",
+      "mode": "100644"
+    },
+    "research/verification/round50-v4-optimization.md": {
+      "blob": "c5474976dd4bacc78049a52199f48049951756f9",
+      "mode": "100644"
+    },
+    "research/verification/round51-v4-simd-fold.md": {
+      "blob": "7fb8ab1091fb6df2497a20e4aa432970f5c3ddb1",
+      "mode": "100644"
+    },
+    "research/verification/round52-v4-logit-grouping.md": {
+      "blob": "7c1676bca4bc2186ea436451279f618e2f119bc8",
+      "mode": "100644"
+    },
+    "research/verification/round53-v4-blocked-logit.md": {
+      "blob": "7c14530a196cbdc38500cc5c75aca61dbb0d0004",
+      "mode": "100644"
+    },
+    "research/verification/round54-v4-precision-range.md": {
+      "blob": "4428bce7147cec707330aa8964e7cdad844f9c79",
+      "mode": "100644"
+    },
+    "research/verification/round55-v4-compact-precision.md": {
+      "blob": "6fe667d421353a04866eeafaf8db210e0c65fe16",
+      "mode": "100644"
+    },
+    "research/verification/round56-v4-density-logit.md": {
+      "blob": "2856384ff282679b887577ff50765860b6055006",
+      "mode": "100644"
+    },
+    "research/verification/round57-special-functions.md": {
+      "blob": "0285c79987c1542bb40a097357b3065d8fa1e832",
+      "mode": "100644"
+    },
+    "research/verification/round58-special-reductions.md": {
+      "blob": "30285482efa9de4ec5a911d093ccf5809c33bf01",
+      "mode": "100644"
+    },
+    "research/verification/round59-native-v4-refinement.md": {
+      "blob": "3d7182f2fd21555c057c6b07cb658cb644178e19",
+      "mode": "100644"
+    },
+    "research/verification/round60-native-allocation.md": {
+      "blob": "40f3ac66484b765f6ccb327af096f7c57afb2185",
+      "mode": "100644"
+    },
+    "research/verification/round60-proof-integrity.md": {
+      "blob": "961a07e2f1479b40c2d8e5de3bf6d3eff4bbf7d4",
+      "mode": "100644"
+    },
+    "research/verification/round61-native-arena-validation.md": {
+      "blob": "52431c3a4e307827b210252e0afdb59baf0fb035",
+      "mode": "100644"
+    },
+    "research/verification/round62-native-required-layout.md": {
+      "blob": "1c623b57b82755c05e39298e8c9a75d204a4cb9f",
+      "mode": "100644"
+    },
+    "research/verification/round63-native-schedule.md": {
+      "blob": "3b6662ef3fc96a4b5e74b1102bb0835911f63764",
+      "mode": "100644"
+    },
+    "research/verification/round64-native-reverse.md": {
+      "blob": "1e797553aa860436a5108d93fb757444e2c02c27",
+      "mode": "100644"
+    },
+    "research/verification/round65-native-execution-schedule.md": {
+      "blob": "70fbbab694db4163a51282043d4f717baed95aba",
+      "mode": "100644"
+    },
+    "research/verification/round66-native-accumulation-export.md": {
+      "blob": "30606ec1fca5fccd7e8846b26b8c418eeedcd22a",
+      "mode": "100644"
+    },
+    "research/verification/round67-native-scalar-arithmetic.md": {
+      "blob": "8a5dc00bca62081f1a9a360fe2ee2a3c60a41c5f",
+      "mode": "100644"
+    },
+    "research/verification/round68-binary64-certificates.md": {
+      "blob": "73601012687e21c8ce8469e8e65c1b2b88be5506",
+      "mode": "100644"
+    },
+    "research/verification/round69-certified-scalar-workspace.md": {
+      "blob": "50ed0c618a62deaa9a3e50b89bdc2e7942897ac2",
+      "mode": "100644"
+    },
+    "research/verification/round70-complete-l3-reference.md": {
+      "blob": "5737e657f092575f5f927efc6bbd8fa8ae4c68ba",
+      "mode": "100644"
+    },
+    "research/verification/round71-signed-arithmetic-trace.md": {
+      "blob": "69ae1e23fd6d72a031349dc1d4529791e53185da",
+      "mode": "100644"
+    },
+    "research/verification/round72-executable-budget-trace-binding.md": {
+      "blob": "c0b6304a60f33c49eceb415873fab9b1a46e306b",
+      "mode": "100644"
+    },
+    "research/verification/round73-normalized-graph-budget.md": {
+      "blob": "ad298a1db4e2d78f7ff0ea7a77d260f458f614df",
+      "mode": "100644"
+    },
+    "research/verification/round74-77-shared-shaped-output-budget.md": {
+      "blob": "7d04af6b4a15280b758f73db9e349e4ff427f56a",
+      "mode": "100644"
+    },
+    "research/verification/round78-81-certified-workspace.md": {
+      "blob": "38efcb12845d4538811981fd6dd272c73602f8b3",
+      "mode": "100644"
+    },
+    "research/verification/round87-89-public-result.md": {
+      "blob": "ff75dbf623584622878633365b016debd2f9c9f1",
+      "mode": "100644"
+    },
+    "research/verification/round89-l4-audit.json": {
+      "blob": "1ea544109be4cdda745c52dfa39fd52cabb1b574",
+      "mode": "100644"
+    },
+    "research/verification/round96-l4-audit.json": {
+      "blob": "fd09e16289298e92fd596e3da00c5e86928c2f16",
+      "mode": "100644"
+    },
+    "research/verification/rounded-arithmetic/NativeRoundedArithmeticProof.lean": {
+      "blob": "f98584d1045793ee1d7ae0ceb2ef5fc400663405",
+      "mode": "100644"
+    },
+    "research/verification/rounded-arithmetic/README.md": {
+      "blob": "b7adcecb7de94dafd78c9120791fbe5d5ddd3fc3",
+      "mode": "100644"
+    },
+    "research/verification/rounded-arithmetic/RoundedArithmetic.lean": {
+      "blob": "ab6cafb007238b238fdd52af6b1029651a268950",
+      "mode": "100644"
+    },
+    "research/verification/rounded-arithmetic/contracts.lock.json": {
+      "blob": "95981963fd3b51a9b3429fe938f78d7227c6f60e",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-add-sub/NativeRoundedAddSub.lean": {
+      "blob": "99b7a9862392357dfa8667ccfb5f78d06bc10ba8",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-add-sub/README.md": {
+      "blob": "877f080e10971731357f87252e9f194169cecc81",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-add-sub/contracts.lock.json": {
+      "blob": "65f7868a3bf65494179ffd223127eaf8931dc174",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-bounds/NativeRoundedBoundsProof.lean": {
+      "blob": "aabb2892d1a6d60592b3f231df7e63bd0bc9d224",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-bounds/NativeRoundedNumericalBounds.lean": {
+      "blob": "af893d2b6aa11d38e43cd237017c2ae88941b2e8",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-bounds/README.md": {
+      "blob": "40fc6175ad38c03b295fc72dd0514c92f3f22ef3",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-bounds/RoundedEndpointValues.lean": {
+      "blob": "d0081d2ab754702ad12b809f922705b56785cb6d",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-bounds/contracts.lock.json": {
+      "blob": "cb6f332443b7ca684dfeb78155546a3f8a31f8ab",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-classical/NativeRoundedClassical.lean": {
+      "blob": "048ff8f2de8f3d9321943f939e7a18a34666d554",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-classical/NativeRoundedClassicalForward.lean": {
+      "blob": "3f9f04c2be7c50945813f7c171a093a18fbeed4f",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-classical/NativeRoundedClassicalLocal.lean": {
+      "blob": "5c16814d660d597b884187e0886097ee38d44175",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-classical/NativeRoundedClassicalReverse.lean": {
+      "blob": "1c52bd81cebdeea49dadf87f8386bb0845ce1b68",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-classical/README.md": {
+      "blob": "e3c39ac6980f900fdf659bac3250a74c7b7bff0b",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-classical/contracts.lock.json": {
+      "blob": "5858ec259440ee5e94c4d0b3bbfa273fc669be24",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-div/NativeRoundedDiv.lean": {
+      "blob": "88e642bc2ffe48ce2dd453d56544fcb96f85f992",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-div/README.md": {
+      "blob": "df90b83c12946211b1bff32c8620ed89ce569ecd",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-div/contracts.lock.json": {
+      "blob": "fbc5e0fbf559b08a0354a8d834dfdfae16ae7189",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-endpoints/NativeRoundedEndpointProof.lean": {
+      "blob": "f4469a6433d764181da42d680bb622e7e86dc338",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-endpoints/README.md": {
+      "blob": "9b4d3e36aa992a53821ba9746b687cf0a576ccdf",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-endpoints/RoundedEndpointExtraction.lean": {
+      "blob": "b1907ea43ec20f45020d6d78590aeddfcf72680a",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-endpoints/RoundedWordOrder.lean": {
+      "blob": "f1520bc5b88acfd7f70742ab0f5425f8488c1efb",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-endpoints/contracts.lock.json": {
+      "blob": "0eef488db7e5064d73daa94c66d790c5a2b422e2",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-fma-sqrt/NativeRoundedFmaSqrt.lean": {
+      "blob": "1b626a902a86f35f81bcd81ac008fed514802505",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-fma-sqrt/README.md": {
+      "blob": "7ad5f64b94ed2c2ddee31373f6308acf9f4121bc",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-fma-sqrt/contracts.lock.json": {
+      "blob": "c8e2288746adb9f970f746f4aca473cd1c061c70",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-graph/NativeRoundedForward.lean": {
+      "blob": "e4ffd3a7b6d3f73efffe9c864bac1e9e1137ec53",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-graph/NativeRoundedReverse.lean": {
+      "blob": "4a9bb3f5bf4011c2e0817f592d541ecfb0437d0b",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-graph/README.md": {
+      "blob": "af02a72b9c4dcd5c1adf7b0c9c053490dd4a87d6",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-graph/contracts.lock.json": {
+      "blob": "79ef476ec1c99f3262dc2f7d205ccc85c36bb7cd",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-local/NativeRoundedLocal.lean": {
+      "blob": "29293bbd5e25057ca39c7f93980dcbad71bcec38",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-local/README.md": {
+      "blob": "e5a14daafbe2c097739e693f7659551c7001f097",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-local/contracts.lock.json": {
+      "blob": "08712225be6f467ed9d8a7d82cf7037926f34a73",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-mul/NativeRoundedMul.lean": {
+      "blob": "d8d39ee6a434593164747e5685a6696a9eb3b81e",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-mul/README.md": {
+      "blob": "2ef6df06382a0b334af4539ec4405ed3c16ba805",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa-mul/contracts.lock.json": {
+      "blob": "304d404025c94100a78e2e367846ef4421e8203e",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa/README.md": {
+      "blob": "8a45d89009faa3a22e7f0fa015781d03a202d94e",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa/RoundedSsa.lean": {
+      "blob": "2789050c3ec47cebe7986fc17bb178a682e3ccd6",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa/RoundedSsaIntervals.lean": {
+      "blob": "a136045d3dd42283bdf493e3de682d9cd505af80",
+      "mode": "100644"
+    },
+    "research/verification/rounded-ssa/contracts.lock.json": {
+      "blob": "3f9581869a4b9c16e2a99d353013f059d54416cf",
+      "mode": "100644"
+    },
+    "research/verification/v4-arithmetic/NativeV4ArithmeticProof.lean": {
+      "blob": "b0ebd3cb005eb23f325f9800eff06b51cd494f8e",
+      "mode": "100644"
+    },
+    "research/verification/v4-arithmetic/NativeV4NegationNode.lean": {
+      "blob": "777859cffc9269065678ba5a6f41d1afe75c95e1",
+      "mode": "100644"
+    },
+    "research/verification/v4-arithmetic/NativeV4NegationPull.lean": {
+      "blob": "d88fc68836d79966e4a5ad0c5c4ff2c440715399",
+      "mode": "100644"
+    },
+    "research/verification/v4-arithmetic/README.md": {
+      "blob": "d5fa3f4eb1374c3bf660443a08037c137527bfc2",
+      "mode": "100644"
+    },
+    "research/verification/v4-arithmetic/V4Arithmetic.lean": {
+      "blob": "86336cc78dfdeec49876bef5bb882791dcdd2cb5",
+      "mode": "100644"
+    },
+    "research/verification/v4-arithmetic/contracts.lock.json": {
+      "blob": "684a7faab0fa7e94f0b26fa6d4530845b6b583c1",
+      "mode": "100644"
+    },
+    "research/verification/v4-negation-graph/NativeV4NegationGraphComplete.lean": {
+      "blob": "b6c6596e892a86877042a37496bf844d9575a0f2",
+      "mode": "100644"
+    },
+    "research/verification/v4-negation-graph/NativeV4NegationGraphEval.lean": {
+      "blob": "751e12e1313e48b183376b7bd694988d03e65e13",
+      "mode": "100644"
+    },
+    "research/verification/v4-negation-graph/NativeV4NegationGraphPlan.lean": {
+      "blob": "5c7f98080a59692948a097b5d0838b0d911b8c16",
+      "mode": "100644"
+    },
+    "research/verification/v4-negation-graph/NativeV4NegationGraphReal.lean": {
+      "blob": "0e09b790d0c0b3b9f08c2fd896ea59dd1ed78981",
+      "mode": "100644"
+    },
+    "research/verification/v4-negation-graph/NativeV4NegationProjection.lean": {
+      "blob": "0dc12197a4399f9fc06f9176eb5d0d12c9c42457",
+      "mode": "100644"
+    },
+    "research/verification/v4-negation-graph/README.md": {
+      "blob": "82df3c97237fadd6b03cddd98f1f792f401a6621",
+      "mode": "100644"
+    },
+    "research/verification/v4-negation-graph/V4NegationGraph.lean": {
+      "blob": "04de2f354e17919ee3e68f1f1dbe7ea12a577949",
+      "mode": "100644"
+    },
+    "research/verification/v4-negation-graph/contracts.lock.json": {
+      "blob": "363683964e746932a60ec3692611052ccb18a82f",
+      "mode": "100644"
+    },
+    "research/verification/vendor/floatspec-lean436-binary-instances.patch": {
+      "blob": "4e2f69f02e9c3f8051026c398f4cce29a5eb08af",
+      "mode": "100644"
+    },
+    "research/verification/vendor/floatspec-lean436-bits-pff.patch": {
+      "blob": "920eff80de95486e16e6c2d6c8439e809f90d7b7",
+      "mode": "100644"
+    },
+    "research/verification/vendor/floatspec-lean436-decoder-depth.patch": {
+      "blob": "7e6ae0d35181379099b9cff6e66df1cde8a24758",
+      "mode": "100644"
+    },
+    "research/verification/vendor/floatspec-lean436-imports.patch": {
+      "blob": "841b957ea12cafd6a964931b791ec87ba13a13a6",
+      "mode": "100644"
+    },
+    "research/verification/vendor/floatspec-lean436-normal-bits-precision.patch": {
+      "blob": "40fec9b169c43e0cb1d7baf417c116d762a01487",
+      "mode": "100644"
+    },
+    "research/verification/vendor/floatspec-lean436-round-instances.patch": {
+      "blob": "2bc07b1997f314b7efe906690916aa28537b37b7",
+      "mode": "100644"
+    },
+    "research/verification/wide-rounded-arithmetic/NativeWideRoundedProof.lean": {
+      "blob": "17af5a17da28ab170f733f6e764e7e5c6c515e55",
+      "mode": "100644"
+    },
+    "research/verification/wide-rounded-arithmetic/README.md": {
+      "blob": "79d0904517f4b162a92965384051f9601a9b72f2",
+      "mode": "100644"
+    },
+    "research/verification/wide-rounded-arithmetic/WideRoundedArithmetic.lean": {
+      "blob": "0872406715d1cb51e79f5ae2f29fc9b3abd03148",
+      "mode": "100644"
+    },
+    "research/verification/wide-rounded-arithmetic/contracts.lock.json": {
+      "blob": "12d50ed23dacfff0bb00de99fb671e4c7329b02b",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/CandidateDecimalBytes.lean": {
+      "blob": "e0dd2e1919449e307e5f760f202d8a7546f00d94",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/Descriptor.lean": {
+      "blob": "76dc6cfb7014cc1fe4d3aa1bcd2e005e61607542",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/Framing.lean": {
+      "blob": "0393bea7b9378b2f0f1952b44a61927d4b71dbaf",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/GroupWords.lean": {
+      "blob": "d15937ae86eddb346084919f696bc5644581037a",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativeCertifiedText.lean": {
+      "blob": "7acc3bec9f9334403c063ab1dac1f1d19bb8dfb0",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativeDecimalCandidateProof.lean": {
+      "blob": "a6043c7bbfa28d34f4a867ba182e3aed091e25d3",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativeDecimalTextProof.lean": {
+      "blob": "13bff852249cb7440165ad7e443e3a68be010152",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativeDescriptorProof.lean": {
+      "blob": "d3a36c0397100c8ce14204b3a84590a4d5cbb457",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativeFramingProof.lean": {
+      "blob": "91514ad9ad6f1fc45abba48eb339dfcbeb46277e",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativeGroupWordsProof.lean": {
+      "blob": "929ff9009bea52beb71c20ce616048765800207e",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativePacketCodecRefinement.lean": {
+      "blob": "941f449bdd5f261621d40031765aaacb427bd78c",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativeProductionPacketProof.lean": {
+      "blob": "4c92fa78ee794a5707bed41a1202ba609eb8ab5d",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativeProductionTextGateProof.lean": {
+      "blob": "90c13105d49355c03ae24d3b3be40d8a0c9a7c03",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativePublicResultProof.lean": {
+      "blob": "88ebfd6d3549092b68f3a4d639a30a121910572d",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativeTextCodecProof.lean": {
+      "blob": "bdc00d11b0ee35207811f6e2c85b96c9715c24ad",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/NativeWireRefinement.lean": {
+      "blob": "1c47450ad7d217b90083351b30f76891b6ec5857",
+      "mode": "100644"
+    },
+    "research/verification/wire-refinement/README.md": {
+      "blob": "2d147d0401208f9648070b1fa04da228d8c23bd4",
+      "mode": "100644"
+    },
+    "scripts/FloatSpecAudit.lean": {
+      "blob": "ee52f903ba694de4857013adad1c46066f940e99",
+      "mode": "100644"
+    },
+    "scripts/NativeBudgetCheck.lean": {
+      "blob": "44826724a2742c6f1453a42359be2fe8ae396518",
+      "mode": "100644"
+    },
+    "scripts/NativeCertifiedWorkspace.lean": {
+      "blob": "994072e03d63a6741cbc9c44bf613ebfb8dcd91f",
+      "mode": "100644"
+    },
+    "scripts/NativeGraphBudgetCheck.lean": {
+      "blob": "4512a43c45dd98e4eaec660deb97697d34752669",
+      "mode": "100644"
+    },
+    "scripts/NativeIntegrity.lean": {
+      "blob": "7dbf73812e01a47b20c383d1dddcc4e20228adee",
+      "mode": "100644"
+    },
+    "scripts/NativeSweepBudgetCheck.lean": {
+      "blob": "9b724626d26ef66e1c55e2dfc55cc805c8177fd4",
+      "mode": "100644"
+    },
+    "scripts/ResearchAudit.lean": {
+      "blob": "c35d9533b68f05022c3af7c94e0e88a5423d86ea",
+      "mode": "100644"
+    },
+    "scripts/audit.py": {
+      "blob": "0ae5bb74b7315e9eafb93b708080724a8dd0499c",
+      "mode": "100644"
+    },
+    "scripts/audit_stan_math.py": {
+      "blob": "28a731185709f57e7dd44952b02a4fc650a01b9b",
+      "mode": "100644"
+    },
+    "scripts/build_floatspec_offline.py": {
+      "blob": "ad319672488edc0712095b47e611a140ac063519",
+      "mode": "100644"
+    },
+    "scripts/build_implementation_inventory.py": {
+      "blob": "a602f2243001af6f2528c87c6d1e55849ff13aa2",
+      "mode": "100644"
+    },
+    "scripts/check.py": {
+      "blob": "6f435e0cc14aa3918934b09eeaee2ec2fbca8d93",
+      "mode": "100644"
+    },
+    "scripts/check_certified_workspace.py": {
+      "blob": "2952da8d80e7a314271789258964932b31075c61",
+      "mode": "100644"
+    },
+    "scripts/check_exact_arithmetic.py": {
+      "blob": "d1bed644e9b2adc8d5d86fdde4d978d96b79139a",
+      "mode": "100644"
+    },
+    "scripts/check_float_trace.py": {
+      "blob": "ae964534f1aecd482cab2e0f11381b32d3e36b10",
+      "mode": "100644"
+    },
+    "scripts/check_half_storage.py": {
+      "blob": "c4935c30dcebb7273e84965f1ef14a9a0c31e81a",
+      "mode": "100644"
+    },
+    "scripts/check_logit_trace.py": {
+      "blob": "fcad60921bf83644bc01fe5083918f69777f6cf8",
+      "mode": "100644"
+    },
+    "scripts/check_native_budget_fixture.py": {
+      "blob": "54e6e9d3a709df67c33cf43321c6eae1f82a7a6f",
+      "mode": "100644"
+    },
+    "scripts/check_native_graph_budget.py": {
+      "blob": "47e3ad17f92127b2f98c153f88db7358bbaf0c61",
+      "mode": "100644"
+    },
+    "scripts/check_native_shaped_budget.py": {
+      "blob": "3bbb0cf70d872c4f4f256c2e0c9ac25090cafb0e",
+      "mode": "100644"
+    },
+    "scripts/check_native_unary.py": {
+      "blob": "2b9bc13bc67caee0ea85fd9f209683e8771194a7",
+      "mode": "100644"
+    },
+    "scripts/check_qr_certificate.py": {
+      "blob": "3920499838183dccc0278208b736e0ecba247efd",
+      "mode": "100644"
+    },
+    "scripts/check_round58_certificates.py": {
+      "blob": "4c3d6bf135b00ac42625c22c055eb3387f7ac6db",
+      "mode": "100644"
+    },
+    "scripts/check_rounded_ssa.py": {
+      "blob": "0242dac5977e6a43fff0c450d1539a1141007078",
+      "mode": "100644"
+    },
+    "scripts/check_scalar_certificates.py": {
+      "blob": "5964388320fcf8f030a8d0604c43901359947d35",
+      "mode": "100644"
+    },
+    "scripts/check_storage_tolerance.py": {
+      "blob": "b526cc715e414f1d6a308a3e192020e719269b5a",
+      "mode": "100644"
+    },
+    "scripts/check_structured_fixture.py": {
+      "blob": "86ed08d88e5e22ce7fec76845dabfb51a581ca5e",
+      "mode": "100644"
+    },
+    "scripts/check_structured_trace.py": {
+      "blob": "2f79eddf907200773812b90b8c43cf1b2eda105e",
+      "mode": "100644"
+    },
+    "scripts/check_tape_trace.py": {
+      "blob": "e5e6c480f20c3d2943c47fdb01f7b17fa69fc3a9",
+      "mode": "100644"
+    },
+    "scripts/check_v4_density.py": {
+      "blob": "437bd77e6cedd0ec7dd5c8953ecc4117d2ba9c6f",
+      "mode": "100644"
+    },
+    "scripts/check_v4_round58.py": {
+      "blob": "f740fac2fd5c6d0f3513baf29c1c8590cfeccc79",
+      "mode": "100644"
+    },
+    "scripts/check_v4_special.py": {
+      "blob": "52b7232d25481fe4c7439a1d28dcff4c9f9cd8d8",
+      "mode": "100644"
+    },
+    "scripts/check_wide_rounded_arithmetic.py": {
+      "blob": "b3b169a32e3c20b2b35ba3a3ce70287569e599c4",
+      "mode": "100644"
+    },
+    "scripts/generate_l4_wave1.py": {
+      "blob": "9aebfd09413e82167e360496ab4b7ba01af0d29a",
+      "mode": "100644"
+    },
+    "scripts/native_build_provenance.py": {
+      "blob": "fcd89d01abb653297b2dda41a3a4364a7e2751bf",
+      "mode": "100644"
+    },
+    "scripts/native_integrity.py": {
+      "blob": "e4e75c96af35af2ec2ce8069a72fae8dc694a022",
+      "mode": "100644"
+    },
+    "scripts/package_mathlib.sh": {
+      "blob": "756afe1ebd6052ae8fc7eed74a304a53d1d3fe62",
+      "mode": "100755"
+    },
+    "scripts/pin_ci_lean.sh": {
+      "blob": "1a6564619a9749bcb9a78e7a79c3b23d7ac7772c",
+      "mode": "100644"
+    },
+    "scripts/proof_batch.py": {
+      "blob": "ee28c2a741b44b0b22526a3e717d6dd8b7e3519f",
+      "mode": "100644"
+    },
+    "scripts/proof_batch_artifacts.py": {
+      "blob": "222e922804a24d5ba6742dae1e71a861da1a1f53",
+      "mode": "100644"
+    },
+    "scripts/proof_batch_collect_run.py": {
+      "blob": "aa6c5617104e147922e93425b973f378b59d64e4",
+      "mode": "100644"
+    },
+    "scripts/proof_batch_resume.py": {
+      "blob": "2bf416260ecbb7f41a5c85a31a42a337f9961b7a",
+      "mode": "100644"
+    },
+    "scripts/run_exact_arithmetic.py": {
+      "blob": "2af41299aabb5abb7948af309f88d03bbd9f9b4b",
+      "mode": "100644"
+    },
+    "scripts/run_exact_dot.py": {
+      "blob": "3e26f38578153090ca5df75d7d99b7b6103e0d4a",
+      "mode": "100644"
+    },
+    "scripts/run_exact_extended_arithmetic.py": {
+      "blob": "3712867cdded831437e13c0f3e77df63d5cfd449",
+      "mode": "100644"
+    },
+    "scripts/run_exact_matvec.py": {
+      "blob": "0a37ed94ac663b507341307dc2997c38956e1b44",
+      "mode": "100644"
+    },
+    "scripts/run_exact_matvec_composition.py": {
+      "blob": "44305ead151d93e7f451e358c20d02fad09786d3",
+      "mode": "100644"
+    },
+    "scripts/run_exact_matvec_pullback.py": {
+      "blob": "eae7d3da1c15c4b25dcf204eec28cc42154e5474",
+      "mode": "100644"
+    },
+    "scripts/run_exact_matvec_ssa_classical.py": {
+      "blob": "d9dd94053221725b2adbd5ff33606048c71a40ad",
+      "mode": "100644"
+    },
+    "scripts/run_exact_matvec_ssa_extended_classical.py": {
+      "blob": "fefb765d8d46ad9447c32a026c0c6b6a241c393d",
+      "mode": "100644"
+    },
+    "scripts/run_exact_negation.py": {
+      "blob": "043ec6f7d59fed870437ae959d29a6dcd77397ba",
+      "mode": "100644"
+    },
+    "scripts/run_exact_ssa.py": {
+      "blob": "7726d75205cc83463e94c9367b1b9300ba2cfd6d",
+      "mode": "100644"
+    },
+    "scripts/run_exact_ssa_extended.py": {
+      "blob": "bde57b8ffcaa8924d97bbdc843767d8133b49e83",
+      "mode": "100644"
+    },
+    "scripts/run_exact_ssa_extended_calculus.py": {
+      "blob": "cbe135e29c25eedbd9a431fa6982dd0b63cb606f",
+      "mode": "100644"
+    },
+    "scripts/run_exact_ssa_extended_classical.py": {
+      "blob": "6fb1fb74889772a4151b7de2e1e0b015ca5b48d8",
+      "mode": "100644"
+    },
+    "scripts/run_exact_ssa_extended_native.py": {
+      "blob": "36cd90f72a3f2eb0ddb41d7ebf6dd4b61c0063e4",
+      "mode": "100644"
+    },
+    "scripts/run_exact_ssa_post.py": {
+      "blob": "b67166b9882e2a04f3ac8e100be987045ac58e7b",
+      "mode": "100644"
+    },
+    "scripts/run_exact_sum.py": {
+      "blob": "8b2fde03e6fdae8631116998ed01d84ac2cb3d77",
+      "mode": "100644"
+    },
+    "scripts/run_floatspec_contracts.py": {
+      "blob": "1f94338b75199072ac4214199ea96a4e2a5e9d74",
+      "mode": "100644"
+    },
+    "scripts/run_mathlib_research.py": {
+      "blob": "e158041f1449465f5586a2f8f9459a7f55125c33",
+      "mode": "100644"
+    },
+    "scripts/run_native_mutations.py": {
+      "blob": "fbe7c3731abf9f529b55a8045fc32a69ecd44a0c",
+      "mode": "100644"
+    },
+    "scripts/run_native_refinement.py": {
+      "blob": "4a3c4ec92d7af5c102c4068320251b998df689ef",
+      "mode": "100644"
+    },
+    "scripts/run_research_audit.py": {
+      "blob": "d4def65e32996a1c0925cb7c69257e904aa93abb",
+      "mode": "100644"
+    },
+    "scripts/run_rounded_arithmetic.py": {
+      "blob": "7952eabdec2cbd6f6aac6573da7ad44db4d2864b",
+      "mode": "100644"
+    },
+    "scripts/run_rounded_ssa.py": {
+      "blob": "959354b485a1cc38a63577b80695ef0f749add1c",
+      "mode": "100644"
+    },
+    "scripts/run_rounded_ssa_add_sub.py": {
+      "blob": "27845c7a2884abfe47cf34a450c187138272a87e",
+      "mode": "100644"
+    },
+    "scripts/run_rounded_ssa_bounds.py": {
+      "blob": "6f13c613d66c5ef14d90407bd9b5ab448adcdc11",
+      "mode": "100644"
+    },
+    "scripts/run_rounded_ssa_classical.py": {
+      "blob": "5a012abed33176edba03511e14ca34b9a0090ee7",
+      "mode": "100644"
+    },
+    "scripts/run_rounded_ssa_div.py": {
+      "blob": "d95d8eb43fe37e3d57cf70764ab6c06571f213bf",
+      "mode": "100644"
+    },
+    "scripts/run_rounded_ssa_endpoints.py": {
+      "blob": "3a70c780144f11c5966ee13869458637f2b39f49",
+      "mode": "100644"
+    },
+    "scripts/run_rounded_ssa_fma_sqrt.py": {
+      "blob": "4bc3513e5f090be854754ada10f8ef749b364be7",
+      "mode": "100644"
+    },
+    "scripts/run_rounded_ssa_graph.py": {
+      "blob": "e48d8dd3e7063f23bca517df5b183e83fe70c8bc",
+      "mode": "100755"
+    },
+    "scripts/run_rounded_ssa_local.py": {
+      "blob": "35bc69980836bdb5e4a6a46309137af0bece4fff",
+      "mode": "100644"
+    },
+    "scripts/run_rounded_ssa_mul.py": {
+      "blob": "e6c9178e7e4c6cd64d7905df000891e1570acec7",
+      "mode": "100644"
+    },
+    "scripts/run_v4_arithmetic.py": {
+      "blob": "10d36038ed7eff8fb01f0da6a76f39cc3b8546ce",
+      "mode": "100644"
+    },
+    "scripts/run_v4_negation_graph.py": {
+      "blob": "0c3b82fe36645d60eefe85000b88d26b4af6944e",
+      "mode": "100644"
+    },
+    "scripts/run_wide_rounded_arithmetic.py": {
+      "blob": "f0981431e7ce075db71a6023a3b58c34e930f36e",
+      "mode": "100644"
+    },
+    "scripts/run_wire_refinement.py": {
+      "blob": "6e2c41b7608a13000f6dc28b1a11918117851e69",
+      "mode": "100644"
+    },
+    "scripts/test_exact_matvec_ssa_extended_classical.py": {
+      "blob": "288e9bf997c658fb3c2b7b2d45c7161160800792",
+      "mode": "100644"
+    },
+    "scripts/test_float_trace.py": {
+      "blob": "2ce4fbc29fb123c538c29b80afe966bcd02ed87b",
+      "mode": "100644"
+    },
+    "scripts/test_floatspec_audit.py": {
+      "blob": "5b05b9e1136afba7515e43338e6de665e1fa3024",
+      "mode": "100644"
+    },
+    "scripts/test_floatspec_contracts.py": {
+      "blob": "82b12b12b68f1f0a4b9d3efe1812d27755a6ae3c",
+      "mode": "100644"
+    },
+    "scripts/test_half_storage.py": {
+      "blob": "fa489c5184f914cc5f565441efb2bbdfadb61e29",
+      "mode": "100644"
+    },
+    "scripts/test_implementation_inventory.py": {
+      "blob": "1cd342d25902f24553b2be918c5c2d00b609a906",
+      "mode": "100644"
+    },
+    "scripts/test_logit_trace.py": {
+      "blob": "9b88a513506b088192287f7c9647a5b4edb3a42b",
+      "mode": "100644"
+    },
+    "scripts/test_mathlib_research.py": {
+      "blob": "1244a8f4660724b8cc88a787000ff063f9b5d593",
+      "mode": "100644"
+    },
+    "scripts/test_native_integrity.py": {
+      "blob": "be4da761bf03e0ab242fc7cabdfc8c3f98b2062c",
+      "mode": "100644"
+    },
+    "scripts/test_native_integrity_kernel.py": {
+      "blob": "3df01adcc69e1ae1bc0ef8a2c62d83e6df0ce401",
+      "mode": "100644"
+    },
+    "scripts/test_proof_batch.py": {
+      "blob": "5a0046850f1fd9006f738cf3bfe04273663e0bd8",
+      "mode": "100644"
+    },
+    "scripts/test_qr_certificate.py": {
+      "blob": "f295d0c4c111dcc6d97a44acd85b4b681a279b57",
+      "mode": "100644"
+    },
+    "scripts/test_research_audit.py": {
+      "blob": "a6507d75465febc576abdf60ba1d5308d954f92e",
+      "mode": "100644"
+    },
+    "scripts/test_rounded_ssa_add_sub.py": {
+      "blob": "bcd29a493793d2111b437461fe5286582119b3c0",
+      "mode": "100644"
+    },
+    "scripts/test_rounded_ssa_bounds.py": {
+      "blob": "8bf55c1e64df78fd53a278888cfff724610e030b",
+      "mode": "100644"
+    },
+    "scripts/test_rounded_ssa_classical.py": {
+      "blob": "3ef61348abfc38bb2126c132576eacc506bd7d13",
+      "mode": "100644"
+    },
+    "scripts/test_rounded_ssa_div.py": {
+      "blob": "171aa97122bec261b55f8759ea17ae3f10acb188",
+      "mode": "100644"
+    },
+    "scripts/test_rounded_ssa_endpoints.py": {
+      "blob": "06e7a991829200432620d073364695abcb97c6f0",
+      "mode": "100644"
+    },
+    "scripts/test_rounded_ssa_fma_sqrt.py": {
+      "blob": "33d5e3a5ca460e08e02b0b80d6cb6252e614a60c",
+      "mode": "100644"
+    },
+    "scripts/test_rounded_ssa_graph.py": {
+      "blob": "79c9f1df6be2537c858a2091020efd309c622670",
+      "mode": "100644"
+    },
+    "scripts/test_rounded_ssa_local.py": {
+      "blob": "780c4da4ab7084af6479d99265188d69b352cca4",
+      "mode": "100644"
+    },
+    "scripts/test_rounded_ssa_mul.py": {
+      "blob": "f287749b9ce8b591daa42f3559116e16e4ab528b",
+      "mode": "100644"
+    },
+    "scripts/test_wire_refinement.py": {
+      "blob": "bc37a8b165e60d751e784959f2860333f1bed3ac",
+      "mode": "100644"
+    }
+  },
+  "verification_context_sha256": "f7b4bf46bb8e774af28c5b42c1cb784217bd4418614c35a1738e6784396d6994",
+  "whole_library_l4": false
+}
