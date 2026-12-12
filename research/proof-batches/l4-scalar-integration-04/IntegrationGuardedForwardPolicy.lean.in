@@ -1,0 +1,26 @@
+import NativeRoundedReverse
+import IntegrationInputTraceContract
+import IntegrationForwardNodesPolicy
+
+/-! Exploratory integration of exact rounded execution policies. No new official L4 certificate. -/
+namespace AxiomADBatch.ScalarIntegration04
+open AxiomADResearch
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+set_option autoImplicit false
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 8192
+open AxiomADBatch.ScalarIntegration03
+
+/-- The guarded forward reference is independent of native traversal and
+    handles the empty program, total node cap, and every local rejection. -/
+noncomputable def forwardGraphRef (x : Inputs) (c : Code) : Option (List Pair × List rounded_ssa.Edges) :=
+  if 0 < x.length+c.length ∧ x.length+c.length ≤ exact_ssa.MAX_NODES.val then
+    (inputListRef x x.length 0 []).bind (fun tr => forwardListRef c c.length 0 tr [])
+  else none
+
+theorem guarded_forward_policy (x : Inputs) (c : Code) : rounded_ssa.forward x c ⦃ r =>
+    r.map (fun v => (v.1.val,v.2.val)) = forwardGraphRef x c ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.ScalarIntegration04

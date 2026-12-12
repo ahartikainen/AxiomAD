@@ -1,0 +1,2612 @@
+{
+  "accepted": {
+    "bank-accumulate-list-frame": {
+      "axioms": {
+        "AxiomADBatch.L4Bank1.accumulate_list_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "unfold accumulateListRef at h\ncases hp : adj[edge.target.val]? <;> simp [hp] at h\nrename_i p\ncases hm : pairMulRef seed edge.coefficient <;> simp [hm] at h\nrename_i c\ncases ha : pairAddRef p c <;> simp [ha] at h\nsubst out\nsimp [List.getElem?_set_ne, Ne.symm hne]"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank-accumulate-policy": "72fb0697ccf273f3b2c04b93798d6eec8bd1f10ae22ac4a4ae598db27c02f42d"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "0b6903262221a16a1e6110a733ebb41a9a303b3516cc238977825ec02c624a67",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/bank-accumulate-list-frame/001-designed"
+      },
+      "key": "5ee537f3ad8d2c8b826b7b4fa05bb4fee7fa0a244ae283ac79d23f6cdc03c428",
+      "source_sha256": "a2501e9a37b8e8ca51539ee44a5b4425bb31366380a1bf48f203d471dfc4ab96",
+      "spec_sha256": "b3c0be5ed034f5254f89fe87524c9846bb1a3aeef364fd77c9fcaba6641c5c97",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.accumulate_list_frame": "1fe690b549a9920cc4343b44d07396726777c181b1ce891aca624641178b9738"
+      }
+    },
+    "bank-accumulate-list-length": {
+      "axioms": {
+        "AxiomADBatch.L4Bank1.accumulate_list_length": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "unfold accumulateListRef at h\ncases hp : adj[edge.target.val]? <;> simp [hp] at h\nrename_i p\ncases hm : pairMulRef seed edge.coefficient <;> simp [hm] at h\nrename_i c\ncases ha : pairAddRef p c <;> simp [ha] at h\nsubst out\nsimp"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank-accumulate-policy": "72fb0697ccf273f3b2c04b93798d6eec8bd1f10ae22ac4a4ae598db27c02f42d"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "a0947f83727d1eb6e7b802ec87ad8dae13680ee1df2c5a8187359aa374cca09d",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/bank-accumulate-list-length/001-designed"
+      },
+      "key": "c4f2a171b0c3a000c30587c00eb508b2c1b806d3008377524af45101290c1c16",
+      "source_sha256": "fec08a07d1f4f95b5334b990137a2da5d3c7c1f6510cb4e4bafe04969b7e42bf",
+      "spec_sha256": "b26ded1efb74c044205f885a1ca147b6956d812426e1cbc84c4d8402f96ef792",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.accumulate_list_length": "763f081611f86a2bcf2c4ce20af77a4f450bc31c6ed0008037386bc5387245b8"
+      }
+    },
+    "bank-accumulate-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Bank1.accumulate_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "graph-equality-10",
+        "tactics": "unfold rounded_ssa.accumulate accumulateListRef\ndsimp only\nsplit\nnext h =>\n  have hbad : adj.val.length \u2264 edge.target.val := by scalar_tac\n  exact (WP.spec_ok _).mpr (by simp [List.getElem?_eq_none hbad])\nnext h =>\n  have hb : edge.target.val < adj.length := by scalar_tac\n  rw [List.getElem?_eq_getElem (show edge.target.val < adj.val.length from hb)]\n  apply WP.spec_bind (pair_mul_policy seed edge.coefficient)\n  intro o ho\n  subst o\n  cases hm : pairMulRef seed edge.coefficient with\n  | none => exact (WP.spec_ok _).mpr (by simp [hm])\n  | some contribution =>\n    apply WP.spec_bind (vec_read adj edge.target hb)\n    intro p hp\n    subst p\n    apply WP.spec_bind (pair_add_policy adj.val[edge.target.val] contribution)\n    intro o' ho'\n    subst o'\n    cases ha : pairAddRef adj.val[edge.target.val] contribution with\n    | none => exact (WP.spec_ok _).mpr (by simp [hm,ha])\n    | some v =>\n      apply WP.spec_bind (vec_write adj edge.target hb)\n      intro back hback\n      rcases back with \u27e8old,back\u27e9\n      dsimp only at hback \u22a2\n      subst back\n      exact (WP.spec_ok _).mpr (by simp [hm,ha,alloc.vec.Vec.set_val_eq])"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "pair-add-policy": "a89e41a7fd6a4e92ab08609917171e295962acb587d36bbc8360df978d5e6968",
+        "pair-mul-policy": "181c63af1f1262eef6c0097f23501de6786706b710539a2ddfcd0ed182cc0c5e"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "9185fbf23ba82fd7409c174f2296505922168ecb78fea00fb123a4f9f62c691f",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/bank-accumulate-policy/001-graph-equality-10"
+      },
+      "key": "72fb0697ccf273f3b2c04b93798d6eec8bd1f10ae22ac4a4ae598db27c02f42d",
+      "source_sha256": "9bba64c13c8ffe7a8dea5727befc80f107446b438f54eb8651c58dce5e240d34",
+      "spec_sha256": "b8194800e0d9651d4a7fb27c589ea0e8339de6567ca80fbd96b105726eeeb269",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.accumulate_policy": "d6aac4cbb576be6da5368db133557ed65fbbedf69a72c47d50262e503cf2270e"
+      }
+    },
+    "bank-reverse-node-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Bank1.reverse_node_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "graph-equality-10",
+        "tactics": "unfold rounded_ssa.reverse_node reverseNodeListRef\napply WP.spec_bind (accumulate_policy adj es.first seed)\nintro o ho\ncases o with\n| none =>\n  simp only [Option.map_none] at ho\n  exact (WP.spec_ok _).mpr (by simp [\u2190 ho])\n| some a =>\n  simp only [Option.map_some] at ho\n  cases hs : es.second <;> cases ht : es.third <;> simp only [hs,ht] at *\n  next => exact (WP.spec_ok _).mpr (by simp [\u2190 ho, optionalEdgeRef])\n  next e =>\n    apply WP.spec_bind (accumulate_policy a e seed)\n    intro r hr\n    cases r <;> simp only [Option.map_none, Option.map_some] at hr <;>\n      exact (WP.spec_ok _).mpr (by simp [\u2190 ho, \u2190 hr, optionalEdgeRef])\n  next e =>\n    apply WP.spec_bind (accumulate_policy a e seed)\n    intro r hr\n    cases r <;> simp only [Option.map_none, Option.map_some] at hr <;>\n      exact (WP.spec_ok _).mpr (by simp [\u2190 ho, \u2190 hr, optionalEdgeRef])\n  next e e' =>\n    apply WP.spec_bind (accumulate_policy a e seed)\n    intro r hr\n    cases r with\n    | none =>\n      simp only [Option.map_none] at hr\n      exact (WP.spec_ok _).mpr (by simp [\u2190 ho, \u2190 hr, optionalEdgeRef])\n    | some b =>\n      simp only [Option.map_some] at hr\n      apply WP.spec_bind (accumulate_policy b e' seed)\n      intro s hs'\n      cases s <;> simp only [Option.map_none, Option.map_some] at hs' <;>\n        exact (WP.spec_ok _).mpr (by simp [\u2190 ho, \u2190 hr, \u2190 hs', optionalEdgeRef])"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank-accumulate-policy": "72fb0697ccf273f3b2c04b93798d6eec8bd1f10ae22ac4a4ae598db27c02f42d"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "2b9c9cfcdb4261b5c9816882be9f0034d3db96f144a04b3cbd03fd34e802f675",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/bank-reverse-node-policy/001-graph-equality-10"
+      },
+      "key": "c40649ddd020e008b0f96b38d20ea06d28e1bc1b70fce1432aa5f3c8f360de6a",
+      "source_sha256": "4bc70cef38ebddd55edd2f21b011af3f400176a618ed0cc7a3d148f981c0aa52",
+      "spec_sha256": "d499c1ed1e7f11bc84956628ae326ffffbbf3d6cbaededddf42f8f1b628112a7",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.reverse_node_policy": "5e76a79f05a03d0d479026c25d91c238e1a79acaeb733d9e309adb626e67b91a"
+      }
+    },
+    "bank4-option-result-bind-eq": {
+      "axioms": {
+        "AxiomADBatch.L4Bank4.option_result_bind_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "apply WP.spec_bind hm\nintro o ho\nsubst o\ncases r with\n| none => exact (WP.spec_ok _).mpr rfl\n| some a => exact hk a"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {},
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "7fc4041a153cd61ae3ddb0fbc969d9fc0a329dc37a77de828410249a5257c7bc",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/bank4-option-result-bind-eq/001-designed"
+      },
+      "key": "4fe97987341241aba3e60a4e59ab39a2ef4517f46361ead68ce6abd19148863c",
+      "source_sha256": "97a8f1849048a18ddfc2323c082652abc60b77c09193e296bcab1dc65d4c4554",
+      "spec_sha256": "0141d3716d796efbaf5d60a31efe9524d76ca27edd8b8011e2456207a6d5ef06",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank4.option_result_bind_eq": "49d22dd798ddf838296c9af0fc94466bc2203715f93de4f7877cb5ba2b456bc7"
+      }
+    },
+    "bounds-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.bounds_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "retry2",
+        "tactics": "unfold rounded_ssa.BoundedWord.bounds boundsRef\napply WP.spec_bind (finite_spec e)\nintro o ho\nsubst o\nby_cases he : RoundedWordOrder.finite e.bv\n\u00b7 rw [ite_eq_left he, ite_eq_right (not_not_intro he)]\n  apply WP.spec_bind (down_spec l)\n  intro dl hd\n  cases dl with\n  | none =>\n    apply (WP.spec_ok _).mpr\n    simp only [\u2190 hd, Option.map_none, Option.bind_none]\n    rfl\n  | some lo =>\n    apply WP.spec_bind (min_spec lo e)\n    intro lb hlb\n    apply WP.spec_bind (up_spec u)\n    intro du hu\n    cases du with\n    | none =>\n      apply (WP.spec_ok _).mpr\n      simp only [\u2190 hd, \u2190 hu, Option.map_some, Option.map_none, Option.bind_some, Option.bind_none]\n      rfl\n    | some hi =>\n      apply WP.spec_bind (max_spec hi e)\n      intro ub hub\n      apply (WP.spec_ok _).mpr\n      simp only [\u2190 hd, \u2190 hu, Option.map_some, Option.bind_some]\n      have elo : fromIndex lo.val = lo := by\n        cases lo\n        simp [fromIndex,fromWord,UScalar.val]\n      have ehi : fromIndex hi.val = hi := by\n        cases hi\n        simp [fromIndex,fromWord,UScalar.val]\n      rw [elo,ehi]\n      have elb : lb = fromWord (minWord lo.bv e.bv) := U64.bv_eq_imp_eq _ _ hlb\n      have eub : ub = fromWord (maxWord hi.bv e.bv) := U64.bv_eq_imp_eq _ _ hub\n      rw [elb,eub]\n      rfl\n\u00b7 rw [ite_eq_right he, ite_eq_left he]\n  exact (WP.spec_ok _).mpr rfl"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "finite-word-policy": "b11ba40972d4c5f1e60cc0e24ce8283797b18b2f7c529ff5ce34d1eb4ec400fe"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "7707c09939f1238d472aa07d26a050497e15c2cbd63c248aab9f29f5cdcbf1b8",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/bounds-policy/001-retry2"
+      },
+      "key": "7d31576138c05a0aa2ddd22c28be7ac6216e73f6e17fc899a9584488656877a8",
+      "source_sha256": "a301e33223fe5c9563b1446aea627dba36ec1a49bde80c2ac38b1f702399048d",
+      "spec_sha256": "28e1446093f7e4366d5553f2dba3c049be3c9a1cbcdb1138764a87734563ea52",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.bounds_policy": "6d08e816969a225838fa5e8df48a2078b4c7db2398bd6d02a13f9a32d090b03e"
+      }
+    },
+    "constant-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.constant_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "simp [rounded_ssa.constant,literal,WP.spec_ok]"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "parts-unique": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "b0c03f82069a0f987d60f1d1212868d2f5a0d1bf1e7cfa47ed58088a2e0dce80",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/constant-policy/001-designed"
+      },
+      "key": "b6bfcbcaecae9ea8ca1bf57b192f41bccaf4768b5a904e36f0371d694d235460",
+      "source_sha256": "477dfdb9b3d0f353fc3395c4f224b9f6f9f5f201cae32a3f34e58730b1431b32",
+      "spec_sha256": "0c35cf0bf2a0e9038e40caa2834f85a03471d6c9e9d96b75a542fce19a17a024",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.constant_policy": "8843036eaf9ddfdcf13de3f923ad53dc6d8fa6501b25f184902161e97107befc"
+      }
+    },
+    "division-zero-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.division_zero_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "simpa [NativeRoundedBoundsProof.containsRank] using NativeRoundedBoundsProof.contains_zero_complete b"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "parts-unique": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "9ffc693900a4acd995de130138c5e94bad92c6d1b34493f590a61ec42ce0845f",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/division-zero-policy/001-designed"
+      },
+      "key": "8ab5bd867aa878c831dd35fb1fcffddf8d81bc5c20e30c43936e6f6516eda476",
+      "source_sha256": "649f376b74e6f13c4cdb598968c087e5d32c5837275185ec61371a66f415531a",
+      "spec_sha256": "ffcfd097072f9fc6901b6c4f8a31d0cfb1ddc7aa57c53f056b9edfe6611ab1b7",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.division_zero_policy": "6cfef41971c6fb6f1e6b65a03924c77a10abf10a4c814db0fa09349727858bd9"
+      }
+    },
+    "endpoint-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.endpoint_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "cases divide with\n| false =>\n  unfold rounded_ssa.endpoint endpointRef\n  simp only [Bool.false_eq_true,ite_false]\n  apply WP.spec_bind (word_mul_policy a b)\n  intro r hr\n  rw [\u2190 hr]\n  cases r with\n  | none => simp [WP.spec_ok]\n  | some w => exact finite_word_policy w\n| true =>\n  unfold rounded_ssa.endpoint endpointRef\n  simp only [ite_true]\n  apply WP.spec_bind (word_div_policy a b)\n  intro r hr\n  rw [\u2190 hr]\n  cases r with\n  | none => simp [WP.spec_ok]\n  | some w => exact finite_word_policy w"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "finite-word-policy": "b11ba40972d4c5f1e60cc0e24ce8283797b18b2f7c529ff5ce34d1eb4ec400fe",
+        "word-div-policy": "89d4b45ba7f4f3ae179a45bdee6922fc4ff9fa512206590828518985532e702e",
+        "word-mul-policy": "291e314341712d1450936b44839b826bc1b77803a02cfb40d2d5fd94d4dd0f43"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "739659810309fb422517c4ef1f9e29b9526a1eddedfc0ee0c1b9ecc8098bc1c8",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/endpoint-policy/001-designed"
+      },
+      "key": "1582e9adb990da28bd2d254365a36ab517e02fa68d2cfb1c2d0da7ae2121e68d",
+      "source_sha256": "a3cba3ae3ab8e6c082868f131a8c95b0f4f309a3dcc649e6ad8699ca52a025be",
+      "spec_sha256": "bce47ea974a725a2509272bcd0ce1d02dfa425b34e9b94b70aa94b38fd5da0e7",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.endpoint_policy": "ca22ab55609f3e7207094aa0b7a29548041838536b99da5e1debaab9c9c7851f"
+      }
+    },
+    "finite-word-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.finite_word_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "exact finite_spec w"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "reference-selection": "06184d30e4ec2c22e53ad2ea79d02fa3ca564a16accd986487c0ff1012c08892"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "76f4c2633ce57d6be4df91229d13261f9b788c9a0461d04786e4ef1506d8b5c3",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/finite-word-policy/001-designed"
+      },
+      "key": "b11ba40972d4c5f1e60cc0e24ce8283797b18b2f7c529ff5ce34d1eb4ec400fe",
+      "source_sha256": "17264778d1af50c8cda20f3582950354229c4fdc4d678c74f24002eff219094f",
+      "spec_sha256": "8053d6f0f9ca0af2717b00f2002bdde2e86282f500c7e1c3d4a469c2c8ac739f",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.finite_word_policy": "d22806a591513918e2687a51c83d431bfe84f59b8bc8d245de939d92a793bb32"
+      }
+    },
+    "fma-endpoint-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.fma_endpoint_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "unfold rounded_ssa.fma_endpoint fmaEndpointRef\napply WP.spec_bind (word_fma_policy a b c)\nintro r hr\nrw [\u2190 hr]\ncases r with\n| none => simp [WP.spec_ok]\n| some w => exact finite_word_policy w"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "finite-word-policy": "b11ba40972d4c5f1e60cc0e24ce8283797b18b2f7c529ff5ce34d1eb4ec400fe",
+        "word-fma-policy": "eba1fbb2e86d52aa2cbc1b9263cb914882766456fd69928ac95bfea1bd257c5c"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "7e0aa7eb67b5b5c531b19fdab7914182cc8f386dc51af617519db4125f5b261a",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/fma-endpoint-policy/001-designed"
+      },
+      "key": "afa32b9a0b002a696ee7fe7b16a2d783867613bc27ae63411ca3e1e4a3d73b4b",
+      "source_sha256": "18499d1050cdfd7c087d2ba754042d29b8977b43b2c9383fcd5dcbc7fff59299",
+      "spec_sha256": "915d20715334b521fe5787c59b8f2544e9b586408ac6aee2a44c33dcc198ae94",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.fma_endpoint_policy": "0e30f93f75e7519af8868acfeda7bc63b44f05727109ab7b3f1f869d69637356"
+      }
+    },
+    "get-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.get_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "unfold rounded_ssa.get getRef\ntry dsimp only\nsplit\nnext hi =>\n  have hb : i.val < tr.val.length := by scalar_tac\n  apply WP.spec_bind (Slice.index_usize_spec tr i hb)\n  intro p hp\n  subst p\n  simp [WP.spec_ok,hb]\nnext hi =>\n  have hb : \u00ac i.val < tr.val.length := by scalar_tac\n  simp [WP.spec_ok,hb]"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "parts-unique": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "cfe3069eb4bba1a0e3be963020a91cdabd469a4528246ea91802ee64d0785054",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/get-policy/001-designed"
+      },
+      "key": "fc59a5139c575a34c56a02a003459e8b80a357c35065ddc56746f61563be494f",
+      "source_sha256": "e7825171c67e44baea763450ae0941e3fbbfccd711465588db44bdd45dcfbc6d",
+      "spec_sha256": "b10a7c1ada79a95eb5340b7c1e665f63711090029c4a8c57bbf7f7be0a2da4b9",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.get_policy": "e8e5c59034689092e464e1d61bd0131bf684abe4561b0a9034b04acba80d4818"
+      }
+    },
+    "integration-accumulate-frame": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration01.accumulate_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "compositional",
+        "tactics": "apply WP.spec_mono (accumulate_policy adj edge seed)\nintro r h\nrefine \u27e8h, ?_\u27e9\nintro out hr\nhave h' : accumulateListRef adj.val edge seed = some out.val := by\n  rw [hr] at h\n  exact h.symm\nexact \u27e8accumulate_list_length adj.val out.val edge seed h',\n  fun i hi => accumulate_list_frame adj.val out.val edge seed i hi h'\u27e9"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank-accumulate-list-frame": "5ee537f3ad8d2c8b826b7b4fa05bb4fee7fa0a244ae283ac79d23f6cdc03c428",
+        "bank-accumulate-list-length": "c4f2a171b0c3a000c30587c00eb508b2c1b806d3008377524af45101290c1c16"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "8038aaf2e7fc798b15a9b8137042854ebabddaac3719fd3c30c0b08bcbc488b4",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-accumulate-frame/001-compositional"
+      },
+      "key": "286ab6bec98bd2a741e0a21a4fa77d0bf373907103ca9f8c0cff0456f3364052",
+      "source_sha256": "e268b5f4582195efde7e3d000035d098e6ff2b5d0ec1b0c9ec7bdcc1c68fedf1",
+      "spec_sha256": "847afac65293633884ca1fc0663f805d47c0a1f602a093b1070010ef592f8cf4",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration01.accumulate_frame": "a036df2c3a4b001542f583d3b9e2de0023a3986c27840c00af84b785758d0fb0"
+      }
+    },
+    "integration-forward-exact-contract": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration03.forward_exact_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "exact-policy",
+        "tactics": "have hc : tr.length+c.length \u2264 exact_ssa.MAX_NODES.val := by rw [hinit.1]; exact hcap\nexact WP.spec_and (forward_nodes_policy c tr hc) (forward_nodes_prefix x c tr hcap hinit)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "integration-forward-nodes-policy": "1f985522257eb3a4fdae4fc1181ecccd1075bc5072d15f1522e1436f671f92ac",
+        "integration-forward-nodes-prefix": "5f221cc9b4590d5ebb025040636993c7184bc149a1e4093aae5d513ac7b4093e"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "7acc2d83897ece22b3f2b675c428659d460bb6dea3bb9ad14ac19860562a8e9a",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-forward-exact-contract/001-exact-policy"
+      },
+      "key": "549b8b229cbb331aef525c967da1c4601dcdae21e0cfab5319b39af91560dcac",
+      "source_sha256": "22478b6cf55f07d870dfa93ac18b9885d909bd8136476167391f2bb529e80a2e",
+      "spec_sha256": "af9bd50eccff9b2fdf93428997f627c618e6e21e74a069dde39f6cc88516a304",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration03.forward_exact_contract": "e3b403722c4d4319747a6aec324995bc1edf03624907bd324fab33149a157493"
+      }
+    },
+    "integration-forward-nodes-policy": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "exact-policy",
+        "tactics": "unfold rounded_ssa.forward_nodes rounded_ssa.forward_nodes_loop\napply loop.spec_decr_nat (fun p : Tape \u00d7 EdgeTape \u00d7 Usize => c.length-p.2.2.val)\n  (fun p => p.2.2.val \u2264 c.length \u2227 p.1.length=tr.length+p.2.2.val \u2227\n    p.2.1.length=p.2.2.val \u2227\n    forwardListRef c (c.length-p.2.2.val) p.2.2.val p.1.val p.2.1.val =\n      forwardListRef c c.length 0 tr.val []) _ _ _ ?_ ?_\n\u00b7 rintro \u27e8t,e,i\u27e9 \u27e8hi,hl,he,hm\u27e9\n  dsimp only at hi hl he hm \u22a2\n  unfold rounded_ssa.forward_nodes_loop.body\n  dsimp only\n  split\n  next h =>\n    have hb : i.val < c.length := by scalar_tac\n    apply WP.spec_bind (Slice.index_usize_spec c i hb)\n    intro n hn\n    have hcode : c.val[i.val]? = some n := by\n      rw [List.getElem?_eq_getElem (show i.val<c.val.length from hb), hn]\n    have hfuel : c.length-i.val=(c.length-(i.val+1))+1 := by omega\n    have hstep : forwardListRef c (c.length-i.val) i.val t.val e.val =\n        (localRef (alloc.vec.Vec.deref t) n).bind (fun z =>\n          forwardListRef c (c.length-(i.val+1)) (i.val+1)\n            (t.val++[z.pair]) (e.val++[z.edges])) := by\n      simp only [hfuel,forwardListRef,dite_eq_left (alloc.vec.Vec.property t),hcode,Option.bind_some]\n      rfl\n    apply WP.spec_bind (local_dispatch_policy (alloc.vec.Vec.deref t) n)\n    intro o ho\n    rw [hstep,\u2190 ho] at hm\n    cases o with\n    | none =>\n      simp only [Option.bind_none] at hm\n      exact (WP.spec_ok _).mpr hm\n    | some z =>\n      simp only [Option.bind_some] at hm\n      have hmax := cap_bound\n      apply WP.spec_bind (alloc.vec.Vec.push_spec t z.pair (by scalar_tac))\n      intro t' ht'\n      apply WP.spec_bind (alloc.vec.Vec.push_spec e z.edges (by scalar_tac))\n      intro e' he'\n      apply WP.spec_bind (Usize.add_spec (x:=i) (y:=1#usize) (by scalar_tac))\n      intro j hj\n      have hj' : j.val=i.val+1 := by scalar_tac\n      apply (WP.spec_ok _).mpr\n      dsimp only\n      refine \u27e8\u27e8by omega,?_,?_,?_\u27e9,by omega\u27e9\n      \u00b7 change t'.val.length=tr.length+j.val\n        rw [ht',List.length_append,List.length_singleton,show t.val.length=tr.length+i.val from hl,hj']\n        omega\n      \u00b7 change e'.val.length=j.val\n        rw [he',List.length_append,List.length_singleton,show e.val.length=i.val from he,hj']\n      \u00b7 rw [hj',ht',he']\n        exact hm\n  next h =>\n    have hdone : i.val=c.length := by scalar_tac\n    exact (WP.spec_ok _).mpr (by simpa only [hdone,Nat.sub_self,forwardListRef,Option.map_some] using hm)\n\u00b7 exact \u27e8Nat.zero_le _,by simp,rfl,rfl\u27e9"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "local-dispatch-policy": "3fee3edbd0b4096f7d301f036ab1f8db766a0df5fa52590543cd2b0081f845c0"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "ebabb5ab6f4fd31c78ed10ddda6814a0d04f7b0c35a3309d91e146f04c9f8953",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-forward-nodes-policy/001-exact-policy"
+      },
+      "key": "1f985522257eb3a4fdae4fc1181ecccd1075bc5072d15f1522e1436f671f92ac",
+      "source_sha256": "ce7cd92b9afd59691c17d78054e4234a70c8cfc2b2b39514445a322af4aa6a5b",
+      "spec_sha256": "d5b39f3d245b7e4a53735f374decd451ced4a21d619589097197d04262d9abff",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration03.forward_nodes_policy": "4209db19dc13141107aac2d93f121c572c98f34c6aabaf66d1bf107f2962c863"
+      }
+    },
+    "integration-forward-nodes-prefix": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "loop-composition",
+        "tactics": "unfold rounded_ssa.forward_nodes rounded_ssa.forward_nodes_loop\napply loop.spec_decr_nat (fun p : Tape \u00d7 EdgeTape \u00d7 Usize => c.length-p.2.2.val)\n  (fun p => p.2.2.val \u2264 c.length \u2227 forwardMatches x c p.2.2.val p.1 p.2.1 \u2227\n    \u2203 suffix : List Pair, p.1.val = tr.val ++ suffix) _ _ _ ?_ ?_\n\u00b7 rintro \u27e8t,e,i\u27e9 \u27e8hi,hm,hprefix\u27e9\n  dsimp only at hi hm hprefix \u22a2\n  unfold rounded_ssa.forward_nodes_loop.body\n  dsimp only\n  split\n  next h =>\n    have hb : i.val < c.length := by scalar_tac\n    apply WP.spec_bind (Slice.index_usize_spec c i hb)\n    intro n hn\n    have hn' : n=codeAt c i.val := by rw [codeAt,dite_eq_left (show i.val<c.val.length from hb)]; exact hn\n    apply WP.spec_bind (local_contract (alloc.vec.Vec.deref t) n (forwardRef x c i.val).1)\n    intro o ho\n    cases o with\n    | none => exact (WP.spec_ok _).mpr (by intro v hv; contradiction)\n    | some z =>\n      have ht : t.length=x.length+i.val := hm.1\n      have he : e.length=i.val := hm.2.1\n      have hmax := cap_bound\n      apply WP.spec_bind (alloc.vec.Vec.push_spec t z.pair (by scalar_tac))\n      intro t' ht'\n      apply WP.spec_bind (alloc.vec.Vec.push_spec e z.edges (by scalar_tac))\n      intro e' he'\n      apply WP.spec_bind (Usize.add_spec (x:=i) (y:=1#usize) (by scalar_tac))\n      intro j hj\n      have hj' : j.val=i.val+1 := by scalar_tac\n      apply (WP.spec_ok _).mpr\n      dsimp only\n      refine \u27e8\u27e8by omega, ?_, ?_\u27e9, by omega\u27e9\n      \u00b7 rw [hj']\n        exact forward_step x c i.val t e hm z (hn' \u25b8 ho.2 z rfl) t' e' ht' he'\n      \u00b7 obtain \u27e8suffix, hsuffix\u27e9 := hprefix\n        exact \u27e8suffix ++ [z.pair], by rw [ht', hsuffix, List.append_assoc]\u27e9\n  next h =>\n    have he : i.val=c.length := by scalar_tac\n    exact (WP.spec_ok _).mpr (by\n      intro v hv\n      cases hv\n      exact \u27e8by simpa only [he] using hm, hprefix\u27e9)\n\u00b7 refine \u27e8Nat.zero_le _, \u27e8?_, rfl, ?_, ?_, ?_\u27e9, \u27e8[], by simp\u27e9\u27e9\n  \u00b7 simpa using hinit.1\n  \u00b7 exact hinit.2\n  \u00b7 intro i hi; simp at hi\n  \u00b7 intro j hj; simp at hj"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "integration-local-contract": "4d70c2d3826a43bff0802a00fbd8cb38ae95a174f693335b492b43c7de0987ec"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "b1257b5c1a46ee682dd38292c6ccca7ff3a617adb152cc90235d43dd7ed59a63",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-forward-nodes-prefix/001-loop-composition"
+      },
+      "key": "5f221cc9b4590d5ebb025040636993c7184bc149a1e4093aae5d513ac7b4093e",
+      "source_sha256": "0d3a03491d61cd730e6838f07eaccf06d95cd900d519082745a9d3d1aa456c3d",
+      "spec_sha256": "dd25e68569d8e176c1aacfb762de6446b10fc3cc7a940587bba163cf0c31424c",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration02.forward_nodes_prefix": "1fc71d755f8bba2f648b16fa24701de162c4e9b92d07a480810663ae83a24897"
+      }
+    },
+    "integration-local-contract": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration01.local_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "compositional",
+        "tactics": "exact WP.spec_and (local_dispatch_policy tr n) (local_numerical tr n real)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "local-dispatch-policy": "3fee3edbd0b4096f7d301f036ab1f8db766a0df5fa52590543cd2b0081f845c0"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "2ea58f664bd60e20725aba5489c36450724f14aadd43a16f1e25f68e55195286",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-local-contract/001-compositional"
+      },
+      "key": "4d70c2d3826a43bff0802a00fbd8cb38ae95a174f693335b492b43c7de0987ec",
+      "source_sha256": "320984df8629294dc12f97a44cda423f2770ee322f9c79cc9aca27577381d802",
+      "spec_sha256": "c165620178318bd08edc0d0fb82a1f2a5b5667722bd0ed58688fbf95e03af498",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration01.local_contract": "30d9bf57aed72c5d4ab46e8268956d87f787cd66cf4c25d5d7a9d47f48ff167f"
+      }
+    },
+    "integration-reverse-contract": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration02.reverse_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "loop-composition",
+        "tactics": "apply WP.spec_mono (WP.spec_and (reverse_frame inputs edges adj hv)\n  (reverse_spec inputs edges adj es a hv he ha))\nintro o ho out hout\nexact \u27e8(ho.1 out hout).1, (ho.1 out hout).2, (ho.2 out hout).2\u27e9"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "integration-reverse-frame": "43d647792e5a433279ed27e41116c151f3b63da853bfab1ef62643c992d39356"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "16ea273749564aef7e324e4f34449881b74d92c6cb2ad35291fa7f3f072ba113",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-reverse-contract/001-loop-composition"
+      },
+      "key": "206bc137d1ee777a16f94954496f82523df8c67bc622577579e8b239eb5b8c37",
+      "source_sha256": "085a6aa2e81a829c4ed4f8cf1df6e5447ab39395c434353010aeec88c85f8657",
+      "spec_sha256": "1a00d4488094b6f0a181224e75c67d3f86f0e439cb5da78af43c63a88c05b643",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration02.reverse_contract": "f3e18d5bb0af550d80e280f771dab0938c79aeb347aab0553e46d3ebb2839176"
+      }
+    },
+    "integration-reverse-exact-contract": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration03.reverse_exact_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "exact-policy",
+        "tactics": "exact WP.spec_and (reverse_policy inputs edges adj) (reverse_contract inputs edges adj es a hv he ha)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "integration-reverse-contract": "206bc137d1ee777a16f94954496f82523df8c67bc622577579e8b239eb5b8c37",
+        "integration-reverse-policy": "6003b2c56eea43feaa6c835178b9f2dc10f96b3f3792989b39223e1b80a58eb6"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "84f4256717210634f99b58b17281faed8386ea2f757259c079901c4636fb2909",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-reverse-exact-contract/001-exact-policy"
+      },
+      "key": "b9b3615200ba1450239100bfffff98d784d9185ef0ad8ea531c0ff4f9a04e33e",
+      "source_sha256": "b6301fddeca1825bfb98f2e5345179c583be74eec71e68fd82b10942b464c7a2",
+      "spec_sha256": "8bf63508ab8e051b6b5a06703de666d8c6e6ef09a38cba473332da69cc5d4e5e",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration03.reverse_exact_contract": "6bcbb1c0a46685ba04b9b96ef4eff14b4372b101cbd382081738f0361605df85"
+      }
+    },
+    "integration-reverse-frame": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration02.reverse_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "loop-composition",
+        "tactics": "unfold rounded_ssa.reverse\ndsimp only\nsplit\n\u00b7 exact (WP.spec_ok _).mpr (by intro out hout; contradiction)\nnext h =>\n  have hb : inputs.val\u2264adj.length := by scalar_tac\n  apply WP.spec_bind (Usize.sub_spec (x:=alloc.vec.Vec.len adj) (y:=inputs) hb)\n  intro i _hi\n  split\n  \u00b7 exact (WP.spec_ok _).mpr (by intro out hout; contradiction)\n  \u00b7 exact reverse_loop_frame inputs edges adj hv"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "integration-reverse-loop-frame": "3a4162eafc828809a6a7f97ddcef9180d04c89d897184ce28f5204d6cfc2d138"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "1eeeb80f465c4f33be79fa824570677be82a42b8803fc2ed2729f4336f3ed2a6",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-reverse-frame/001-loop-composition"
+      },
+      "key": "43d647792e5a433279ed27e41116c151f3b63da853bfab1ef62643c992d39356",
+      "source_sha256": "5fbf1dec20e3c50ebef3ec656535d35b6451cfe36f9dc2bb5e5294a0877ce1ff",
+      "spec_sha256": "3be9949060a3b19081ef6cc798fd53a19efb1194c1239188e73f6faa592e6470",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration02.reverse_frame": "c1a600c41c6c3b1e28fc290afb5129281aa2b27afa83342b757ad12c1e23ad14"
+      }
+    },
+    "integration-reverse-loop-frame": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "loop-composition",
+        "tactics": "unfold rounded_ssa.reverse_loop\napply loop.spec_decr_nat (fun p : Tape\u00d7Usize => p.2.val)\n  (fun p => p.2.val \u2264 edges.length \u2227 p.1.length = adj.length \u2227\n    \u2200 q : Nat, untouchedAcross edges q \u2192 p.1.val[q]? = adj.val[q]?) _ _ _ ?_ ?_\n\u00b7 rintro \u27e8v,k\u27e9 \u27e8hk,hl,hm\u27e9\n  dsimp only at hk hl hm \u22a2\n  unfold rounded_ssa.reverse_loop.body\n  split\n  next h =>\n    have hb : 0 < k.val := by scalar_tac\n    apply WP.spec_bind (Usize.sub_spec (x:=k) (y:=1#usize) (by scalar_tac))\n    intro j hj\n    have hj' : j.val=k.val-1 := hj.1\n    have hje : j.val<edges.length := by omega\n    have hsum : inputs.val+j.val<v.length := by omega\n    apply WP.spec_bind (Usize.add_spec (x:=inputs) (y:=j) (by scalar_tac))\n    intro i hi\n    have hi' : i.val=inputs.val+j.val := hi\n    apply WP.spec_bind (vec_read v i (by omega))\n    intro seed _hseed\n    apply WP.spec_bind (Slice.index_usize_spec edges j hje)\n    intro e hed\n    apply WP.spec_bind (reverse_node_frame v e seed)\n    intro o ho\n    cases o with\n    | none => exact (WP.spec_ok _).mpr (by intro out hout; contradiction)\n    | some out =>\n      have hout := ho.2 out rfl\n      have hlen : out.length = v.length := hout.1\n      apply (WP.spec_ok _).mpr\n      dsimp only\n      refine \u27e8\u27e8by omega, hlen.trans hl, ?_\u27e9, by omega\u27e9\n      intro q hq\n      have he' : untouched e q := by\n        rw [hed]\n        exact hq j.val hje\n      exact (hout.2 q he').trans (hm q hq)\n  next h =>\n    exact (WP.spec_ok _).mpr (by intro out hout; cases hout; exact \u27e8hl, hm\u27e9)\n\u00b7 exact \u27e8by simp, rfl, fun _ _ => rfl\u27e9"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "integration-reverse-node-frame": "3ecd1be86dc759d5b04e0e5d4536cb1240daa17dfe63fd69d2026e19f7fbfc5e"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "62edbbffaac9906a1fbbcd72f10187c7f0feac4e81f8ef414da37665abc4b6bb",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-reverse-loop-frame/001-loop-composition"
+      },
+      "key": "3a4162eafc828809a6a7f97ddcef9180d04c89d897184ce28f5204d6cfc2d138",
+      "source_sha256": "d0da51445dc37b44919046d1f13ce5b4189d7448b8f7018933c108ded0de2a07",
+      "spec_sha256": "773710090b88b648368290a079f43b7d044bfa37d228a3cd2e63c1694ed0d07c",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration02.reverse_loop_frame": "c0b4ff6f93c6cf2fa025f86cb97e5eeea786340807d7e06708bd9a86f7760059"
+      }
+    },
+    "integration-reverse-loop-policy": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "exact-policy-direct-split",
+        "tactics": "unfold rounded_ssa.reverse_loop\napply loop.spec_decr_nat (fun p : Tape\u00d7Usize => p.2.val)\n  (fun p => p.2.val \u2264 edges.length \u2227 p.1.length=adj.length \u2227\n    reverseListRef inputs.val edges.val p.2.val p.1.val =\n      reverseListRef inputs.val edges.val edges.length adj.val) _ _ _ ?_ ?_\n\u00b7 rintro \u27e8v,k\u27e9 \u27e8hk,hl,hm\u27e9\n  dsimp only at hk hl hm \u22a2\n  unfold rounded_ssa.reverse_loop.body\n  split\n  next h =>\n    have hb : 0 < k.val := by scalar_tac\n    apply WP.spec_bind (Usize.sub_spec (x:=k) (y:=1#usize) (by scalar_tac))\n    intro j hj\n    have hj' : j.val=k.val-1 := hj.1\n    have hje : j.val<edges.length := by omega\n    have hsum : inputs.val+j.val<v.length := by omega\n    apply WP.spec_bind (Usize.add_spec (x:=inputs) (y:=j) (by scalar_tac))\n    intro i hi\n    have hi' : i.val=inputs.val+j.val := hi\n    have hread : i.val < v.length := by omega\n    apply WP.spec_bind (vec_read v i hread)\n    intro seed hseed\n    apply WP.spec_bind (Slice.index_usize_spec edges j hje)\n    intro e hed\n    have hs : v.val[inputs.val+j.val]? = some seed := by\n      rw [\u2190 hi',List.getElem?_eq_getElem (show i.val<v.val.length from hread),hseed]\n    have he : edges.val[j.val]? = some e := by\n      rw [List.getElem?_eq_getElem (show j.val<edges.val.length from hje),hed]\n    have hstep : reverseListRef inputs.val edges.val k.val v.val =\n        (reverseNodeListRef v.val e seed).bind (reverseListRef inputs.val edges.val j.val) := by\n      simp only [show k.val=j.val+1 by omega,reverseListRef,hs,he,Option.bind_some]\n    apply WP.spec_bind (reverse_node_frame v e seed)\n    intro o ho\n    rw [hstep,\u2190 ho.1] at hm\n    cases o with\n    | none =>\n      simp only [Option.map_none,Option.bind_none] at hm\n      exact (WP.spec_ok _).mpr hm\n    | some out =>\n      simp only [Option.map_some,Option.bind_some] at hm\n      have hlen : out.length=v.length := (ho.2 out rfl).1\n      apply (WP.spec_ok _).mpr\n      dsimp only\n      exact \u27e8\u27e8by omega,hlen.trans hl,hm\u27e9,by omega\u27e9\n  next h =>\n    have hz : k.val=0 := by scalar_tac\n    exact (WP.spec_ok _).mpr (by simpa only [hz,reverseListRef,Option.map_some] using hm)\n\u00b7 exact \u27e8by simp,rfl,rfl\u27e9"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "integration-reverse-node-frame": "3ecd1be86dc759d5b04e0e5d4536cb1240daa17dfe63fd69d2026e19f7fbfc5e"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "24a71041d1467447e054bf0c246b02d85b20a1607f3504043b30e9dc3fd6a8a2",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-reverse-loop-policy/002-exact-policy-direct-split"
+      },
+      "key": "45d72ec19222774ddd090b39ff146779f2f1e8da17dece6e7f72a08dd7998398",
+      "source_sha256": "9386277ed4a2e98bf9c0bd7b85be6b4f513f20bc4bd3db40eff72affa4637197",
+      "spec_sha256": "d67f2315bfceca91cb06d3215845db646d914e275f9b22f8b229c344ba4e64cb",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration03.reverse_loop_policy": "3b84f1491d25e78c9f72f85cbba865c54ccc042af920b048224b4e4110eb3f76"
+      }
+    },
+    "integration-reverse-node-contract": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_contract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "compositional",
+        "tactics": "exact WP.spec_and (reverse_node_frame adj es seed)\n  (reverse_node_spec adj es seed real edges realSeed ha he hs)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "integration-reverse-node-frame": "3ecd1be86dc759d5b04e0e5d4536cb1240daa17dfe63fd69d2026e19f7fbfc5e"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "11a651bcb2ba2400a9d4afd233930d1288f5986a8f6a943cb38fe8f4eb02a3cc",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-reverse-node-contract/001-compositional"
+      },
+      "key": "c53f3543375b860ef7ca4929dd7c8ad3912ee61d5b25b494469506eb7c60f519",
+      "source_sha256": "79f035c4282b16352077e6c5b8d03bceda8fa198f01959f573272f098a8e0cb4",
+      "spec_sha256": "834b166d5f66b561c3edf02a0f25c5589863f5f6383abbf80ac857a5008e9589",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_contract": "4913eaa950397437a17dcec17f3bc9798d11ca353d6f69abc343a6b25b912ccf"
+      }
+    },
+    "integration-reverse-node-frame": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "compositional",
+        "tactics": "apply WP.spec_mono (reverse_node_policy adj es seed)\nintro r h\nrefine \u27e8h, ?_\u27e9\nintro out hr\nhave h' : reverseNodeListRef adj.val es seed = some out.val := by\n  rw [hr] at h\n  exact h.symm\nexact reverse_ref_frame adj.val out.val es seed h'"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank-reverse-node-policy": "c40649ddd020e008b0f96b38d20ea06d28e1bc1b70fce1432aa5f3c8f360de6a",
+        "integration-reverse-ref-frame": "93b9f9f252ef4bdc69830039a5bf2bdff88f51d35e980d221eae7f20fcf11de6"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "ef7800e986bfa4cbf420f092eed4e17c738ad5f2cb12118f1a3b1bfe35c0cb92",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-reverse-node-frame/001-compositional"
+      },
+      "key": "3ecd1be86dc759d5b04e0e5d4536cb1240daa17dfe63fd69d2026e19f7fbfc5e",
+      "source_sha256": "2b0744d477e443f956872cb4067c20fbedbe9478b7537fe9278fb223d954280d",
+      "spec_sha256": "84f95536384b0e64cd21eb0e54f99d663548a14c4d0cd75c11c44873d96a4012",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration01.reverse_node_frame": "1bde1ea4d7ca6a450de8fa88a66fceceedefc9f99ddc95d2fef3bbc5300caa52"
+      }
+    },
+    "integration-reverse-policy": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration03.reverse_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "exact-policy",
+        "tactics": "unfold rounded_ssa.reverse\ndsimp only\nsplit\nnext h =>\n  have hbad : inputs.val+edges.val.length \u2260 adj.val.length := by scalar_tac\n  exact (WP.spec_ok _).mpr (by simp [reverseGraphRef,hbad])\nnext h =>\n  have hb : inputs.val\u2264adj.length := by scalar_tac\n  apply WP.spec_bind (Usize.sub_spec (x:=alloc.vec.Vec.len adj) (y:=inputs) hb)\n  intro i hi\n  split\n  next h' =>\n    have hbad : inputs.val+edges.val.length \u2260 adj.val.length := by scalar_tac\n    exact (WP.spec_ok _).mpr (by simp [reverseGraphRef,hbad])\n  next h' =>\n    have hv : inputs.val+edges.length=adj.length := by scalar_tac\n    unfold reverseGraphRef\n    rw [ite_eq_left (show inputs.val+edges.val.length=adj.val.length from hv)]\n    exact reverse_loop_policy inputs edges adj hv"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "integration-reverse-loop-policy": "45d72ec19222774ddd090b39ff146779f2f1e8da17dece6e7f72a08dd7998398"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "a067700da80701a6b89997628ba38d1d4dffa5e7b7304f048f46dc07a7162f9d",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-reverse-policy/001-exact-policy"
+      },
+      "key": "6003b2c56eea43feaa6c835178b9f2dc10f96b3f3792989b39223e1b80a58eb6",
+      "source_sha256": "18c218c567cedb5632481e88c57ffb8724c85f6d96bebaa8c016616b1de6555b",
+      "spec_sha256": "3ed33ee3675728d36aa8ff5d8a22bbfcc35226111b5cd1e82f1f3ab711c81e6a",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration03.reverse_policy": "0a095e0c3bcd734b63ac13fade1fa69010cfcc9de040dc7335b206228eaefc28"
+      }
+    },
+    "integration-reverse-ref-frame": {
+      "axioms": {
+        "AxiomADBatch.ScalarIntegration01.reverse_ref_frame": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "compositional",
+        "tactics": "have optional_frame : \u2200 (a b : List Pair) (edge : Option rounded_ssa.Edge),\n    optionalEdgeRef a edge seed = some b \u2192 b.length = a.length \u2227\n      \u2200 i : Nat, (\u2200 e, edge = some e \u2192 i \u2260 e.target.val) \u2192 b[i]? = a[i]? := by\n  intro a b edge he\n  cases edge with\n  | none =>\n    change some a = some b at he\n    cases he\n    exact \u27e8rfl, fun _ _ => rfl\u27e9\n  | some e =>\n    change accumulateListRef a e seed = some b at he\n    exact \u27e8accumulate_list_length a b e seed he,\n      fun i hi => accumulate_list_frame a b e seed i (hi e rfl) he\u27e9\ncases h1 : accumulateListRef adj es.first seed with\n| none => simp [reverseNodeListRef, h1] at h\n| some a =>\n  cases h2 : optionalEdgeRef a es.second seed with\n  | none => simp [reverseNodeListRef, h1, h2] at h\n  | some b =>\n    have h3 : optionalEdgeRef b es.third seed = some out := by\n      simpa [reverseNodeListRef, h1, h2] using h\n    obtain \u27e8hlen2, hframe2\u27e9 := optional_frame a b es.second h2\n    obtain \u27e8hlen3, hframe3\u27e9 := optional_frame b out es.third h3\n    refine \u27e8hlen3.trans (hlen2.trans (accumulate_list_length adj a es.first seed h1)), ?_\u27e9\n    intro i hi\n    exact (hframe3 i hi.2.2).trans ((hframe2 i hi.2.1).trans\n      (accumulate_list_frame adj a es.first seed i hi.1 h1))"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank-accumulate-list-frame": "5ee537f3ad8d2c8b826b7b4fa05bb4fee7fa0a244ae283ac79d23f6cdc03c428",
+        "bank-accumulate-list-length": "c4f2a171b0c3a000c30587c00eb508b2c1b806d3008377524af45101290c1c16",
+        "bank-reverse-node-policy": "c40649ddd020e008b0f96b38d20ea06d28e1bc1b70fce1432aa5f3c8f360de6a"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "5f0339e57d5def7610cd92a1b311107698bbb9a3b73d44c5f48d99bddb25e6a0",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/integration-reverse-ref-frame/001-compositional"
+      },
+      "key": "93b9f9f252ef4bdc69830039a5bf2bdff88f51d35e980d221eae7f20fcf11de6",
+      "source_sha256": "a62aca754482d4788a1d372781b1b72981a9d8e139a7e37a98c301bc2b2c0ab2",
+      "spec_sha256": "207490c2c9826e2a6aa3943c434eb7b4e7e21fa7a27e631a502d3aef1e118836",
+      "theorem_type_sha256": {
+        "AxiomADBatch.ScalarIntegration01.reverse_ref_frame": "0868f522d95493300ff4875388f9b2548ab0ed659792bb9de7d4de706b9739be"
+      }
+    },
+    "interval-add-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_add_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "unfold rounded_ssa.BoundedWord.add interval_add\napply WP.spec_bind (word_add_policy a.estimate b.estimate)\nintro r0 h0\nrw [\u2190 h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some w0 =>\n  apply WP.spec_bind (word_add_policy a.lower b.lower)\n  intro r1 h1\n  rw [\u2190 h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w1 =>\n    apply WP.spec_bind (word_add_policy a.upper b.upper)\n    intro r2 h2\n    rw [\u2190 h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w2 =>\n      exact bounds_policy w0 w1 w2"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bounds-policy": "7d31576138c05a0aa2ddd22c28be7ac6216e73f6e17fc899a9584488656877a8",
+        "word-add-policy": "114568649bdd043d187466f08c630ca5ddfeba86d99db8019ff1785d5acac13f"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "c9d5aeb90726d831d826aea9d0c174f8bda2affb98b015bc88271715f66dc34c",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/interval-add-policy/001-designed"
+      },
+      "key": "31d1e9a18851cd9a1c452fd7bea5573e6f23311e67a33008e8133e4c7b96ca1e",
+      "source_sha256": "e4c52d0893d0aa903fd47d120087d06ae93d8d5fc38a9426f13fcfbad9881b2f",
+      "spec_sha256": "4c831396412687a54d872eac855193f99aeb8625427c265bafad54478d202e68",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_add_policy": "3fa5ef589757c9f481133a36ea9289dc5daaf0cc8dbeae8709175199b48b9773"
+      }
+    },
+    "interval-div-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_div_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "unfold rounded_ssa.BoundedWord.div interval_div\napply WP.spec_bind (division_zero_policy b)\nintro r hr\ncases r with\n| false =>\n  have h : \u00ac (RoundedWordOrder.rank b.lower.bv \u2264 0 \u2227 0 \u2264 RoundedWordOrder.rank b.upper.bv) := by simpa using hr\n  simp only [h,ite_false,Bool.false_eq_true]\n  exact interval_hull_policy a b true\n| true =>\n  have h : RoundedWordOrder.rank b.lower.bv \u2264 0 \u2227 0 \u2264 RoundedWordOrder.rank b.upper.bv := hr.mp rfl\n  simp [h,WP.spec_ok]"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "division-zero-policy": "8ab5bd867aa878c831dd35fb1fcffddf8d81bc5c20e30c43936e6f6516eda476",
+        "interval-hull-policy": "499db525faab15bb3f72c04b68f2a051a458be1384ac7f68ab5a7377a3b122ee"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "6af3989d445b35c96eb18decf80745afa91e058ddb2a793a3b8fb80fe8f12ce8",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/interval-div-policy/001-designed"
+      },
+      "key": "cdb6ff0e8873dc11420a5c09ed44fa98ab64f4727133fccce0fcc0b97f4f0738",
+      "source_sha256": "0a8ea2c9deb4d32ea822c68ce7235567f52462716c6444f2f6331de5118ad00a",
+      "spec_sha256": "f17f140a7c48d8cf232d6878173270139c5c08799dca30564927430a9e143891",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_div_policy": "630a8b1f17888e350c46d350f7ba4bea4824a92b7efe53445f700be6309d068d"
+      }
+    },
+    "interval-fma-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_fma_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "unfold rounded_ssa.BoundedWord.fma interval_fma\ntry dsimp only\napply WP.spec_bind (fma_endpoint_policy a.estimate b.estimate c.estimate)\nintro r0 h0\nrw [\u2190 h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some e =>\n  try dsimp only\n  apply WP.spec_bind (fma_endpoint_policy a.lower b.lower c.lower)\n  intro r1 h1\n  rw [\u2190 h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w0 =>\n    try dsimp only\n    apply WP.spec_bind (fma_endpoint_policy a.lower b.lower c.upper)\n    intro r2 h2\n    rw [\u2190 h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w1 =>\n      try dsimp only\n      apply WP.spec_bind (fma_endpoint_policy a.lower b.upper c.lower)\n      intro r3 h3\n      rw [\u2190 h3]\n      cases r3 with\n      | none => simp [WP.spec_ok]\n      | some w2 =>\n        try dsimp only\n        apply WP.spec_bind (fma_endpoint_policy a.lower b.upper c.upper)\n        intro r4 h4\n        rw [\u2190 h4]\n        cases r4 with\n        | none => simp [WP.spec_ok]\n        | some w3 =>\n          try dsimp only\n          apply WP.spec_bind (fma_endpoint_policy a.upper b.lower c.lower)\n          intro r5 h5\n          rw [\u2190 h5]\n          cases r5 with\n          | none => simp [WP.spec_ok]\n          | some w4 =>\n            try dsimp only\n            apply WP.spec_bind (fma_endpoint_policy a.upper b.lower c.upper)\n            intro r6 h6\n            rw [\u2190 h6]\n            cases r6 with\n            | none => simp [WP.spec_ok]\n            | some w5 =>\n              try dsimp only\n              apply WP.spec_bind (fma_endpoint_policy a.upper b.upper c.lower)\n              intro r7 h7\n              rw [\u2190 h7]\n              cases r7 with\n              | none => simp [WP.spec_ok]\n              | some w6 =>\n                try dsimp only\n                apply WP.spec_bind (fma_endpoint_policy a.upper b.upper c.upper)\n                intro r8 h8\n                rw [\u2190 h8]\n                cases r8 with\n                | none => simp [WP.spec_ok]\n                | some w7 =>\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w0 w1)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w2 w3)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy (minRef w0 w1) (minRef w2 w3))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w4 w5)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy w6 w7)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy (minRef w4 w5) (minRef w6 w7))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (min_word_policy (minRef (minRef w0 w1) (minRef w2 w3)) (minRef (minRef w4 w5) (minRef w6 w7)))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w0 w1)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w2 w3)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy (maxRef w0 w1) (maxRef w2 w3))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w4 w5)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy w6 w7)\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy (maxRef w4 w5) (maxRef w6 w7))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  apply WP.spec_bind (max_word_policy (maxRef (maxRef w0 w1) (maxRef w2 w3)) (maxRef (maxRef w4 w5) (maxRef w6 w7)))\n                  intro z hz\n                  subst z\n                  try dsimp only\n                  exact bounds_policy e (minRef (minRef (minRef w0 w1) (minRef w2 w3)) (minRef (minRef w4 w5) (minRef w6 w7))) (maxRef (maxRef (maxRef w0 w1) (maxRef w2 w3)) (maxRef (maxRef w4 w5) (maxRef w6 w7)))"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bounds-policy": "7d31576138c05a0aa2ddd22c28be7ac6216e73f6e17fc899a9584488656877a8",
+        "fma-endpoint-policy": "afa32b9a0b002a696ee7fe7b16a2d783867613bc27ae63411ca3e1e4a3d73b4b",
+        "max-word-policy": "a0c495fac1780b7a4a5bfc7f05c3b9c8ff89f91645bd0b195260a428340a75aa",
+        "min-word-policy": "3c2a7b0b450912e05f22d709084e45e8e1b62ab850a4651d29d20af8cf0b3081"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "65e80aeb14d66cfc55b8b4b795c8fe1e709bf05a337d1d5d8460a74e6e7a47ba",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/interval-fma-policy/001-designed"
+      },
+      "key": "9f59e2176169ddca870f39b612edcd0abafb16deeed19325aa560d1a04ee81c7",
+      "source_sha256": "1d8c04c72055361efc6be10d9556ebe7780794dc16a9d59ddce504ccecdc40a1",
+      "spec_sha256": "6a574a0d49315b416b99fb819c14ec1cc779d0f8f227fa54079cb240b31822e0",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_fma_policy": "03efa9e8b1afce0baf6feb048ee377b96320dd469379d5b696b5804ca47a191e"
+      }
+    },
+    "interval-hull-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_hull_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "unfold rounded_ssa.BoundedWord.binary_hull interval_hull\ntry dsimp only\napply WP.spec_bind (endpoint_policy a.estimate b.estimate divide)\nintro r0 h0\nrw [\u2190 h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some e =>\n  try dsimp only\n  apply WP.spec_bind (endpoint_policy a.lower b.lower divide)\n  intro r1 h1\n  rw [\u2190 h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w0 =>\n    try dsimp only\n    apply WP.spec_bind (endpoint_policy a.lower b.upper divide)\n    intro r2 h2\n    rw [\u2190 h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w1 =>\n      try dsimp only\n      apply WP.spec_bind (endpoint_policy a.upper b.lower divide)\n      intro r3 h3\n      rw [\u2190 h3]\n      cases r3 with\n      | none => simp [WP.spec_ok]\n      | some w2 =>\n        try dsimp only\n        apply WP.spec_bind (endpoint_policy a.upper b.upper divide)\n        intro r4 h4\n        rw [\u2190 h4]\n        cases r4 with\n        | none => simp [WP.spec_ok]\n        | some w3 =>\n          try dsimp only\n          apply WP.spec_bind (min_word_policy w0 w1)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (min_word_policy w2 w3)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (min_word_policy (minRef w0 w1) (minRef w2 w3))\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (max_word_policy w0 w1)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (max_word_policy w2 w3)\n          intro z hz\n          subst z\n          try dsimp only\n          apply WP.spec_bind (max_word_policy (maxRef w0 w1) (maxRef w2 w3))\n          intro z hz\n          subst z\n          try dsimp only\n          exact bounds_policy e (minRef (minRef w0 w1) (minRef w2 w3)) (maxRef (maxRef w0 w1) (maxRef w2 w3))"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bounds-policy": "7d31576138c05a0aa2ddd22c28be7ac6216e73f6e17fc899a9584488656877a8",
+        "endpoint-policy": "1582e9adb990da28bd2d254365a36ab517e02fa68d2cfb1c2d0da7ae2121e68d",
+        "max-word-policy": "a0c495fac1780b7a4a5bfc7f05c3b9c8ff89f91645bd0b195260a428340a75aa",
+        "min-word-policy": "3c2a7b0b450912e05f22d709084e45e8e1b62ab850a4651d29d20af8cf0b3081"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "72dc872f063bb8013a6772511b7163615eba1d7f59882ac614fac02c64913f71",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/interval-hull-policy/001-designed"
+      },
+      "key": "499db525faab15bb3f72c04b68f2a051a458be1384ac7f68ab5a7377a3b122ee",
+      "source_sha256": "3787655c9255e9e01dcbd2bf23ba7ad0be950c2f930b92901a7e79770f4f5467",
+      "spec_sha256": "1a6bb1365ec64fb8e90a94904d2ec8aeb40a90a24a8c77980a9868c1e163019d",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_hull_policy": "482a75c879fadeb817c10f59bf8f1fb06bc73e458aa4fd06c7e0f14ddb920a75"
+      }
+    },
+    "interval-mul-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_mul_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "exact interval_hull_policy a b false"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "interval-hull-policy": "499db525faab15bb3f72c04b68f2a051a458be1384ac7f68ab5a7377a3b122ee"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "e8f75ee957a57fe131f2d5e01fbb0b0ca39a50246e88e9b661b6bc1be463edf6",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/interval-mul-policy/001-designed"
+      },
+      "key": "247d5197ef46041315363ce51982d9f846482f42e5a23e1fd5edf9aed81e5c1c",
+      "source_sha256": "30979b31ce5a4557682de39f59d2df4ea8537584e15076b34adb9d8063fff4dd",
+      "spec_sha256": "ed047a9f5c7d89c52b94dcaca3236c283d0b8cb6f1cf316823c73fd23c51b575",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_mul_policy": "d2feebd4a4d054d1ee53db8e88e6e932f041614ec77b67db6554e476cc28e6d8"
+      }
+    },
+    "interval-neg-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_neg_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "unfold rounded_ssa.BoundedWord.neg interval_neg\napply WP.spec_bind (neg_word_policy a.estimate)\nintro e he; subst e\napply WP.spec_bind (neg_word_policy a.upper)\nintro u hu; subst u\napply WP.spec_bind (neg_word_policy a.lower)\nintro l hl; subst l\nsimp [WP.spec_ok]"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "neg-word-policy": "e13d93c7addbb7603753a8e8e953a201080a8fa37b2a5ab445114b6ce3bb1c32"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "929e96e891e61507ae922edf05471c00ad43dc7685e01be19a45a85326953831",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/interval-neg-policy/001-designed"
+      },
+      "key": "da8a14d0de97446e51d1ea129ca134177fbee94e3e9b27a410c257c3285e9fb4",
+      "source_sha256": "119f2709fe85bae1d681a68638f6c2abd0ec005e58dbcfdf503fdc3d79ef1419",
+      "spec_sha256": "8a820ad375dc4c45bd0263f70c0b53923ad8bee473d94f57afc880179f21b5c8",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_neg_policy": "44070cf2682b7168216a8e957edcc588d1f01c0f41a4a8481f0dda91056f0e7a"
+      }
+    },
+    "interval-sqrt-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_sqrt_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "unfold rounded_ssa.BoundedWord.sqrt interval_sqrt\napply WP.spec_bind (sqrt_domain_policy a)\nintro r hr\ncases r with\n| false =>\n  have h : \u00ac 0 < RoundedWordOrder.rank a.lower.bv := by simpa using hr\n  simp [h,WP.spec_ok]\n| true =>\n  have h : 0 < RoundedWordOrder.rank a.lower.bv := hr.mp rfl\n  simp only [h,ite_true]\n  try dsimp only\n  apply WP.spec_bind (word_sqrt_policy a.estimate)\n  intro r0 h0\n  rw [\u2190 h0]\n  cases r0 with\n  | none => simp [WP.spec_ok]\n  | some e =>\n    try dsimp only\n    apply WP.spec_bind (word_sqrt_policy a.lower)\n    intro r1 h1\n    rw [\u2190 h1]\n    cases r1 with\n    | none => simp [WP.spec_ok]\n    | some l =>\n      try dsimp only\n      apply WP.spec_bind (word_sqrt_policy a.upper)\n      intro r2 h2\n      rw [\u2190 h2]\n      cases r2 with\n      | none => simp [WP.spec_ok]\n      | some u =>\n        try dsimp only\n        exact bounds_policy e l u"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bounds-policy": "7d31576138c05a0aa2ddd22c28be7ac6216e73f6e17fc899a9584488656877a8",
+        "sqrt-domain-policy": "a08654cd3fe1c8bcc9cf047adfc18e0b4a9987115a912624553ea07d4b624d46",
+        "word-sqrt-policy": "8a8015efc495862938ea531c40a6faf117ec00c42c6b096167ee4e01687a6133"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "6a32e62851bb7ac4a8d9b3d7d9f8d4b4817955658284378bd1a46cfc22ff3213",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/interval-sqrt-policy/001-designed"
+      },
+      "key": "bde1c26c7a0fc1efbc897159cb295c0d3490a96f0cc2a484f10fac093c5ecfd9",
+      "source_sha256": "6b556fe23b201158bc698815cae27c0baf6015536ebeaf225fec244562fbc0d1",
+      "spec_sha256": "b50f5072dd4f5d8d7e05d80e418322dd0509b31f5af1be31d1c19574f7de9340",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_sqrt_policy": "560a69830cf3828dc57407d6e8f0d77bb82bad356b0dfe35b0b24464b98a69e7"
+      }
+    },
+    "interval-sub-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.interval_sub_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "unfold rounded_ssa.BoundedWord.sub interval_sub\napply WP.spec_bind (word_sub_policy a.estimate b.estimate)\nintro r0 h0\nrw [\u2190 h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some w0 =>\n  apply WP.spec_bind (word_sub_policy a.lower b.upper)\n  intro r1 h1\n  rw [\u2190 h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some w1 =>\n    apply WP.spec_bind (word_sub_policy a.upper b.lower)\n    intro r2 h2\n    rw [\u2190 h2]\n    cases r2 with\n    | none => simp [WP.spec_ok]\n    | some w2 =>\n      exact bounds_policy w0 w1 w2"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bounds-policy": "7d31576138c05a0aa2ddd22c28be7ac6216e73f6e17fc899a9584488656877a8",
+        "word-sub-policy": "d330b782753ccc76663555905076f8bfc6451150373c425fcd6d210e0022637d"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "20b825136225029e792b1d5f51ab0f55f530ed48e9f7ef78539d9f3ac0ec1d0c",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/interval-sub-policy/001-designed"
+      },
+      "key": "98fa69bd2b8281f92e5342808354f48276e9bebe19ea557b6d0801d3917d7573",
+      "source_sha256": "c7bd2bf04ac53735c5107b28e6adf4106320598cb2dc74504baf2114db5bd078",
+      "spec_sha256": "851bc5a56f3927b46f7838c5b5c2e8d50384605615751dd1e7c061a649865c4e",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.interval_sub_policy": "a6567d1b7cdae8550aa9b3a8a0e9fc7fa35a12345bdbc7fa9ddaa32d2844923a"
+      }
+    },
+    "local-add-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_add_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "case-equality-10",
+        "tactics": "unfold rounded_ssa.local local_add\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr l with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  subst opt_b\n  cases eq_b : getRef tr r with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some b =>\n    try dsimp only\n    apply WP.spec_bind (pair_add_policy a b)\n    intro opt_p h_p\n    subst opt_p\n    cases eq_p : pairAddRef a b with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_p, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some p =>\n      try unfold rounded_ssa.binary\n      try unfold binaryRef\n      try dsimp only\n      exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_p, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank4-option-result-bind-eq": "4fe97987341241aba3e60a4e59ab39a2ef4517f46361ead68ce6abd19148863c",
+        "constant-policy": "b6bfcbcaecae9ea8ca1bf57b192f41bccaf4768b5a904e36f0371d694d235460",
+        "get-policy": "fc59a5139c575a34c56a02a003459e8b80a357c35065ddc56746f61563be494f",
+        "pair-add-policy": "a89e41a7fd6a4e92ab08609917171e295962acb587d36bbc8360df978d5e6968"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "a15ebebf5f344732b461fae046b49c30101bed105c93f9c226504ecf8de5249c",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/local-add-policy/001-case-equality-10"
+      },
+      "key": "2b1c77082e304221f7a84eb22b723c7310dec3bcbdedfbc2e860a2ce8984d74e",
+      "source_sha256": "7b06e94986a018f975c0188719e740f0105c6745d78ece832414551e68eeb276",
+      "spec_sha256": "be08d08a8ae52918ee92b17cfbc26f4bf9590513ad8c641c9a41fa121fa62b0d",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_add_policy": "f86648c4c83ecfa3074f903d0457f2989ca5db155b81aaf574d5a7745d3ff557"
+      }
+    },
+    "local-dispatch-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_dispatch_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "explicit-dispatch-09",
+        "tactics": "cases n with\n| Add l r => exact local_add_policy tr l r\n| Sub l r => exact local_sub_policy tr l r\n| Mul l r => exact local_mul_policy tr l r\n| Neg i => exact local_neg_policy tr i\n| Square i => exact local_square_policy tr i\n| Reciprocal i => exact local_reciprocal_policy tr i\n| Div l r => exact local_div_policy tr l r\n| Sqrt i => exact local_sqrt_policy tr i\n| Fma l r t => exact local_fma_policy tr l r t"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "local-add-policy": "2b1c77082e304221f7a84eb22b723c7310dec3bcbdedfbc2e860a2ce8984d74e",
+        "local-div-policy": "cec4af61db84e05d7b87a17219f956f1c90730a52d41b69bab210cfc6ad2cf9e",
+        "local-fma-policy": "0c19b21d0094b638c0c27eb2182b15bd9f537941c90f6cc5b9c407b921c84b49",
+        "local-mul-policy": "84587ace71c30bb1cf5cf78a706489472896ca12e7afb492af5adffe0bb42fc4",
+        "local-neg-policy": "db9c53a31ce94a3688e9e2118f557969505a3d411c35d6ac3238115b8d8b3e81",
+        "local-reciprocal-policy": "737b912b1c341ff205b2c2d931831795e6724ecf7602fcad2b471f10b261f1f8",
+        "local-sqrt-policy": "90a8c7c060f888697af46193d1d77575b2bf4a016034a82af2875c2c531ec6ac",
+        "local-square-policy": "c1db60e36136d9ec78d8c99a9e9d47a9b9fdfdad95d06b3443b470a585312b21",
+        "local-sub-policy": "5638a81890de272a4c8691d624a95730ca0c332d55831e7e299930cc9247077e"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "e0aed4305805f2f17ebf943c16cc09b1cab1c80f80ed8c224f89a597b7cb4b48",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/local-dispatch-policy/001-explicit-dispatch-09"
+      },
+      "key": "3fee3edbd0b4096f7d301f036ab1f8db766a0df5fa52590543cd2b0081f845c0",
+      "source_sha256": "eea7a3d637726293c2997c7845ee4463f62d12a3d92d12907e9671bd25c56e25",
+      "spec_sha256": "e58da1637adf11c6d8ec9c73a36705d41a377ad4b53d95c3640030861048702d",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_dispatch_policy": "a53806cbebaffe3f4437b8e13cb208d5f3f7ebc9b588ae677c020e3190a1bbe5"
+      }
+    },
+    "local-div-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_div_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "case-equality-10",
+        "tactics": "unfold rounded_ssa.local local_div\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr l with\n| none => exact (WP.spec_ok _).mpr (by simp only [eq_a, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n| some a =>\n  rcases a with \u27e8av,ad\u27e9\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  subst opt_b\n  cases eq_b : getRef tr r with\n  | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n  | some b =>\n    rcases b with \u27e8bv,bd\u27e9\n    try dsimp only\n    apply WP.spec_bind (interval_div_policy av bv)\n    intro opt_q h_q\n    subst opt_q\n    cases eq_q : interval_div av bv with\n    | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n    | some q =>\n      try dsimp only\n      apply WP.spec_bind (interval_div_policy (literal rounded_ssa.ONE) bv)\n      intro opt_ga h_ga\n      subst opt_ga\n      cases eq_ga : interval_div (literal rounded_ssa.ONE) bv with\n      | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n      | some ga =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy q ga)\n        intro opt_g0 h_g0\n        subst opt_g0\n        cases eq_g0 : interval_mul q ga with\n        | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n        | some g0 =>\n          apply WP.spec_bind (interval_neg_policy g0)\n          intro gb hgb\n          subst gb\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy ga ad)\n          intro opt_da h_da\n          subst opt_da\n          cases eq_da : interval_mul ga ad with\n          | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n          | some da =>\n            try dsimp only\n            apply WP.spec_bind (interval_mul_policy (interval_neg g0) bd)\n            intro opt_db h_db\n            subst opt_db\n            cases eq_db : interval_mul (interval_neg g0) bd with\n            | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n            | some db =>\n              try dsimp only\n              apply WP.spec_bind (interval_add_policy da db)\n              intro opt_dq h_dq\n              subst opt_dq\n              cases eq_dq : interval_add da db with\n              | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n              | some dq =>\n                try dsimp only\n                apply WP.spec_bind (interval_mul_policy ga ga)\n                intro opt_ga2 h_ga2\n                subst opt_ga2\n                cases eq_ga2 : interval_mul ga ga with\n                | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n                | some ga2 =>\n                  try dsimp only\n                  apply WP.spec_bind (interval_mul_policy ga2 bd)\n                  intro opt_dga0 h_dga0\n                  subst opt_dga0\n                  cases eq_dga0 : interval_mul ga2 bd with\n                  | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, eq_dga0, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n                  | some dga0 =>\n                    apply WP.spec_bind (interval_neg_policy dga0)\n                    intro dga hdga\n                    subst dga\n                    try dsimp only\n                    apply WP.spec_bind (interval_mul_policy dq ga)\n                    intro opt_dgb1 h_dgb1\n                    subst opt_dgb1\n                    cases eq_dgb1 : interval_mul dq ga with\n                    | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, eq_dga0, eq_dgb1, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n                    | some dgb1 =>\n                      try dsimp only\n                      apply WP.spec_bind (interval_mul_policy q (interval_neg dga0))\n                      intro opt_dgb2 h_dgb2\n                      subst opt_dgb2\n                      cases eq_dgb2 : interval_mul q (interval_neg dga0) with\n                      | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, eq_dga0, eq_dgb1, eq_dgb2, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n                      | some dgb2 =>\n                        try dsimp only\n                        apply WP.spec_bind (interval_add_policy dgb1 dgb2)\n                        intro opt_dgb0 h_dgb0\n                        subst opt_dgb0\n                        cases eq_dgb0 : interval_add dgb1 dgb2 with\n                        | none => exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, eq_dga0, eq_dgb1, eq_dgb2, eq_dgb0, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])\n                        | some dgb0 =>\n                          apply WP.spec_bind (interval_neg_policy dgb0)\n                          intro dgb hdgb\n                          subst dgb\n                          try unfold rounded_ssa.binary\n                          try unfold binaryRef\n                          try dsimp only\n                          exact (WP.spec_ok _).mpr (by simp only [eq_a, eq_b, eq_q, eq_ga, eq_g0, eq_da, eq_db, eq_dq, eq_ga2, eq_dga0, eq_dgb1, eq_dgb2, eq_dgb0, Bind.bind, Option.bind, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef, eq_self])"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank4-option-result-bind-eq": "4fe97987341241aba3e60a4e59ab39a2ef4517f46361ead68ce6abd19148863c",
+        "constant-policy": "b6bfcbcaecae9ea8ca1bf57b192f41bccaf4768b5a904e36f0371d694d235460",
+        "get-policy": "fc59a5139c575a34c56a02a003459e8b80a357c35065ddc56746f61563be494f",
+        "interval-add-policy": "31d1e9a18851cd9a1c452fd7bea5573e6f23311e67a33008e8133e4c7b96ca1e",
+        "interval-div-policy": "cdb6ff0e8873dc11420a5c09ed44fa98ab64f4727133fccce0fcc0b97f4f0738",
+        "interval-mul-policy": "247d5197ef46041315363ce51982d9f846482f42e5a23e1fd5edf9aed81e5c1c",
+        "interval-neg-policy": "da8a14d0de97446e51d1ea129ca134177fbee94e3e9b27a410c257c3285e9fb4"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "6370cdf66cf6f7f8e42cc3ef3f811be7bb2f9b9190128ba42444c8d80898b8d2",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/local-div-policy/001-case-equality-10"
+      },
+      "key": "cec4af61db84e05d7b87a17219f956f1c90730a52d41b69bab210cfc6ad2cf9e",
+      "source_sha256": "a58e16b4097006eaab309a50b83daf8cf607f39f45e93dde3ff0a0a2a69e38be",
+      "spec_sha256": "1f630295ca58c65d1efd337fccf0fa63be3869936fad6ef2865e254f6f2a8ec8",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_div_policy": "2bcf36eae1314d7ba592b0d9d1b6f1ba462a275a4fb63718b8a5abaaaf3b7cca"
+      }
+    },
+    "local-fma-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_fma_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "case-equality-10",
+        "tactics": "unfold rounded_ssa.local local_fma\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr l with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  rcases a with \u27e8av,ad\u27e9\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  subst opt_b\n  cases eq_b : getRef tr r with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some b =>\n    rcases b with \u27e8bv,bd\u27e9\n    try dsimp only\n    apply WP.spec_bind (get_policy tr t)\n    intro opt_c h_c\n    subst opt_c\n    cases eq_c : getRef tr t with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some c =>\n      rcases c with \u27e8cv,cd\u27e9\n      try dsimp only\n      apply WP.spec_bind (interval_fma_policy av bv cv)\n      intro opt_v h_v\n      subst opt_v\n      cases eq_v : interval_fma av bv cv with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n      | some v =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy ad bv)\n        intro opt_d1 h_d1\n        subst opt_d1\n        cases eq_d1 : interval_mul ad bv with\n        | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, eq_d1, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n        | some d1 =>\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy av bd)\n          intro opt_d2 h_d2\n          subst opt_d2\n          cases eq_d2 : interval_mul av bd with\n          | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, eq_d1, eq_d2, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n          | some d2 =>\n            try dsimp only\n            apply WP.spec_bind (interval_add_policy d1 d2)\n            intro opt_d3 h_d3\n            subst opt_d3\n            cases eq_d3 : interval_add d1 d2 with\n            | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, eq_d1, eq_d2, eq_d3, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n            | some d3 =>\n              try dsimp only\n              apply WP.spec_bind (interval_add_policy d3 cd)\n              intro opt_d h_d\n              subst opt_d\n              cases eq_d : interval_add d3 cd with\n              | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, eq_d1, eq_d2, eq_d3, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n              | some d =>\n                try dsimp only\n                exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_c, eq_v, eq_d1, eq_d2, eq_d3, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank4-option-result-bind-eq": "4fe97987341241aba3e60a4e59ab39a2ef4517f46361ead68ce6abd19148863c",
+        "constant-policy": "b6bfcbcaecae9ea8ca1bf57b192f41bccaf4768b5a904e36f0371d694d235460",
+        "get-policy": "fc59a5139c575a34c56a02a003459e8b80a357c35065ddc56746f61563be494f",
+        "interval-add-policy": "31d1e9a18851cd9a1c452fd7bea5573e6f23311e67a33008e8133e4c7b96ca1e",
+        "interval-fma-policy": "9f59e2176169ddca870f39b612edcd0abafb16deeed19325aa560d1a04ee81c7",
+        "interval-mul-policy": "247d5197ef46041315363ce51982d9f846482f42e5a23e1fd5edf9aed81e5c1c"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "fe19fe873ba206039ab8d8a91961c15565b0c4a11f31f512815c7b5736dd1e50",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/local-fma-policy/001-case-equality-10"
+      },
+      "key": "0c19b21d0094b638c0c27eb2182b15bd9f537941c90f6cc5b9c407b921c84b49",
+      "source_sha256": "54a3aebc671c389f5b369501fac2e3f28792f8068751e0361739384c0633278f",
+      "spec_sha256": "ba929de6c8fee6334ac3388f0899984d0856172ec7e71f6b37090bbe8a98072d",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_fma_policy": "c19becc32f0f2385a1d9746a41905603655eb7459e3a2674d52be907d15de902"
+      }
+    },
+    "local-mul-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_mul_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "case-equality-10",
+        "tactics": "unfold rounded_ssa.local local_mul\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr l with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  subst opt_b\n  cases eq_b : getRef tr r with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some b =>\n    try dsimp only\n    apply WP.spec_bind (pair_mul_policy a b)\n    intro opt_p h_p\n    subst opt_p\n    cases eq_p : pairMulRef a b with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_p, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some p =>\n      try unfold rounded_ssa.binary\n      try unfold binaryRef\n      try dsimp only\n      exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_p, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank4-option-result-bind-eq": "4fe97987341241aba3e60a4e59ab39a2ef4517f46361ead68ce6abd19148863c",
+        "constant-policy": "b6bfcbcaecae9ea8ca1bf57b192f41bccaf4768b5a904e36f0371d694d235460",
+        "get-policy": "fc59a5139c575a34c56a02a003459e8b80a357c35065ddc56746f61563be494f",
+        "pair-mul-policy": "181c63af1f1262eef6c0097f23501de6786706b710539a2ddfcd0ed182cc0c5e"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "e0a4d5d6eab305a51208fc80c27e5ce40ec1d7dd889723903f01bcc0b8859b11",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/local-mul-policy/001-case-equality-10"
+      },
+      "key": "84587ace71c30bb1cf5cf78a706489472896ca12e7afb492af5adffe0bb42fc4",
+      "source_sha256": "2729315e1b475de09424dd0e8572df452c8240fca8f01d5c59b199d03941be14",
+      "spec_sha256": "d2a10a21a467fe8fb36fa9a974dc65988abaaa26df80fa9dcf75e051de1d8d3b",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_mul_policy": "98ad9c50d0ea1b623dc40fc6c7320f8f018d6bcfe977e2ab878b45fe55c92e5d"
+      }
+    },
+    "local-neg-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_neg_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "retry3",
+        "tactics": "unfold rounded_ssa.local local_neg\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\ntry simp only [Option.bind_some]\nrw [\u2190 h_a]\ncases opt_a with\n| none => simp [WP.spec_ok]\n| some a =>\n  rcases a with \u27e8av,ad\u27e9\n  try dsimp only\n  apply WP.spec_bind (interval_neg_policy av)\n  intro v hv\n  subst v\n  try dsimp only\n  apply WP.spec_bind (interval_neg_policy ad)\n  intro d hd\n  subst d\n  try dsimp only\n  apply WP.spec_bind (interval_neg_policy (literal rounded_ssa.ONE))\n  intro minus hminus\n  subst minus\n  try simp only [Option.bind_some]\n  try dsimp only\n  unfold rounded_ssa.unary unaryRef\n  apply (WP.spec_ok _).mpr\n  rfl"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "constant-policy": "b6bfcbcaecae9ea8ca1bf57b192f41bccaf4768b5a904e36f0371d694d235460",
+        "get-policy": "fc59a5139c575a34c56a02a003459e8b80a357c35065ddc56746f61563be494f",
+        "interval-neg-policy": "da8a14d0de97446e51d1ea129ca134177fbee94e3e9b27a410c257c3285e9fb4"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "561881b6d744357bd4eb5650a2908cbcc945d4e91e93a7c03377b317d3f05c26",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/local-neg-policy/001-retry3"
+      },
+      "key": "db9c53a31ce94a3688e9e2118f557969505a3d411c35d6ac3238115b8d8b3e81",
+      "source_sha256": "07bd5b9a416681a3a68400529a23cb7a5cfd80941a54f044e5103562f1fa7d3b",
+      "spec_sha256": "55fe3738dd29f8627488b06f3c4f6edf1cd5a0b26ecec148d43a2a5f75d335fe",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_neg_policy": "c5c9751bfcb3d9d48f74b229ee04b48a74ae9b229d0f398cab16a3a7cfc20149"
+      }
+    },
+    "local-reciprocal-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_reciprocal_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "case-equality-10",
+        "tactics": "unfold rounded_ssa.local local_reciprocal\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr i with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  rcases a with \u27e8av,ad\u27e9\n  try dsimp only\n  apply WP.spec_bind (interval_div_policy (literal rounded_ssa.ONE) av)\n  intro opt_q h_q\n  subst opt_q\n  cases eq_q : interval_div (literal rounded_ssa.ONE) av with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some q =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy q q)\n    intro opt_g0 h_g0\n    subst opt_g0\n    cases eq_g0 : interval_mul q q with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some g0 =>\n      apply WP.spec_bind (interval_neg_policy g0)\n      intro g hg\n      subst g\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) q)\n      intro opt_q2 h_q2\n      subst opt_q2\n      cases eq_q2 : interval_mul (literal rounded_ssa.TWO) q with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n      | some q2 =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy q2 q)\n        intro opt_q3 h_q3\n        subst opt_q3\n        cases eq_q3 : interval_mul q2 q with\n        | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, eq_q3, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n        | some q3 =>\n          try dsimp only\n          apply WP.spec_bind (interval_mul_policy q3 q)\n          intro opt_q4 h_q4\n          subst opt_q4\n          cases eq_q4 : interval_mul q3 q with\n          | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, eq_q3, eq_q4, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n          | some q4 =>\n            try dsimp only\n            apply WP.spec_bind (interval_mul_policy q4 ad)\n            intro opt_dg h_dg\n            subst opt_dg\n            cases eq_dg : interval_mul q4 ad with\n            | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, eq_q3, eq_q4, eq_dg, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n            | some dg =>\n              try dsimp only\n              apply WP.spec_bind (interval_mul_policy (interval_neg g0) ad)\n              intro opt_d h_d\n              subst opt_d\n              cases eq_d : interval_mul (interval_neg g0) ad with\n              | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, eq_q3, eq_q4, eq_dg, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n              | some d =>\n                try unfold rounded_ssa.unary\n                try unfold unaryRef\n                try dsimp only\n                exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g0, eq_q2, eq_q3, eq_q4, eq_dg, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank4-option-result-bind-eq": "4fe97987341241aba3e60a4e59ab39a2ef4517f46361ead68ce6abd19148863c",
+        "constant-policy": "b6bfcbcaecae9ea8ca1bf57b192f41bccaf4768b5a904e36f0371d694d235460",
+        "get-policy": "fc59a5139c575a34c56a02a003459e8b80a357c35065ddc56746f61563be494f",
+        "interval-div-policy": "cdb6ff0e8873dc11420a5c09ed44fa98ab64f4727133fccce0fcc0b97f4f0738",
+        "interval-mul-policy": "247d5197ef46041315363ce51982d9f846482f42e5a23e1fd5edf9aed81e5c1c",
+        "interval-neg-policy": "da8a14d0de97446e51d1ea129ca134177fbee94e3e9b27a410c257c3285e9fb4"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "a22a21cfa9dd238e903dc7dc7a07307a88db0f486461aa806455a76c38c10165",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/local-reciprocal-policy/001-case-equality-10"
+      },
+      "key": "737b912b1c341ff205b2c2d931831795e6724ecf7602fcad2b471f10b261f1f8",
+      "source_sha256": "027343509fe45ed2e0793c016685f58ce9dcf6adbcfed83154dbbb6eaf5f6690",
+      "spec_sha256": "9488d513ec930dc9ff62ae8c2031eec6138ca0269cd6bd2913fa9a42428d67e1",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_reciprocal_policy": "5d100f27de5f089e1afb9bc4797d41f95fec51aa9b84e6c42d40504c177e74b2"
+      }
+    },
+    "local-sqrt-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_sqrt_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "case-equality-10",
+        "tactics": "unfold rounded_ssa.local local_sqrt\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr i with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  rcases a with \u27e8av,ad\u27e9\n  try dsimp only\n  apply WP.spec_bind (interval_sqrt_policy av)\n  intro opt_q h_q\n  subst opt_q\n  cases eq_q : interval_sqrt av with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some q =>\n    try dsimp only\n    apply WP.spec_bind (interval_div_policy (literal rounded_ssa.HALF) q)\n    intro opt_g h_g\n    subst opt_g\n    cases eq_g : interval_div (literal rounded_ssa.HALF) q with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some g =>\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy g ad)\n      intro opt_dq h_dq\n      subst opt_dq\n      cases eq_dq : interval_mul g ad with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g, eq_dq, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n      | some dq =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy g dq)\n        intro opt_v h_v\n        subst opt_v\n        cases eq_v : interval_mul g dq with\n        | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g, eq_dq, eq_v, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n        | some v =>\n          try dsimp only\n          apply WP.spec_bind (interval_div_policy v q)\n          intro opt_dg0 h_dg0\n          subst opt_dg0\n          cases eq_dg0 : interval_div v q with\n          | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g, eq_dq, eq_v, eq_dg0, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n          | some dg0 =>\n            apply WP.spec_bind (interval_neg_policy dg0)\n            intro dg hdg\n            subst dg\n            try unfold rounded_ssa.unary\n            try unfold unaryRef\n            try dsimp only\n            exact (WP.spec_ok _).mpr (by simp [eq_a, eq_q, eq_g, eq_dq, eq_v, eq_dg0, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank4-option-result-bind-eq": "4fe97987341241aba3e60a4e59ab39a2ef4517f46361ead68ce6abd19148863c",
+        "constant-policy": "b6bfcbcaecae9ea8ca1bf57b192f41bccaf4768b5a904e36f0371d694d235460",
+        "get-policy": "fc59a5139c575a34c56a02a003459e8b80a357c35065ddc56746f61563be494f",
+        "interval-div-policy": "cdb6ff0e8873dc11420a5c09ed44fa98ab64f4727133fccce0fcc0b97f4f0738",
+        "interval-mul-policy": "247d5197ef46041315363ce51982d9f846482f42e5a23e1fd5edf9aed81e5c1c",
+        "interval-neg-policy": "da8a14d0de97446e51d1ea129ca134177fbee94e3e9b27a410c257c3285e9fb4",
+        "interval-sqrt-policy": "bde1c26c7a0fc1efbc897159cb295c0d3490a96f0cc2a484f10fac093c5ecfd9"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "094677de0eab14db8c25fc7dd58448502f95d09d504b32cd8999ee01d59ea4bd",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/local-sqrt-policy/001-case-equality-10"
+      },
+      "key": "90a8c7c060f888697af46193d1d77575b2bf4a016034a82af2875c2c531ec6ac",
+      "source_sha256": "b0a9f7d748b7ed5a28d86c63209712618a525a3d79e15e504aea0a986b27be9f",
+      "spec_sha256": "dc485320d24b94d7e562b944c0dc9c0125cb6ee9114ffe5caecb2cb019720910",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_sqrt_policy": "bef16d6b1da7914f037a31023c2a61aa24eba52d58b8ae389ddda6e1db7f2751"
+      }
+    },
+    "local-square-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_square_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "case-equality-10",
+        "tactics": "unfold rounded_ssa.local local_square\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr i)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr i with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  rcases a with \u27e8av,ad\u27e9\n  try dsimp only\n  apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) av)\n  intro opt_g h_g\n  subst opt_g\n  cases eq_g : interval_mul (literal rounded_ssa.TWO) av with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_g, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some g =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy av av)\n    intro opt_v h_v\n    subst opt_v\n    cases eq_v : interval_mul av av with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_g, eq_v, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some v =>\n      try dsimp only\n      apply WP.spec_bind (interval_mul_policy g ad)\n      intro opt_d h_d\n      subst opt_d\n      cases eq_d : interval_mul g ad with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_g, eq_v, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n      | some d =>\n        try dsimp only\n        apply WP.spec_bind (interval_mul_policy (literal rounded_ssa.TWO) ad)\n        intro opt_dg h_dg\n        subst opt_dg\n        cases eq_dg : interval_mul (literal rounded_ssa.TWO) ad with\n        | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_g, eq_v, eq_d, eq_dg, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n        | some dg =>\n          try unfold rounded_ssa.unary\n          try unfold unaryRef\n          try dsimp only\n          exact (WP.spec_ok _).mpr (by simp [eq_a, eq_g, eq_v, eq_d, eq_dg, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank4-option-result-bind-eq": "4fe97987341241aba3e60a4e59ab39a2ef4517f46361ead68ce6abd19148863c",
+        "constant-policy": "b6bfcbcaecae9ea8ca1bf57b192f41bccaf4768b5a904e36f0371d694d235460",
+        "get-policy": "fc59a5139c575a34c56a02a003459e8b80a357c35065ddc56746f61563be494f",
+        "interval-mul-policy": "247d5197ef46041315363ce51982d9f846482f42e5a23e1fd5edf9aed81e5c1c"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "4e7b1509174f1cad092055a9cdc66c4a54c890f4894296561e046acd4f8e91d3",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/local-square-policy/001-case-equality-10"
+      },
+      "key": "c1db60e36136d9ec78d8c99a9e9d47a9b9fdfdad95d06b3443b470a585312b21",
+      "source_sha256": "3f080f1aaf2eb9ae218ab7c77b0bc812bbb030b801f6e518c6959c1633f3183c",
+      "spec_sha256": "9177022a7fe41c1233b2402543bc659ffcf5c3ee6f55c35ce6cd7a8b6509f80b",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_square_policy": "c58c9da0b0a462e5056b42ca97ad0033af01bf7501832b468bae38ed98dffe21"
+      }
+    },
+    "local-sub-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.local_sub_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "case-equality-10",
+        "tactics": "unfold rounded_ssa.local local_sub\napply WP.spec_bind (constant_policy rounded_ssa.ONE)\nintro one hone\nsubst one\napply WP.spec_bind (constant_policy rounded_ssa.TWO)\nintro two htwo\nsubst two\napply WP.spec_bind (constant_policy rounded_ssa.HALF)\nintro half hhalf\nsubst half\napply WP.spec_bind (constant_policy 0#u64)\nintro zero hzero\nsubst zero\ntry simp only [oneRef, twoRef, halfRef, zeroRef]\ntry dsimp only\napply WP.spec_bind (get_policy tr l)\nintro opt_a h_a\nsubst opt_a\ncases eq_a : getRef tr l with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_a, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n| some a =>\n  rcases a with \u27e8av,ad\u27e9\n  try dsimp only\n  apply WP.spec_bind (get_policy tr r)\n  intro opt_b h_b\n  subst opt_b\n  cases eq_b : getRef tr r with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n  | some b =>\n    rcases b with \u27e8bv,bd\u27e9\n    try dsimp only\n    apply WP.spec_bind (interval_sub_policy av bv)\n    intro opt_v h_v\n    subst opt_v\n    cases eq_v : interval_sub av bv with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_v, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n    | some v =>\n      try dsimp only\n      apply WP.spec_bind (interval_sub_policy ad bd)\n      intro opt_d h_d\n      subst opt_d\n      cases eq_d : interval_sub ad bd with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_v, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])\n      | some d =>\n        apply WP.spec_bind (interval_neg_policy (literal rounded_ssa.ONE))\n        intro minus hminus\n        subst minus\n        try unfold rounded_ssa.binary\n        try unfold binaryRef\n        try dsimp only\n        exact (WP.spec_ok _).mpr (by simp [eq_a, eq_b, eq_v, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd, oneRef, twoRef, halfRef, zeroRef, binaryRef, unaryRef])"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank4-option-result-bind-eq": "4fe97987341241aba3e60a4e59ab39a2ef4517f46361ead68ce6abd19148863c",
+        "constant-policy": "b6bfcbcaecae9ea8ca1bf57b192f41bccaf4768b5a904e36f0371d694d235460",
+        "get-policy": "fc59a5139c575a34c56a02a003459e8b80a357c35065ddc56746f61563be494f",
+        "interval-neg-policy": "da8a14d0de97446e51d1ea129ca134177fbee94e3e9b27a410c257c3285e9fb4",
+        "interval-sub-policy": "98fa69bd2b8281f92e5342808354f48276e9bebe19ea557b6d0801d3917d7573"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "70fa0ed7f17fb53834bbb2a9e81d1f1b23a2c2a98e1744c84208be1a4f347de2",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/local-sub-policy/001-case-equality-10"
+      },
+      "key": "5638a81890de272a4c8691d624a95730ca0c332d55831e7e299930cc9247077e",
+      "source_sha256": "9a25f812644fb81b5908a4acfa73ee3ad2bd9f188a60661969096ee41d0e738f",
+      "spec_sha256": "18635aa2616e03904a910aa6460d5c7341676c2812817bf759bbab160bff6831",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.local_sub_policy": "cc5052f78372a4ae6bd992b96f3bd1caaeecefa7acf12249cf383955e4f280ef"
+      }
+    },
+    "max-word-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.max_word_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "apply WP.spec_mono (max_spec a b)\nintro r h\ncases r\nsimp_all [maxRef,fromWord]"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bounds-policy": "7d31576138c05a0aa2ddd22c28be7ac6216e73f6e17fc899a9584488656877a8"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "c7483c6b4ca25852f54ebcbe48bee24cd0a59b3560aafd96d05ef29701d46afc",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/max-word-policy/001-designed"
+      },
+      "key": "a0c495fac1780b7a4a5bfc7f05c3b9c8ff89f91645bd0b195260a428340a75aa",
+      "source_sha256": "b222f4f279d3a471ed70ad60df64ab083c6685048a3886c04d2e77a263b6cc31",
+      "spec_sha256": "f593e194384a9df134fbceb309cb2b053fac23c4ecf228bf1fe8ee66283efdb4",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.max_word_policy": "53ce758a471d0fd8b8419188504bfee45a62125c3aa9ae4d5170ffd87c6077c4"
+      }
+    },
+    "min-word-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.min_word_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "apply WP.spec_mono (min_spec a b)\nintro r h\ncases r\nsimp_all [minRef,fromWord]"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bounds-policy": "7d31576138c05a0aa2ddd22c28be7ac6216e73f6e17fc899a9584488656877a8"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "a6a31c3b65dbf5aa96ccc42c7d1975c5dcfa12bfe2dcae625e59670862ffcd07",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/min-word-policy/001-designed"
+      },
+      "key": "3c2a7b0b450912e05f22d709084e45e8e1b62ab850a4651d29d20af8cf0b3081",
+      "source_sha256": "e7806b2f94f161d0766fc8a41d123065966e0232ca1ad6c149831228d06fa636",
+      "spec_sha256": "b56bfaf7be35e77a377f8021c59dba3f912531369399a03120551dbf58114d3c",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.min_word_policy": "8c6b1bed79d997921a4d27a36663de5bbecea6e5f04a06b3902428d62f081a35"
+      }
+    },
+    "nearest-post-unique": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.nearest_post_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "cases a with\n| none => exact False.elim ha\n| some a =>\n  cases b with\n  | none => exact False.elim hb\n  | some b =>\n    obtain \u27e8k,hk,hka\u27e9 := ha\n    obtain \u27e8l,hl,hlb\u27e9 := hb\n    have he := nearest_unique x k l hk hl\n    subst l\n    congr 1\n    exact UScalar.eq_of_val_eq (hka.trans hlb.symm)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "nearest-unique": "37a81c89066805e1d731a0946f0ef187e6a277b1c49d198cda6bee0287cd18a7"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "b819a3411104875756e268a2d09b378177baf226951e4c4c5ea2f5ef2d5fac16",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/nearest-post-unique/001-designed"
+      },
+      "key": "8321d8b5ef0042789bc2a6db06c4170710527c68cff017b64cffff9d429d130f",
+      "source_sha256": "0e4d5bf5c2f79fe0b8dc8986fde822e2676008694a3996258b2e24ffe1b57768",
+      "spec_sha256": "d44856da2884a80b1e0c53376bfa94209e803e847c27f8f8a44750105808c2b4",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.nearest_post_unique": "03cf4207510ac2bbfed033b93d0dc7762f3a171a590ef0dfb894c3df17a42e3f"
+      }
+    },
+    "nearest-unique": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.nearest_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "retry1",
+        "tactics": "have ordered : \u2200 a b : Nat, a < b \u2192 nearestExtended x a \u2192 nearestExtended x b \u2192 False := by\n  intro a b hab ha hb\n  have hAB : (indexMagnitude a : \u211d) < (indexMagnitude b : \u211d) := by exact_mod_cast index_strictMono hab\n  have h\u2081 := (ha.2.2 b hb.2.1).1\n  have h\u2082 := (hb.2.2 a ha.2.1).1\n  have he : |x - (indexMagnitude a : \u211d)| = |x - (indexMagnitude b : \u211d)| := le_antisymm h\u2081 h\u2082\n  have hevenA : a % 2 = 0 := by\n    by_contra hn\n    exact (ne_of_lt ((ha.2.2 b hb.2.1).2 (ne_of_gt hab) hn)) he\n  have hevenB : b % 2 = 0 := by\n    by_contra hn\n    exact (ne_of_lt ((hb.2.2 a ha.2.1).2 (ne_of_lt hab) hn)) he.symm\n  have hmid : a+1 < b := by omega\n  have hm\u2081 : (indexMagnitude a : \u211d) < (indexMagnitude (a+1) : \u211d) := by exact_mod_cast index_strictMono (show a < a+1 by omega)\n  have hm\u2082 : (indexMagnitude (a+1) : \u211d) < (indexMagnitude b : \u211d) := by exact_mod_cast index_strictMono hmid\n  have hs : (x - (indexMagnitude a : \u211d))^2 = (x - (indexMagnitude b : \u211d))^2 := by\n    rw [\u2190 sq_abs (x - (indexMagnitude a : \u211d)), \u2190 sq_abs (x - (indexMagnitude b : \u211d)), he]\n  have hfactor : ((indexMagnitude b : \u211d)-(indexMagnitude a : \u211d)) * (2*x-(indexMagnitude a : \u211d)-(indexMagnitude b : \u211d)) = 0 := by nlinarith only [hs]\n  have hx : 2*x = (indexMagnitude a : \u211d)+(indexMagnitude b : \u211d) := by\n    rcases mul_eq_zero.mp hfactor with h | h\n    \u00b7 linarith\n    \u00b7 linarith\n  have hxa : 0 \u2264 x - (indexMagnitude a : \u211d) := by linarith\n  have hcloser : |x - (indexMagnitude (a+1) : \u211d)| < |x - (indexMagnitude a : \u211d)| := by\n    rw [abs_of_nonneg hxa, abs_lt]\n    constructor <;> linarith\n  have hj : a+1 \u2264 infinityIndex := le_trans (Nat.le_of_lt hmid) hb.2.1\n  exact (not_lt_of_ge ((ha.2.2 (a+1) hj).1)) hcloser\nrcases lt_trichotomy k l with h | h | h\n\u00b7 exact False.elim (ordered k l h hk hl)\n\u00b7 exact h\n\u00b7 exact False.elim (ordered l k h hl hk)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "parts-unique": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "43f73c47e0f305fe89b45d8cef57ae6c2a171a4d8ea4be3b0f16fd20e3d9f972",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/nearest-unique/001-retry1"
+      },
+      "key": "37a81c89066805e1d731a0946f0ef187e6a277b1c49d198cda6bee0287cd18a7",
+      "source_sha256": "b1b0760797c878bd91e772cacb51aacad81411ebe992e5cf31f6540e07a1b6e8",
+      "spec_sha256": "545368b6184e06dc9a6f60208f82d3616af708db9923a49a36bbc448fba73b5b",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.nearest_unique": "328b2c400dccf798997c00e42a572e682b1d694fa63bd1e14f14ba640119fd33"
+      }
+    },
+    "neg-word-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.neg_word_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "retry3",
+        "tactics": "apply WP.spec_mono (NativeNegateWord.negate_word_spec a)\nintro r hr\napply UScalar.eq_of_val_eq\nrw [hr]\nunfold negWordRef fromIndex fromWord\nchange NativeNegateWord.flipped a.val = (BitVec.ofNat 64 (NativeNegateWord.flipped a.val)).toNat\nsimp only [BitVec.toNat_ofNat]\nrw [Nat.mod_eq_of_lt]\nexact NativeNegateWord.flipped_bounds a.val (show a.val < 18446744073709551616 from a.hBounds)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bounds-policy": "7d31576138c05a0aa2ddd22c28be7ac6216e73f6e17fc899a9584488656877a8"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "d75dcf2dd889de449cb7bfaa63bcdd09b64da716392b060668c752daf549e79f",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/neg-word-policy/001-retry3"
+      },
+      "key": "e13d93c7addbb7603753a8e8e953a201080a8fa37b2a5ab445114b6ce3bb1c32",
+      "source_sha256": "98dd49a7dc72e7f6ba8639a4b2e1be1ae0a0ea8a60c91f5b9b7361cdf9e852f6",
+      "spec_sha256": "23301ac012800c41ede1275dabe6cc4acb22e8771134f2bc6b7a80a310448171",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.neg_word_policy": "14c1b1506dd6f5ed06a8f5b33d797d0a8923026e34c01203fd96d89ec5d90f6a"
+      }
+    },
+    "pair-add-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.pair_add_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "rcases a with \u27e8av,ad\u27e9\nrcases b with \u27e8bv,bd\u27e9\nunfold rounded_ssa.pair_add pairAddRef\ntry dsimp only\napply WP.spec_bind (interval_add_policy av bv)\nintro r0 h0\nrw [\u2190 h0]\ncases r0 with\n| none => simp [WP.spec_ok]\n| some v =>\n  try dsimp only\n  apply WP.spec_bind (interval_add_policy ad bd)\n  intro r1 h1\n  rw [\u2190 h1]\n  cases r1 with\n  | none => simp [WP.spec_ok]\n  | some d =>\n    try dsimp only\n    simp [WP.spec_ok]"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "interval-add-policy": "31d1e9a18851cd9a1c452fd7bea5573e6f23311e67a33008e8133e4c7b96ca1e"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "4bb18d822b371474cd1b33b96b86484da909f14a834c0a5e99317d6001ee8f93",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/pair-add-policy/001-designed"
+      },
+      "key": "a89e41a7fd6a4e92ab08609917171e295962acb587d36bbc8360df978d5e6968",
+      "source_sha256": "39668a82813dd301dae2bf63fadd78615b36565d332101719b394ea3cbd1c8c0",
+      "spec_sha256": "ec0069a85523a77ef5f8f86673971b5cb3bc690524f9b1a35708af0ee46686bd",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.pair_add_policy": "79e1a591ac5f0471ee070a022cd93c726a9138277ee42112c9ced16c99d8782b"
+      }
+    },
+    "pair-mul-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.pair_mul_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "case-equality-10",
+        "tactics": "rcases a with \u27e8av,ad\u27e9\nrcases b with \u27e8bv,bd\u27e9\nunfold rounded_ssa.pair_mul pairMulRef\ntry dsimp only\napply WP.spec_bind (interval_mul_policy av bv)\nintro opt_v h_v\nsubst opt_v\ncases eq_v : interval_mul av bv with\n| none => exact (WP.spec_ok _).mpr (by simp [eq_v, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd])\n| some v =>\n  try dsimp only\n  apply WP.spec_bind (interval_mul_policy ad bv)\n  intro opt_da h_da\n  subst opt_da\n  cases eq_da : interval_mul ad bv with\n  | none => exact (WP.spec_ok _).mpr (by simp [eq_v, eq_da, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd])\n  | some da =>\n    try dsimp only\n    apply WP.spec_bind (interval_mul_policy av bd)\n    intro opt_db h_db\n    subst opt_db\n    cases eq_db : interval_mul av bd with\n    | none => exact (WP.spec_ok _).mpr (by simp [eq_v, eq_da, eq_db, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd])\n    | some db =>\n      try dsimp only\n      apply WP.spec_bind (interval_add_policy da db)\n      intro opt_d h_d\n      subst opt_d\n      cases eq_d : interval_add da db with\n      | none => exact (WP.spec_ok _).mpr (by simp [eq_v, eq_da, eq_db, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd])\n      | some d =>\n        exact (WP.spec_ok _).mpr (by simp [eq_v, eq_da, eq_db, eq_d, Option.bind_some, Option.bind_none, Prod.fst, Prod.snd])"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "bank4-option-result-bind-eq": "4fe97987341241aba3e60a4e59ab39a2ef4517f46361ead68ce6abd19148863c",
+        "interval-add-policy": "31d1e9a18851cd9a1c452fd7bea5573e6f23311e67a33008e8133e4c7b96ca1e",
+        "interval-mul-policy": "247d5197ef46041315363ce51982d9f846482f42e5a23e1fd5edf9aed81e5c1c"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "270c336e21c03e4d88dc1b1e6c6d317a7b39c0e07f826c3f2a9895d90c6c87ae",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/pair-mul-policy/001-case-equality-10"
+      },
+      "key": "181c63af1f1262eef6c0097f23501de6786706b710539a2ddfcd0ed182cc0c5e",
+      "source_sha256": "9445d9d76dce2ffda75c96c74e3f470a89b70c9f322bd71d3a86cd5bdddc412a",
+      "spec_sha256": "8a121917d4a254b913acd6a04ed195daac58bc3921bb5ded0309af5ea7a23760",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.pair_mul_policy": "74a82d7f1cf12967afe782af842b224cc6e1461b987dde783f8fa10809e165a0"
+      }
+    },
+    "parts-unique": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.parts_unique": [
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "cases a with\n| none => cases b <;> simp_all [partsPost]\n| some a =>\n  cases b with\n  | none => simp_all [partsPost]\n  | some b =>\n    simp only [partsPost] at ha hb\n    have hn : a.negative = b.negative := ha.2.1.trans hb.2.1.symm\n    have hc : a.coefficient = b.coefficient := UScalar.eq_of_val_eq (ha.2.2.1.trans hb.2.2.1.symm)\n    have hp : a.power = b.power := UScalar.eq_of_val_eq (ha.2.2.2.trans hb.2.2.2.symm)\n    cases a; cases b; simp_all"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {},
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "51db2e6e90dece2b30fefa9740826f41caae2db36e7a378371c0643ad67f71c2",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/parts-unique/001-designed"
+      },
+      "key": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add",
+      "source_sha256": "955ae97dd6e6db13ecc73de8de1e78ea5c31cafb07b79b67839c458bcd50a6f0",
+      "spec_sha256": "bc2f5017659384a59a24d8c495b0c11745d8398676bff987f34f83fabbad0317",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.parts_unique": "beec142453782a7b7e562a75282d48e7ae3e102b966b33f510fd4fbb8a8795b7"
+      }
+    },
+    "raw-add-unique": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.raw_add_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "obtain \u27e8x,hx,ha\u27e9 := ha\nobtain \u27e8x',hx',hb\u27e9 := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain \u27e8y,hy,ha\u27e9 := ha\n  obtain \u27e8y',hy',hb\u27e9 := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    exact nearest_post_unique _ _ a b ha hb"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "nearest-post-unique": "8321d8b5ef0042789bc2a6db06c4170710527c68cff017b64cffff9d429d130f",
+        "parts-unique": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "5abefe43b02cfc16930d18519ce0f1975d88bc7629319eec2545b66cd8688520",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/raw-add-unique/001-designed"
+      },
+      "key": "3e3226425c22b7e48524c4285dcd02d6cb509f4979576d684ef41e4ef06c5847",
+      "source_sha256": "11281d46a121e91fca2369603b178713eff3e6264350428471a9534792613f73",
+      "spec_sha256": "d721ad970d6fa8083c67fcf088929a2626096540f41892e133701b3d5c0aad21",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.raw_add_unique": "ade349b4f1a5678dd97401aeb96a8e71f8728eaad7ee1173aba3a0f1d732c125"
+      }
+    },
+    "raw-div-unique": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.raw_div_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "obtain \u27e8x,hx,ha\u27e9 := ha\nobtain \u27e8x',hx',hb\u27e9 := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain \u27e8y,hy,ha\u27e9 := ha\n  obtain \u27e8y',hy',hb\u27e9 := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    by_cases hz : y.coefficient.val = 0\n    \u00b7 simp [hz] at ha hb\n      exact ha.trans hb.symm\n    \u00b7 simp only [hz,ite_false] at ha hb\n      exact nearest_post_unique _ _ a b ha hb"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "nearest-post-unique": "8321d8b5ef0042789bc2a6db06c4170710527c68cff017b64cffff9d429d130f",
+        "parts-unique": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "b8ca546369ddfce0d80c25c3c247ac41285a7d6c2c30845446ac5c92bf6ba8f9",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/raw-div-unique/001-designed"
+      },
+      "key": "8ff6701571c8b3f1c8eea23ce7108217a0b9f5a07635e09ef68b67a5b9570113",
+      "source_sha256": "ccf17fac4107a836601098649dc6491f89ca905df260bd53c1251bd596539034",
+      "spec_sha256": "7ce3a2c405739f349a001baed2ce2287b2ddf224171a9cb1deb3b96acf428df8",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.raw_div_unique": "5f74680add17e1bb6e48e38dfffc3627c86a7be70df7a2bc57fa99322c4c4053"
+      }
+    },
+    "raw-fma-unique": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.raw_fma_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "obtain \u27e8x,hx,ha\u27e9 := ha\nobtain \u27e8x',hx',hb\u27e9 := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain \u27e8y,hy,ha\u27e9 := ha\n  obtain \u27e8y',hy',hb\u27e9 := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    obtain \u27e8z,hz,ha\u27e9 := ha\n    obtain \u27e8z',hz',hb\u27e9 := hb\n    have ez := parts_unique w z z' hz hz'\n    subst z'\n    cases z with\n    | none => exact ha.trans hb.symm\n    | some z =>\n      obtain \u27e8p,q,hpn,hpc,hpp,hqn,hqc,hqp,hra\u27e9 := ha\n      obtain \u27e8p',q',hpn',hpc',hpp',hqn',hqc',hqp',hrb\u27e9 := hb\n      have ep : p = p' := by\n        have hn := hpn.trans hpn'.symm\n        have hc : p.coefficient = p'.coefficient := UScalar.eq_of_val_eq (hpc.trans hpc'.symm)\n        have hp : p.power = p'.power := UScalar.eq_of_val_eq (hpp.trans hpp'.symm)\n        cases p; cases p'; simp_all\n      have eq : q = q' := by\n        have hn := hqn.trans hqn'.symm\n        have hc := hqc.trans hqc'.symm\n        have hp : q.power = q'.power := UScalar.eq_of_val_eq (hqp.trans hqp'.symm)\n        cases q; cases q'; simp_all\n      subst p'; subst q'\n      exact nearest_post_unique _ _ a b hra hrb"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "nearest-post-unique": "8321d8b5ef0042789bc2a6db06c4170710527c68cff017b64cffff9d429d130f",
+        "parts-unique": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "477666cf9f2acdcb0b6310fd053e310e116fa84326ec0e5ff818ba780c2ba72a",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/raw-fma-unique/001-designed"
+      },
+      "key": "51291fd8dcf610df167a0b9610c581d828f7cd12b4f5d44d9aed47569aab7021",
+      "source_sha256": "b56d793ab6153fd3d6e85326745e310d54e74fb47a89cb55e2006331703a642c",
+      "spec_sha256": "f86976d4421d22d93a43081302fdce44e2bb435b7fec528d6c27e5d0cd00c5f7",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.raw_fma_unique": "a60a57095687bb69ade8f6afaf88e278649094396c345f0367bd4aaa98c71325"
+      }
+    },
+    "raw-mul-unique": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.raw_mul_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "obtain \u27e8x,hx,ha\u27e9 := ha\nobtain \u27e8x',hx',hb\u27e9 := hb\nhave ex := parts_unique u x x' hx hx'\nsubst x'\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  obtain \u27e8y,hy,ha\u27e9 := ha\n  obtain \u27e8y',hy',hb\u27e9 := hb\n  have ey := parts_unique v y y' hy hy'\n  subst y'\n  cases y with\n  | none => exact ha.trans hb.symm\n  | some y =>\n    exact nearest_post_unique _ _ a b ha hb"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "nearest-post-unique": "8321d8b5ef0042789bc2a6db06c4170710527c68cff017b64cffff9d429d130f",
+        "parts-unique": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "a0de92e3cbec4561541d64455b092db5dd6940669006fcaf6942b051e2d4ef1e",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/raw-mul-unique/001-designed"
+      },
+      "key": "87a7d8eb7835dc9a807d1774a9225b5b702df6a2a6433f55994479021c210922",
+      "source_sha256": "234b76a5f7a75b0da9fe56812589aadd054d320d457f29f6d06399d5a6ab44c1",
+      "spec_sha256": "1afa8b01bf5706f75842013385a298d349625f19d57f021b2f8f96ca7f254603",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.raw_mul_unique": "cee0b56d8044d108bd3774028648727cc446c77fd455df017f357afca12cb296"
+      }
+    },
+    "raw-sqrt-unique": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.raw_sqrt_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "obtain \u27e8x,hx,ha\u27e9 := ha\nobtain \u27e8y,hy,hb\u27e9 := hb\nhave he := parts_unique u x y hx hy\nsubst y\ncases x with\n| none => exact ha.trans hb.symm\n| some x =>\n  by_cases h : x.negative = true \u2227 x.coefficient.val \u2260 0\n  \u00b7 simp [h] at ha hb\n    exact ha.trans hb.symm\n  \u00b7 simp only [h,ite_false] at ha hb\n    exact nearest_post_unique _ _ a b ha hb"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "nearest-post-unique": "8321d8b5ef0042789bc2a6db06c4170710527c68cff017b64cffff9d429d130f",
+        "parts-unique": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "822184696b7ca0f7debaf5cfaa5924c1aefe47fa1ce99b9af01a6f8630473897",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/raw-sqrt-unique/001-designed"
+      },
+      "key": "87818a09313c4d81270777124950e9da58bac72ea5ec0e29a2dcfd136759e2d1",
+      "source_sha256": "55e8dfc0dc2424419bf28e5f9b470ee16d02f4b2b70749f6594a3bdd30d56b59",
+      "spec_sha256": "0e19231d00f8038aa7283a2d6ddede952de9086c3f38dc8bccbc5ef5bb26980a",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.raw_sqrt_unique": "f4b007bca230a8c281d9dee805dcd38faf3d300b3a920e6ca5757ab3b6b6fdaa"
+      }
+    },
+    "reference-selection": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.reference_selection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "retry1",
+        "tactics": "unfold selectPolicy\nrw [dite_eq_left (show \u2203 r, P r from \u27e8a,h\u27e9)]\nexact hu a _ h (Classical.choose_spec \u27e8a,h\u27e9)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "parts-unique": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "fcdd5648cc4a90ab963c9537ea98ada7f51baf5e4747afcc82822e21ba672620",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/reference-selection/001-retry1"
+      },
+      "key": "06184d30e4ec2c22e53ad2ea79d02fa3ca564a16accd986487c0ff1012c08892",
+      "source_sha256": "e7b280f5d21258e696f2b2e3cd4d43dea646acd2562180763229c09d16856981",
+      "spec_sha256": "1e0984769cd5d4833bf629602fe80293f6b40ca13a73eaf05e14e7b67815f9f4",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.reference_selection": "9d79a367abe8ee8cc5a1d084af2b69f1ef31f644c67e0f07fe25d91c55e75961"
+      }
+    },
+    "sqrt-domain-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.sqrt_domain_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "exact NativeRoundedBoundsProof.positive_complete b"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "parts-unique": "d3e0373a45801b09ae97b3bebbb3d1587d1bd20d3666f7e06522b35bba359add"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "d4dbb27d466751609a3e488f59090fe0589d93ab4feb334b479486f84ad98213",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/sqrt-domain-policy/001-designed"
+      },
+      "key": "a08654cd3fe1c8bcc9cf047adfc18e0b4a9987115a912624553ea07d4b624d46",
+      "source_sha256": "1d854e53bfe1c84f5aaba3985e770b6654a4374c659ba9b2cbb58fa67a33a907",
+      "spec_sha256": "21e6378a6dbcbf6e7ec72c93da1aba701719b08c98203d851bc7306fdcf11fbe",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.sqrt_domain_policy": "37100cf16525c05b6777f30317aee1793bdb87660edf6261ad0b96ba26ed6f1f"
+      }
+    },
+    "word-add-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_add_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "apply WP.spec_mono (wide_add_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_add_unique a.val b.val)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "raw-add-unique": "3e3226425c22b7e48524c4285dcd02d6cb509f4979576d684ef41e4ef06c5847",
+        "reference-selection": "06184d30e4ec2c22e53ad2ea79d02fa3ca564a16accd986487c0ff1012c08892"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "aa5f1b4aadc036fe143716f6d1e3775638bee56e429af5f163c4e2b9060022e5",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/word-add-policy/001-designed"
+      },
+      "key": "114568649bdd043d187466f08c630ca5ddfeba86d99db8019ff1785d5acac13f",
+      "source_sha256": "eaa3c82e418b7fdd035472c9bcbeeca7de9e6bd81a80d6b1d6ad0c60ac3cf291",
+      "spec_sha256": "9a8dc9a9d0b3f15d5270c0db573db0f10700e4f6a0ce527c34e763031945df11",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_add_policy": "15c505419c5f081a945acd7ee9652a1530a1ef613be939bf10a0ca3d2d32ec29"
+      }
+    },
+    "word-div-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_div_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "apply WP.spec_mono (rounded_div_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_div_unique a.val b.val)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "raw-div-unique": "8ff6701571c8b3f1c8eea23ce7108217a0b9f5a07635e09ef68b67a5b9570113",
+        "reference-selection": "06184d30e4ec2c22e53ad2ea79d02fa3ca564a16accd986487c0ff1012c08892"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "c9600d19ae2b418f5661b35071ccd9ca447debb1f255df1a79bfab99e05c4910",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/word-div-policy/001-designed"
+      },
+      "key": "89d4b45ba7f4f3ae179a45bdee6922fc4ff9fa512206590828518985532e702e",
+      "source_sha256": "25f6e197a9e92f4d3a74971c9e2ae0516268b6fb6419b5d2776c6fe352ec717b",
+      "spec_sha256": "382e8cc45418ee2563dc627ca314ad7b044e05b749540150746d05b731c1bfb2",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_div_policy": "dd8dce3f7e28e870aa06f79aa67c904ffedbd2556d27edb7976e34812d8c3ba8"
+      }
+    },
+    "word-fma-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_fma_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "apply WP.spec_mono (wide_fma_words_spec a b c)\nintro r hr\nexact reference_selection _ r hr (raw_fma_unique a.val b.val c.val)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "raw-fma-unique": "51291fd8dcf610df167a0b9610c581d828f7cd12b4f5d44d9aed47569aab7021",
+        "reference-selection": "06184d30e4ec2c22e53ad2ea79d02fa3ca564a16accd986487c0ff1012c08892"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "59eaf4f87225a3a3051d5ccb0326af72c9b0c1a45c9e96f0b8a48094550c1157",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/word-fma-policy/001-designed"
+      },
+      "key": "eba1fbb2e86d52aa2cbc1b9263cb914882766456fd69928ac95bfea1bd257c5c",
+      "source_sha256": "1dac6fc6c65d73ea4804e8b8738c0d1b937fed4325581b024c22f7028c5c7f65",
+      "spec_sha256": "d40b1c7eba559dbf0cbc15fc403a9c862f8931423bc351e306c98913022363dc",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_fma_policy": "347091663c136d4cc8782b9a90e9e71867d24f3a3cbfa9bcaa2e5e2891492af0"
+      }
+    },
+    "word-mul-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_mul_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "apply WP.spec_mono (rounded_mul_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_mul_unique a.val b.val)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "raw-mul-unique": "87a7d8eb7835dc9a807d1774a9225b5b702df6a2a6433f55994479021c210922",
+        "reference-selection": "06184d30e4ec2c22e53ad2ea79d02fa3ca564a16accd986487c0ff1012c08892"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "8bd94a2540e16e9a5e02ca6f5d972dcc0c2499f72cf272f35a8dccf18a841ea2",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/word-mul-policy/001-designed"
+      },
+      "key": "291e314341712d1450936b44839b826bc1b77803a02cfb40d2d5fd94d4dd0f43",
+      "source_sha256": "196006bf38d1a4d5bb235c968b28266838f65e7f5af8a696772a88c4686a4ff6",
+      "spec_sha256": "f3d63f499c65969ba02b8dfffe6e114b3618b8ba66bbfa29dba9d310c88b8f71",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_mul_policy": "88063b889411b8ea5ba82c045f38e22a0dcb8bfa1dcbbb3d70e368b09a33ab15"
+      }
+    },
+    "word-sqrt-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_sqrt_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "apply WP.spec_mono (rounded_sqrt_words_spec a)\nintro r hr\nexact reference_selection _ r hr (raw_sqrt_unique a.val)"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "raw-sqrt-unique": "87818a09313c4d81270777124950e9da58bac72ea5ec0e29a2dcfd136759e2d1",
+        "reference-selection": "06184d30e4ec2c22e53ad2ea79d02fa3ca564a16accd986487c0ff1012c08892"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "8dd1186314de71a276e039eb38e83cc853e5da3fd310ea96dd55f07ab7adedcc",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/word-sqrt-policy/001-designed"
+      },
+      "key": "8a8015efc495862938ea531c40a6faf117ec00c42c6b096167ee4e01687a6133",
+      "source_sha256": "03a150df8e14bdd08037b5d2e7dbd2d8f289a3b7dafc1cddc2fc9cddc0c88dd6",
+      "spec_sha256": "fa814d72648b571fdc0bf542f868a82031ed8f2b4c7877433de685aaa9f0ef4c",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_sqrt_policy": "6cb397ef6a190020bea3b1104bc35b13eaf9e8919c36c44257d2efc375f64168"
+      }
+    },
+    "word-sub-policy": {
+      "axioms": {
+        "AxiomADBatch.L4Wave1.word_sub_policy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "candidate": {
+        "id": "designed",
+        "tactics": "apply WP.spec_mono (wide_sub_words_spec a b)\nintro r hr\nexact reference_selection _ r hr (raw_add_unique a.val (NativeNegateWord.flipped b.val))"
+      },
+      "context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74",
+      "dependencies": {
+        "raw-add-unique": "3e3226425c22b7e48524c4285dcd02d6cb509f4979576d684ef41e4ef06c5847",
+        "reference-selection": "06184d30e4ec2c22e53ad2ea79d02fa3ca564a16accd986487c0ff1012c08892"
+      },
+      "evidence": {
+        "artifact_sha256": "80bf07861bd083fc79d55260a8b5c16a090579efe2c1dcaf5ec3a73421863de0",
+        "commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+        "lean_log_sha256": "444b911dcb9c02d42523f3b562fadd38aa395f5c8909a7924f7eab83caddc149",
+        "legacy_context_unbound": false,
+        "run_attempt": "1",
+        "run_id": "48971288278",
+        "shard": 0,
+        "toolchain": {
+          "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+        },
+        "winner_path": "problems/word-sub-policy/001-designed"
+      },
+      "key": "d330b782753ccc76663555905076f8bfc6451150373c425fcd6d210e0022637d",
+      "source_sha256": "34ba21607a6715c4ccebcb4f52d9b3b79010a5282aac3fed7392cc76a89964d3",
+      "spec_sha256": "8f1731a2b9a2ef049d4fc0dc051bb747a9454532f93e6a82d53dafe039a5d88b",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.word_sub_policy": "9c63cfa7c49896a307a8f0b1dae9226d2d81a430fd0099690250db1c135939a1"
+      }
+    }
+  },
+  "all_input_hashes_matched": 66,
+  "archive_sha256": "12a32bf14192b7d7b2a6bdbec19a13bb7ac6ca5d06331b1d9c4417e582fa0507",
+  "archived_context_evidence_entries_revalidated": 65,
+  "certification": "exploratory_only",
+  "fresh_replay_required": true,
+  "master_prerequisites": {
+    "bank-input-pair-admission": {
+      "historical_context_sha256": "f7b4bf46bb8e774af28c5b42c1cb784217bd4418614c35a1738e6784396d6994",
+      "key": "0f97746752877f16645bf5de383462fd6995befb48415860f8a7f1d138efe599",
+      "source_sha256": "d89e9e9e7e525e12fed55cb97addbd7798c22c8c412c8fd3c3c6842597dde895",
+      "spec_sha256": "8263326c2c1d349f4e2418b4ac5e38cccbb890f83cf8ab2c0ac9d5fae4aff67a",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.input_pair_admission": "b3c939aa958e6dc2e1d1a1f3363327f9e2309f380370fdd022d7f4d105e176d1"
+      }
+    },
+    "bank-point-policy": {
+      "historical_context_sha256": "f7b4bf46bb8e774af28c5b42c1cb784217bd4418614c35a1738e6784396d6994",
+      "key": "c33b4444edcbc44baba6829fa787fb82dcc54ecdeb3b2ae0c133d8ce78a2b0a0",
+      "source_sha256": "4b0b12caa2d348cc90be4a31b32aef4d8ecaaf03f294f76f719c9e0c5c384a4e",
+      "spec_sha256": "6099c3149a2def0df323adecfab195c4be42c72bd55d0940929e9fa7dc3ff0fe",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.point_policy": "fdf995c83cbafab504a199bb421481a0b7069632449db508c633c08d5b50444a"
+      }
+    },
+    "bank3-initial-adj-exact": {
+      "historical_context_sha256": "f7b4bf46bb8e774af28c5b42c1cb784217bd4418614c35a1738e6784396d6994",
+      "key": "78d4581ea8106ebeb4cb6c70dc5ea892150f965f1927952c2a0c171b42c7188b",
+      "source_sha256": "aec7ca4373bdaea1b6f52bd20da7aa345ea0c0056d1d19a7193bb0d0067b0686",
+      "spec_sha256": "eb9712d49360192d07a3a65fd4169f425e3c1f9d42a8108268bc27d88fbc1921",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank3.initial_adj_exact": "5306cd9df51811737de195406fc969adfb0e7c865338f650b8089efa3b45c804"
+      }
+    },
+    "bank3-initial-loop-exact": {
+      "historical_context_sha256": "f7b4bf46bb8e774af28c5b42c1cb784217bd4418614c35a1738e6784396d6994",
+      "key": "58c084c4ed13a6bca2abb8a1bb138be9744b1ba99dde31625bfbc8df19b4c911",
+      "source_sha256": "350b01146fc385161e1d8d8af704196d985f241d1223c3d58a52d38c822cc44b",
+      "spec_sha256": "92eeefe0a001ed533bacbdc9ee52d36baaeb14c39195de1aef5adbf5570b49cc",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank3.initial_loop_exact": "1a8d1503c1787dc53b01ed22efec5ea28761020fe0891a13713a18bfa3da70b9"
+      }
+    },
+    "bank3-literal-bits": {
+      "historical_context_sha256": "f7b4bf46bb8e774af28c5b42c1cb784217bd4418614c35a1738e6784396d6994",
+      "key": "ad4e5033a3933c05e1a8a55d8dcfdc9078773b5c0027d30e5ffce1d2137f3f1b",
+      "source_sha256": "8612798373115f6674909dc0f49b6348e21557dd0a01a9c7c23634dfdca44527",
+      "spec_sha256": "d0835ccfaa63f591ff509194a3ae042ca117d1365768d199a98dd28669a02374",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank3.literal_bits": "714cb72c2fbb921dc6fce8d3d3e4ace10907d89b2e8e51e09f7bbad51e243dbd"
+      }
+    }
+  },
+  "native_support": {
+    "lock_sha256": "3afad538583e1e6f84ef5708cfb262110c1efcbdad3b18200fe7e138e6c3d13c",
+    "profile": "rounded-graph",
+    "report_sha256": "296466133c41d6148dd5be4738a342d567f82518a9c66391e090ec4cb047dd08",
+    "status": "passed",
+    "target_theorems": 24
+  },
+  "prior_master_ledger_unchanged": true,
+  "schema_version": 1,
+  "source_commit": "c3e0bdf5d0dc1a6aee951ff75317d1f4214e6c11",
+  "source_manifest": "research/proof-batches/l4-scalar-integration-03.json",
+  "source_run": 48971288278,
+  "verification_context_sha256": "aa0795641aea51ae6ecfd7bf3758eb066fbade56fd7a84ed53ba711bfe7eae74"
+}

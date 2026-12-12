@@ -1,1 +1,1 @@
-research/proof-batches/l4-scalar-integration-03.json
+research/proof-batches/l4-scalar-integration-04.json
