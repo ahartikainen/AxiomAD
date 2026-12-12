@@ -1,0 +1,19 @@
+import NativeRoundedReverse
+import IntegrationInputTracePolicy
+
+/-! Scoped rounded SSA closure candidate. No automatic L4 promotion. -/
+namespace AxiomADBatch.ScalarIntegration05
+open AxiomADResearch
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+open AxiomADBatch.ScalarIntegration04
+set_option autoImplicit false
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 8192
+
+theorem input_list_shape (x : Inputs) (fuel i : Nat) (tr out : List Pair)
+    (h : inputListRef x fuel i tr = some out) :
+    out.length = tr.length + fuel ∧ ∃ tail : List Pair, out = tr ++ tail := by
+  {{PROOF}}
+
+end AxiomADBatch.ScalarIntegration05

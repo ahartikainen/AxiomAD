@@ -35,7 +35,10 @@ BATCH_DIR = 'research/proof-batches/'
 PASS = {'proved', 'check_passed'}
 # Fixed, reviewed setup profiles. A native candidate cannot use an arbitrary
 # stale .olean or silently bypass the locked dependency replay.
-SUPPORT = {'rounded-graph': ('run_rounded_ssa_graph.py', 'rounded-ssa-graph')}
+SUPPORT = {
+    'rounded-graph': ('run_rounded_ssa_graph.py', 'rounded-ssa-graph'),
+    'rounded-classical': ('run_rounded_ssa_classical.py', 'rounded-ssa-classical'),
+}
 
 
 def now():

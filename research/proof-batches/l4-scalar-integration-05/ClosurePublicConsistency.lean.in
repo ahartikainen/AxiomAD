@@ -1,0 +1,25 @@
+import NativeRoundedReverse
+import ClosureADOutcomes
+import IntegrationPublicForwardPolicy
+import IntegrationPublicADPolicy
+
+/-! Scoped rounded SSA closure candidate. No automatic L4 promotion. -/
+namespace AxiomADBatch.ScalarIntegration05
+open AxiomADResearch
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+open AxiomADBatch.ScalarIntegration04
+set_option autoImplicit false
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 8192
+
+theorem public_consistency (x : Inputs) (c : Code) :
+    (do
+      let f ← rounded_ssa.rounded_ssa_forward x c
+      let a ← rounded_ssa.rounded_ssa_ad x c
+      pure (f,a)) ⦃ r =>
+        (∀ v, r.2 = some v → r.1.map (fun t => t.val) = some v.1.val) ∧
+        (r.1 = none → r.2 = none) ⦄ := by
+  {{PROOF}}
+
+end AxiomADBatch.ScalarIntegration05

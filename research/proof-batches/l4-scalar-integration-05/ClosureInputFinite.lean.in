@@ -1,0 +1,28 @@
+import NativeRoundedReverse
+import IntegrationInputTracePolicy
+import BankInputPairAdmission
+
+/-! Scoped rounded SSA closure candidate. No automatic L4 promotion. -/
+namespace AxiomADBatch.ScalarIntegration05
+open AxiomADResearch
+open Aeneas Aeneas.Std Result ControlFlow native_guards
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+open AxiomADBatch.ScalarIntegration04
+set_option autoImplicit false
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 8192
+
+/-- All visited input words exist and both components are finite. The predicate
+    is independent of the native input initializer and its rounding policy. -/
+def inputRangeFinite (x : Inputs) : Nat → Nat → Prop
+  | 0, _ => True
+  | k+1, i => match x.val[i]? with
+    | none => False
+    | some a => (RoundedWordOrder.finite a.value.bv ∧ RoundedWordOrder.finite a.direction.bv) ∧
+        inputRangeFinite x k (i+1)
+
+theorem input_list_admission (x : Inputs) (fuel i : Nat) (tr : List Pair) :
+  inputListRef x fuel i tr = none ↔ ¬ inputRangeFinite x fuel i := by
+  {{PROOF}}
+
+end AxiomADBatch.ScalarIntegration05
