@@ -144,6 +144,28 @@ class Evidence(unittest.TestCase):
 
 
 class MutationClassification(unittest.TestCase):
+    def test_positive_control_requires_full_audit(self):
+        registry = {"modules": [{"file": "NativeV4Admission.lean"},
+                                {"file": "NativeArithmeticTrace.lean", "full_only": True}]}
+        self.assertTrue(mutations.requires_full_audit(None, True, registry))
+        self.assertFalse(mutations.requires_full_audit("prior_reference_spec", False, registry))
+        self.assertTrue(mutations.requires_full_audit("certify_trace_row_spec", False, registry))
+
+    def test_positive_control_requires_complete_passing_report(self):
+        with tempfile.TemporaryDirectory() as d:
+            output = Path(d)
+            run = SimpleNamespace(returncode=0)
+            self.assertFalse(mutations.classify(run, output, None, True))
+            for report, expected in (
+                ({"v4_only": True, "contract_integrity": "passed"}, False),
+                ({"contract_integrity": "passed"}, False),
+                ({"v4_only": False, "contract_integrity": "failed"}, False),
+                ({"v4_only": False, "contract_integrity": "passed"}, True),
+            ):
+                gate.write(output / "results.json", report)
+                self.assertEqual(mutations.classify(run, output, None, True), expected)
+            self.assertFalse(mutations.classify(SimpleNamespace(returncode=1), output, None, True))
+
     def fixture(self, output, line, generated="passed"):
         (output / "sources").mkdir(exist_ok=True)
         module = "NativeV4SlotBinding.lean"

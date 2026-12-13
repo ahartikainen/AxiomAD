@@ -153,10 +153,24 @@ def copy_checkout(destination):
                     "user.email=fixture@example.invalid", "commit", "-qm", "Isolated mutation fixture"], check=True)
 
 
-def classify(run, output, theorem, should_pass):
+def requires_full_audit(theorem, should_pass, registry):
+    # A positive control must reproduce the complete contract lock. A focused
+    # negative challenge only needs the expected theorem and its dependencies.
     if should_pass:
-        return run.returncode == 0 and json.loads((output / "results.json").read_text())["contract_integrity"] == "passed"
+        return True
+    target_module = THEOREM_MODULES.get(theorem, "NativeV4Admission.lean")
+    return any(m["file"] == target_module and m.get("full_only")
+               for m in registry["modules"])
+
+
+def classify(run, output, theorem, should_pass):
     report_file = output / "results.json"
+    if should_pass:
+        if run.returncode != 0 or not report_file.is_file():
+            return False
+        report = json.loads(report_file.read_text())
+        return (report.get("v4_only") is False
+                and report.get("contract_integrity") == "passed")
     if run.returncode == 0 or not report_file.is_file():
         return False
     report = json.loads(report_file.read_text())
@@ -202,11 +216,8 @@ def main():
                 raise ValueError(f"mutation anchor changed: {name}; review the challenge")
             path.write_text(text.replace(old, new), encoding="utf-8")
             subprocess.run([sys.executable, "scripts/native_integrity.py", "refresh-scope"], cwd=checkout, check=True)
-            target_module = THEOREM_MODULES.get(theorem, "NativeV4Admission.lean")
-            full_only = any(m["file"] == target_module and m.get("full_only")
-                            for m in load_registry()["modules"])
             command = [sys.executable, "scripts/run_native_refinement.py", "--timeout", str(args.timeout)]
-            if not full_only:
+            if not requires_full_audit(theorem, should_pass, load_registry()):
                 command.append("--v4-only")
             for key in ("mathlib", "aeneas", "nightly"):
                 command += ["--" + key, str(getattr(args, key).resolve())]

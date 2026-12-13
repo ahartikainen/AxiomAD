@@ -65,7 +65,7 @@ jobs:
   native-refinement:
     needs: proof-integrity
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 180
     env:
       MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
       AENEAS_TAG: nightly-2026.12.07-7d2dc39
