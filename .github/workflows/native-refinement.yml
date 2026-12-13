@@ -35,6 +35,7 @@ jobs:
           python3 scripts/test_rounded_ssa_graph.py
           python3 scripts/test_rounded_ssa_classical.py
           python3 scripts/test_rounded_ssa_policy.py
+          python3 scripts/test_rounded_ssa_registration.py
           python3 scripts/test_float_trace.py
           python3 scripts/native_integrity.py check-scope
       - name: Compare established contracts against PR base
@@ -205,6 +206,12 @@ jobs:
           python3 scripts/native_build_provenance.py \
             --report "$RUNNER_TEMP/native-report/full/results.json" \
             --toolchain "$RUNTIME_RUST" --output "$RUNNER_TEMP/native-report/build"
+      - name: Verify registered rounded scalar SSA L4 evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/check_rounded_ssa_registration.py \
+            --report-dir "$RUNNER_TEMP/native-report"
       - name: Upload verification evidence including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

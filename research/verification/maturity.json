@@ -1851,7 +1851,7 @@
     {
       "operation": "typed-ssa",
       "verified_reference_level": 3,
-      "native_status": "Round 59: V4 scalar and bulk admission, reference bounds, real-only input activity and reverse-event helper refinement; differential tests Round 117 adds complete scoped exact chronological scalar SSA value/JVP refinement; rounds 118-120 add tested experimental reverse and nonlinear matrix-vector SSA implementations. Rounds 121-123 and 125 lock the reverse traversal, real adjoint recurrence, transpose identity, and native wrapper admission/IO policy. Round 124 completes scoped exact scalar SSA classical gradient/HVP refinement. Rounds 128–130 add an experimental extracted extended nine-operator scalar SSA implementation. Round 135 completes scoped L4 native classical nine-operator scalar SSA gradient/HVP refinement. Round 150 proves scoped successful-result native classical rounded scalar SSA value/JVP/gradient/HVP enclosures and exact real a-posteriori absolute error radii.",
+      "native_status": "Round 59: V4 scalar and bulk admission, reference bounds, real-only input activity and reverse-event helper refinement; differential tests Round 117 adds complete scoped exact chronological scalar SSA value/JVP refinement; rounds 118-120 add tested experimental reverse and nonlinear matrix-vector SSA implementations. Rounds 121-123 and 125 lock the reverse traversal, real adjoint recurrence, transpose identity, and native wrapper admission/IO policy. Round 124 completes scoped exact scalar SSA classical gradient/HVP refinement. Rounds 128–130 add an experimental extracted extended nine-operator scalar SSA implementation. Round 135 completes scoped L4 native classical nine-operator scalar SSA gradient/HVP refinement. Round 150 proves scoped successful-result native classical rounded scalar SSA value/JVP/gradient/HVP enclosures and exact real a-posteriori absolute error radii. Permanent 90-theorem native audit establishes exact rounded policy admission, rejection and result equivalence alongside classical error enclosures.",
       "research_cases": [
         "round46-typed-scalar-graph",
         "round46-typed-graph-admission",
@@ -1859,10 +1859,10 @@
         "round47-typed-graph-reverse"
       ],
       "scope": "Typed scalar execution and fixed-discrete derivative semantics; whole typed scalar exact reverse transpose now proven",
-      "remaining": "Unify discrete scalar and shaped real graphs; Complete rounded acceptance/rejection policy equivalence and broader rounded arithmetic, mixed precision, extended matrix-objective composition, full public lowering and importer refinement.",
+      "remaining": "Unify discrete scalar and shaped real graphs; broader rounded arithmetic, arbitrary output seeds, mixed precision, extended matrix-objective composition, full public lowering and importer refinement. Complete declared rounded acceptance/rejection policy is verified only for the bounded direct nine-operator scalar path.",
       "native_l4": {
         "complete": false,
-        "scope": "Bounded direct exact raw-word scalar SSA paths and successful-result rounded nine-operator scalar SSA paths; not full typed or shaped execution.",
+        "scope": "Bounded direct exact raw-word scalar SSA paths and bounded rounded nine-operator scalar SSA success and exact-policy paths; not full typed or shaped execution.",
         "verified_scoped_paths": {
           "bounded_exact_ssa_forward_words": {
             "level": 4,
@@ -2011,6 +2011,43 @@
             "dependency_proof_lock": "research/verification/rounded-ssa-graph/contracts.lock.json",
             "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. This is native source refinement, not machine-code or allocator verification.",
             "excluded": "Complete acceptance/rejection policy equivalence, total finite admission, optimal enclosure width, a rounded floating-point computation of the error radius itself, general matrix composition, inactive inputs, multiple independently selected outputs, V3/V4 lowering, additional opcodes, SIMD, FFI and allocation failure. Whole-group native_l4.complete remains false."
+          },
+          "bounded_rounded_ssa_exact_policy_words": {
+            "level": 4,
+            "complete": true,
+            "success_conditional": false,
+            "numerical_success_conditional": true,
+            "total_machine_word_policy": true,
+            "complete_policy_admission": true,
+            "total_finite_admission": false,
+            "fail_closed_nonfinite": true,
+            "scope": "Rust bounded rounded binary64 typed scalar SSA, final-position seed, nine opcodes (add/sub/mul/neg/square/reciprocal/div/sqrt/fma), values/JVP and input gradient/HVP, exact declared rounded policy including rejection and success-conditional real error radii. Nonempty tape of at most 1,048,576 positions, all-active initial leaves and chronological typed instructions; final tape position is the objective.",
+            "certified_outputs": [
+              "value trace",
+              "JVP trace",
+              "input gradient",
+              "input HVP"
+            ],
+            "absolute_error": "Exact real componentwise max(estimate-lower, upper-estimate) on accepted finite interval endpoints; not an executable rounded radius or a fixed/relative tolerance.",
+            "audit": "scripts/run_rounded_ssa_policy.py",
+            "theorems": [
+              "AxiomADBatch.ScalarIntegration05.public_ad_classical_exact",
+              "AxiomADBatch.ScalarIntegration05.public_consistency",
+              "AxiomADBatch.ScalarIntegration05.public_forward_classical_exact"
+            ],
+            "additional_error_theorems": [
+              "AxiomADResearch.NativeRoundedClassical.word_error",
+              "AxiomADResearch.NativeRoundedClassical.pair_error"
+            ],
+            "rust_source": "research/runtime/rust/src/rounded_ssa.rs",
+            "proof_lock": "research/verification/rounded-ssa-policy/contracts.lock.json",
+            "dependency_proof_lock": "research/verification/rounded-ssa-classical/contracts.lock.json",
+            "scope_manifest": "research/verification/rounded-ssa-policy/scope.json",
+            "registration_evidence": "research/verification/rounded-ssa-policy/registration-evidence.json",
+            "registration_evidence_sha256": "4e3855974f887b8f0661ba33c8656b25e70cdb9ab05355587eaf76309cf3f9a9",
+            "registration_check": "scripts/check_rounded_ssa_registration.py",
+            "trusted_boundary": "Pinned Lean/Mathlib/Aeneas/Charon model and Rust compiler/machine integer semantics. Native source refinement, not machine-code or allocator verification.",
+            "excluded": "all finite inputs accepted; optimal/tight interval widths; arbitrary output selection or multiple outputs; other opcodes, structured tensor graphs, distributions and special functions; Python/FFI/importer/other runtime dispatch paths; allocator or OS failure, compiler/ISA/machine-code correctness; whole-group or whole-library L4 promotion. The direct typed Rust API only; no V3/V4 lowering or mixed precision. Whole-group native_l4.complete remains false."
           }
         }
       }
