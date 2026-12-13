@@ -1,0 +1,108 @@
+# Whole-library L4 expansion — campaign 01
+
+This campaign builds on the registered `bounded_rounded_ssa_exact_policy_words`
+path (fresh run 49085493349). It does not change the existing proof locks, native
+sources, public Rust API, maturity registry, or the successful registration.
+
+## Run the campaign
+
+Use the existing **AxiomAD proof batch** workflow with `manifest=current`.
+The manifest `research/proof-batches/l4-expansion-01.json` has three independent
+checks. It is not a native extraction audit for the new staged code.
+
+Locally (Lean 4.36.0, Rust 1.100.1, Python 3):
+
+```sh
+python research/proof-batches/l4-campaign/review.py --output /tmp/l4-live.json
+python research/l4-campaign/plan_campaign.py --live /tmp/l4-live.json --output /tmp/l4-plan.json
+python research/l4-campaign/test_plan_campaign.py
+python research/l4-campaign/run_reference.py --output /tmp/l4-reference.json
+python research/l4-campaign/run_seeded.py --toolchain 1.100.1 --output /tmp/l4-native-tests.json
+```
+
+Use new output filenames for subsequent runs. `--live` is optional only for an
+offline historical planning report. In CI it is required. The baseline includes
+1,341 obligations and links to the 1,368 historical proof targets. The planner
+retains each obligation, refuses missing IDs, cycles and invented closure, and
+reports newly discovered work or contract drift. It does not infer a native
+proof from a passing reference theorem or test.
+
+## Implemented and tested in this patch
+
+* Dense arbitrary output seeds (including direct input slots, intermediate
+  slots, all-zero seeds, and directional changes in seed weights). All input
+  and seed words must be finite even if inactive. Inactive inputs retain their
+  primal values, have positive-zero directions, and have positive-zero
+  exported adjoint pairs. Every instruction executes, even on an unseeded
+  branch. A successful result contains the complete tape and adjoint trace.
+* Row-major matrix-vector composition using scalar multiply and ordered sums.
+  Shared vector input coordinates are not duplicated. Positive rows/columns
+  only; zero axes are explicitly outside this staged policy. Check the total
+  extent before allocating or appending instructions.
+* One-dimensional nonempty product, cumulative sum, mean, and sample standard
+  deviation (`n >= 2`, denominator `n-1`). Count words use exact bounded
+  integer encoding. Mean and SD append inactive constants. SD uses the
+  strictly positive variance-enclosure square-root policy, so zero variance
+  and other conservative interval failures are rejected. Product and sums
+  use a fixed left-to-right operation order. No claim of arbitrary shaped or
+  optimized reduction overload support.
+* Exact-ring reference VJP and directional VJP identities for variable seeds,
+  activity projection, product and sum jets, centered-square directional
+  terms, prefix composition, row/index bounds, nonaliasing, and reverse order.
+  The imported `AxiomAD.HigherOrder` proof concerns the exact polynomial graph
+  reference, not the new native rounded execution. Neither the new shape
+  lemmas nor tests prove the full actual allocator/scheduler.
+
+The Rust child is deliberately staged: the test runner copies 10 original
+source files into a temporary directory after checking each against the
+registered release provenance, appends the child module declaration to the
+**temporary** rounded SSA file, compiles it, and runs its tests. This uses the
+actual existing primitive/forward/reverse implementation without altering the
+registered production path. Later integration into the public crate requires
+fresh extraction, an independent exact acceptance/rejection relation, and a
+reviewed proof-lock migration; copying or changing code is not certification.
+
+## Complete L4 workstreams
+
+The historical obligation snapshot is the detailed specification of every
+known open item (not merely the table below). `plan_campaign.py` schedules the
+actual dependency graph into ten historical waves and generates the complete
+per-item plan. Live inventory may add more items or waves. The following
+workstreams can develop in parallel where their dependency edges permit it:
+
+| Workstream | Required closure evidence |
+| --- | --- |
+| Public scope / trusted boundary | All native, Python, FFI, compiler and importer entry points, shapes, modes, overloads and callers inventoried; assumptions and exclusions explicit. |
+| Shared shape and memory | Independent shape/index/broadcast/size contract, actual checked layout and free-list allocation, initialization and lifetime/aliasing refinement, checked resource rejection. |
+| Graph activity and schedules | Actual typed lowering, operand validity, all output seeds, inactive inputs, repeated indices and ordered primal/reverse execution, independent admission and result mapping. |
+| Primitive numerical provider | Bit representation, signed zeros, nonfinite behavior, all supported float formats and casts, exact or rigorous numerical error contract for each provider; actual trace producer and consumer linked. |
+| Structured execution and reductions | Matrix/tensor operations, solve/factorization, broadcasts, gathers/scatters, reductions and structured GLM graphs; per-overload value/JVP/VJP/HVP and numerical error propagation. |
+| Probability kernels | Missing and existing densities/mass functions, vectorization, domain and boundary policy, normalized/stable formulas, all active arguments, numerical provider and fused kernel correspondence. |
+| Elementary/special functions | Range reduction, approximation or verified fail-closed evaluator, error radii for value and derivatives; gamma/beta families, Gaussian, Bessel, Lambert W, hypergeometric/Owen T and other covered functions. |
+| Quadrature / ODE | Explicit solver, step/admission/stopping policies, approximation and sensitivity error, resource and nonconvergence behavior. |
+| Optimizer / compiler | Actual source-to-typed-IR lowering, rewrites, fixed-data folding, fusion, QR/statistics, eager failure semantics and error-budget preservation. |
+| Runtime and interfaces | Native dispatch, buffers and FFI/Python ownership and shape mapping, optimized SIMD/parallel paths or explicit exclusions, public error semantics. |
+| Certification | Fresh locked extraction and Lean kernel replay, declared premises and axiom checks, exact source/theorem/dependency fingerprints, numerical regressions, mutation tests, whole-group and whole-library registry reconciliation. |
+
+## Native proof obligations for the staged code
+
+1. Prove bounded tape/seed/activity admission and exact finite-word rejection;
+   prove the integer count encoding, including every admitted count.
+2. Extract the masked-input construction and dense seed initialization. Prove
+   their exact policies and numerical match to independent real reference
+   lists, including signed zeros and invalid lengths.
+3. Compose the existing exact forward and reverse traversal contracts with
+   the new initializer and projection; prove exact result/rejection plus
+   real interval, classical VJP and directional-VJP enclosure for the expanded
+   nine-opcode graph. Fixed seeds give HVP; directional seeds add `J^T dw`.
+4. Extract and verify the actual matvec and reduction graph builders, including
+   checked extents, chronological instruction sequence, output register order,
+   constants and every rejection. Prove actual generated scalar graphs refine
+   independent matrix/reduction reference semantics. Cover each exposed
+   overload separately; no proof by testing equivalence on finite samples.
+5. Integrate the native API and fresh proof dependency graph, add mutation
+   challenges and independent numerical oracles, and migrate locks explicitly.
+
+The remaining historical implementations and all other scope closure items
+remain open. The four staged reduction algorithms do not remove their
+implementation obligations until actual public integration and review.

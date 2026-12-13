@@ -1,0 +1,221 @@
+{
+  "batch_id": "l4-expansion-01",
+  "description": "Whole-library scope inventory and staged multi-output, shape, schedule and reduction reference/native tests. No certification promotion.",
+  "problems": [
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/proof-batches/l4-campaign/review.py",
+              "--output",
+              "{scratch}/l4-expansion-live.json"
+            ],
+            [
+              "{python}",
+              "research/l4-campaign/plan_campaign.py",
+              "--live",
+              "{scratch}/l4-expansion-live.json",
+              "--output",
+              "{scratch}/l4-expansion-plan.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-expansion-plan.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "190-l4-expansion-inventory",
+      "id": "expansion-obligation-review",
+      "kind": "command",
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "integrity_status"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "planning_only",
+          "key": [
+            "certification"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "live_inventory_checked"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "research/l4-campaign/test_plan_campaign.py"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_reference.py",
+              "--output",
+              "{scratch}/l4-expansion-reference.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-expansion-reference.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "191-l4-expansion-reference",
+      "id": "expansion-reference-contracts",
+      "kind": "command",
+      "mathlib": true,
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "reference_only",
+          "key": [
+            "certification"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 27,
+          "key": [
+            "theorems"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_refinement"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"theorems\"] == 27 and not p[\"native_refinement\"]",
+          "{scratch}/l4-expansion-reference.json"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_seeded.py",
+              "--toolchain",
+              "1.100.1",
+              "--output",
+              "{scratch}/l4-expansion-native.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-expansion-native.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "192-l4-expansion-native-tests",
+      "id": "expansion-native-staged-tests",
+      "kind": "command",
+      "native": true,
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "candidate_only",
+          "key": [
+            "certification"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 9,
+          "key": [
+            "staged_tests"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_refinement"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"staged_tests\"] == 9 and p[\"verified_baseline_files\"] == 10 and not p[\"native_refinement\"]",
+          "{scratch}/l4-expansion-native.json"
+        ]
+      ]
+    }
+  ],
+  "schema_version": 1
+}

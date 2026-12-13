@@ -1,0 +1,23 @@
+{
+  "historical_inventory_sha256": "60bcc006fb7a4a266ea190c91eab80c2a6ce4222e135c70dd9cf7bd02c0bac68",
+  "historical_obligations_sha256": "61c049e94dda30a2f7451332fd518b45f564e7c01c66f21ff6ea3af17b5ece0e",
+  "historical_proofs": 1368,
+  "historical_run": 48938942727,
+  "kind": "historical_snapshot_not_fresh_certification",
+  "report": {
+    "classical_theorems": 38,
+    "commit": "6f7427bbb4eda94e6f3b364762a625d464075044",
+    "evidence_kind": "fresh_ci",
+    "mutation_challenges": 43,
+    "native_audit_cases": 67,
+    "policy_declarations": 396,
+    "policy_theorems": 90,
+    "release_artifacts": 3,
+    "runtime_fixtures": 55,
+    "scope": "bounded_rounded_ssa_exact_policy_words",
+    "status": "passed",
+    "whole_group_l4": false,
+    "whole_library_l4": false
+  },
+  "report_sha256": "cdf39cb9841512d5c0ee24e601dabd052735ef5cf6688d9f4237d4483802a321"
+}
