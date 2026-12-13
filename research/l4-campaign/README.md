@@ -106,3 +106,41 @@ workstreams can develop in parallel where their dependency edges permit it:
 The remaining historical implementations and all other scope closure items
 remain open. The four staged reduction algorithms do not remove their
 implementation obligations until actual public integration and review.
+
+## Expansion 02: native admission and activity primitives
+
+The preceding CI run `49097095535` passed all three expansion-01 shards;
+its live inventory still contains 1,341 obligations without missing or changed
+contracts. This follow-up adds fresh extraction of `seed_policy.rs`, the exact
+helper used by the staged `seeded.rs` child. Seven total WP contracts prove
+finite-word classification, input direction masking, tape admission, bounded
+integer addition/multiplication, matrix product extent and reduction extent.
+Success and rejection are both specified; the seven theorem signatures have
+no additional propositional premises. The staged graph builders use these
+helpers, but their loops and the complete AD wrapper are not yet refined.
+
+The `seed-policy.lock.json` is a new candidate lock, independent of all
+registered production locks. It binds the pinned toolchain, source files,
+extracted source and every local declaration's kernel type/definition. The
+runner audits both modules, rejects new axioms or partial declarations,
+allows only the generated enum constructor-index helper (not in proof
+closure), and requires five separately extracted negative controls to fail
+concrete WP proof obligations. The lock was derived from repeated successful
+local positive audits; the full negative-control campaign must pass in CI.
+
+The shared positive-dimension matrix product plan also implements matrix-vector
+and dot products; sum is added to the existing nonempty reduction plan. Input
+and output layout is row-major with left cells followed by right cells.
+All arithmetic order is explicitly left-to-right, not an optimized BLAS
+claim. Shape admission is exact within the declared bounded scope, but
+allocation and numerical acceptance of the full graph are not proven by
+shape admission. Sample SD rejects insufficient or nonpositive-variance
+inputs under the existing policy.
+
+Run the existing proof-batch workflow with `current` for the four checks.
+Old manifests and evidence remain historical at their original commits.
+The current native test audit binds the exact same policy source hash as the
+fresh native helper proof audit. No whole-library obligation is promoted or
+removed by this patch. The complete input/seed loops, reverse projection,
+integer count encoding proof, graph-lowering refinement, independent classical
+numerical enclosure and public API/lock integration remain open.

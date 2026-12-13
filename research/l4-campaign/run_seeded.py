@@ -29,7 +29,8 @@ def run(rustc: list[str]) -> dict:
             # translation unit gets a child with private access to its helpers.
             (work / name).write_bytes(data)
             modules.append(f'mod {Path(name).stem};')
-        shutil.copyfile(HERE / 'seeded.rs', work / 'seeded.rs')
+        for name in ('seeded.rs', 'seed_policy.rs'):
+            shutil.copyfile(HERE / name, work / name)
         with (work / 'rounded_ssa.rs').open('a') as f:
             f.write('\n#[path = "seeded.rs"] pub mod seeded;\n')
         (work / 'main.rs').write_text('\n'.join(modules) + '\n' +
@@ -41,7 +42,8 @@ def run(rustc: list[str]) -> dict:
         print(results, end='')
         expected = {'seed_compatibility','seed_multiple_and_directional','seed_inactive_and_direct_input',
                     'seed_rejections','seed_matvec_weighted_gradient_hvp','seed_matvec_layout',
-                    'reduction_product_and_cumsum','reduction_mean_sd','reduction_counts_and_layout'}
+                    'reduction_product_and_cumsum','reduction_mean_sd','reduction_counts_and_layout',
+                    'policy_boundaries','matmul_layout','matmul_variable_weighted_gradient_hvp','dot_and_sum'}
         staged = set(re.findall(r'^test rounded_ssa::seeded::tests::(\w+) \.\.\. ok$', results, re.M))
         m = re.search(r'test result: ok\. (\d+) passed; 0 failed; 0 ignored;', results)
         if not m or staged != expected or int(m.group(1)) < len(staged):
@@ -50,7 +52,8 @@ def run(rustc: list[str]) -> dict:
                 'rustc':version,'verified_baseline_files':len(baseline['files']),
                 'source_commit':baseline['commit'],'staged_tests':len(staged),
                 'total_tests':int(m.group(1)),'tests':sorted(staged),
-                'source_sha256':hashlib.sha256((HERE/'seeded.rs').read_bytes()).hexdigest()}
+                'source_sha256':hashlib.sha256((HERE/'seeded.rs').read_bytes()).hexdigest(),
+                'policy_sha256':hashlib.sha256((HERE/'seed_policy.rs').read_bytes()).hexdigest()}
 
 
 if __name__ == '__main__':

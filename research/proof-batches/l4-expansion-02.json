@@ -1,0 +1,363 @@
+{
+  "batch_id": "l4-expansion-02",
+  "description": "Fresh extracted admission/activity/layout helper contracts; staged matrix products and reductions; whole-library inventory unchanged.",
+  "problems": [
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/proof-batches/l4-campaign/review.py",
+              "--output",
+              "{scratch}/l4-expansion-live.json"
+            ],
+            [
+              "{python}",
+              "research/l4-campaign/plan_campaign.py",
+              "--live",
+              "{scratch}/l4-expansion-live.json",
+              "--output",
+              "{scratch}/l4-expansion-plan.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-expansion-plan.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "190-l4-expansion-inventory",
+      "id": "expansion02-obligation-review",
+      "kind": "command",
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "integrity_status"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "planning_only",
+          "key": [
+            "certification"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "live_inventory_checked"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "research/l4-campaign/test_plan_campaign.py"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_reference.py",
+              "--output",
+              "{scratch}/l4-expansion-reference.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-expansion-reference.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "191-l4-expansion-reference",
+      "id": "expansion02-reference-contracts",
+      "kind": "command",
+      "mathlib": true,
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "reference_only",
+          "key": [
+            "certification"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 27,
+          "key": [
+            "theorems"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_refinement"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"theorems\"] == 27 and not p[\"native_refinement\"]",
+          "{scratch}/l4-expansion-reference.json"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_seeded.py",
+              "--toolchain",
+              "1.100.1",
+              "--output",
+              "{scratch}/l4-expansion-native.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-expansion-native.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "192-l4-expansion-native-tests",
+      "id": "expansion02-native-staged-tests",
+      "kind": "command",
+      "native": true,
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "candidate_only",
+          "key": [
+            "certification"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 13,
+          "key": [
+            "staged_tests"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_refinement"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        },
+        {
+          "root": "scratch",
+          "path": "l4-expansion-native.json",
+          "key": [
+            "policy_sha256"
+          ],
+          "equals": "3e9bdf97c56af4572015c0a0e3f5963f436ab01a20bce554e2ead6580a4fb9dd"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"staged_tests\"] == 13 and p[\"verified_baseline_files\"] == 10 and not p[\"native_refinement\"]",
+          "{scratch}/l4-expansion-native.json"
+        ]
+      ]
+    },
+    {
+      "id": "expansion02-native-seed-policy",
+      "group": "193-l4-expansion-native-policy",
+      "kind": "command",
+      "native": true,
+      "mathlib": true,
+      "depends_on": [],
+      "timeout_seconds": 900,
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_seed_policy.py",
+              "--mathlib",
+              "{mathlib}",
+              "--aeneas",
+              "{aeneas}",
+              "--nightly",
+              "{nightly}",
+              "--memory-mib",
+              "{memory_mib}",
+              "--output",
+              "{scratch}/seed-policy"
+            ]
+          ]
+        }
+      ],
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"target_theorems\"]==7 and len(p[\"mutations\"])==5 and p[\"contract_lock_matches\"] and not p[\"native_ad_wrapper_refinement\"]",
+          "{scratch}/seed-policy/report.json"
+        ]
+      ],
+      "collect": [
+        {
+          "root": "scratch",
+          "glob": "seed-policy/report.json"
+        },
+        {
+          "root": "scratch",
+          "glob": "seed-policy/*.log"
+        },
+        {
+          "root": "scratch",
+          "glob": "seed-policy/SeedPolicy.generated.lean"
+        }
+      ],
+      "require_json": [
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "status"
+          ],
+          "equals": "passed"
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "certification"
+          ],
+          "equals": "native_helpers_only"
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "whole_library_l4"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "native_ad_wrapper_refinement"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "graph_builder_refinement"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "target_theorems"
+          ],
+          "equals": 7
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "public_extra_premises"
+          ],
+          "equals": 0
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "contract_lock_matches"
+          ],
+          "equals": true
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "policy_sha256"
+          ],
+          "equals": "3e9bdf97c56af4572015c0a0e3f5963f436ab01a20bce554e2ead6580a4fb9dd"
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "lock_sha256"
+          ],
+          "equals": "04f83438f54b175fe8d9ae04cc3f3295961da32ce75d1e79a7bb37381c2ad1d5"
+        }
+      ]
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,6 +1,11 @@
 //! Staged child of the audited rounded SSA module. Not part of its registered L4 scope.
 use super::*;
 
+#[path = "seed_policy.rs"]
+mod seed_policy;
+pub use seed_policy::Reduction;
+const _: () = assert!(seed_policy::LIMIT == MAX_NODES);
+
 /// Dense reverse seeds in tape order. `direction` on a seed is its directional
 /// change, not an additional input variable. Fixed objective weights use +0.
 /// Inactive inputs retain their primal values, have +0 forward direction and
@@ -12,24 +17,13 @@ pub fn seeded_ad(
     code: &[Instruction],
     seeds: &[ActiveWord],
 ) -> Option<RoundedResult> {
-    if inputs.len() != active.len() || inputs.len() > MAX_NODES || code.len() > MAX_NODES {
-        return None;
-    }
-    let total = inputs.len() + code.len();
-    if total == 0 || total > MAX_NODES || seeds.len() != total {
-        return None;
-    }
+    take!(seed_policy::tape_len(inputs.len(), active.len(), code.len(), seeds.len()));
     let mut masked = Vec::new();
     let mut i = 0;
     while i < inputs.len() {
         let x = inputs[i];
-        if !finite_word(x.value) || !finite_word(x.direction) {
-            return None;
-        }
-        masked.push(ActiveWord {
-            value: x.value,
-            direction: if active[i] { x.direction } else { 0 },
-        });
+        let direction = take!(seed_policy::mask_direction(x.value, x.direction, active[i]));
+        masked.push(ActiveWord { value: x.value, direction });
         i += 1;
     }
     let initial = take!(input_trace(seeds));
@@ -46,9 +40,8 @@ pub fn seeded_ad(
     Some((trace, adj))
 }
 
-/// A row-major A*x plan with inputs [A flattened, x]. No zero-sized axes
-/// in this staged scope. Output slots are in row order. The left-to-right
-/// product/sum graph uses the existing bounded scalar operations.
+/// Shared row-major matrix product plan. Inputs are left cells followed by
+/// right cells, both row major. Outputs are also row major. Matvec uses cols=1.
 #[derive(Debug)]
 pub struct MatvecPlan {
     pub inputs: usize,
@@ -56,49 +49,43 @@ pub struct MatvecPlan {
     pub outputs: Vec<usize>,
 }
 
-pub fn matvec_plan(rows: usize, cols: usize) -> Option<MatvecPlan> {
-    if rows == 0 || cols == 0 || rows > MAX_NODES || cols > MAX_NODES {
-        return None;
-    }
-    let cells = take!(rows.checked_mul(cols));
-    let inputs = take!(cells.checked_add(cols));
-    let per_row = take!(cols.checked_add(cols - 1));
-    let ops = take!(rows.checked_mul(per_row));
-    let total = take!(inputs.checked_add(ops));
-    if total > MAX_NODES {
-        return None;
-    }
+pub type MatmulPlan = MatvecPlan;
+
+pub fn matmul_plan(rows: usize, inner: usize, cols: usize) -> Option<MatmulPlan> {
+    let (left, _, inputs, _, _) = take!(seed_policy::matmul_extent(rows, inner, cols));
     let mut code = Vec::new();
     let mut outputs = Vec::new();
     let mut r = 0;
     while r < rows {
         let mut c = 0;
-        let mut acc = 0;
         while c < cols {
-            let product = inputs + code.len();
-            code.push(Instruction::Mul(r * cols + c, cells + c));
-            if c == 0 {
-                acc = product;
-            } else {
-                let sum = inputs + code.len();
-                code.push(Instruction::Add(acc, product));
-                acc = sum;
+            let mut k = 0;
+            let mut acc = 0;
+            while k < inner {
+                let product = append(&mut code, inputs, Instruction::Mul(r * inner + k, left + k * cols + c));
+                acc = if k == 0 { product } else { append(&mut code, inputs, Instruction::Add(acc, product)) };
+                k += 1;
             }
+            outputs.push(acc);
             c += 1;
         }
-        outputs.push(acc);
         r += 1;
     }
-    Some(MatvecPlan { inputs, code, outputs })
+    Some(MatmulPlan { inputs, code, outputs })
 }
 
-/// All these plans operate on one nonempty real vector. Mean and sample SD
+pub fn matvec_plan(rows: usize, cols: usize) -> Option<MatvecPlan> {
+    matmul_plan(rows, cols, 1)
+}
+
+pub fn dot_plan(n: usize) -> Option<MatmulPlan> {
+    matmul_plan(1, n, 1)
+}
+
+/// These plans operate on one nonempty real vector. Mean and sample SD
 /// append exact, inactive integer constants. SD is intentionally rejected by
 /// the rounded square-root domain guard when its variance enclosure is not
 /// strictly positive; no derivative is claimed at zero variance.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Reduction { Product, CumulativeSum, Mean, SampleSd }
-
 pub struct ReductionPlan {
     data_inputs: usize,
     constants: Vec<ActiveWord>,
@@ -124,15 +111,8 @@ fn append(code: &mut Vec<Instruction>, inputs: usize, op: Instruction) -> usize 
 }
 
 pub fn reduction_plan(n: usize, kind: Reduction) -> Option<ReductionPlan> {
-    if n == 0 || n > MAX_NODES || (kind == Reduction::SampleSd && n < 2) { return None; }
-    let extra = match kind { Reduction::Mean => 1, Reduction::SampleSd => 2, _ => 0 };
-    let inputs = take!(n.checked_add(extra));
-    let ops = match kind {
-        Reduction::Mean => n,
-        Reduction::SampleSd => take!(take!(n.checked_mul(4)).checked_add(1)),
-        _ => n - 1,
-    };
-    if take!(inputs.checked_add(ops)) > MAX_NODES { return None; }
+    let (inputs, _, _) = take!(seed_policy::reduction_extent(n, kind));
+    let extra = inputs - n;
     let mut constants = Vec::new();
     if extra > 0 { constants.push(ActiveWord { value: take!(count_word(n)), direction: 0 }); }
     if extra == 2 { constants.push(ActiveWord { value: take!(count_word(n-1)), direction: 0 }); }
@@ -297,7 +277,7 @@ mod tests {
     fn reduction_counts_and_layout() {
         for n in 1..=MAX_NODES { assert_eq!(count_word(n),Some((n as f64).to_bits())); }
         assert!(count_word(0).is_none()); assert!(count_word(MAX_NODES+1).is_none());
-        for n in 1..30 { for kind in [Reduction::Product,Reduction::CumulativeSum,Reduction::Mean,Reduction::SampleSd] {
+        for n in 1..30 { for kind in [Reduction::Sum,Reduction::Product,Reduction::CumulativeSum,Reduction::Mean,Reduction::SampleSd] {
             if n==1 && kind==Reduction::SampleSd { assert!(reduction_plan(n,kind).is_none()); continue; }
             let p=reduction_plan(n,kind).unwrap(); let inputs=n+p.constants.len();
             let expected=match kind { Reduction::Mean=>n,Reduction::SampleSd=>4*n+1,_=>n-1 };
@@ -311,6 +291,84 @@ mod tests {
         assert!(reduction_plan(0,Reduction::Mean).is_none());
         assert!(reduction_plan(MAX_NODES,Reduction::Mean).is_none());
         assert!(reduction_plan(usize::MAX,Reduction::Product).is_none());
+    }
+
+    #[test]
+    fn policy_boundaries() {
+        use seed_policy::*;
+        assert_eq!(tape_len(0,0,0,0),None);
+        assert_eq!(tape_len(LIMIT, LIMIT, 0, LIMIT),Some(LIMIT));
+        assert_eq!(tape_len(LIMIT, LIMIT, 1, LIMIT+1),None);
+        assert_eq!(tape_len(usize::MAX,usize::MAX,usize::MAX,0),None);
+        assert_eq!(tape_len(1,0,0,1),None);
+        assert_eq!(tape_len(1,1,0,2),None);
+        for w in [0, SIGN,1,SIGN|1,0x7fefffffffffffff,0xffefffffffffffff,0x7ff0000000000000,0xfff0000000000000,0x7ff8000000000001,0xfff0000000000001] {
+            assert_eq!(finite(w), finite_word(w));
+            assert_eq!(mask_direction(w,0,false),if finite_word(w) {Some(0)} else {None});
+            assert_eq!(mask_direction(0,w,true),if finite_word(w) {Some(w)} else {None});
+            assert_eq!(mask_direction(0,w,false),if finite_word(w) {Some(0)} else {None});
+        }
+        assert_eq!(reduction_extent((LIMIT+1)/2,Reduction::Sum),Some(((LIMIT+1)/2,(LIMIT+1)/2-1,LIMIT-1)));
+        assert_eq!(reduction_extent(LIMIT/2+1,Reduction::Sum),None);
+        assert_eq!(reduction_extent((LIMIT-1)/2,Reduction::Mean),Some((LIMIT/2,LIMIT/2-1,LIMIT-1)));
+        assert_eq!(reduction_extent(LIMIT/2,Reduction::Mean),None);
+        let n=(LIMIT-3)/5;
+        assert_eq!(reduction_extent(n,Reduction::SampleSd),Some((n+2,4*n+1,5*n+3)));
+        assert_eq!(reduction_extent(n+1,Reduction::SampleSd),None);
+        assert_eq!(reduction_extent(1,Reduction::SampleSd),None);
+        assert_eq!(matmul_extent(usize::MAX,1,1),None);
+        assert_eq!(matmul_extent(1,1,0),None);
+        assert_eq!(matmul_extent(LIMIT, LIMIT, LIMIT),None);
+    }
+    #[test]
+    fn matmul_layout() {
+        for r in 1..7 { for k in 1..7 { for c in 1..7 {
+            let p = matmul_plan(r,k,c).unwrap();
+            let (left,right,inputs,per,total)=seed_policy::matmul_extent(r,k,c).unwrap();
+            assert_eq!((left,right,inputs,per,total),(r*k,k*c,r*k+k*c,2*k-1,p.inputs+p.code.len()));
+            assert_eq!(p.outputs.len(),r*c);
+            for i in 0..r { for j in 0..c {
+                let base=(i*c+j)*(2*k-1);
+                assert_eq!(p.outputs[i*c+j],p.inputs+base+2*k-2);
+                assert!(matches!(p.code[base],Instruction::Mul(a,b) if a==i*k && b==left+j));
+                for t in 1..k {
+                    let product=base+2*t-1;
+                    assert!(matches!(p.code[product],Instruction::Mul(a,b) if a==i*k+t && b==left+t*c+j));
+                    assert!(matches!(p.code[product+1],Instruction::Add(a,b) if a==inputs+product-1 && b==inputs+product));
+                }
+            }}
+        }}}
+    }
+    #[test]
+    fn matmul_variable_weighted_gradient_hvp() {
+        // A 2x2, B 2x2; A' = 0, B' = [1,2;3,4], W' nonzero.
+        let p=matmul_plan(2,2,2).unwrap();
+        let x=[word(1.,0.),word(2.,0.),word(3.,0.),word(4.,0.),word(5.,1.),word(6.,2.),word(7.,3.),word(8.,4.)];
+        let mut seeds=vec![word(0.,0.);p.inputs+p.code.len()];
+        for (i,&j) in p.outputs.iter().enumerate() { seeds[j]=word((i+1) as f64,1.); }
+        let (trace,adj)=seeded_ad(&x,&[true;8],&p.code,&seeds).unwrap();
+        for (i,(v,d)) in [(19.,7.),(22.,10.),(43.,15.),(50.,22.)].into_iter().enumerate() {
+            exact(trace[p.outputs[i]].0,v); exact(trace[p.outputs[i]].1,d);
+        }
+        for (i,(g,h)) in [(17.,16.),(23.,26.),(39.,22.),(53.,40.),(10.,4.),(14.,4.),(14.,6.),(20.,6.)].into_iter().enumerate() {
+            exact(adj[i].0,g); exact(adj[i].1,h);
+        }
+    }
+    #[test]
+    fn dot_and_sum() {
+        let p=dot_plan(2).unwrap();
+        let x=[word(2.,1.),word(3.,2.),word(4.,3.),word(5.,4.)];
+        let mut seeds=vec![word(0.,0.);p.inputs+p.code.len()]; seeds[p.outputs[0]]=word(1.,0.);
+        let (trace,adj)=seeded_ad(&x,&[true;4],&p.code,&seeds).unwrap();
+        exact(trace[p.outputs[0]].0,23.); exact(trace[p.outputs[0]].1,32.);
+        for (i,(g,h)) in [(4.,3.),(5.,4.),(2.,1.),(3.,2.)].into_iter().enumerate() {
+            exact(adj[i].0,g); exact(adj[i].1,h);
+        }
+        let p=reduction_plan(2,Reduction::Sum).unwrap();
+        let mut seeds=vec![word(0.,0.);p.tape_len()]; seeds[p.outputs[0]]=word(2.,3.);
+        let (trace,adj)=p.evaluate(&x[..2],&[true;2],&seeds).unwrap();
+        exact(trace[p.outputs[0]].0,5.); exact(trace[p.outputs[0]].1,3.);
+        for a in &adj[..2] { exact(a.0,2.); exact(a.1,3.); }
     }
 
 }
