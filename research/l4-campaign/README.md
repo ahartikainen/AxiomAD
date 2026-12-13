@@ -144,3 +144,32 @@ fresh native helper proof audit. No whole-library obligation is promoted or
 removed by this patch. The complete input/seed loops, reverse projection,
 integer count encoding proof, graph-lowering refinement, independent classical
 numerical enclosure and public API/lock integration remain open.
+
+## Expansion 03: checked operand and tape indices
+
+Run `49106751491` passed all four expansion-02 checks. The archived
+native audit matched all 224 declaration fingerprints and rejected all five
+semantic negative controls. Its proof coverage remains native helpers only.
+
+This batch adds `layout_policy.rs` and uses its checked functions in the
+actual staged matrix builder and in the common append helper for matrices
+and reductions. The native contracts specify the exact row-major offset,
+relative-to-absolute arena offset and next tape target, including rejection
+for out-of-span or nonchronological operands and overflowing arithmetic.
+Two bounded arithmetic lemmas are reproved for the new extracted module.
+The original seed-policy source and lock are unchanged.
+
+The independent `LayoutSchedule.lean` model establishes the bounds and
+ordering of multiplication and accumulation targets, disjoint matrix input
+regions and output blocks, and final output positions. It does not assert
+that the Rust Vec construction loop implements the entire reference model.
+The staged regression suite checks exact instruction order and output slots
+for small shapes, as well as boundary and malformed append rejection.
+
+`current` schedules the original four checks and two new audits. The new
+native report is tied to the exact Rust layout source hash in the manifest;
+the Rust test report binds the same layout helper bytes. The reference report
+is independently tied to the mathematical schedule source. This
+stage does not certify allocations, complete graph construction, the AD
+wrapper, integer count encoding, numerical enclosure, or public integration.
+No whole-library obligation is removed or automatically promoted.

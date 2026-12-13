@@ -3,8 +3,11 @@ use super::*;
 
 #[path = "seed_policy.rs"]
 mod seed_policy;
+#[path = "layout_policy.rs"]
+mod layout_policy;
 pub use seed_policy::Reduction;
 const _: () = assert!(seed_policy::LIMIT == MAX_NODES);
+const _: () = assert!(layout_policy::LIMIT == MAX_NODES);
 
 /// Dense reverse seeds in tape order. `direction` on a seed is its directional
 /// change, not an additional input variable. Fixed objective weights use +0.
@@ -52,7 +55,7 @@ pub struct MatvecPlan {
 pub type MatmulPlan = MatvecPlan;
 
 pub fn matmul_plan(rows: usize, inner: usize, cols: usize) -> Option<MatmulPlan> {
-    let (left, _, inputs, _, _) = take!(seed_policy::matmul_extent(rows, inner, cols));
+    let (left, right, inputs, _, _) = take!(seed_policy::matmul_extent(rows, inner, cols));
     let mut code = Vec::new();
     let mut outputs = Vec::new();
     let mut r = 0;
@@ -62,8 +65,11 @@ pub fn matmul_plan(rows: usize, inner: usize, cols: usize) -> Option<MatmulPlan>
             let mut k = 0;
             let mut acc = 0;
             while k < inner {
-                let product = append(&mut code, inputs, Instruction::Mul(r * inner + k, left + k * cols + c));
-                acc = if k == 0 { product } else { append(&mut code, inputs, Instruction::Add(acc, product)) };
+                let a = take!(layout_policy::row_major(r, inner, k, left));
+                let rel = take!(layout_policy::row_major(k, cols, c, right));
+                let b = take!(layout_policy::offset_index(left, rel, inputs));
+                let product = take!(append(&mut code, inputs, Instruction::Mul(a, b)));
+                acc = if k == 0 { product } else { take!(append(&mut code, inputs, Instruction::Add(acc, product))) };
                 k += 1;
             }
             outputs.push(acc);
@@ -104,10 +110,16 @@ fn count_word(n: usize) -> Option<u64> {
     Some(((1023 + exponent as u64) << 52) | fraction)
 }
 
-fn append(code: &mut Vec<Instruction>, inputs: usize, op: Instruction) -> usize {
-    let target = inputs + code.len();
+fn append(code: &mut Vec<Instruction>, inputs: usize, op: Instruction) -> Option<usize> {
+    let (a,b) = match op {
+        Instruction::Add(a,b) | Instruction::Sub(a,b) | Instruction::Mul(a,b) |
+        Instruction::Div(a,b) => (a,b),
+        Instruction::Square(a) | Instruction::Sqrt(a) => (a,a),
+        _ => return None,
+    };
+    let target = take!(layout_policy::step_target(inputs, code.len(), a, b));
     code.push(op);
-    target
+    Some(target)
 }
 
 pub fn reduction_plan(n: usize, kind: Reduction) -> Option<ReductionPlan> {
@@ -123,23 +135,23 @@ pub fn reduction_plan(n: usize, kind: Reduction) -> Option<ReductionPlan> {
     let mut i = 1;
     while i < n {
         let op = if kind == Reduction::Product { Instruction::Mul(acc,i) } else { Instruction::Add(acc,i) };
-        acc = append(&mut code, inputs, op);
+        acc = take!(append(&mut code, inputs, op));
         if kind == Reduction::CumulativeSum { outputs.push(acc); }
         i += 1;
     }
-    if extra > 0 { acc = append(&mut code,inputs,Instruction::Div(acc,n)); }
+    if extra > 0 { acc = take!(append(&mut code,inputs,Instruction::Div(acc,n))); }
     if kind == Reduction::SampleSd {
         let mean = acc;
         let mut ss = 0;
         i = 0;
         while i < n {
-            let centered = append(&mut code,inputs,Instruction::Sub(i,mean));
-            let square = append(&mut code,inputs,Instruction::Square(centered));
-            ss = if i == 0 { square } else { append(&mut code,inputs,Instruction::Add(ss,square)) };
+            let centered = take!(append(&mut code,inputs,Instruction::Sub(i,mean)));
+            let square = take!(append(&mut code,inputs,Instruction::Square(centered)));
+            ss = if i == 0 { square } else { take!(append(&mut code,inputs,Instruction::Add(ss,square))) };
             i += 1;
         }
-        let variance = append(&mut code,inputs,Instruction::Div(ss,n+1));
-        acc = append(&mut code,inputs,Instruction::Sqrt(variance));
+        let variance = take!(append(&mut code,inputs,Instruction::Div(ss,n+1)));
+        acc = take!(append(&mut code,inputs,Instruction::Sqrt(variance)));
     }
     if kind != Reduction::CumulativeSum { outputs.push(acc); }
     Some(ReductionPlan { data_inputs:n, constants, code, outputs })
@@ -291,6 +303,61 @@ mod tests {
         assert!(reduction_plan(0,Reduction::Mean).is_none());
         assert!(reduction_plan(MAX_NODES,Reduction::Mean).is_none());
         assert!(reduction_plan(usize::MAX,Reduction::Product).is_none());
+    }
+
+    #[test]
+    fn checked_layout_boundaries() {
+        use layout_policy::*;
+        for rows in 1..8 { for cols in 1..8 {
+            for r in 0..=rows { for c in 0..=cols {
+                let expected = if r < rows && c < cols { Some(r*cols+c) } else { None };
+                assert_eq!(row_major(r,cols,c,rows*cols),expected);
+            }}
+        }}
+        assert_eq!(row_major(usize::MAX,usize::MAX,0,LIMIT),None);
+        assert_eq!(row_major(0,0,0,LIMIT),None);
+        assert_eq!(row_major(0,1,0,LIMIT+1),None);
+        assert_eq!(offset_index(usize::MAX,1,LIMIT),None);
+        assert_eq!(offset_index(LIMIT-1,0,LIMIT),Some(LIMIT-1));
+        assert_eq!(offset_index(LIMIT-1,1,LIMIT),None);
+        assert_eq!(step_target(1,0,0,0),Some(1));
+        assert_eq!(step_target(1,0,1,0),None);
+        assert_eq!(step_target(1,0,0,1),None);
+        assert_eq!(step_target(LIMIT,0,0,0),None);
+        assert_eq!(step_target(usize::MAX,1,0,0),None);
+        let mut code = Vec::new();
+        assert_eq!(append(&mut code,1,Instruction::Add(0,1)),None);
+        assert!(code.is_empty());
+        assert_eq!(append(&mut code,1,Instruction::Square(0)),Some(1));
+        assert_eq!(append(&mut code,1,Instruction::Mul(0,1)),Some(2));
+        assert_eq!(code.len(),2);
+    }
+
+    #[test]
+    fn checked_matmul_exact_plan() {
+        for rows in 1..5 { for inner in 1..5 { for cols in 1..5 {
+            let p = matmul_plan(rows,inner,cols).unwrap();
+            let left=rows*inner;
+            let inputs=left+inner*cols;
+            let mut cursor=0;
+            assert_eq!(p.inputs,inputs);
+            for r in 0..rows { for c in 0..cols {
+                let mut acc=0;
+                for k in 0..inner {
+                    assert!(matches!(p.code[cursor],Instruction::Mul(a,b) if a==r*inner+k && b==left+k*cols+c));
+                    let product=inputs+cursor;
+                    cursor+=1;
+                    if k==0 { acc=product; } else {
+                        assert!(matches!(p.code[cursor],Instruction::Add(a,b) if a==acc && b==product));
+                        acc=inputs+cursor;
+                        cursor+=1;
+                    }
+                }
+                assert_eq!(p.outputs[r*cols+c],acc);
+            }}
+            assert_eq!(cursor,p.code.len());
+            assert_eq!(p.outputs.len(),rows*cols);
+        }}}
     }
 
     #[test]
