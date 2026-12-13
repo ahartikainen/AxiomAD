@@ -89,7 +89,7 @@
   },
   "schema_version": 1,
   "source_sha256": {
-    "research/l4-campaign/LayoutPolicyControls.lean": "36eaf8de9c96ed48775aa3550fc5513d2b1564e6411b5533a3950086fbe26908",
+    "research/l4-campaign/LayoutPolicyControls.lean": "9fbde183cbee18bc379ef3d1789007565e9f2d22f3ee5c16aee4c95203879ec4",
     "research/l4-campaign/LayoutPolicyProof.lean": "fea7fbef659355600e31bb69900931b1ab098d72ac9eae8e3fcf6ca981fc89ee",
     "research/l4-campaign/layout_policy.rs": "add420e680b69d96c541ec9556005fe57ca3564fd3f998e1650c27dd922976a5",
     "research/l4-campaign/run_layout_policy.py": "984f7f3e450084247781d045d325ac084100fd50df1fbc74868bc08b8672ec11",
