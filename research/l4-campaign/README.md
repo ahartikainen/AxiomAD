@@ -173,3 +173,45 @@ is independently tied to the mathematical schedule source. This
 stage does not certify allocations, complete graph construction, the AD
 wrapper, integer count encoding, numerical enclosure, or public integration.
 No whole-library obligation is removed or automatically promoted.
+
+## Expansion 04: complete reference loop contracts and exact regression controls
+
+Run 49133000367 executed the repaired layout runner successfully, including
+all three fresh extraction mutation challenges and all 74 declaration
+fingerprints. Its outer JSON gate failed only because the previous repair
+changed `layout-policy.lock.json` without updating the expansion-03 manifest's
+lock hash. The corrected expansion-03 manifest and the new expansion-04
+manifest pin the actual repaired lock bytes. No native lock is changed here.
+The expansion-04 preflight checks every pinned report hash against its file
+and verifies all locked source hashes, before either native helper audit.
+
+`ExpansionLoops.lean` establishes 33 independent mathematical contracts:
+integer-halving loop termination and exact normal binary64 count decoding;
+input masking and rejection, pointwise preservation and adjoint suffix frames;
+reduction instruction positions and full independent chronological list models
+for prefix operations, mean and sample SD. These are reference theorems, not
+Rust-loop refinement. In particular, the count theorem uses natural-number
+bit operations and the loop model; the native fixed-width and cast semantics
+still need to be connected by extraction and a kernel-checked correspondence.
+
+The additional staged regression runner checks all 1,048,576 admitted counts
+using independent integer decoding, every opcode and operand of the five
+reduction plans for small and maximal admitted shapes, signed-zero input and
+seed preservation, and nonfinite/shape rejection. It recompiles three incorrect
+staged Rust variants and requires the intended assertions to fail. These are
+compiled Rust regression challenges, not Lean mutation proofs. Existing native
+sources and staged Rust algorithms are unchanged. The manifest replays all six
+previous checks and adds three independent checks, with no new workflow.
+
+Run `current` with the usual Proof Batch workflow. Local additions:
+
+```sh
+python research/l4-campaign/run_expansion_preflight.py --manifest research/proof-batches/l4-expansion-04.json --output /tmp/expansion-preflight.json
+python research/l4-campaign/test_expansion_preflight.py
+python research/l4-campaign/run_expansion_loops.py --output /tmp/expansion-loops.json
+python research/l4-campaign/run_expansion_regressions.py --toolchain 1.100.1 --output /tmp/expansion-regressions.json
+```
+
+All 1,341 historical obligations and the registered scalar L4 scope are
+unchanged. Complete extracted-Rust count, builder, input/seed and AD wrapper
+refinement, numerical correspondence and public integration remain open.

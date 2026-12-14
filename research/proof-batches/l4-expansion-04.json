@@ -1,0 +1,898 @@
+{
+  "batch_id": "l4-expansion-04",
+  "description": "Replay all expansion-03 checks with corrected lock pin; verify independent count, seed and reduction loops; test actual staged builders and reject stale manifest hashes.",
+  "problems": [
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/proof-batches/l4-campaign/review.py",
+              "--output",
+              "{scratch}/l4-expansion-live.json"
+            ],
+            [
+              "{python}",
+              "research/l4-campaign/plan_campaign.py",
+              "--live",
+              "{scratch}/l4-expansion-live.json",
+              "--output",
+              "{scratch}/l4-expansion-plan.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-expansion-plan.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "190-l4-expansion-inventory",
+      "id": "expansion04-obligation-review",
+      "kind": "command",
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "integrity_status"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "planning_only",
+          "key": [
+            "certification"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "live_inventory_checked"
+          ],
+          "path": "l4-expansion-plan.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "research/l4-campaign/test_plan_campaign.py"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_reference.py",
+              "--output",
+              "{scratch}/l4-expansion-reference.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-expansion-reference.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "191-l4-expansion-reference",
+      "id": "expansion04-reference-contracts",
+      "kind": "command",
+      "mathlib": true,
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "reference_only",
+          "key": [
+            "certification"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 27,
+          "key": [
+            "theorems"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_refinement"
+          ],
+          "path": "l4-expansion-reference.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"theorems\"] == 27 and not p[\"native_refinement\"]",
+          "{scratch}/l4-expansion-reference.json"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_seeded.py",
+              "--toolchain",
+              "1.100.1",
+              "--output",
+              "{scratch}/l4-expansion-native.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "l4-expansion-native.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "192-l4-expansion-native-tests",
+      "id": "expansion04-native-staged-tests",
+      "kind": "command",
+      "native": true,
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "candidate_only",
+          "key": [
+            "certification"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 15,
+          "key": [
+            "staged_tests"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_refinement"
+          ],
+          "path": "l4-expansion-native.json",
+          "root": "scratch"
+        },
+        {
+          "root": "scratch",
+          "path": "l4-expansion-native.json",
+          "key": [
+            "policy_sha256"
+          ],
+          "equals": "3e9bdf97c56af4572015c0a0e3f5963f436ab01a20bce554e2ead6580a4fb9dd"
+        },
+        {
+          "root": "scratch",
+          "path": "l4-expansion-native.json",
+          "key": [
+            "layout_sha256"
+          ],
+          "equals": "add420e680b69d96c541ec9556005fe57ca3564fd3f998e1650c27dd922976a5"
+        },
+        {
+          "root": "scratch",
+          "path": "l4-expansion-native.json",
+          "key": [
+            "source_sha256"
+          ],
+          "equals": "ec6242744a2bc43c15a261031e045f8e0a71ea45a76283d4b5e760f24ba9d4c8"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"staged_tests\"] == 15 and p[\"verified_baseline_files\"] == 10 and not p[\"native_refinement\"]",
+          "{scratch}/l4-expansion-native.json"
+        ]
+      ]
+    },
+    {
+      "id": "expansion04-native-seed-policy",
+      "group": "193-l4-expansion-native-policy",
+      "kind": "command",
+      "native": true,
+      "mathlib": true,
+      "depends_on": [],
+      "timeout_seconds": 900,
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_expansion_preflight.py",
+              "--manifest",
+              "research/proof-batches/l4-expansion-04.json",
+              "--output",
+              "{scratch}/expansion-preflight.json"
+            ],
+            [
+              "{python}",
+              "research/l4-campaign/run_seed_policy.py",
+              "--mathlib",
+              "{mathlib}",
+              "--aeneas",
+              "{aeneas}",
+              "--nightly",
+              "{nightly}",
+              "--memory-mib",
+              "{memory_mib}",
+              "--output",
+              "{scratch}/seed-policy"
+            ]
+          ]
+        }
+      ],
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"target_theorems\"]==7 and len(p[\"mutations\"])==5 and p[\"contract_lock_matches\"] and not p[\"native_ad_wrapper_refinement\"]",
+          "{scratch}/seed-policy/report.json"
+        ]
+      ],
+      "collect": [
+        {
+          "root": "scratch",
+          "glob": "seed-policy/report.json"
+        },
+        {
+          "root": "scratch",
+          "glob": "seed-policy/*.log"
+        },
+        {
+          "root": "scratch",
+          "glob": "seed-policy/SeedPolicy.generated.lean"
+        },
+        {
+          "root": "scratch",
+          "glob": "expansion-preflight.json"
+        }
+      ],
+      "require_json": [
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "status"
+          ],
+          "equals": "passed"
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "certification"
+          ],
+          "equals": "native_helpers_only"
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "whole_library_l4"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "native_ad_wrapper_refinement"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "graph_builder_refinement"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "target_theorems"
+          ],
+          "equals": 7
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "public_extra_premises"
+          ],
+          "equals": 0
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "contract_lock_matches"
+          ],
+          "equals": true
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "policy_sha256"
+          ],
+          "equals": "3e9bdf97c56af4572015c0a0e3f5963f436ab01a20bce554e2ead6580a4fb9dd"
+        },
+        {
+          "root": "scratch",
+          "path": "seed-policy/report.json",
+          "key": [
+            "lock_sha256"
+          ],
+          "equals": "04f83438f54b175fe8d9ae04cc3f3295961da32ce75d1e79a7bb37381c2ad1d5"
+        }
+      ]
+    },
+    {
+      "id": "expansion04-layout-reference",
+      "group": "194-l4-expansion-layout-reference",
+      "kind": "command",
+      "depends_on": [],
+      "timeout_seconds": 900,
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_layout_reference.py",
+              "--output",
+              "{scratch}/layout-reference.json"
+            ]
+          ]
+        }
+      ],
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"theorems\"] == len(p[\"axioms\"]) == 9 and not p[\"native_refinement\"]",
+          "{scratch}/layout-reference.json"
+        ]
+      ],
+      "collect": [
+        {
+          "root": "scratch",
+          "glob": "layout-reference.json"
+        }
+      ],
+      "require_json": [
+        {
+          "root": "scratch",
+          "path": "layout-reference.json",
+          "key": [
+            "status"
+          ],
+          "equals": "passed"
+        },
+        {
+          "root": "scratch",
+          "path": "layout-reference.json",
+          "key": [
+            "certification"
+          ],
+          "equals": "reference_only"
+        },
+        {
+          "root": "scratch",
+          "path": "layout-reference.json",
+          "key": [
+            "theorems"
+          ],
+          "equals": 9
+        },
+        {
+          "root": "scratch",
+          "path": "layout-reference.json",
+          "key": [
+            "native_refinement"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "layout-reference.json",
+          "key": [
+            "source_sha256"
+          ],
+          "equals": "37d5c6d70d603fd20eeeb2626a0e659d327eac5c9bdc823a82fb1d3f51bafdb0"
+        }
+      ],
+      "mathlib": true
+    },
+    {
+      "id": "expansion04-native-layout-policy",
+      "group": "195-l4-expansion-native-layout",
+      "kind": "command",
+      "native": true,
+      "mathlib": true,
+      "depends_on": [],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_expansion_preflight.py",
+              "--manifest",
+              "research/proof-batches/l4-expansion-04.json",
+              "--output",
+              "{scratch}/expansion-preflight.json"
+            ],
+            [
+              "{python}",
+              "research/l4-campaign/run_layout_policy.py",
+              "--mathlib",
+              "{mathlib}",
+              "--aeneas",
+              "{aeneas}",
+              "--nightly",
+              "{nightly}",
+              "--memory-mib",
+              "{memory_mib}",
+              "--output",
+              "{scratch}/layout-policy"
+            ]
+          ]
+        }
+      ],
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"target_theorems\"]==5 and len(p[\"mutations\"])==3 and p[\"contract_lock_matches\"] and not p[\"native_ad_wrapper_refinement\"]",
+          "{scratch}/layout-policy/report.json"
+        ]
+      ],
+      "collect": [
+        {
+          "root": "scratch",
+          "glob": "layout-policy/report.json"
+        },
+        {
+          "root": "scratch",
+          "glob": "layout-policy/*.log"
+        },
+        {
+          "root": "scratch",
+          "glob": "layout-policy/LayoutPolicy.generated.lean"
+        },
+        {
+          "root": "scratch",
+          "glob": "expansion-preflight.json"
+        }
+      ],
+      "require_json": [
+        {
+          "root": "scratch",
+          "path": "layout-policy/report.json",
+          "key": [
+            "status"
+          ],
+          "equals": "passed"
+        },
+        {
+          "root": "scratch",
+          "path": "layout-policy/report.json",
+          "key": [
+            "certification"
+          ],
+          "equals": "native_layout_helpers_only"
+        },
+        {
+          "root": "scratch",
+          "path": "layout-policy/report.json",
+          "key": [
+            "whole_library_l4"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "layout-policy/report.json",
+          "key": [
+            "native_ad_wrapper_refinement"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "layout-policy/report.json",
+          "key": [
+            "graph_builder_refinement"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "layout-policy/report.json",
+          "key": [
+            "target_theorems"
+          ],
+          "equals": 5
+        },
+        {
+          "root": "scratch",
+          "path": "layout-policy/report.json",
+          "key": [
+            "public_extra_premises"
+          ],
+          "equals": 0
+        },
+        {
+          "root": "scratch",
+          "path": "layout-policy/report.json",
+          "key": [
+            "contract_lock_matches"
+          ],
+          "equals": true
+        },
+        {
+          "root": "scratch",
+          "path": "layout-policy/report.json",
+          "key": [
+            "policy_sha256"
+          ],
+          "equals": "add420e680b69d96c541ec9556005fe57ca3564fd3f998e1650c27dd922976a5"
+        },
+        {
+          "root": "scratch",
+          "path": "layout-policy/report.json",
+          "key": [
+            "lock_sha256"
+          ],
+          "equals": "85bd6c86f28caa47d2c17402e3d87e33c900bb4cb5e623954ea23811e6efac78"
+        }
+      ]
+    },
+    {
+      "id": "expansion04-manifest-preflight",
+      "group": "196-l4-expansion-preflight",
+      "kind": "command",
+      "depends_on": [],
+      "timeout_seconds": 900,
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_expansion_preflight.py",
+              "--manifest",
+              "research/proof-batches/l4-expansion-04.json",
+              "--output",
+              "{scratch}/expansion-preflight.json"
+            ]
+          ]
+        }
+      ],
+      "verify_steps": [
+        [
+          "{python}",
+          "research/l4-campaign/test_expansion_preflight.py"
+        ]
+      ],
+      "collect": [
+        {
+          "root": "scratch",
+          "glob": "expansion-preflight.json"
+        }
+      ],
+      "require_json": [
+        {
+          "root": "scratch",
+          "path": "expansion-preflight.json",
+          "key": [
+            "status"
+          ],
+          "equals": "passed"
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-preflight.json",
+          "key": [
+            "certification"
+          ],
+          "equals": "infrastructure_only"
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-preflight.json",
+          "key": [
+            "whole_library_l4"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-preflight.json",
+          "key": [
+            "hash_gates"
+          ],
+          "equals": 13
+        }
+      ]
+    },
+    {
+      "id": "expansion04-loop-reference",
+      "group": "197-l4-expansion-loop-reference",
+      "kind": "command",
+      "mathlib": true,
+      "depends_on": [],
+      "timeout_seconds": 900,
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_expansion_loops.py",
+              "--output",
+              "{scratch}/expansion-loops.json"
+            ]
+          ]
+        }
+      ],
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert len(p[\"axioms\"]) == 33 and p[\"theorems\"] == 33 and not p[\"native_refinement\"]",
+          "{scratch}/expansion-loops.json"
+        ]
+      ],
+      "collect": [
+        {
+          "root": "scratch",
+          "glob": "expansion-loops.json"
+        }
+      ],
+      "require_json": [
+        {
+          "root": "scratch",
+          "path": "expansion-loops.json",
+          "key": [
+            "status"
+          ],
+          "equals": "passed"
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-loops.json",
+          "key": [
+            "certification"
+          ],
+          "equals": "reference_only"
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-loops.json",
+          "key": [
+            "native_refinement"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-loops.json",
+          "key": [
+            "whole_library_l4"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-loops.json",
+          "key": [
+            "theorems"
+          ],
+          "equals": 33
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-loops.json",
+          "key": [
+            "source_sha256"
+          ],
+          "equals": "21e4b4a82c185c60c0d9215a78b2c67835d7c49523e714921716c0fada7543b5"
+        }
+      ]
+    },
+    {
+      "id": "expansion04-structured-regressions",
+      "group": "198-l4-expansion-structured-tests",
+      "kind": "command",
+      "native": true,
+      "depends_on": [],
+      "timeout_seconds": 900,
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_expansion_regressions.py",
+              "--toolchain",
+              "1.100.1",
+              "--output",
+              "{scratch}/expansion-regressions.json"
+            ]
+          ]
+        }
+      ],
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert len(p[\"new_tests\"]) == 5 and len(p[\"mutations\"]) == 3 and not p[\"native_refinement\"]",
+          "{scratch}/expansion-regressions.json"
+        ]
+      ],
+      "collect": [
+        {
+          "root": "scratch",
+          "glob": "expansion-regressions.json"
+        }
+      ],
+      "require_json": [
+        {
+          "root": "scratch",
+          "path": "expansion-regressions.json",
+          "key": [
+            "status"
+          ],
+          "equals": "passed"
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-regressions.json",
+          "key": [
+            "certification"
+          ],
+          "equals": "candidate_only"
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-regressions.json",
+          "key": [
+            "native_refinement"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-regressions.json",
+          "key": [
+            "whole_library_l4"
+          ],
+          "equals": false
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-regressions.json",
+          "key": [
+            "total_tests"
+          ],
+          "equals": 42
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-regressions.json",
+          "key": [
+            "verified_baseline_files"
+          ],
+          "equals": 10
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-regressions.json",
+          "key": [
+            "source_sha256"
+          ],
+          "equals": "ec6242744a2bc43c15a261031e045f8e0a71ea45a76283d4b5e760f24ba9d4c8"
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-regressions.json",
+          "key": [
+            "policy_sha256"
+          ],
+          "equals": "3e9bdf97c56af4572015c0a0e3f5963f436ab01a20bce554e2ead6580a4fb9dd"
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-regressions.json",
+          "key": [
+            "layout_sha256"
+          ],
+          "equals": "add420e680b69d96c541ec9556005fe57ca3564fd3f998e1650c27dd922976a5"
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-regressions.json",
+          "key": [
+            "test_sha256"
+          ],
+          "equals": "a5e8a76cff561760339d4b3d15e64716ac9ee7509ec95dacedd01557f3e592bb"
+        },
+        {
+          "root": "scratch",
+          "path": "expansion-regressions.json",
+          "key": [
+            "mutations"
+          ],
+          "equals": {
+            "wrong_count_shift": "compiled Rust regression rejected",
+            "wrong_export_mask": "compiled Rust regression rejected",
+            "wrong_variance_denominator": "compiled Rust regression rejected"
+          }
+        }
+      ]
+    }
+  ],
+  "schema_version": 1
+}
