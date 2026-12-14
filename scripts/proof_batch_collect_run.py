@@ -154,14 +154,15 @@ def verify_published_bundle(repo, run, attempt, out, artifact_id, upload_digest)
     out = Path(out).resolve()
     collection = json.loads((out / 'collection.json').read_text(encoding='utf-8'))
     prefix = artifacts.require_artifact_prefix(collection.get('artifact_prefix'), collection['commit'], run, attempt)
-    expected_name = f'{prefix}-combined'
+    # Accept the legacy name when checking an older published bundle.
+    expected_names = {f'zip-{prefix}-combined', f'{prefix}-combined'}
     if (collection['repository'], collection['run_id'], collection['run_attempt']) != (repo, run, attempt):
         raise ValueError('local collection identity mismatch')
     receipt = artifacts.verify_bundle(out / 'bundle.manifest.json')
     metadata = retry_published_read(
         lambda: artifacts.gh_json(f'repos/{repo}/actions/artifacts/{artifact_id}'),
         'Published artifact metadata retrieval')
-    if (metadata['id'] != artifact_id or metadata['name'] != expected_name or metadata['expired']
+    if (metadata['id'] != artifact_id or metadata['name'] not in expected_names or metadata['expired']
             or (metadata.get('workflow_run') or {}).get('id') != run):
         raise ValueError('uploaded bundle identity mismatch')
     with tempfile.TemporaryDirectory(prefix='axiomad-published-') as tmp:

@@ -139,6 +139,17 @@ class ArtifactTests(unittest.TestCase):
             artifacts.require_artifact_prefix(prefix, commit, 100, 2)
         self.assertEqual(artifacts.require_artifact_prefix(None, commit, 100, 2), 'axiomad-proof-batch-100-2')
 
+    def test_combined_zip_prefix_is_outer_only(self):
+        commit = 'a' * 40
+        prefix = artifacts.artifact_prefix('Fix layout', commit, 100, 1)
+        for p in (prefix, 'axiomad-proof-batch-100-1'):
+            for marker in ('', 'zip-'):
+                self.assertEqual(artifacts.COMBINED_NAME.fullmatch(marker + p + '-combined').groups(), ('100', '1'))
+            self.assertIsNone(artifacts.BATCH_NAME.fullmatch('zip-' + p + '-s0'))
+            self.assertIsNone(artifacts.COMBINED_NAME.fullmatch('zip-zip-' + p + '-combined'))
+            with self.assertRaises(ValueError):
+                artifacts.require_artifact_prefix('zip-' + p, commit, 100, 1)
+
     def test_split_reassemble_and_detect_damage(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp); path = root / 'first.zip'; out = root / 'bundle'; out.mkdir()
@@ -220,7 +231,7 @@ class ArtifactTests(unittest.TestCase):
 
 
 class CollectorTests(unittest.TestCase):
-    def make_case(self, root, *, missing=False, setup_failed=False, named=False):
+    def make_case(self, root, *, missing=False, setup_failed=False, named=False, legacy_combined=False):
         commit = "a" * 40 if named else "abc"
         prefix = artifacts.artifact_prefix("Fix: L4 / proof bank", commit, 100, 1) if named else "axiomad-proof-batch-100-1"
         plan = {'batch_id': 'batch', 'commit': commit, 'shards': [{'index': i, 'problems': ['p' + str(i)]} for i in range(2)]}
@@ -282,7 +293,8 @@ class CollectorTests(unittest.TestCase):
             for f in out.iterdir():
                 z.write(f, f.name)
         paths[80] = uploaded
-        md.append({**metadata(uploaded, aid=80), 'name': f'{prefix}-combined'})
+        combined_name = f'{prefix}-combined' if legacy_combined else f'zip-{prefix}-combined'
+        md.append({**metadata(uploaded, aid=80), 'name': combined_name})
         return out, collection, uploaded, api, download
 
     def test_named_collection_and_cleanup(self):
@@ -293,12 +305,41 @@ class CollectorTests(unittest.TestCase):
             self.assertEqual(collection['artifact_prefix'], prefix)
             md = api('artifacts/80')
             row = artifacts.record_artifact(uploaded, repo='owner/repo', metadata=md, run=100)
-            self.assertEqual(row['name'], prefix + '-combined')
+            self.assertEqual(row['name'], 'zip-' + prefix + '-combined')
             with self.assertRaisesRegex(ValueError, 'label differs'):
                 artifacts.record_artifact(uploaded, repo='owner/repo', metadata={**md, 'name': md['name'].replace('a'*12, 'b'*12)}, run=100)
             with patch.object(artifacts, 'gh_json', side_effect=api), patch.object(artifacts, 'gh_download', side_effect=download), patch.object(artifacts.subprocess, 'run') as command:
                 self.assertTrue(collector.finalize('owner/repo', 100, 1, out, 80, batch.file_sha(uploaded), delete_shards=True, ledger=root/'ledger.json'))
                 self.assertEqual([c.args[0][-1] for c in command.call_args_list], ['repos/owner/repo/actions/artifacts/11', 'repos/owner/repo/actions/artifacts/12'])
+
+    def test_legacy_named_combined_import_and_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out, collection, uploaded, api, download = self.make_case(root, named=True, legacy_combined=True)
+            md = api('artifacts/80')
+            self.assertEqual(artifacts.record_artifact(uploaded, repo='owner/repo', metadata=md, run=100)['name'],
+                             collection['artifact_prefix'] + '-combined')
+            with patch.object(artifacts, 'gh_json', side_effect=api), patch.object(artifacts, 'gh_download', side_effect=download):
+                verified, _ = collector.verify_published_bundle('owner/repo', 100, 1, out, 80, batch.file_sha(uploaded))
+            self.assertEqual(verified, collection)
+
+    def test_zip_combined_wrong_identity_never_deletes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out, collection, uploaded, api, download = self.make_case(root, named=True)
+            md = api('artifacts/80')
+            for bad in (md['name'].replace('a'*12, 'b'*12), md['name'].replace('--100-1-', '--100-2-'),
+                        'zip-' + md['name'], md['name'].replace('-combined', '-s0')):
+                def wrong_api(endpoint, **kwargs):
+                    result = api(endpoint, **kwargs)
+                    return {**result, 'name': bad} if endpoint.endswith('/artifacts/80') else result
+                with self.subTest(name=bad):
+                    with self.assertRaises(ValueError):
+                        artifacts.record_artifact(uploaded, repo='owner/repo', metadata={**md, 'name': bad}, run=100)
+                    with patch.object(artifacts, 'gh_json', side_effect=wrong_api), patch.object(artifacts, 'gh_download', side_effect=download), patch.object(artifacts.subprocess, 'run') as command:
+                        with self.assertRaisesRegex(ValueError, 'uploaded bundle identity mismatch'):
+                            collector.finalize('owner/repo', 100, 1, out, 80, batch.file_sha(uploaded), delete_shards=True, ledger=root/'ledger.json')
+                        command.assert_not_called()
 
     def test_collection_timing_and_complete_failed_proof_cleanup(self):
         with tempfile.TemporaryDirectory() as tmp:

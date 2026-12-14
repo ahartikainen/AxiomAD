@@ -24,7 +24,8 @@ REPO = re.compile(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\Z')
 # The optional subject/hash label is descriptive; legacy artifacts remain valid.
 BATCH_PREFIX = r'axiomad-proof-batch-(?:[a-z0-9]+(?:-[a-z0-9]+)*--[0-9a-f]{12}--)?'
 BATCH_NAME = re.compile(BATCH_PREFIX + r'(\d+)-(\d+)-s(\d+)\Z')
-COMBINED_NAME = re.compile(BATCH_PREFIX + r'(\d+)-(\d+)-combined\Z')
+# Only the outer combined artifact may carry the new ZIP marker.
+COMBINED_NAME = re.compile(r'(?:zip-)?' + BATCH_PREFIX + r'(\d+)-(\d+)-combined\Z')
 ROUND141_NAME = re.compile(r'round141-standard-(\d+)-(\d+)\Z')
 BUFFER = 1024 * 1024
 MAX_JSON = 64 * 1024 * 1024
@@ -50,7 +51,8 @@ def require_artifact_prefix(prefix, commit, run, attempt):
     legacy = f'axiomad-proof-batch-{run}-{attempt}'
     if prefix is None or prefix == legacy:
         return legacy
-    parsed = COMBINED_NAME.fullmatch(prefix + '-combined')
+    # The internal prefix continues to identify unprefixed individual shards.
+    parsed = BATCH_NAME.fullmatch(prefix + '-s0')
     if (parsed is None or not re.fullmatch(r'[0-9a-f]{40}', commit)
             or not prefix.endswith(f'--{commit[:12]}--{run}-{attempt}')
             or len(prefix.split('--')[0].removeprefix('axiomad-proof-batch-')) > 64):
@@ -174,7 +176,8 @@ def record_artifact(path, *, repo=None, metadata=None, run=None):
         if BATCH_NAME.fullmatch(name) and int(status.get('shard', -1)) != int(parsed[3]):
             raise ValueError(f'artifact evidence/shard mismatch: {name}')
         if (BATCH_NAME.fullmatch(name) or COMBINED_NAME.fullmatch(name)) and '--' in name:
-            require_artifact_prefix(name.rsplit('-', 1)[0], status.get('commit', ''), run, int(parsed[2]))
+            require_artifact_prefix(name.removeprefix('zip-').rsplit('-', 1)[0],
+                                    status.get('commit', ''), run, int(parsed[2]))
         row.update(repository=repo, artifact_id=int(metadata['id']), run_id=run,
                    name=name, remote_digest=expected, remote_created_at=metadata.get('created_at'),
                    remote_size=metadata.get('size_in_bytes'), run_attempt=int(parsed[2]))

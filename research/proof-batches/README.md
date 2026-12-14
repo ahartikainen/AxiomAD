@@ -67,7 +67,9 @@ unless repository retention limits are shorter.
 A final collector job waits for all matrix jobs (including unsuccessful proof
 jobs), reproduces the plan hash, and downloads only shard artifacts from its
 own run ID and attempt. It publishes one downloadable artifact named
-`axiomad-proof-batch-<clean-subject>--<short-sha>--<run_id>-<run_attempt>-combined`.
+`zip-axiomad-proof-batch-<clean-subject>--<short-sha>--<run_id>-<run_attempt>-combined`.
+The `zip-` marker is used only for the combined download; individual shard
+names stay unchanged and earlier combined names remain accepted.
 The original commit identity and run/attempt checks are retained; the label is
 only descriptive. It preserves the exact
 original shard ZIPs, not just their successful results. The artifact contains:
@@ -95,7 +97,7 @@ any previously uploaded individual artifacts remain available. Full workflow
 reruns use separate attempt IDs; rerunning failed jobs only may produce a
 partial attempt, which is intentionally not merged with prior attempts.
 
-Download the `-combined` artifact from the Actions page. Normally it is small
+Download the `zip-...-combined` artifact from the Actions page. Normally it is small
 enough to upload directly to ChatGPT; if large, extract the outer GitHub ZIP
 and upload the manifest, summary, timing files and all numbered inner archive
 parts. The 150 MB limit applies to the inner parts, not GitHub's outer ZIP.
