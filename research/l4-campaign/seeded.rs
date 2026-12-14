@@ -21,6 +21,17 @@ pub fn seeded_ad(
     seeds: &[ActiveWord],
 ) -> Option<RoundedResult> {
     take!(seed_policy::tape_len(inputs.len(), active.len(), code.len(), seeds.len()));
+    let masked = take!(mask_inputs(inputs, active));
+    let initial = take!(input_trace(seeds));
+    let (trace, edges) = take!(forward(&masked, code));
+    let adj = take!(reverse(inputs.len(), &edges, initial));
+    let zero = constant(0);
+    Some((trace, take!(project_inactive(active, adj, (zero, zero)))))
+}
+
+// Closed input-mask loop; also safe when called independently of seeded_ad.
+fn mask_inputs(inputs: &[ActiveWord], active: &[bool]) -> Option<Vec<ActiveWord>> {
+    if inputs.len() != active.len() || inputs.len() > MAX_NODES { return None; }
     let mut masked = Vec::new();
     let mut i = 0;
     while i < inputs.len() {
@@ -29,18 +40,21 @@ pub fn seeded_ad(
         masked.push(ActiveWord { value: x.value, direction });
         i += 1;
     }
-    let initial = take!(input_trace(seeds));
-    let (trace, edges) = take!(forward(&masked, code));
-    let mut adj = take!(reverse(inputs.len(), &edges, initial));
-    let zero = constant(0);
-    i = 0;
-    while i < inputs.len() {
+    Some(masked)
+}
+
+// Generic projection avoids coupling the memory/frame proof to arithmetic.
+// A malformed prefix never produces a partial result.
+fn project_inactive<T: Copy>(active: &[bool], mut values: Vec<T>, zero: T) -> Option<Vec<T>> {
+    if active.len() > values.len() || values.len() > MAX_NODES { return None; }
+    let mut i = 0;
+    while i < active.len() {
         if !active[i] {
-            adj[i] = (zero, zero);
+            values[i] = zero;
         }
         i += 1;
     }
-    Some((trace, adj))
+    Some(values)
 }
 
 /// Shared row-major matrix product plan. Inputs are left cells followed by
@@ -122,28 +136,39 @@ fn append(code: &mut Vec<Instruction>, inputs: usize, op: Instruction) -> Option
     Some(target)
 }
 
+// The complete prefix emitter for all five reduction plans. Each position
+// is computed from its loop index, under a single checked extent.
+fn reduction_prefix(n: usize, inputs: usize, product: bool, cumulative: bool) -> Option<(Vec<Instruction>, Vec<usize>, usize)> {
+    if n == 0 || n > inputs || inputs > MAX_NODES { return None; }
+    if n - 1 > MAX_NODES - inputs { return None; }
+    let mut code = Vec::new();
+    let mut outputs = Vec::new();
+    let mut acc = 0;
+    if cumulative { outputs.push(acc); }
+    let mut i = 1;
+    while i < n {
+        let op = if product { Instruction::Mul(acc,i) } else { Instruction::Add(acc,i) };
+        code.push(op);
+        acc = inputs + i - 1;
+        if cumulative { outputs.push(acc); }
+        i += 1;
+    }
+    Some((code, outputs, acc))
+}
+
 pub fn reduction_plan(n: usize, kind: Reduction) -> Option<ReductionPlan> {
     let (inputs, _, _) = take!(seed_policy::reduction_extent(n, kind));
     let extra = inputs - n;
     let mut constants = Vec::new();
     if extra > 0 { constants.push(ActiveWord { value: take!(count_word(n)), direction: 0 }); }
     if extra == 2 { constants.push(ActiveWord { value: take!(count_word(n-1)), direction: 0 }); }
-    let mut code = Vec::new();
-    let mut outputs = Vec::new();
-    let mut acc = 0;
-    if kind == Reduction::CumulativeSum { outputs.push(acc); }
-    let mut i = 1;
-    while i < n {
-        let op = if kind == Reduction::Product { Instruction::Mul(acc,i) } else { Instruction::Add(acc,i) };
-        acc = take!(append(&mut code, inputs, op));
-        if kind == Reduction::CumulativeSum { outputs.push(acc); }
-        i += 1;
-    }
+    let (mut code, mut outputs, mut acc) = take!(reduction_prefix(n, inputs,
+        kind == Reduction::Product, kind == Reduction::CumulativeSum));
     if extra > 0 { acc = take!(append(&mut code,inputs,Instruction::Div(acc,n))); }
     if kind == Reduction::SampleSd {
         let mean = acc;
         let mut ss = 0;
-        i = 0;
+        let mut i = 0;
         while i < n {
             let centered = take!(append(&mut code,inputs,Instruction::Sub(i,mean)));
             let square = take!(append(&mut code,inputs,Instruction::Square(centered)));
@@ -172,6 +197,37 @@ impl ReductionPlan {
         mask.resize(inputs.len(),false);
         seeded_ad(&inputs,&mask,&self.code,seeds)
     }
+}
+
+/// Evaluate the unique minimum/maximum at the supplied point. Equal extrema
+/// (including opposite signed zeros) are rejected: no arbitrary derivative at
+/// a nondifferentiable tie is exposed. Nonwinning ties are allowed. The
+/// selected index is recomputed for every evaluation, never cached in a plan.
+pub fn extrema_ad(inputs: &[ActiveWord], active: &[bool], maximum: bool, weight: ActiveWord)
+    -> Option<(usize, RoundedResult)> {
+    if inputs.is_empty() || inputs.len() > MAX_NODES || active.len() != inputs.len() { return None; }
+    let mut best = 0;
+    let mut best_key = 0;
+    let mut tied = false;
+    let mut i = 0;
+    while i < inputs.len() {
+        let x = inputs[i];
+        if !seed_policy::finite(x.value) || !seed_policy::finite(x.direction) { return None; }
+        let word = if x.value & !SIGN == 0 { 0 } else { x.value };
+        let key = order_key(word);
+        if i == 0 || (if maximum { key > best_key } else { key < best_key }) {
+            best = i;
+            best_key = key;
+            tied = false;
+        } else if key == best_key {
+            tied = true;
+        }
+        i += 1;
+    }
+    if tied { return None; }
+    let mut seeds = vec![ActiveWord { value: 0, direction: 0 }; inputs.len()];
+    seeds[best] = weight;
+    Some((best, take!(seeded_ad(inputs, active, &[], &seeds))))
 }
 
 #[cfg(test)]

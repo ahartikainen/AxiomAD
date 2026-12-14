@@ -15,13 +15,13 @@ class PreflightTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         paths = {CAMPAIGN + p for p in HASH_BINDINGS.values()}
-        for lock in LOCK_SOURCES:
+        for lock in (*LOCK_SOURCES, 'workspace-policy.lock.json'):
             paths.update(json.loads((ROOT / CAMPAIGN / lock).read_text())['source_sha256'])
         for path in paths:
             out = self.root / path
             out.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, out)
-        self.manifest = json.loads((ROOT / 'research/proof-batches/l4-expansion-04.json').read_text())
+        self.manifest = json.loads((ROOT / 'research/proof-batches/l4-expansion-05-07.json').read_text())
 
     def layout_gate(self):
         for problem in self.manifest['problems']:
@@ -31,7 +31,7 @@ class PreflightTests(unittest.TestCase):
         self.fail('missing layout gate')
 
     def test_corrected_manifest(self):
-        self.assertEqual(check_manifest(self.manifest, self.root)['hash_gates'], 13)
+        self.assertEqual(check_manifest(self.manifest, self.root)['hash_gates'], 21)
 
     def test_reject_original_stale_hash(self):
         _, gate = self.layout_gate()
@@ -54,6 +54,18 @@ class PreflightTests(unittest.TestCase):
     def test_reject_changed_locked_source(self):
         with (self.root / CAMPAIGN / 'LayoutPolicyControls.lean').open('a') as f:
             f.write('\n-- altered control\n')
+        with self.assertRaisesRegex(ValueError, 'Stale locked source'):
+            check_manifest(self.manifest, self.root)
+
+    def test_workspace_lock_source_drift(self):
+        with (self.root / CAMPAIGN / 'WorkspaceNativeProof.lean').open('a') as f:
+            f.write('\n-- changed proof\n')
+        with self.assertRaisesRegex(ValueError, 'Stale manifest hash|Stale locked source'):
+            check_manifest(self.manifest, self.root)
+
+    def test_workspace_native_baseline_drift(self):
+        with (self.root / 'research/runtime/rust/src/exact_ssa.rs').open('a') as f:
+            f.write('\n// changed baseline\n')
         with self.assertRaisesRegex(ValueError, 'Stale locked source'):
             check_manifest(self.manifest, self.root)
 

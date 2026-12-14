@@ -215,3 +215,28 @@ python research/l4-campaign/run_expansion_regressions.py --toolchain 1.100.1 --o
 All 1,341 historical obligations and the registered scalar L4 scope are
 unchanged. Complete extracted-Rust count, builder, input/seed and AD wrapper
 refinement, numerical correspondence and public integration remain open.
+
+## Consolidated expansions 05–07 (partial closure)
+
+The current manifest retains all nine expansion-04 checks and adds three
+independent checks. The new native audit extracts exact declaration bodies from
+`seeded.rs`, the byte-verified native baseline and `seed_policy.rs`; only helper
+visibility changes in the isolated translation unit. It proves count conversion,
+input masking, adjoint projection and the reduction prefix. The new lock pins
+source bytes, extracted definitions, proof types and declaration fingerprints.
+The original scalar registration and seed/layout locks are unchanged. Generated
+codegen helpers in the unchanged independent reference module are explicitly
+inventoried and excluded from the native theorem dependency closure.
+
+The staged extrema entry point recomputes the winner on each evaluation and
+rejects equal extrema (including opposite signed zeros). All inputs and seeds
+must be finite. This is a staged candidate with regression evidence, not a
+verified production min/max implementation.
+
+`StructuredADLifetime.lean` establishes exact polynomial coefficient and pairing
+identities for weighted matrix products, activity projection, and a mathematical
+serial reverse schedule. It does not certify the actual allocator, native matrix
+builder, classical derivative implementation or floating-point error radii.
+The native wrapper, complete mean/SD and matrix builders, numerical enclosures,
+production integration, memory allocator refinement and ledger closure remain
+open. No obligation is marked certified merely by a passing helper proof.
