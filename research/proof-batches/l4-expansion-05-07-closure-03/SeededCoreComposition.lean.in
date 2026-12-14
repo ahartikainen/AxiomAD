@@ -1,0 +1,264 @@
+import NativeRoundedClassical
+import IntegrationGuardedForwardPolicy
+import IntegrationReversePolicy
+
+/-! Compose the existing extracted input, forward and reverse operations.
+This is the Lean composition of the dense-seed core after input masking and
+before exported activity projection, not a refinement of the Rust wrapper. -/
+namespace AxiomAD.L4Campaign.SeededCoreComposition
+open AxiomADResearch
+open Aeneas Aeneas.Std Result native_guards
+open NativeRoundedLocal NativeRoundedForward NativeRoundedReverse
+open NativeRoundedClassicalLocal NativeRoundedClassicalForward NativeRoundedClassicalReverse
+open NativeRoundedClassical
+open AxiomADBatch.ScalarIntegration03 AxiomADBatch.ScalarIntegration04
+open scoped BigOperators Topology
+set_option autoImplicit false
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 8192
+
+-- The wrapper has already applied the activity mask to x. The length guard
+-- is mathematical here, not a claim about a new native guard implementation.
+noncomputable def denseCore (x : Inputs) (c : Code) (seeds : Inputs) : Result (Option (Tape × Tape)) :=
+  if seeds.length ≠ x.length+c.length ∨ x.length+c.length = 0 ∨
+    exact_ssa.MAX_NODES.val < x.length+c.length then ok none
+  else rounded_ssa.input_trace seeds >>= fun init =>
+    match init with
+    | none => ok none
+    | some adj => rounded_ssa.forward x c >>= fun f =>
+      match f with
+      | none => ok none
+      | some (tr, edges) => rounded_ssa.reverse (Slice.len x) (alloc.vec.Vec.deref edges) adj >>= fun a =>
+        match a with
+        | none => ok none
+        | some out => ok (some (tr,out))
+
+def denseMatches (x : Inputs) (c : Code) (seeds : Inputs) (v : Tape × Tape) : Prop :=
+  seeds.length=x.length+c.length ∧
+  0 < x.length+c.length ∧ x.length+c.length ≤ exact_ssa.MAX_NODES.val ∧
+  v.1.length=x.length+c.length ∧ v.2.length=x.length+c.length ∧
+  visited x c c.length ∧ listMatches pairMatches v.1.val (forwardRef x c c.length).1 ∧
+  listMatches pairMatches v.2.val (reversePrefix x.length c.length (forwardRef x c c.length).2
+    (inputReal seeds) c.length)
+
+theorem dense_core_numerical (x : Inputs) (c : Code) (seeds : Inputs) :
+    denseCore x c seeds ⦃ r => success r (denseMatches x c seeds) ⦄ := by
+  unfold denseCore
+  split
+  next h => exact (WP.spec_ok _).mpr (by intro v hv; contradiction)
+  next h =>
+    have hlen : seeds.length=x.length+c.length := by tauto
+    apply WP.spec_bind (input_spec seeds)
+    intro o ho
+    cases o with
+    | none => exact (WP.spec_ok _).mpr (by intro v hv; contradiction)
+    | some adj =>
+      obtain ⟨hal,ham⟩ := ho adj rfl
+      apply WP.spec_bind (forward_spec x c)
+      intro f hf
+      cases f with
+      | none => exact (WP.spec_ok _).mpr (by intro v hv; contradiction)
+      | some z =>
+        obtain ⟨tr,edges⟩ := z
+        obtain ⟨hn,hcap,ht,he,htr,hed,hvis⟩ := hf (tr,edges) rfl
+        have hs : (alloc.vec.Vec.deref edges).length=c.length := by
+          simpa [alloc.vec.Vec.deref,Slice.from_val] using he
+        have hm : listMatches edgesMatch (alloc.vec.Vec.deref edges).val (forwardRef x c c.length).2 := by
+          simpa [alloc.vec.Vec.deref,Slice.from_val] using hed
+        apply WP.spec_bind (reverse_spec (Slice.len x) (alloc.vec.Vec.deref edges) adj
+          (forwardRef x c c.length).2 (inputReal seeds) (by change x.length+_ = _; omega) hm ham)
+        intro a ha
+        cases a with
+        | none => exact (WP.spec_ok _).mpr (by intro v hv; contradiction)
+        | some out =>
+          have hout := ha out rfl
+          apply (WP.spec_ok _).mpr
+          intro v hv
+          cases hv
+          refine ⟨hlen,hn,hcap,ht,hout.1.trans (hal.trans hlen),hvis,htr,?_⟩
+          simpa [hs] using hout.2
+
+-- Generalize only the seed base case. Reuse the existing node calculus,
+-- including repeated operand targets, for every reverse step.
+theorem reverse_jets_seeded (inputs count : Nat) (es : Coeffs) (rs : RealEdges)
+    (start : Curves) (initial : RealTrace) (s : ℝ) (q : Nat) (hq : q ≤ count)
+    (ha : ∀ i, DifferentiableAt ℝ (start i) s ∧ jet (start i) s = initial i)
+    (he : ∀ j < count, edgeJets (es j) s = rs j ∧ ∀ e ∈ es j, DifferentiableAt ℝ e.2 s) :
+    ∀ i, DifferentiableAt ℝ (reverseCurves inputs count es start q i) s ∧
+      jet (reverseCurves inputs count es start q i) s = reversePrefix inputs count rs initial q i := by
+  induction q with
+  | zero => exact ha
+  | succ q ih =>
+    let k := count-(q+1)
+    have hk : k < count := by dsimp [k]; omega
+    have h := ih (by omega)
+    rw [reverseCurves,reversePrefix]
+    rw [←(he k hk).1]
+    exact node_jets _ _ _ _ _ s h (he k hk).2 (h (inputs+k))
+
+-- Preserve the full initial weighted pairing, not just the last output.
+theorem sweep_pairing_seeded (inputs count : Nat) (es : Coeffs) (start : Curves)
+    (d : Nat → ℝ) (s : ℝ) (q : Nat) (hq : q ≤ count)
+    (hc : ∀ j < count, ∀ e ∈ es j, e.1 < inputs+j)
+    (hd : ∀ j < count, d (inputs+j)=(es j |>.map (fun e => e.2 s*d e.1)).sum) :
+    pairing (reverseCurves inputs count es start q) d s (inputs+(count-q)) =
+      pairing start d s (inputs+count) := by
+  induction q with
+  | zero => simp [reverseCurves]
+  | succ q ih =>
+    let k := count-(q+1)
+    have hk : k < count := by dsimp [k]; omega
+    rw [reverseCurves]
+    change pairing (nodeCurve (reverseCurves inputs count es start q) (es k)
+      (reverseCurves inputs count es start q (inputs+k))) d s (inputs+k) = _
+    rw [step_pairing _ _ _ _ _ (hc k hk) (hd k hk)]
+    have he : inputs+k+1=inputs+(count-q) := by dsimp [k]; omega
+    rw [he]
+    exact ih (by omega)
+
+-- Independent weighted sum of coordinate partials. The weights may vary
+-- along the supplied direction but are held fixed in the coordinate partial.
+noncomputable def weightedPartial (x : Inputs) (c : Code) (seeds : Inputs) (j : Nat) : Curve :=
+  fun s => ∑ i ∈ Finset.range (x.length+c.length),
+    inputCurve seeds i s * deriv ((curveForward (perturb x j s) x.length c c.length).1 i) 0
+
+noncomputable def weightedAdjoint (x : Inputs) (c : Code) (seeds : Inputs) : Curves :=
+  reverseCurves x.length c.length (curveForward (inputCurve x) x.length c c.length).2
+    (inputCurve seeds) c.length
+
+theorem weighted_classical_partial (x : Inputs) (c : Code) (seeds : Inputs) (j : Nat) (s : ℝ)
+    (hj : j < x.length) (hc : curveOK (inputCurve x) x.length c c.length s) :
+    weightedAdjoint x c seeds j s = weightedPartial x c seeds j s := by
+  let base := inputCurve x
+  let alt := perturb x j s
+  let d : Nat→ℝ := fun i => deriv ((curveForward alt x.length c c.length).1 i) 0
+  let es := (curveForward base x.length c c.length).2
+  have hb : ∀ i < x.length, base i s=alt i 0 := by
+    intro i hi
+    simp [base,alt,perturb]
+  have hf : ∀ i < x.length, DifferentiableAt ℝ (alt i) 0 := by
+    intro i hi
+    change DifferentiableAt ℝ (fun u : ℝ => inputCurve x i s + if i=j then u else 0) 0
+    by_cases h : i=j <;> simp only [h,ite_true,ite_false] <;> fun_prop
+  have hchron : ∀ k < c.length, ∀ e ∈ es k, e.1 < x.length+k := by
+    intro k hk e he
+    rw [show es k=(coefficients (codeAt c k) (curveForward base x.length c k).1) from
+        (curve_instruction base x.length c c.length k hk).2] at he
+    apply (hc k hk).1
+    change e.1 ∈ targets (codeAt c k)
+    rw [←coefficient_targets (codeAt c k) (curveForward base x.length c k).1]
+    exact List.mem_map.mpr ⟨e,he,rfl⟩
+  have htan : ∀ k < c.length, d (x.length+k)=((es k).map (fun e => e.2 s*d e.1)).sum :=
+    fun k hk => trace_tangent base alt x.length c c.length k s 0 hk hb hc hf
+  have hinit : ∀ i < x.length, d i=if i=j then 1 else 0 := by
+    intro i hi
+    dsimp only [d]
+    rw [curve_input alt x.length c c.length i hi]
+    change deriv (fun u : ℝ => inputCurve x i s + if i=j then u else 0) 0 = _
+    by_cases h : i=j <;> simp [h]
+  have hp := sweep_pairing_seeded x.length c.length es (inputCurve seeds) d s c.length
+    (Nat.le_refl _) hchron htan
+  rw [Nat.sub_self,Nat.add_zero,basis_pairing _ _ _ _ _ hj hinit] at hp
+  exact hp
+
+theorem weighted_accepted_jets (x : Inputs) (c : Code) (seeds : Inputs)
+    (hv : visited x c c.length) :
+    ∀ j < x.length, DifferentiableAt ℝ (weightedPartial x c seeds j) 0 ∧
+      jet (weightedPartial x c seeds j) 0 = reversePrefix x.length c.length (forwardRef x c c.length).2
+        (inputReal seeds) c.length j := by
+  obtain ⟨hok,ht,he⟩ := accepted_forward_jets x c c.length hv
+  have hnear := graph_domain_near (inputCurve x) x.length c c.length 0
+    (fun i _ => (input_jet x i).1) hok
+  have hjets := reverse_jets_seeded x.length c.length (curveForward (inputCurve x) x.length c c.length).2
+    (forwardRef x c c.length).2 (inputCurve seeds) (inputReal seeds) 0 c.length (Nat.le_refl _)
+    (input_jet seeds) (fun j hj =>
+      ⟨he j hj,curve_coeff_differentiable _ _ _ _ _ _ (fun i _ => (input_jet x i).1) hok hj⟩)
+  intro j hj
+  have hEq : weightedAdjoint x c seeds j =ᶠ[𝓝 (0:ℝ)] weightedPartial x c seeds j := by
+    filter_upwards [hnear] with s hs
+    exact weighted_classical_partial x c seeds j s hj hs
+  have hd : HasDerivAt (weightedPartial x c seeds j) (deriv (weightedAdjoint x c seeds j) 0) 0 :=
+    (hjets j).1.hasDerivAt.congr_of_eventuallyEq hEq.symm
+  refine ⟨hd.differentiableAt,?_⟩
+  calc
+    jet (weightedPartial x c seeds j) 0 = jet (weightedAdjoint x c seeds j) 0 := by
+      unfold jet
+      rw [hd.deriv,hEq.symm.self_of_nhds]
+    _ = _ := (hjets j).2
+
+theorem dense_core_classical (x : Inputs) (c : Code) (seeds : Inputs) :
+    denseCore x c seeds ⦃ r => success r (fun v => denseMatches x c seeds v ∧
+      (∀ (i : Nat) (hi : i < v.1.val.length), DifferentiableAt ℝ (primalCurves x c i) 0 ∧
+        pairCertified v.1.val[i] (jet (primalCurves x c i) 0)) ∧
+      (∀ (i : Nat) (hi : i < v.2.val.length), i < x.length →
+        DifferentiableAt ℝ (weightedPartial x c seeds i) 0 ∧
+        pairCertified v.2.val[i] (jet (weightedPartial x c seeds i) 0))) ⦄ := by
+  apply WP.spec_mono (dense_core_numerical x c seeds)
+  intro r hr v hv
+  have hm := hr v hv
+  obtain ⟨hlen,hn,hcap,ht,ha,hvis,htr,hadj⟩ := hm
+  obtain ⟨_,hforward,_⟩ := accepted_forward_jets x c c.length hvis
+  have hreverse := weighted_accepted_jets x c seeds hvis
+  refine ⟨⟨hlen,hn,hcap,ht,ha,hvis,htr,hadj⟩,?_,?_⟩
+  · intro i hi
+    have hi' : i < x.length+c.length := by change v.1.val.length = _ at ht; omega
+    obtain ⟨hd,hj⟩ := hforward i hi'
+    refine ⟨hd,pair_error _ _ ?_⟩
+    change pairMatches v.1.val[i] (jet ((curveForward (inputCurve x) x.length c c.length).1 i) 0)
+    rw [hj]
+    exact htr i hi
+  · intro i hi hin
+    obtain ⟨hd,hj⟩ := hreverse i hin
+    refine ⟨hd,pair_error _ _ ?_⟩
+    rw [hj]
+    exact hadj i hi
+
+
+-- Exact policy uses the existing independently specified input, forward,
+-- and reverse list evaluators; it propagates rejection at every stage.
+noncomputable def denseCoreRef (x : Inputs) (c : Code) (seeds : Inputs) : Option (List Pair × List Pair) :=
+  if seeds.length ≠ x.length+c.length ∨ x.length+c.length = 0 ∨
+    exact_ssa.MAX_NODES.val < x.length+c.length then none else
+    (inputListRef seeds seeds.length 0 []).bind (fun adj =>
+      (forwardGraphRef x c).bind (fun z =>
+        (reverseGraphRef x.length z.2 adj).map (fun a => (z.1,a))))
+
+theorem dense_core_exact (x : Inputs) (c : Code) (seeds : Inputs) :
+    denseCore x c seeds ⦃ r => r.map (fun v => (v.1.val,v.2.val)) = denseCoreRef x c seeds ⦄ := by
+  unfold denseCore denseCoreRef
+  split
+  next h => exact (WP.spec_ok _).mpr rfl
+  next h =>
+    apply WP.spec_bind (input_trace_policy seeds)
+    intro o ho
+    rw [←ho]
+    cases o with
+    | none => exact (WP.spec_ok _).mpr rfl
+    | some adj =>
+      simp only [Option.map_some,Option.bind_some]
+      apply WP.spec_bind (guarded_forward_policy x c)
+      intro o' ho'
+      rw [←ho']
+      cases o' with
+      | none => exact (WP.spec_ok _).mpr rfl
+      | some z =>
+        obtain ⟨tr,edges⟩ := z
+        simp only [Option.map_some,Option.bind_some]
+        apply WP.spec_bind (reverse_policy (Slice.len x) (alloc.vec.Vec.deref edges) adj)
+        intro a ha
+        have ha' : a.map (fun v => v.val) = reverseGraphRef x.length edges.val adj.val := by
+          simpa [alloc.vec.Vec.deref,Slice.from_val] using ha
+        rw [←ha']
+        cases a <;> exact (WP.spec_ok _).mpr rfl
+
+theorem dense_core_exact_classical (x : Inputs) (c : Code) (seeds : Inputs) :
+    denseCore x c seeds ⦃ r => r.map (fun v => (v.1.val,v.2.val)) = denseCoreRef x c seeds ∧
+      success r (fun v => denseMatches x c seeds v ∧
+        (∀ (i : Nat) (hi : i < v.1.val.length), DifferentiableAt ℝ (primalCurves x c i) 0 ∧
+          pairCertified v.1.val[i] (jet (primalCurves x c i) 0)) ∧
+        (∀ (i : Nat) (hi : i < v.2.val.length), i < x.length →
+          DifferentiableAt ℝ (weightedPartial x c seeds i) 0 ∧
+          pairCertified v.2.val[i] (jet (weightedPartial x c seeds i) 0))) ⦄ := by
+  {{PROOF}}
+
+end AxiomAD.L4Campaign.SeededCoreComposition

@@ -278,3 +278,33 @@ The manifest preflight also checks the new source, adapter, test and lock
 pins while retaining compatibility with all earlier expansion manifests.
 All historical whole-library obligations remain open until their complete
 native, numerical and production integration evidence is registered.
+
+### Closure 03: reuse the certified scalar AD proof chain
+
+`l4-expansion-05-07-closure-03.json` retains the 16 earlier checks and
+replays exactly the 61 previously successful proof candidates required by
+`IntegrationInputTracePolicy`, `IntegrationGuardedForwardPolicy` and
+`IntegrationReversePolicy`. The same shard builds the locked classical
+native support once. No production implementation, official certification
+lock or historical candidate statement is changed.
+
+`SeededCoreComposition` composes the actual previously extracted
+`rounded_ssa.input_trace`, `rounded_ssa.forward` and `rounded_ssa.reverse`
+functions in Lean. Its dense seed core rejects inconsistent, empty or
+oversized tape extents, and proves exact rounded results against the
+existing independent list evaluators (including rejection). The successful
+result encloses the primal/tangent recurrence and weighted coordinate
+partials and their directional derivatives, using the existing classical
+node/step calculus and error-radius theorems. Weights may change along
+the supplied direction but are held fixed in each coordinate partial.
+For fixed weights this is the usual weighted Hessian-vector product.
+
+This is a composition of extracted primitives, not yet extraction of the
+whole Rust `seeded_ad` adapter. Input masking, final activity projection,
+complete matrix construction, the production allocator and registration
+remain distinct native correspondence obligations. The normalized-order
+module proves rank preservation, exact ordering and equality of the
+mathematical bit adapter (including opposite signed zeros), and reuses the
+existing native `order_key` contract on a canonical input. Finite-word
+validation and extraction of the complete extrema adapter are not claimed
+by that module. Whole-library L4 remains open.

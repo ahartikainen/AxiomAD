@@ -1,0 +1,120 @@
+import RoundedEndpointValues
+import NativeRoundedEndpointProof
+
+namespace AxiomAD.L4Campaign.NormalizedOrder
+open AxiomADResearch RoundedWordOrder RoundedEndpointValues
+open Aeneas Aeneas.Std Result native_guards
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+
+-- The mathematical adapter mirrors the bit operations in extrema_keys_ad.
+-- No claim of extraction of the complete staged Rust adapter is made here.
+def canonical (w : Word) : Word := if w &&& 0x7fffffffffffffff#64 = 0#64 then 0#64 else w
+
+theorem canonical_rank (w : Word) : rank (canonical w) = rank w := by
+  unfold canonical
+  split
+  next h =>
+    have hm := magnitude_mask w
+    rw [h] at hm
+    have hz : magnitudeIndex w = 0 := hm.symm
+    rw [rank_magnitude w,hz]
+    have hzero : rank (0#64) = 0 := by decide
+    rw [hzero]
+    split <;> simp
+  next _ => rfl
+
+private theorem canonical_nat (w : Word) : (canonical w).toNat = if rank w = 0 then 0 else w.toNat := by
+  have hm := magnitude_mask w
+  have hz : w &&& 0x7fffffffffffffff#64 = 0#64 ↔ rank w = 0 := by
+    rw [rank_magnitude w]
+    rw [←hm]
+    simp only [←BitVec.toNat_inj]
+    split <;> simp
+  unfold canonical
+  by_cases he : rank w = 0
+  · simp [hz.mpr he,he]
+  · simp [show ¬ (w &&& 0x7fffffffffffffff#64 = 0#64) from fun e => he (hz.mp e),he]
+
+private theorem canonical_rank_injective (a b : Word) (h : rank a = rank b) : canonical a = canonical b := by
+  rw [←BitVec.toNat_inj,canonical_nat,canonical_nat,h]
+  by_cases hz : rank b = 0
+  · simp [hz]
+  · simp only [hz,ite_false]
+    unfold rank rankNat sign at h hz
+    have ha := a.isLt
+    have hb := b.isLt
+    change a.toNat < 18446744073709551616 at ha
+    change b.toNat < 18446744073709551616 at hb
+    by_cases ha' : a.toNat < 9223372036854775808 <;>
+      by_cases hb' : b.toNat < 9223372036854775808 <;>
+      simp only [ha',hb',ite_true,ite_false] at h hz <;> omega
+
+def minimumKey (w : Word) : Word := orderKey (canonical w)
+def maximumKey (w : Word) : Word := ~~~minimumKey w
+
+theorem minimum_key_lt (a b : Word) : minimumKey a < minimumKey b ↔ value a < value b := by
+  rw [value_lt_iff]
+  constructor
+  · intro h
+    have hle := order_key_sound (canonical a) (canonical b) (by
+      rw [BitVec.le_def]
+      rw [BitVec.lt_def] at h
+      exact Nat.le_of_lt h)
+    rw [canonical_rank,canonical_rank] at hle
+    by_contra hn
+    have he : rank a = rank b := by omega
+    have hh := canonical_rank_injective a b he
+    unfold minimumKey at h
+    rw [hh] at h
+    rw [BitVec.lt_def] at h
+    omega
+  · intro h
+    apply order_key_strict
+    rw [canonical_rank,canonical_rank]
+    exact h
+
+theorem maximum_key_lt (a b : Word) : maximumKey a < maximumKey b ↔ value b < value a := by
+  unfold maximumKey
+  rw [BitVec.lt_def,BitVec.toNat_not,BitVec.toNat_not]
+  have ha := (minimumKey a).isLt
+  have hb := (minimumKey b).isLt
+  rw [←minimum_key_lt b a,BitVec.lt_def]
+  omega
+
+theorem minimum_key_eq (a b : Word) : minimumKey a = minimumKey b ↔ value a = value b := by
+  constructor
+  · intro h
+    by_contra hn
+    rcases lt_or_gt_of_ne hn with hl | hl
+    · have hlt := (minimum_key_lt a b).mpr hl
+      rw [h] at hlt
+      rw [BitVec.lt_def] at hlt
+      omega
+    · have hlt := (minimum_key_lt b a).mpr hl
+      rw [h] at hlt
+      rw [BitVec.lt_def] at hlt
+      omega
+  · intro h
+    have hr : rank a = rank b := valueAtRank_strictMono.injective h
+    exact congrArg orderKey (canonical_rank_injective a b hr)
+
+theorem maximum_key_eq (a b : Word) : maximumKey a = maximumKey b ↔ value a = value b := by
+  constructor
+  · intro h
+    have h' := congrArg (fun w : Word => ~~~w) h
+    simp only [maximumKey,BitVec.not_not] at h'
+    exact (minimum_key_eq a b).mp h'
+  · intro h
+    exact congrArg (fun w : Word => ~~~w) ((minimum_key_eq a b).mpr h)
+
+-- Reuse the already audited native key contract on the normalized word.
+theorem native_key_after_normalization (w : U64) : rounded_ssa.order_key (U64.ofNat (canonical w.bv).toNat (by
+      have hb := (canonical w.bv).isLt
+      change (canonical w.bv).toNat < 18446744073709551616 at hb
+      change (canonical w.bv).toNat ≤ 18446744073709551615
+      omega)) ⦃ r =>
+    r.bv = minimumKey w.bv ⦄ := by
+  {{PROOF}}
+
+end AxiomAD.L4Campaign.NormalizedOrder
