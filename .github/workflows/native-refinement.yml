@@ -8,21 +8,29 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: native-refinement-${{ github.ref }}
-  cancel-in-progress: true
+# Do not share a cancel-in-progress group across pushes. A staged-only
+# push must not cancel a running (or pending) full certification audit.
 
 jobs:
   proof-integrity:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      run_native: ${{ steps.scope.outputs.run_native }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Decide whether full native verification is required
+        id: scope
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.before || github.event.pull_request.base.sha }}
+        run: python3 scripts/native_ci_scope.py
       - name: Test contract integrity and review scope
         run: |
+          python3 scripts/test_native_ci_scope.py
           python3 scripts/test_native_integrity.py
           python3 scripts/test_wire_refinement.py
           python3 scripts/test_rounded_ssa_endpoints.py
@@ -65,6 +73,9 @@ jobs:
 
   native-refinement:
     needs: proof-integrity
+    # Only an explicit staged-only decision skips this expensive job.
+    # Missing output is not permission to skip; manual dispatch always runs.
+    if: needs.proof-integrity.outputs.run_native != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
