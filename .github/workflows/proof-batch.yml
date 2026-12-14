@@ -40,6 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -c 'import os; assert 1 <= int(os.environ["BUDGET"]) <= 270'
+          python3 research/proof-batches/test_actions_summary.py
           python3 scripts/proof_batch.py plan --manifest "$MANIFEST" --only "$ONLY" \
             --shards "$SHARDS" --output "$RUNNER_TEMP/proof-plan.json" --github-output "$GITHUB_OUTPUT"
           label=$(python3 scripts/proof_batch_artifacts.py name-label)
@@ -147,12 +148,12 @@ jobs:
           summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
           status = {'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'commit': os.environ['GITHUB_SHA'], 'shard': int(os.environ['SHARD']), 'job_status': os.environ['JOB_STATUS'], 'batch_status': summary.get('status', 'setup_failed_or_not_run'), 'counts': summary.get('counts', {}), 'completed_marker_present': (root / 'results/completed.json').is_file()}
           (root / 'workflow-status.json').write_text(json.dumps(status, indent=2) + '\n')
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
-              f.write('## Proof batch shard ' + os.environ['SHARD'] + '\n\n```json\n' + json.dumps(status, indent=2) + '\n```\n')
+          # Keep the detailed per-shard status in its artifact, not the run page.
+          print(json.dumps(status, indent=2))
           PY
       - name: Upload all evidence, including failed attempts
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0 (Node 24)
         with:
           name: ${{ needs.plan.outputs.artifact_label }}--${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}
           path: ${{ runner.temp }}/proof-batch-${{ github.run_id }}-${{ github.run_attempt }}-s${{ matrix.shard }}/
@@ -177,6 +178,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Reproduce plan and collect current-attempt shards
+        id: collection
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -188,15 +190,9 @@ jobs:
             --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
             --plan "$RUNNER_TEMP/collection-plan.json" --name-prefix "$ARTIFACT_PREFIX" \
             --out "$RUNNER_TEMP/combined-evidence"
-          {
-            echo '## Combined proof evidence'
-            echo '```json'
-            cat "$RUNNER_TEMP/combined-evidence/collection.json"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
       - name: Publish one combined artifact (including all archive parts)
         id: combined
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0 (Node 24)
         with:
           name: zip-${{ needs.plan.outputs.artifact_label }}--${{ github.run_id }}-${{ github.run_attempt }}-combined
           path: ${{ runner.temp }}/combined-evidence/
@@ -205,6 +201,7 @@ jobs:
           overwrite: false
           retention-days: 30
       - name: Verify published download before optional deletion
+        id: finalize
         env:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_ID: ${{ steps.combined.outputs.artifact-id }}
@@ -218,10 +215,19 @@ jobs:
             --out "$RUNNER_TEMP/combined-evidence" --artifact-id "$ARTIFACT_ID" \
             --upload-digest "$ARTIFACT_DIGEST" --ledger "$RUNNER_TEMP/shard-cleanup.json" \
             "${flags[@]}" | tee "$RUNNER_TEMP/finalization.log"
-          cat "$RUNNER_TEMP/finalization.log" >> "$GITHUB_STEP_SUMMARY"
       - name: Record exact shard deletion outcomes
         if: always()
         run: |
           if [[ -f "$RUNNER_TEMP/shard-cleanup.json" ]]; then
-            { echo '### Cleanup receipt'; echo '```json'; cat "$RUNNER_TEMP/shard-cleanup.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            echo 'Cleanup receipt:'
+            cat "$RUNNER_TEMP/shard-cleanup.json"
           fi
+      - name: Publish compact proof batch summary
+        if: always()
+        env:
+          SOLVE_RESULT: ${{ needs.solve.result }}
+          COLLECT_OUTCOME: ${{ steps.collection.outcome }}
+          UPLOAD_OUTCOME: ${{ steps.combined.outcome }}
+          FINALIZE_OUTCOME: ${{ steps.finalize.outcome }}
+          ARTIFACT_URL: ${{ steps.combined.outputs.artifact-url }}
+        run: python3 research/proof-batches/render_actions_summary.py
