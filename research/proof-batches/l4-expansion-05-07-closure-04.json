@@ -1,0 +1,471 @@
+{
+  "batch_id": "l4-expansion-05-07-closure-04",
+  "description": "Incremental closure 04: native complete operand grid and finite-key array; locked dot-block composition and shared arithmetic bridge. Prior full campaign retained unchanged.",
+  "problems": [
+    {
+      "candidates": [
+        {
+          "id": "composed",
+          "tactics": "apply WP.spec_mono (NativeRoundedEndpointProof.key_spec _)\nintro r hr\nrw [hr]\nunfold minimumKey\ncongr 1"
+        }
+      ],
+      "depends_on": [],
+      "group": "207-l4-key-bridge",
+      "id": "closure03-normalized-order",
+      "kind": "lean",
+      "module": "NormalizedOrder",
+      "support": "rounded-classical",
+      "template": "research/proof-batches/l4-expansion-05-07-closure-03/NormalizedOrder.lean.in",
+      "theorems": [
+        "AxiomAD.L4Campaign.NormalizedOrder.canonical_rank",
+        "AxiomAD.L4Campaign.NormalizedOrder.minimum_key_lt",
+        "AxiomAD.L4Campaign.NormalizedOrder.maximum_key_lt",
+        "AxiomAD.L4Campaign.NormalizedOrder.minimum_key_eq",
+        "AxiomAD.L4Campaign.NormalizedOrder.maximum_key_eq",
+        "AxiomAD.L4Campaign.NormalizedOrder.native_key_after_normalization"
+      ],
+      "timeout_seconds": 900
+    },
+    {
+      "candidates": [
+        {
+          "id": "exact",
+          "tactics": "cases maximum <;> decide"
+        }
+      ],
+      "depends_on": [],
+      "group": "207-l4-key-bridge",
+      "id": "closure04-key-reference",
+      "kind": "lean",
+      "module": "FiniteKeyReference",
+      "template": "research/proof-batches/l4-expansion-05-07-closure-04/FiniteKeyReference.lean.in",
+      "theorems": [
+        "AxiomAD.L4Campaign.FiniteKeyReference.signed_zero_policy"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "reuse-normalized-order",
+          "tactics": "unfold finiteKeyRef\nhave hf : w.toNat / 4503599627370496 % 2048 \u2260 2047 \u2194 finite w := by\n  simp only [finite,finiteNat,sign,infinity]\n  omega\nby_cases h : finite w\n\u00b7 have hn := hf.mpr h\n  simp only [hn,ite_false,h,ite_true]\n  cases maximum <;> simp [min_key_nat,max_key_nat]\n\u00b7 have hn : w.toNat / 4503599627370496 % 2048 = 2047 := by\n    by_contra he\n    exact h (hf.mp he)\n  simp [hn,h]"
+        }
+      ],
+      "depends_on": [
+        "closure03-normalized-order",
+        "closure04-key-reference"
+      ],
+      "group": "207-l4-key-bridge",
+      "id": "closure04-key-bridge",
+      "kind": "lean",
+      "module": "KeyArithmeticBridge",
+      "support": "rounded-classical",
+      "template": "research/proof-batches/l4-expansion-05-07-closure-04/KeyArithmeticBridge.lean.in",
+      "theorems": [
+        "AxiomAD.L4Campaign.KeyArithmeticBridge.min_key_nat",
+        "AxiomAD.L4Campaign.KeyArithmeticBridge.max_key_nat",
+        "AxiomAD.L4Campaign.KeyArithmeticBridge.finite_key_reference",
+        "AxiomAD.L4Campaign.KeyArithmeticBridge.min_key_value_order",
+        "AxiomAD.L4Campaign.KeyArithmeticBridge.max_key_value_order",
+        "AxiomAD.L4Campaign.KeyArithmeticBridge.min_key_value_eq",
+        "AxiomAD.L4Campaign.KeyArithmeticBridge.max_key_value_eq"
+      ],
+      "timeout_seconds": 900
+    },
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/check_closure04.py",
+              "--manifest",
+              "research/proof-batches/l4-expansion-05-07-closure-04.json"
+            ],
+            [
+              "{python}",
+              "research/l4-campaign/run_matrix_grid.py",
+              "--mathlib",
+              "{mathlib}",
+              "--aeneas",
+              "{aeneas}",
+              "--nightly",
+              "{nightly}",
+              "--memory-mib",
+              "{memory_mib}",
+              "--output",
+              "{scratch}/matrix-grid"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "matrix-grid/*.log",
+          "root": "scratch"
+        },
+        {
+          "glob": "matrix-grid/StructuredMatrixGrid.generated.lean",
+          "root": "scratch"
+        },
+        {
+          "glob": "matrix-grid/structured_matrix_grid.rs",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "208-l4-grid-native",
+      "id": "closure04-native-grid",
+      "kind": "command",
+      "mathlib": true,
+      "native": true,
+      "require_json": [
+        {
+          "equals": "native_grid_and_key_array_components_only",
+          "key": [
+            "certification"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "6ebc4e93a8ad516c11c2ee9e56f18e4c4df5d96bc0124a3d3aef34659a20e6f9",
+          "key": [
+            "composition_sha256"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 1,
+          "key": [
+            "composition_target_theorems"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "contract_lock_matches"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 257,
+          "key": [
+            "declarations"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "7ffed28c6266300b7e5ef920667bad68e00b92ea540cbb0de3df98369bf10342",
+          "key": [
+            "extracted_sha256"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "extrema_ad_adapter_refinement"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "aa1962e8bc4a409f2d4775db9ed621625321256fe1f6a6b9432c1b456b5f8cce",
+          "key": [
+            "key_reference_sha256"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "635286911c08006514434727317d18219cdfe6e204fde4c80c226817e9081d79",
+          "key": [
+            "lock_sha256"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "matrix_outer_adapter_refinement"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_ad_wrapper_refinement"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 5,
+          "key": [
+            "native_target_theorems"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 3,
+          "key": [
+            "prior_dot_theorems"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "production_allocator_refinement"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "16c0604145a43551fdc115af50698125b5ffa1baa5bfcb72a3c28d8164472457",
+          "key": [
+            "proof_sha256"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 0,
+          "key": [
+            "public_extra_premises"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 1,
+          "key": [
+            "reference_target_theorems"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "faefc43ca50859efbf7033a7d2c2838f4c7ced5995d2e943fc1ed90ed2dc0e8e",
+          "key": [
+            "selection_lock_sha256"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "d2ecbcb0a75e4ad55e5f47b3c4d5c7d0b54024e3329cb187cb03c6b0f6da2dfe",
+          "key": [
+            "source_sha256"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "matrix-grid/report.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 1800,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"status\"] == \"passed\" and p[\"whole_library_l4\"] is False",
+          "{scratch}/matrix-grid/report.json"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_structured_closure04.py",
+              "--toolchain",
+              "1.100.1",
+              "--output",
+              "{scratch}/structured-closure04.json"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "structured-closure04.json",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "209-l4-grid-adapters",
+      "id": "closure04-adapter-regressions",
+      "kind": "command",
+      "mathlib": false,
+      "native": true,
+      "require_json": [
+        {
+          "equals": "faa762089248b771724399e87678311d8dc5e0347942602664db3861108d077b",
+          "key": [
+            "adapter_sha256"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "candidate_only",
+          "key": [
+            "certification"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "add420e680b69d96c541ec9556005fe57ca3564fd3f998e1650c27dd922976a5",
+          "key": [
+            "layout_sha256"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "accept_nonfinite_direction": "compiled Rust regression rejected",
+            "negative_zero_not_normalized": "compiled Rust regression rejected",
+            "wrong_contraction_operand": "compiled Rust regression rejected"
+          },
+          "key": [
+            "mutations"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_refinement"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": [
+            "extrema_grid_ad_equivalence",
+            "finite_key_exact",
+            "key_array_rejection_and_order",
+            "matrix_grid_plan_equivalence",
+            "matrix_grid_seeded_ad_equivalence"
+          ],
+          "key": [
+            "new_tests"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "3e9bdf97c56af4572015c0a0e3f5963f436ab01a20bce554e2ead6580a4fb9dd",
+          "key": [
+            "policy_sha256"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "d6740f56220f45768d474bd89790c2d96087a2b54976eb534cba8468ba354e79",
+          "key": [
+            "seeded_sha256"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "d2ecbcb0a75e4ad55e5f47b3c4d5c7d0b54024e3329cb187cb03c6b0f6da2dfe",
+          "key": [
+            "source_sha256"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "a214498d9c27eb97d2737fe787b7c875dc9a4d3b2c4d1a063c0630253b030e21",
+          "key": [
+            "test_sha256"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 54,
+          "key": [
+            "total_tests"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 10,
+          "key": [
+            "verified_baseline_files"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "structured-closure04.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"status\"] == \"passed\" and p[\"whole_library_l4\"] is False",
+          "{scratch}/structured-closure04.json"
+        ]
+      ]
+    }
+  ],
+  "schema_version": 1
+}

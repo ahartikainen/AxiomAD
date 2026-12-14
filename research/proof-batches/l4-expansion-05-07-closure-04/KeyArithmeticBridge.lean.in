@@ -1,0 +1,59 @@
+import NormalizedOrder
+import FiniteKeyReference
+
+namespace AxiomAD.L4Campaign.KeyArithmeticBridge
+open AxiomADResearch RoundedWordOrder RoundedEndpointValues
+open AxiomAD.L4Campaign.NormalizedOrder AxiomAD.L4Campaign.FiniteKeyReference
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+
+private theorem normalize_nat (w : Word) : (canonical w).toNat = canonicalNat w.toNat := by
+  have hm := magnitude_mask w
+  unfold magnitudeIndex sign at hm
+  have hb := w.isLt
+  change w.toNat < 18446744073709551616 at hb
+  have hz : w &&& 0x7fffffffffffffff#64 = 0#64 ↔ w.toNat = 0 ∨ w.toNat = 9223372036854775808 := by
+    rw [←BitVec.toNat_inj,hm]
+    change w.toNat % 9223372036854775808 = 0 ↔ _
+    omega
+  unfold canonical canonicalNat
+  split
+  next h =>
+    rcases hz.mp h with h | h <;> simp [h]
+  next h =>
+    have he : w.toNat ≠ 9223372036854775808 := fun e => h (hz.mpr (Or.inr e))
+    simp [he]
+
+theorem min_key_nat (w : Word) : (minimumKey w).toNat = keyNat w.toNat := by
+  unfold minimumKey keyNat
+  rw [order_key_nat,normalize_nat]
+  rfl
+
+theorem max_key_nat (w : Word) : (maximumKey w).toNat = 18446744073709551615-keyNat w.toNat := by
+  unfold maximumKey
+  rw [BitVec.toNat_not,min_key_nat]
+
+theorem finite_key_reference (w : Word) (maximum : Bool) :
+    finiteKeyRef w.toNat maximum =
+      if finite w then some (if maximum then (maximumKey w).toNat else (minimumKey w).toNat) else none := by
+  {{PROOF}}
+
+theorem min_key_value_order (a b : Word) : keyNat a.toNat < keyNat b.toNat ↔ value a < value b := by
+  rw [←min_key_nat,←min_key_nat,←BitVec.lt_def]
+  exact minimum_key_lt a b
+
+theorem max_key_value_order (a b : Word) :
+    18446744073709551615-keyNat a.toNat < 18446744073709551615-keyNat b.toNat ↔ value b < value a := by
+  rw [←max_key_nat,←max_key_nat,←BitVec.lt_def]
+  exact maximum_key_lt a b
+
+theorem min_key_value_eq (a b : Word) : keyNat a.toNat = keyNat b.toNat ↔ value a = value b := by
+  rw [←min_key_nat,←min_key_nat,BitVec.toNat_inj]
+  exact minimum_key_eq a b
+
+theorem max_key_value_eq (a b : Word) :
+    18446744073709551615-keyNat a.toNat = 18446744073709551615-keyNat b.toNat ↔ value a = value b := by
+  rw [←max_key_nat,←max_key_nat,BitVec.toNat_inj]
+  exact maximum_key_eq a b
+
+end AxiomAD.L4Campaign.KeyArithmeticBridge

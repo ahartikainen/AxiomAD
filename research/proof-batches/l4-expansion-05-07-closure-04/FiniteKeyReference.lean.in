@@ -1,0 +1,20 @@
+import Mathlib.Data.Nat.Basic
+
+namespace AxiomAD.L4Campaign.FiniteKeyReference
+set_option autoImplicit false
+
+def canonicalNat (w : Nat) : Nat := if w = 9223372036854775808 then 0 else w
+
+def keyNat (w : Nat) : Nat :=
+  let n := canonicalNat w
+  if n < 9223372036854775808 then n+9223372036854775808 else 18446744073709551615-n
+
+def finiteKeyRef (w : Nat) (maximum : Bool) : Option Nat :=
+  if w / 4503599627370496 % 2048 = 2047 then none
+  else some (if maximum then 18446744073709551615-keyNat w else keyNat w)
+
+theorem signed_zero_policy (maximum : Bool) :
+    finiteKeyRef 0 maximum = finiteKeyRef 9223372036854775808 maximum := by
+  {{PROOF}}
+
+end AxiomAD.L4Campaign.FiniteKeyReference
