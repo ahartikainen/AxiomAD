@@ -32,6 +32,18 @@ HASH_BINDINGS = {
     ('expansion57-regressions.json', 'layout_sha256'): 'layout_policy.rs',
     ('expansion57-regressions.json', 'test_sha256'): 'expansion57_tests.rs',
 }
+NEXT_VERSION = 'l4-expansion-05-07-closure-01'
+NEXT_BINDINGS = {
+    ('structured-workspace/report.json', 'source_sha256'): 'structured_workspace.rs',
+    ('structured-workspace/report.json', 'proof_sha256'): 'StructuredWorkspaceProof.lean',
+    ('structured-workspace/report.json', 'lock_sha256'): 'structured-workspace.lock.json',
+    ('structured-next.json', 'source_sha256'): 'structured_workspace.rs',
+    ('structured-next.json', 'adapter_sha256'): 'structured_next.rs',
+    ('structured-next.json', 'test_sha256'): 'structured_next_tests.rs',
+    ('structured-next.json', 'seeded_sha256'): 'seeded.rs',
+    ('structured-next.json', 'policy_sha256'): 'seed_policy.rs',
+    ('structured-next.json', 'layout_sha256'): 'layout_policy.rs',
+}
 REQUIRED_03 = set(list(HASH_BINDINGS)[:8])
 REQUIRED_04 = set(list(HASH_BINDINGS)[:13])
 LOCK_SOURCES = {
@@ -51,10 +63,14 @@ def digest(root: Path, relative: str) -> str:
 
 def check_manifest(manifest: dict, root: Path = ROOT) -> dict:
     version = manifest['batch_id']
-    if version not in ('l4-expansion-03', 'l4-expansion-04', 'l4-expansion-05-07'):
+    if version not in ('l4-expansion-03', 'l4-expansion-04', 'l4-expansion-05-07', NEXT_VERSION):
         raise ValueError(f'Unsupported preflight manifest: {version}')
     required = (REQUIRED_03 if version.endswith('03') else REQUIRED_04 if version.endswith('04')
                 else set(HASH_BINDINGS))
+    bindings = dict(HASH_BINDINGS)
+    if version == NEXT_VERSION:
+        bindings.update(NEXT_BINDINGS)
+        required |= set(NEXT_BINDINGS)
     found = {}
     for problem in manifest['problems']:
         for gate in problem.get('require_json', []):
@@ -64,7 +80,7 @@ def check_manifest(manifest: dict, root: Path = ROOT) -> dict:
             pair = (gate['path'], keys[0])
             if len(keys) != 1 or gate.get('root') != 'scratch' or pair not in required or pair in found:
                 raise ValueError(f'Unknown or duplicate hash gate: {gate}')
-            expected = digest(root, CAMPAIGN + HASH_BINDINGS[pair])
+            expected = digest(root, CAMPAIGN + bindings[pair])
             if gate['equals'] != expected:
                 raise ValueError(f'Stale manifest hash for {pair}: {gate["equals"]} != {expected}')
             found[pair] = expected
@@ -80,7 +96,7 @@ def check_manifest(manifest: dict, root: Path = ROOT) -> dict:
             if digest(root, path) != expected:
                 raise ValueError(f'Stale locked source: {name}: {path}')
         locked[name] = len(entries)
-    if version == 'l4-expansion-05-07':
+    if version in ('l4-expansion-05-07', NEXT_VERSION):
         name = 'workspace-policy.lock.json'
         entries = json.loads((root / CAMPAIGN / name).read_text())['source_sha256']
         native = json.loads((root / CAMPAIGN / 'source-baseline.json').read_text())['files']
@@ -88,6 +104,19 @@ def check_manifest(manifest: dict, root: Path = ROOT) -> dict:
             ('seeded.rs', 'seed_policy.rs', 'source-baseline.json', 'WorkspaceNativeProof.lean',
              'ExpansionLoops.lean', 'run_workspace_native.py')}
         required_sources |= {'research/runtime/rust/src/' + p for p in native}
+        required_sources |= {'scripts/NativeIntegrity.lean', 'scripts/ResearchAudit.lean'}
+        if set(entries) != required_sources:
+            raise ValueError(f'Unexpected lock source inventory: {name}')
+        for path, expected in entries.items():
+            if digest(root, path) != expected:
+                raise ValueError(f'Stale locked source: {name}: {path}')
+        locked[name] = len(entries)
+    if version == NEXT_VERSION:
+        name = 'structured-workspace.lock.json'
+        entries = json.loads((root / CAMPAIGN / name).read_text())['source_sha256']
+        required_sources = {CAMPAIGN + p for p in
+            ('structured_workspace.rs', 'StructuredWorkspaceProof.lean', 'ExpansionLoops.lean',
+             'run_structured_workspace.py', 'run_workspace_native.py', 'workspace-policy.lock.json')}
         required_sources |= {'scripts/NativeIntegrity.lean', 'scripts/ResearchAudit.lean'}
         if set(entries) != required_sources:
             raise ValueError(f'Unexpected lock source inventory: {name}')

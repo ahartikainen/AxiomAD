@@ -240,3 +240,41 @@ builder, classical derivative implementation or floating-point error radii.
 The native wrapper, complete mean/SD and matrix builders, numerical enclosures,
 production integration, memory allocator refinement and ledger closure remain
 open. No obligation is marked certified merely by a passing helper proof.
+
+## Expansions 05–07 closure continuation 01
+
+The new manifest retains the preceding twelve checks and adds two independent
+checks. It uses the same manual `current` dispatch and compact combined ZIP.
+No previously locked native source or registered L4 scope has changed.
+
+`structured_workspace.rs` is a standalone staged module, extracted byte for
+byte with the pinned Charon/Aeneas toolchain. Five native contracts establish:
+
+- exact selected-output dense seed initialization, including rejection;
+- exact contiguous arena boundaries, capacity and boundary-count rejection;
+- exact region widths, bounds and pairwise nonoverlap (zero-width spans occupy
+  no cells);
+- the complete sample-SD suffix including mean division, centered squares,
+  variance division and final square root, matching `ExpansionLoops.lean`;
+- chronological operands, exact suffix length and final tape coordinate.
+
+`structured-workspace.lock.json` pins the generated definitions, mathematical
+specifications, audited theorem types, toolchain revisions and all relevant
+source bytes. The audit explicitly excludes generated codegen helpers from the
+registered theorem dependency closure. It does not certify heap allocation
+failure behavior, machine code, a general reusable arena allocator, numerical
+SD accuracy or the public seeded AD wrapper.
+
+`structured_next.rs` integrates the native components as alternate staged
+entry points: selected-output AD, a complete SD plan composed from the earlier
+verified prefix and new suffix, and a complete matrix plan with checked region
+boundaries. The adapters, including opcode translation and matrix cell loops,
+are regression-tested rather than proved end to end. Tests compare against the
+previous staged builders for small and boundary shapes and check dense seed
+results, rejected inputs and exact capacity. Three compiled Rust mutations
+must fail their specific assertions. No existing certified API is modified.
+
+The manifest preflight also checks the new source, adapter, test and lock
+pins while retaining compatibility with all earlier expansion manifests.
+All historical whole-library obligations remain open until their complete
+native, numerical and production integration evidence is registered.
