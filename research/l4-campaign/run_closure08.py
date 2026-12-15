@@ -26,8 +26,8 @@ OLD_LOCKS = {
     CLASSICAL_LOCK: 'e13321840dc5af5a285c4a80fdae5aa7dc8ffed7e76b2f3fd9715b3bb7b27d45',
     previous.CORE: '57c780d28b70bf440f75cc1e9a0d725128b239eb51c079b7fed50797d40bd6c8',
 }
-# Only import routing changes. Each old generated extraction module is a
-# projection of the single fresh native_guards extraction in Closure 07.
+# Generated import routing and a narrowly scoped bind-proof adaptation are
+# needed when using the single fresh native_guards extraction in Closure 07.
 # That audit matches all 202 reviewed generated snapshot blocks.
 ALIASES = {'RoundedGraphExtraction', 'RoundedLocalExtraction',
            'RoundedFmaSqrtExtraction', 'RoundedDivExtraction', 'RoundedHullExtraction',
@@ -64,6 +64,30 @@ TRANSPORT = [NS+'NativeSeededTransport.'+n for n in ('project_get','wrapper_tran
 CLASSICAL = [NS+'NativeSeededClassical.'+n for n in ('zero_certified','seeded_wrapper_classical')]
 CORE_TARGET = NS+'SeededCoreComposition.dense_core_classical'
 
+# The historical endpoint projection imports Aeneas.Std.Scalar. The full
+# NativeGuards module imports Aeneas, where these binds elaborate as Std.bind.
+# GitHub run 49625834125 reached the endpoint proof but bind_tc_ok did not
+# match. Adapt only the exact affected tactic lines, AFTER the source lock
+# checks. Do not edit the historical sources, statements, or locks.
+BIND_REPLAY_FIXES = {
+    'NativeRoundedEndpointProof': (
+        ('  simp only [lift, bind_tc_ok]\n', '  simp only [lift, bind_ok]\n', 1),
+        ('    simp only [sign_result,lift,bind_tc_ok]\n',
+         '    simp only [sign_result,lift,bind_ok]\n', 2),
+    ),
+    'NativeRoundedBoundsProof': (
+        ('    simp only [bind_tc_ok]\n', '    simp only [bind_ok]\n', 1),
+    ),
+}
+
+
+def replay_bind_proofs(module, text):
+    for before, after, count in BIND_REPLAY_FIXES.get(module, ()):
+        if text.count(before) != count:
+            raise ValueError(f'bind replay tactic inventory changed: {module}')
+        text = text.replace(before, after)
+    return text
+
 
 def sources():
     for path, expected in OLD_LOCKS.items():
@@ -95,7 +119,7 @@ def sources():
                 raise ValueError(f'unreviewed or out-of-order import: {name}: {dep}')
             return m[0]
         text = re.sub(r'(?m)^((?:public )?import )([A-Za-z0-9_.]+)$', imports, raw.decode())
-        result[module] = text
+        result[module] = replay_bind_proofs(module, text)
         available.add(module)
     if used_aliases != ALIASES:
         raise ValueError('generated import routing inventory changed')
@@ -128,7 +152,8 @@ def main(args):
               'native_ad_wrapper_refinement':False,'transport_replayed':False,
               'classical_bridge_replayed':False,'fresh_wrapper_replayed':False,
               'classical_dependencies':len(CHAIN),'module_source_sha256':{},
-              'new_theorem_fingerprints':{}}
+              'new_theorem_fingerprints':{},
+              'bind_replay_fixes':{m:sum(n for _,_,n in rows) for m,rows in BIND_REPLAY_FIXES.items()}}
     try:
         # The same audit and mutations as Closure 07, in a fresh directory.
         previous.native(SimpleNamespace(mathlib=args.mathlib,aeneas=args.aeneas,
@@ -178,7 +203,8 @@ def main(args):
         compile_module('NativeSeededTransport',(HERE/'NativeSeededTransport.lean').read_text(encoding='utf-8'),inspect=TRANSPORT)
         report['transport_replayed']=True
         # All input proof modules are hash-bound and kernel checked. The
-        # remapped extraction imports never introduce axioms or stub bodies.
+        # remapped imports and guarded bind simplifications never introduce
+        # axioms, new premises, weakened statements or stub bodies.
         for name,text in chain.items():
             compile_module(name,text,targets=[CORE_TARGET] if name=='SeededCoreComposition' else [])
         compile_module('NativeSeededClassicalProof',(HERE/'NativeSeededClassicalProof.lean').read_text(encoding='utf-8'),targets=CLASSICAL)

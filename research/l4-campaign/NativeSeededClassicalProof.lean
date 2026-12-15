@@ -108,14 +108,14 @@ theorem seeded_wrapper_classical (x : Inputs) (a : Slice Bool) (c : Code) (s : I
       rw [hp]
       unfold exportedReal
       by_cases h : a.val[i]? = some false
-      · simp only [if_pos h]; exact zero_certified
-      · simp only [if_neg h]; exact pair_error _ _ (hadj i hi')
+      · simp only [ite_eq_left h]; exact zero_certified
+      · simp only [ite_eq_right h]; exact pair_error _ _ (hadj i hi')
     · intro i hi hf
       have hi' : i < core.2.val.length := by rwa [hAdjLen] at hi
       have hproj : i < (ActivityComposition.project z a.val core.2.val).length := by rwa [hlen]
       have hg := congrArg (fun ys : List Pair => ys[i]?) hadjOut
       rw [List.getElem?_eq_getElem hi,List.getElem?_eq_getElem hproj] at hg
-      rw [Option.some.inj hg,NativeSeededTransport.project_get z a.val core.2.val i hi' hproj,if_pos hf]
+      rw [Option.some.inj hg,NativeSeededTransport.project_get z a.val core.2.val i hi' hproj,ite_eq_left hf]
     · intro i hi hin
       have hi' : i < core.2.val.length := by rwa [hAdjLen] at hi
       have hproj : i < (ActivityComposition.project z a.val core.2.val).length := by rwa [hlen]
@@ -124,10 +124,10 @@ theorem seeded_wrapper_classical (x : Inputs) (a : Slice Bool) (c : Code) (s : I
       rw [Option.some.inj hg,NativeSeededTransport.project_get z a.val core.2.val i hi' hproj]
       unfold exportedPartial
       by_cases h : a.val[i]? = some false
-      · simp only [if_pos h]
+      · simp only [ite_eq_left h]
         refine ⟨differentiableAt_const _,?_⟩
         simpa [jet] using zero_certified
-      · simp only [if_neg h]
+      · simp only [ite_eq_right h]
         exact hpartial i hi' (by rwa [hmLen])
 
 end AxiomAD.L4Campaign.NativeSeededClassical

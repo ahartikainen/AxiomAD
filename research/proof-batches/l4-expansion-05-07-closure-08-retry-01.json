@@ -1,0 +1,278 @@
+{
+  "batch_id": "l4-expansion-05-07-closure-08-retry-01",
+  "description": "Retry only the failed Closure 08 classical bridge after guarded native-bind replay compatibility fixes. The independent Closure 07 Rust regression task passed in run 49625834125 and is not rescheduled. No certification promotion.",
+  "problems": [
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_closure08.py",
+              "--mathlib",
+              "{mathlib}",
+              "--aeneas",
+              "{aeneas}",
+              "--nightly",
+              "{nightly}",
+              "--memory-mib",
+              "{memory_mib}",
+              "--output",
+              "{scratch}/seeded-classical"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "seeded-classical/*.log",
+          "root": "scratch"
+        },
+        {
+          "glob": "seeded-classical/wrapper/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "seeded-classical/wrapper/*.log",
+          "root": "scratch"
+        },
+        {
+          "glob": "seeded-classical/wrapper/NativeGuards.generated.lean",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "214-l4-seeded-classical-bridge",
+      "id": "closure08-native-seeded-classical-bridge",
+      "kind": "command",
+      "mathlib": true,
+      "native": true,
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "exploratory_classical_bridge",
+          "key": [
+            "certification"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "fresh_wrapper_replayed"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "transport_replayed"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "classical_bridge_replayed"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "dense_core_classical_replayed"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 25,
+          "key": [
+            "classical_dependencies"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 2,
+          "key": [
+            "new_classical_targets"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 0,
+          "key": [
+            "public_classical_extra_premises"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_ad_wrapper_refinement"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "matrix_outer_adapter_refinement"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "extrema_ad_adapter_refinement"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "production_allocator_refinement"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "a681cfe7346e5cf76853b34b3907b386b978d06ba360d4499e769b14ee446fe2",
+          "key": [
+            "module_source_sha256",
+            "NativeSeededTransport"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "3329254df9d8913dae7264462a91c6e3ae23f609562f84dff94d46984eff461b",
+          "key": [
+            "module_source_sha256",
+            "NativeSeededClassicalProof"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "NativeRoundedBoundsProof": 1,
+            "NativeRoundedEndpointProof": 3
+          },
+          "key": [
+            "bind_replay_fixes"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "057531b5d5a89a5d6accbe99b5aa24899256c5ba097907760bb611b0c8dd4e27",
+          "key": [
+            "module_source_sha256",
+            "NativeRoundedEndpointProof"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "a5dcf7332e07560e96b4f696bc4f389007e0daf2d2aeaed9d8a07c530c93dd3b",
+          "key": [
+            "module_source_sha256",
+            "NativeRoundedBoundsProof"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "94f175195a56293889d03d724224b442ee8a6627b4a8c2f24ebfa84eae6694d6",
+          "key": [
+            "new_theorem_fingerprints",
+            "NativeSeededTransport",
+            "AxiomAD.L4Campaign.NativeSeededTransport.project_get"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "693a491f1b7eef0996f20855a58c2a3559883e8fd48cf4c98bcfbbd0102aa714",
+          "key": [
+            "new_theorem_fingerprints",
+            "NativeSeededTransport",
+            "AxiomAD.L4Campaign.NativeSeededTransport.wrapper_transport"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "60f9fe7cb1762fc68104b9bdddb48b5321281960bbfe252ee55d27256189a859",
+          "key": [
+            "new_theorem_fingerprints",
+            "SeededCoreComposition",
+            "AxiomAD.L4Campaign.SeededCoreComposition.dense_core_classical"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "9a0fe3b366c701a5534431c1413a3112793e94fe0fa2c3ef9771458a7df4be3a",
+          "key": [
+            "new_theorem_fingerprints",
+            "NativeSeededClassicalProof",
+            "AxiomAD.L4Campaign.NativeSeededClassical.zero_certified"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "e9afa9e747462f3be742cf7e420c8ad08008f64b3c8783466416175be6e7fd19",
+          "key": [
+            "new_theorem_fingerprints",
+            "NativeSeededClassicalProof",
+            "AxiomAD.L4Campaign.NativeSeededClassical.seeded_wrapper_classical"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 3600,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"status\"] == \"passed\" and p[\"whole_library_l4\"] is False",
+          "{scratch}/seeded-classical/report.json"
+        ]
+      ]
+    }
+  ],
+  "schema_version": 1
+}

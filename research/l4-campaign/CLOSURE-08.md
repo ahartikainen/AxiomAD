@@ -42,3 +42,43 @@ or run `current` after applying both patches: the Closure 08 native audit
 subsumes the Closure 07 native replay, and the unchanged regression task is
 included. Record successful run receipts with the existing atlas generator;
 never record a local or failed run as hosted success.
+
+## Retry 01: native bind compatibility
+
+Hosted batch #41 (run `49625834125`, commit
+`f8176b7b2f21b5b910bacd8f79c3a411314b95f9`) was incomplete. Its independent
+Closure 07 compiled regression task passed (43 tests and three mutation
+controls), and its classical-bridge task completed the fresh locked Closure 07
+extraction, proof replay and mutation checks as well as `NativeSeededTransport`.
+The latter task stopped in `NativeRoundedEndpointProof`: `bind_tc_ok` did not
+simplify the binds in the full native extraction. The specialization was not
+reached. Do not record that incomplete batch in the reviewed full-run ledger.
+
+The retry adapts the exact affected tactic lines in the temporary replay
+sources, *after* verifying each historical source hash. The full extraction
+uses the native `Std.bind` form, whose simplification theorem is `bind_ok`.
+The endpoint module needs three such changes and the bounds module one. The
+historical source files, generated snapshot definitions, theorem statements,
+production code and contract locks remain unchanged. The manifest checks the
+exact transformed source hashes and the adaptation inventory. No linter,
+axiom check, proof goal or certification gate is disabled.
+
+The versioned `l4-expansion-05-07-closure-08-retry-01.json` manifest runs only
+the failed classical bridge task. It retains the required fresh exact-wrapper
+replay and all previous success gates. The successful independent Rust
+regression is not rescheduled. The atlas continues to count only successful
+full-manifest receipts as reviewed evidence; the partial success is recorded
+here rather than promoted to a new registered L4 path.
+
+Local validation of Retry 01 recompiled the exact archived extraction from
+run #41 (SHA-256 matches the Closure 07 extraction lock), replayed all four
+wrapper support/proof modules and matched all 233 of their declaration
+fingerprints. All 25 historical classical modules, the retained dense-core
+classical proof and the two new classical wrapper targets passed Lean 4.36.0
+with warnings as errors and the kernel axiom audit. The final specialization
+needed only five deprecated `if_pos`/`if_neg` theorem names replaced by
+`ite_eq_left`/`ite_eq_right`; its statement and postcondition are unchanged.
+The retry gates additionally bind the two transport, one dense-core and two
+classical target fingerprints from the local replay. These are exploratory
+retry expectations, not new production certification registrations. A new
+hosted fresh-extraction replay of this repaired chain is still required.
