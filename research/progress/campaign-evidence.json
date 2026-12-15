@@ -1,0 +1,254 @@
+{
+  "policy": "Reviewed successful full-batch GitHub Actions summaries. Historical evidence only; never promotes a maturity level. New runs must bind the audited commit and manifest.",
+  "repository": "ahartikainen/AxiomAD",
+  "runs": [
+    {
+      "manifest": "research/proof-batches/l4-expansion-05-07-closure-01.json",
+      "manifest_sha256": "5e001089822374506f6cf6ef53177219c7510087f4cbcaf496d08047005e3006",
+      "summary": {
+        "all_shards_collected": true,
+        "batch_id": "l4-expansion-05-07-closure-01",
+        "collected_shards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "commit": "85547fbb8f8f50835a991c5b8315c7bdc2977db7",
+        "counts": {
+          "blocked": 0,
+          "check_passed": 14,
+          "failed": 0,
+          "not_run": 0,
+          "proved": 0,
+          "running": 0
+        },
+        "created_at": "2026-12-14T03:42:03.487761+00:00",
+        "expected_shards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "missing_shards": [],
+        "plan_sha256": "ec5b8f4f44ddfcca11a47767fd0f10f54b0a6f1a78f1fa12f40123715b623427",
+        "proof_batch_status": "passed",
+        "repository": "ahartikainen/AxiomAD",
+        "run_attempt": 1,
+        "run_id": 49206611486,
+        "schema_version": 1
+      }
+    },
+    {
+      "manifest": "research/proof-batches/l4-expansion-05-07-closure-02.json",
+      "manifest_sha256": "b556b45cddb82a932ffec951f1789b46024b4d415cfba869ea15e603d297c8b8",
+      "summary": {
+        "all_shards_collected": true,
+        "batch_id": "l4-expansion-05-07-closure-02",
+        "collected_shards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "commit": "99066208bb6a16562dd6ee2f0809cc36e9b52628",
+        "counts": {
+          "blocked": 0,
+          "check_passed": 16,
+          "failed": 0,
+          "not_run": 0,
+          "proved": 0,
+          "running": 0
+        },
+        "created_at": "2026-12-14T04:30:44.059751+00:00",
+        "expected_shards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "missing_shards": [],
+        "plan_sha256": "e3ad77af68449b662581a35d62ff5d4f158c6043a555b4b80e4e3d922c74b1b9",
+        "proof_batch_status": "passed",
+        "repository": "ahartikainen/AxiomAD",
+        "run_attempt": 1,
+        "run_id": 49212208697,
+        "schema_version": 1
+      }
+    },
+    {
+      "manifest": "research/proof-batches/l4-expansion-05-07-closure-03.json",
+      "manifest_sha256": "44ca087f6eeaab023b2eea459f04e4ae6aaa0f9ad80ee91dfaa6375b6a94a38d",
+      "summary": {
+        "all_shards_collected": true,
+        "batch_id": "l4-expansion-05-07-closure-03",
+        "collected_shards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "commit": "0ffa49b9df6e308e12b1abcb01c10f32c7dcc604",
+        "counts": {
+          "blocked": 0,
+          "check_passed": 16,
+          "failed": 0,
+          "not_run": 0,
+          "proved": 63,
+          "running": 0
+        },
+        "created_at": "2026-12-14T06:18:58.861916+00:00",
+        "expected_shards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "missing_shards": [],
+        "plan_sha256": "af291d14fd245158af6e25c945889a24625d31e69c2424982511d02594ccf334",
+        "proof_batch_status": "passed",
+        "repository": "ahartikainen/AxiomAD",
+        "run_attempt": 1,
+        "run_id": 49225295554,
+        "schema_version": 1
+      }
+    },
+    {
+      "manifest": "research/proof-batches/l4-expansion-05-07-closure-04.json",
+      "manifest_sha256": "0df047f63451545548a5fcc0377a6e4d9bc26bec4157eb00d7b347298f9366c6",
+      "summary": {
+        "all_shards_collected": true,
+        "batch_id": "l4-expansion-05-07-closure-04",
+        "collected_shards": [
+          0,
+          1,
+          2
+        ],
+        "commit": "806bffd50c10037f3e718067ed5cc26a3a75a074",
+        "counts": {
+          "blocked": 0,
+          "check_passed": 2,
+          "failed": 0,
+          "not_run": 0,
+          "proved": 3,
+          "running": 0
+        },
+        "created_at": "2026-12-15T04:46:33.777405+00:00",
+        "expected_shards": [
+          0,
+          1,
+          2
+        ],
+        "missing_shards": [],
+        "plan_sha256": "0016cba53b9ce5389977c34fa1b04d11dc4987bd8fa4c56761f7a20473fc3ee3",
+        "proof_batch_status": "passed",
+        "repository": "ahartikainen/AxiomAD",
+        "run_attempt": 1,
+        "run_id": 49465201859,
+        "schema_version": 1
+      }
+    },
+    {
+      "manifest": "research/proof-batches/l4-expansion-05-07-closure-05.json",
+      "manifest_sha256": "072fa4a11735c160d8c01bd90360f0bab46cdb7cc19d028b6384ad3d524516c4",
+      "summary": {
+        "all_shards_collected": true,
+        "batch_id": "l4-expansion-05-07-closure-05",
+        "collected_shards": [
+          0,
+          1
+        ],
+        "commit": "5f6f58bd9c98aba4474eb3ffc5f30088b9b83e4c",
+        "counts": {
+          "blocked": 0,
+          "check_passed": 2,
+          "failed": 0,
+          "not_run": 0,
+          "proved": 0,
+          "running": 0
+        },
+        "created_at": "2026-12-15T05:20:31.721815+00:00",
+        "expected_shards": [
+          0,
+          1
+        ],
+        "missing_shards": [],
+        "plan_sha256": "a8ef97737686603bba9a777bcc844a6345759fda816dc3f0012097d384baa473",
+        "proof_batch_status": "passed",
+        "repository": "ahartikainen/AxiomAD",
+        "run_attempt": 1,
+        "run_id": 49469729053,
+        "schema_version": 1
+      }
+    }
+  ],
+  "schema_version": 1
+}
