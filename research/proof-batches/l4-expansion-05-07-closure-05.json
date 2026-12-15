@@ -1,0 +1,367 @@
+{
+  "batch_id": "l4-expansion-05-07-closure-05",
+  "description": "Incremental closure 05: exact native append/finalize and block composition, mathematical activity adapter and assembly contracts, staged matrix regressions. Prior campaign retained unchanged.",
+  "problems": [
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_closure05.py",
+              "native",
+              "--mathlib",
+              "{mathlib}",
+              "--aeneas",
+              "{aeneas}",
+              "--nightly",
+              "{nightly}",
+              "--memory-mib",
+              "{memory_mib}",
+              "--output",
+              "{scratch}/assembly"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "assembly/*.log",
+          "root": "scratch"
+        },
+        {
+          "glob": "assembly/MatrixAssembly.generated.lean",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "210-l4-native-assembly",
+      "id": "closure05-native-assembly",
+      "kind": "command",
+      "mathlib": true,
+      "native": true,
+      "require_json": [
+        {
+          "equals": "native_append_and_finish_components_only",
+          "key": [
+            "certification"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "contract_lock_matches"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 203,
+          "key": [
+            "declarations"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "b84073ee7cb218a709b139aa9dbc25513cc463d3e58c58c189f11255a2470d2e",
+          "key": [
+            "extracted_sha256"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "extrema_ad_adapter_refinement"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "86312442908b0516bd72a335d0ba1ad8b050cb7c10be01d88d9a0a34f2fc20e1",
+          "key": [
+            "lock_sha256"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "matrix_outer_adapter_refinement"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "reject_exact_capacity": "fresh extraction and kernel proof rejected",
+            "wrong_final_count": "fresh extraction and kernel proof rejected"
+          },
+          "key": [
+            "mutations"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_ad_wrapper_refinement"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 3,
+          "key": [
+            "native_composition_targets"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 2,
+          "key": [
+            "native_targets"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "production_allocator_refinement"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 0,
+          "key": [
+            "public_native_extra_premises"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 16,
+          "key": [
+            "reference_targets"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "research/l4-campaign/ActivityComposition.lean": "0cd3d0181e08f8d91e97d79267cbbbc60595f8ff76fbb1b7f4c45b18d0eb80f4",
+            "research/l4-campaign/MatrixAssemblyReference.lean": "00f3c8faecbf160882239e5d7d08720e64b5924713fae3d49ea5460c13990f98",
+            "research/l4-campaign/NativeMatrixAssemblyProof.lean": "2620e1345c503a33f170fdccf34991f34a7e198e7d3324fb8ad448544f806d27",
+            "research/l4-campaign/matrix-grid.lock.json": "635286911c08006514434727317d18219cdfe6e204fde4c80c226817e9081d79",
+            "research/l4-campaign/matrix_assembly.rs": "a1f6ca00be1b4228a3048d3f4f8489c94a0e7d48272d2bfdd24a534d6f40d208",
+            "research/l4-campaign/matrix_assembly_adapter.rs": "fdea9feeba2d5163f8e631ea7620d3b7395d3d98b53cc7cc7d927ad2a643be62",
+            "research/l4-campaign/matrix_assembly_tests.rs": "d80c305e1dea3c2863360a9bf39b39159c513b80a7b93aab6c1fcbe0ba6fe1c1",
+            "research/l4-campaign/run_closure05.py": "53ca5e5387d2ccb485bcddb566429e972f44df8fa6999f98f25fd58fc87d80dd",
+            "research/l4-campaign/run_workspace_native.py": "c756a31e63e0944ac9c426f27ec83a7ea9eaffea4757f95f79510a1bbb913310",
+            "research/l4-campaign/structured-selection.lock.json": "faefc43ca50859efbf7033a7d2c2838f4c7ced5995d2e943fc1ed90ed2dc0e8e",
+            "research/l4-campaign/structured_matrix_grid.rs": "d2ecbcb0a75e4ad55e5f47b3c4d5c7d0b54024e3329cb187cb03c6b0f6da2dfe",
+            "research/l4-campaign/structured_selection.rs": "b9f2986a1976dbb565325a95be09bacc96e3a6603494b0de74e5d0cc4f750025",
+            "scripts/NativeIntegrity.lean": "4a556b813a196a470ecb3e9ba60b7c28cfe154f864779031e2d9a1e58d72a849",
+            "scripts/ResearchAudit.lean": "e40813f39fdcb9864b3d3dc0515a731bd1624eae74e395bcafb42680af926f44"
+          },
+          "key": [
+            "source_pins"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "a1f6ca00be1b4228a3048d3f4f8489c94a0e7d48272d2bfdd24a534d6f40d208",
+          "key": [
+            "source_sha256"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "assembly/report.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 1800,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"status\"] == \"passed\" and p[\"whole_library_l4\"] is False",
+          "{scratch}/assembly/report.json"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_closure05.py",
+              "regression",
+              "--toolchain",
+              "1.100.1",
+              "--output",
+              "{scratch}/assembly-regression"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "assembly-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "assembly-regression/*.log",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "211-l4-assembly-regressions",
+      "id": "closure05-assembly-regressions",
+      "kind": "command",
+      "mathlib": false,
+      "native": true,
+      "require_json": [
+        {
+          "equals": "candidate_only",
+          "key": [
+            "certification"
+          ],
+          "path": "assembly-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "86312442908b0516bd72a335d0ba1ad8b050cb7c10be01d88d9a0a34f2fc20e1",
+          "key": [
+            "lock_sha256"
+          ],
+          "path": "assembly-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "matrix_outer_adapter_refinement"
+          ],
+          "path": "assembly-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "reject_exact_capacity": "compiled Rust regression rejected",
+            "reverse_block_order": "compiled Rust regression rejected",
+            "wrong_final_count": "compiled Rust regression rejected",
+            "wrong_output_register": "compiled Rust regression rejected"
+          },
+          "key": [
+            "mutations"
+          ],
+          "path": "assembly-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "research/l4-campaign/ActivityComposition.lean": "0cd3d0181e08f8d91e97d79267cbbbc60595f8ff76fbb1b7f4c45b18d0eb80f4",
+            "research/l4-campaign/MatrixAssemblyReference.lean": "00f3c8faecbf160882239e5d7d08720e64b5924713fae3d49ea5460c13990f98",
+            "research/l4-campaign/NativeMatrixAssemblyProof.lean": "2620e1345c503a33f170fdccf34991f34a7e198e7d3324fb8ad448544f806d27",
+            "research/l4-campaign/matrix-grid.lock.json": "635286911c08006514434727317d18219cdfe6e204fde4c80c226817e9081d79",
+            "research/l4-campaign/matrix_assembly.rs": "a1f6ca00be1b4228a3048d3f4f8489c94a0e7d48272d2bfdd24a534d6f40d208",
+            "research/l4-campaign/matrix_assembly_adapter.rs": "fdea9feeba2d5163f8e631ea7620d3b7395d3d98b53cc7cc7d927ad2a643be62",
+            "research/l4-campaign/matrix_assembly_tests.rs": "d80c305e1dea3c2863360a9bf39b39159c513b80a7b93aab6c1fcbe0ba6fe1c1",
+            "research/l4-campaign/run_closure05.py": "53ca5e5387d2ccb485bcddb566429e972f44df8fa6999f98f25fd58fc87d80dd",
+            "research/l4-campaign/run_workspace_native.py": "c756a31e63e0944ac9c426f27ec83a7ea9eaffea4757f95f79510a1bbb913310",
+            "research/l4-campaign/structured-selection.lock.json": "faefc43ca50859efbf7033a7d2c2838f4c7ced5995d2e943fc1ed90ed2dc0e8e",
+            "research/l4-campaign/structured_matrix_grid.rs": "d2ecbcb0a75e4ad55e5f47b3c4d5c7d0b54024e3329cb187cb03c6b0f6da2dfe",
+            "research/l4-campaign/structured_selection.rs": "b9f2986a1976dbb565325a95be09bacc96e3a6603494b0de74e5d0cc4f750025",
+            "scripts/NativeIntegrity.lean": "4a556b813a196a470ecb3e9ba60b7c28cfe154f864779031e2d9a1e58d72a849",
+            "scripts/ResearchAudit.lean": "e40813f39fdcb9864b3d3dc0515a731bd1624eae74e395bcafb42680af926f44"
+          },
+          "key": [
+            "source_pins"
+          ],
+          "path": "assembly-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "assembly-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": [
+            "append_guards",
+            "append_prefix_and_order",
+            "exact_capacity_and_rejection",
+            "exact_matrix_plan",
+            "finish_guards"
+          ],
+          "key": [
+            "tests"
+          ],
+          "path": "assembly-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 5,
+          "key": [
+            "total_tests"
+          ],
+          "path": "assembly-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "assembly-regression/report.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"status\"] == \"passed\" and p[\"whole_library_l4\"] is False",
+          "{scratch}/assembly-regression/report.json"
+        ]
+      ]
+    }
+  ],
+  "schema_version": 1
+}
