@@ -308,3 +308,41 @@ mathematical bit adapter (including opposite signed zeros), and reuses the
 existing native `order_key` contract on a canonical input. Finite-word
 validation and extraction of the complete extrema adapter are not claimed
 by that module. Whole-library L4 remains open.
+
+### Closure 06: complete native extremum preparation
+
+The new `extrema_preparation.rs` component composes the exact previous
+finite-key array, unique minimum selection, and selected-seed initializer.
+It checks activity length, classifies every supplied input/direction word,
+rejects a tied winning key (including opposite signed zeros), and returns
+one winner and a complete dense seed array. Maximum uses reversed finite
+keys. `prepare_extremum_spec` proves the extracted combined function's
+exact admission, rejection, strict winner, and pointwise seed relation. The
+seed payload is generic: numerical validity of the weight and actual AD
+execution are still checked by the downstream rounded AD core.
+
+`run_closure06.py native` freshly extracts the combined Rust component and
+replays six relevant prior targets from their locked source bytes, relocating
+only the imports/namespaces and excluding unrelated grid/dot/SD/arena proofs.
+The new lock fingerprints all local definitions/theorem types and the runner
+checks the dependency closure, permitted axioms and zero extra propositional
+premises. Two fresh-extraction mutations must fail the exact wrapper proof:
+inverted activity shape and swapped weight/zero. Reusing the audited support
+modules for those probes requires all extracted non-wrapper bytes to match
+exactly; the unmutated renamed wrapper must pass first.
+
+The staged `extrema_prepared_ad` adapter converts native input words, calls
+the preparation component, and invokes the unchanged `seeded_ad` core. Its
+outer conversion and complete AD invocation are regression-tested, not
+native-refined. The 43-test suite includes six new tests, independent
+floating-point ordering and seed oracles, exact capacity, all activity
+patterns on the small three-input cases, and invalid-weight rejection. Three
+compiled mutation variants must be rejected by their intended assertions.
+
+The current manifest contains two independent checks only. The production
+registry, previous proof locks and 1,341 whole-library scope obligations are
+unchanged. The full seeded AD wrapper, outer extrema adapter, full matrix
+adapter, production allocator and broader registration remain open. The
+README atlas is regenerated with both new targets pending hosted evidence;
+record the successful full batch using `scripts/update_verification_progress.py
+--record-run RUN_ID` after it completes.

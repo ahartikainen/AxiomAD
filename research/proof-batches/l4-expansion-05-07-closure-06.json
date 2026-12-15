@@ -1,0 +1,429 @@
+{
+  "batch_id": "l4-expansion-05-07-closure-06",
+  "description": "Incremental closure 06: native extremum preparation composed from existing finite-key, strict selection and selected-seed contracts; exact admission/rejection and staged AD regressions. Earlier locks and manifests unchanged.",
+  "problems": [
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_closure06.py",
+              "native",
+              "--mathlib",
+              "{mathlib}",
+              "--aeneas",
+              "{aeneas}",
+              "--nightly",
+              "{nightly}",
+              "--memory-mib",
+              "{memory_mib}",
+              "--output",
+              "{scratch}/extremum-preparation"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "extremum-preparation/*.log",
+          "root": "scratch"
+        },
+        {
+          "glob": "extremum-preparation/*.generated.lean",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "212-l4-native-extremum-preparation",
+      "id": "closure06-native-extremum-preparation",
+      "kind": "command",
+      "mathlib": true,
+      "native": true,
+      "require_json": [
+        {
+          "equals": "native_extremum_preparation_component_only",
+          "key": [
+            "certification"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 535,
+          "key": [
+            "closure_constants"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "contract_lock_matches"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 403,
+          "key": [
+            "declarations"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "f6ecc74747b12562fb40f31b780ca632f303e8e32dc14001425268bdb13de835",
+          "key": [
+            "extracted_sha256"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "extrema_ad_adapter_refinement"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "edad6d19d92732061da612d6f4c34be0bd073abe501cc0df8aa2a4f56d7898d7",
+          "key": [
+            "lock_sha256"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "matrix_outer_adapter_refinement"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "invert_activity_shape": "fresh extraction and kernel proof rejected",
+            "swap_seed_weight_and_zero": "fresh extraction and kernel proof rejected"
+          },
+          "key": [
+            "mutations"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_ad_wrapper_refinement"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 1,
+          "key": [
+            "new_native_targets"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "production_allocator_refinement"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 0,
+          "key": [
+            "public_native_extra_premises"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 6,
+          "key": [
+            "reused_targets"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "research/l4-campaign/NativeExtremaPreparationProof.lean": "db92ed79f8431c8682251a1af2c7d2af2a9f91f25bb95bf8ff66c4ff5c6913d9",
+            "research/l4-campaign/StructuredMatrixGridProof.lean": "16c0604145a43551fdc115af50698125b5ffa1baa5bfcb72a3c28d8164472457",
+            "research/l4-campaign/StructuredSelectionProof.lean": "7f902cf924986378a0406510eafb4b990a3c5957afbcef3884175291952988c6",
+            "research/l4-campaign/StructuredWorkspaceProof.lean": "24a1eaa12f35f3d4cda6659680eb452561dd49ca2f16a8d9fdcc309c9782f763",
+            "research/l4-campaign/extrema_preparation.rs": "786ac8533edc49923e4a709ba25e0c8c43a29491b72847832011177b32976c12",
+            "research/l4-campaign/extrema_preparation_adapter.rs": "509e1b3d273bc2dc692f1107a3d0710471323ee930645f8c892021317656357e",
+            "research/l4-campaign/extrema_preparation_tests.rs": "3f0bc668a71c5b0b310f923270b0fbfdd0a21594c4b17ef2daafb46e7426532c",
+            "research/l4-campaign/layout_policy.rs": "add420e680b69d96c541ec9556005fe57ca3564fd3f998e1650c27dd922976a5",
+            "research/l4-campaign/matrix-grid.lock.json": "635286911c08006514434727317d18219cdfe6e204fde4c80c226817e9081d79",
+            "research/l4-campaign/run_closure05.py": "53ca5e5387d2ccb485bcddb566429e972f44df8fa6999f98f25fd58fc87d80dd",
+            "research/l4-campaign/run_closure06.py": "ead8f0fc7e323a2e9f9cd5da4cc0b9a1f170f07aedb364e3b66d432ed2dba4eb",
+            "research/l4-campaign/run_workspace_native.py": "c756a31e63e0944ac9c426f27ec83a7ea9eaffea4757f95f79510a1bbb913310",
+            "research/l4-campaign/seed_policy.rs": "3e9bdf97c56af4572015c0a0e3f5963f436ab01a20bce554e2ead6580a4fb9dd",
+            "research/l4-campaign/seeded.rs": "d6740f56220f45768d474bd89790c2d96087a2b54976eb534cba8468ba354e79",
+            "research/l4-campaign/source-baseline.json": "c6f134f68442ee02d12d59b4bac606e20035baa7464fb0184a08c576981a1a49",
+            "research/l4-campaign/structured-selection.lock.json": "faefc43ca50859efbf7033a7d2c2838f4c7ced5995d2e943fc1ed90ed2dc0e8e",
+            "research/l4-campaign/structured-workspace.lock.json": "fbc68f4094d40104ce0926d2f65b778779ef0c2de1d6743370e2f707a40d5ad7",
+            "research/l4-campaign/structured_matrix_grid.rs": "d2ecbcb0a75e4ad55e5f47b3c4d5c7d0b54024e3329cb187cb03c6b0f6da2dfe",
+            "research/l4-campaign/structured_selection.rs": "b9f2986a1976dbb565325a95be09bacc96e3a6603494b0de74e5d0cc4f750025",
+            "research/l4-campaign/structured_workspace.rs": "c46d8046ce530150dacb9af9a01bee88befa1c975dd72d1542df46c15083039b",
+            "research/proof-batches/l4-expansion-05-07-closure-04/FiniteKeyReference.lean.in": "aa1962e8bc4a409f2d4775db9ed621625321256fe1f6a6b9432c1b456b5f8cce",
+            "research/runtime/rust/src/exact_arithmetic.rs": "8dd6619987b96c02dea28cf2649346444e606d595674583d19a738237c0af00a",
+            "research/runtime/rust/src/exact_extended_arithmetic.rs": "52a0faf292e05a6f010abeac9dc25a289044e42f7690e54be5db7a73d9e3bb03",
+            "research/runtime/rust/src/exact_matvec.rs": "0825662d091a229afab6e9d5417a384e09d776bc9e4bd1564f160f330e465f64",
+            "research/runtime/rust/src/exact_negation.rs": "85db052c66585da32d4c08051457d4339676319fe0f3ccd99ccb91bd1e094499",
+            "research/runtime/rust/src/exact_ssa.rs": "c1d5301b40e73cfe344ca4853a9b744ee5c048ec89b111bea11e012e758933fb",
+            "research/runtime/rust/src/exact_ssa_extended.rs": "ef6fe3e38d59101b4fee2007c8b4043dfc16ecb54591cbedaa773440b8d92cea",
+            "research/runtime/rust/src/native_guards.rs": "deb7c95ec60724d4966422f67ef7803e5027f163fb4315bc4772533658b17533",
+            "research/runtime/rust/src/rounded_arithmetic.rs": "fe9e8f1f3131ff08f59eb980b129590566d7c8f4b502ca694f15ffd8c12247b4",
+            "research/runtime/rust/src/rounded_ssa.rs": "1aa7bc9c2083c03d7381f2593e1c7b8cedc1952c455bfc1e9597af410aee7f3a",
+            "research/runtime/rust/src/wide_rounded_arithmetic.rs": "5ddc5465f1d76570327cd895c42673a429e40dbfc06719d87e5f2d550f767bbb",
+            "scripts/NativeIntegrity.lean": "4a556b813a196a470ecb3e9ba60b7c28cfe154f864779031e2d9a1e58d72a849",
+            "scripts/ResearchAudit.lean": "e40813f39fdcb9864b3d3dc0515a731bd1624eae74e395bcafb42680af926f44"
+          },
+          "key": [
+            "source_pins"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "786ac8533edc49923e4a709ba25e0c8c43a29491b72847832011177b32976c12",
+          "key": [
+            "source_sha256"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "extremum-preparation/report.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 1800,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"status\"] == \"passed\" and p[\"whole_library_l4\"] is False",
+          "{scratch}/extremum-preparation/report.json"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_closure06.py",
+              "regression",
+              "--toolchain",
+              "1.100.1",
+              "--output",
+              "{scratch}/extremum-regression"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "extremum-regression/*.log",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "213-l4-extremum-ad-regressions",
+      "id": "closure06-extremum-ad-regressions",
+      "kind": "command",
+      "mathlib": false,
+      "native": true,
+      "require_json": [
+        {
+          "equals": "candidate_only",
+          "key": [
+            "certification"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "extrema_ad_adapter_refinement"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "edad6d19d92732061da612d6f4c34be0bd073abe501cc0df8aa2a4f56d7898d7",
+          "key": [
+            "lock_sha256"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "invert_activity_shape": "compiled Rust regression rejected",
+            "reverse_extremum": "compiled Rust regression rejected",
+            "swap_seed_weight_and_zero": "compiled Rust regression rejected"
+          },
+          "key": [
+            "mutations"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_ad_wrapper_refinement"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": [
+            "exact_capacity",
+            "exact_preparation_oracle",
+            "reject_shape_and_nonfinite",
+            "signed_zero_and_nonwinning_ties",
+            "staged_ad_equivalence",
+            "staged_ad_rejection"
+          ],
+          "key": [
+            "new_tests"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "research/l4-campaign/NativeExtremaPreparationProof.lean": "db92ed79f8431c8682251a1af2c7d2af2a9f91f25bb95bf8ff66c4ff5c6913d9",
+            "research/l4-campaign/StructuredMatrixGridProof.lean": "16c0604145a43551fdc115af50698125b5ffa1baa5bfcb72a3c28d8164472457",
+            "research/l4-campaign/StructuredSelectionProof.lean": "7f902cf924986378a0406510eafb4b990a3c5957afbcef3884175291952988c6",
+            "research/l4-campaign/StructuredWorkspaceProof.lean": "24a1eaa12f35f3d4cda6659680eb452561dd49ca2f16a8d9fdcc309c9782f763",
+            "research/l4-campaign/extrema_preparation.rs": "786ac8533edc49923e4a709ba25e0c8c43a29491b72847832011177b32976c12",
+            "research/l4-campaign/extrema_preparation_adapter.rs": "509e1b3d273bc2dc692f1107a3d0710471323ee930645f8c892021317656357e",
+            "research/l4-campaign/extrema_preparation_tests.rs": "3f0bc668a71c5b0b310f923270b0fbfdd0a21594c4b17ef2daafb46e7426532c",
+            "research/l4-campaign/layout_policy.rs": "add420e680b69d96c541ec9556005fe57ca3564fd3f998e1650c27dd922976a5",
+            "research/l4-campaign/matrix-grid.lock.json": "635286911c08006514434727317d18219cdfe6e204fde4c80c226817e9081d79",
+            "research/l4-campaign/run_closure05.py": "53ca5e5387d2ccb485bcddb566429e972f44df8fa6999f98f25fd58fc87d80dd",
+            "research/l4-campaign/run_closure06.py": "ead8f0fc7e323a2e9f9cd5da4cc0b9a1f170f07aedb364e3b66d432ed2dba4eb",
+            "research/l4-campaign/run_workspace_native.py": "c756a31e63e0944ac9c426f27ec83a7ea9eaffea4757f95f79510a1bbb913310",
+            "research/l4-campaign/seed_policy.rs": "3e9bdf97c56af4572015c0a0e3f5963f436ab01a20bce554e2ead6580a4fb9dd",
+            "research/l4-campaign/seeded.rs": "d6740f56220f45768d474bd89790c2d96087a2b54976eb534cba8468ba354e79",
+            "research/l4-campaign/source-baseline.json": "c6f134f68442ee02d12d59b4bac606e20035baa7464fb0184a08c576981a1a49",
+            "research/l4-campaign/structured-selection.lock.json": "faefc43ca50859efbf7033a7d2c2838f4c7ced5995d2e943fc1ed90ed2dc0e8e",
+            "research/l4-campaign/structured-workspace.lock.json": "fbc68f4094d40104ce0926d2f65b778779ef0c2de1d6743370e2f707a40d5ad7",
+            "research/l4-campaign/structured_matrix_grid.rs": "d2ecbcb0a75e4ad55e5f47b3c4d5c7d0b54024e3329cb187cb03c6b0f6da2dfe",
+            "research/l4-campaign/structured_selection.rs": "b9f2986a1976dbb565325a95be09bacc96e3a6603494b0de74e5d0cc4f750025",
+            "research/l4-campaign/structured_workspace.rs": "c46d8046ce530150dacb9af9a01bee88befa1c975dd72d1542df46c15083039b",
+            "research/proof-batches/l4-expansion-05-07-closure-04/FiniteKeyReference.lean.in": "aa1962e8bc4a409f2d4775db9ed621625321256fe1f6a6b9432c1b456b5f8cce",
+            "research/runtime/rust/src/exact_arithmetic.rs": "8dd6619987b96c02dea28cf2649346444e606d595674583d19a738237c0af00a",
+            "research/runtime/rust/src/exact_extended_arithmetic.rs": "52a0faf292e05a6f010abeac9dc25a289044e42f7690e54be5db7a73d9e3bb03",
+            "research/runtime/rust/src/exact_matvec.rs": "0825662d091a229afab6e9d5417a384e09d776bc9e4bd1564f160f330e465f64",
+            "research/runtime/rust/src/exact_negation.rs": "85db052c66585da32d4c08051457d4339676319fe0f3ccd99ccb91bd1e094499",
+            "research/runtime/rust/src/exact_ssa.rs": "c1d5301b40e73cfe344ca4853a9b744ee5c048ec89b111bea11e012e758933fb",
+            "research/runtime/rust/src/exact_ssa_extended.rs": "ef6fe3e38d59101b4fee2007c8b4043dfc16ecb54591cbedaa773440b8d92cea",
+            "research/runtime/rust/src/native_guards.rs": "deb7c95ec60724d4966422f67ef7803e5027f163fb4315bc4772533658b17533",
+            "research/runtime/rust/src/rounded_arithmetic.rs": "fe9e8f1f3131ff08f59eb980b129590566d7c8f4b502ca694f15ffd8c12247b4",
+            "research/runtime/rust/src/rounded_ssa.rs": "1aa7bc9c2083c03d7381f2593e1c7b8cedc1952c455bfc1e9597af410aee7f3a",
+            "research/runtime/rust/src/wide_rounded_arithmetic.rs": "5ddc5465f1d76570327cd895c42673a429e40dbfc06719d87e5f2d550f767bbb",
+            "scripts/NativeIntegrity.lean": "4a556b813a196a470ecb3e9ba60b7c28cfe154f864779031e2d9a1e58d72a849",
+            "scripts/ResearchAudit.lean": "e40813f39fdcb9864b3d3dc0515a731bd1624eae74e395bcafb42680af926f44"
+          },
+          "key": [
+            "source_pins"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "786ac8533edc49923e4a709ba25e0c8c43a29491b72847832011177b32976c12",
+          "key": [
+            "source_sha256"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 43,
+          "key": [
+            "total_tests"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 10,
+          "key": [
+            "verified_baseline_files"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "extremum-regression/report.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"status\"] == \"passed\" and p[\"whole_library_l4\"] is False",
+          "{scratch}/extremum-regression/report.json"
+        ]
+      ]
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,1 +1,1 @@
-research/proof-batches/l4-expansion-05-07-closure-05.json
+research/proof-batches/l4-expansion-05-07-closure-06.json
