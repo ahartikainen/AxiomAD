@@ -248,6 +248,40 @@
         "run_id": 49469729053,
         "schema_version": 1
       }
+    },
+    {
+      "manifest": "research/proof-batches/l4-expansion-05-07-closure-06.json",
+      "manifest_sha256": "dbb4da838672eab0739f45055ca8d1575ca4a6bc001cf46de642cd423eb3af2b",
+      "summary": {
+        "all_shards_collected": true,
+        "artifact_prefix": "axiomad-proof-batch-prove-complete-native-extremum-preparation-and-refresh-verificat--98d934ca339e--49525613790-1",
+        "batch_id": "l4-expansion-05-07-closure-06",
+        "collected_shards": [
+          0,
+          1
+        ],
+        "commit": "98d934ca339e53b2ac82a6993704639a129ced60",
+        "counts": {
+          "blocked": 0,
+          "check_passed": 2,
+          "failed": 0,
+          "not_run": 0,
+          "proved": 0,
+          "running": 0
+        },
+        "created_at": "2026-12-15T11:08:40.847312+00:00",
+        "expected_shards": [
+          0,
+          1
+        ],
+        "missing_shards": [],
+        "plan_sha256": "f333934689f781ae4e7afaadc89833fe94438cfc6588b733092020d7ebb85eff",
+        "proof_batch_status": "passed",
+        "repository": "ahartikainen/AxiomAD",
+        "run_attempt": 1,
+        "run_id": 49525613790,
+        "schema_version": 1
+      }
     }
   ],
   "schema_version": 1

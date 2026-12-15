@@ -17,7 +17,7 @@ not yet a released Rust/Python package or a general Stan/PyMC importer.
 
 [![AxiomAD whole-library verification atlas: 25 scoped L4 paths; 1341 open closure tasks](docs/verification-progress.svg)](docs/verification-progress.html)
 
-**25 registered scoped L4 paths** · 39 reference maturity groups · 169 operation labels · 1,341 open closure obligations. **Whole-library L4 remains open.** Latest reviewed batch: [run 49469729053](https://github.com/ahartikainen/AxiomAD/actions/runs/49469729053).
+**25 registered scoped L4 paths** · 39 reference maturity groups · 169 operation labels · 1,341 open closure obligations. **Whole-library L4 remains open.** Latest reviewed batch: [run 49525613790](https://github.com/ahartikainen/AxiomAD/actions/runs/49525613790).
 
 [Interactive offline dashboard](docs/verification-progress.html) (download the HTML and open it in a browser). Each circle is an item in its own inventory; click to inspect the scope, dependencies, evidence and remaining work. Green means registered native L4 for that exact scope. Other colors represent registered L0–L3/L5–L6; grey means no item-level maturity assessment. Outlines indicate supporting evidence, not certification. Counts across overlapping inventories must not be added as a completion percentage.
 

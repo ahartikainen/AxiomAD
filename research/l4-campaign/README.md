@@ -346,3 +346,39 @@ adapter, production allocator and broader registration remain open. The
 README atlas is regenerated with both new targets pending hosted evidence;
 record the successful full batch using `scripts/update_verification_progress.py
 --record-run RUN_ID` after it completes.
+
+### Closure 07: exact composition of the actual native seeded AD wrapper
+
+The previous Closure 06 full batch passed (run 49525613790). This round
+extracts the exact `seeded_ad`, `mask_inputs`, and `project_inactive` bodies
+from the staged `seeded.rs` child, together with the unchanged rounded core
+and the ten hash-checked registered native baseline source files. Only the
+unrelated child declarations are omitted from this isolated extraction. The
+Rust API and established locks are unchanged. Nine earlier extraction
+snapshots (202 declaration blocks) are compared byte-for-byte, and the dense
+core expression is checked against the previously reviewed Closure 03
+proof template. The same native `ActiveWord`, `Instruction` and bounded
+pair types are used throughout; no conversion premise is required.
+
+The new kernel theorem `seeded_wrapper_exact` gives equality of the complete
+extracted Rust wrapper with an independent activity/list specification
+composed around the actual rounded core. It proves exact shape admission,
+finite input validation, positive-zero inactive directions, input length
+preservation, unchanged dense seed traversal, and exact prefix projection
+of inactive adjoints. Native core rejection and Result failures propagate
+unchanged. Seven earlier admission, mask, projection and reference
+contracts are replayed in the combined extraction; three new theorems
+establish exact mask, projection and wrapper correspondence. Negative
+controls freshly extract modified wrapper bodies; a positive rename probe
+and byte-identical supporting definitions guard against false positives.
+
+The classical and independent numerical dense-core proof from Closure 03 is
+historical evidence, not freshly replayed by this incremental audit. The
+new equation is a native wrapper composition theorem, not yet a unified
+end-to-end classical/numerical certification or proof of the public
+production adapter and allocator. The next step is to transport the
+reviewed dense-core acceptance and error-enclosure theorems across this
+exact equation and discharge final activity/shape and registration gates.
+No whole-library obligation is promoted by this batch. The README atlas
+records Closure 06 as passed and displays the two new audit tasks as pending
+until the hosted Closure 07 proof batch completes.
