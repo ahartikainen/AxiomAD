@@ -1,0 +1,383 @@
+{
+  "batch_id": "l4-expansion-05-07-closure-08",
+  "description": "Fresh exact-wrapper replay, checked transport lemma and exploratory numerical/classical specialization; reuse only the relevant locked core chain. Retain the Closure 07 compiled regression task unchanged. No production L4 promotion.",
+  "problems": [
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_closure08.py",
+              "--mathlib",
+              "{mathlib}",
+              "--aeneas",
+              "{aeneas}",
+              "--nightly",
+              "{nightly}",
+              "--memory-mib",
+              "{memory_mib}",
+              "--output",
+              "{scratch}/seeded-classical"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "seeded-classical/*.log",
+          "root": "scratch"
+        },
+        {
+          "glob": "seeded-classical/wrapper/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "seeded-classical/wrapper/*.log",
+          "root": "scratch"
+        },
+        {
+          "glob": "seeded-classical/wrapper/NativeGuards.generated.lean",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "214-l4-seeded-classical-bridge",
+      "id": "closure08-native-seeded-classical-bridge",
+      "kind": "command",
+      "mathlib": true,
+      "native": true,
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "exploratory_classical_bridge",
+          "key": [
+            "certification"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "fresh_wrapper_replayed"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "transport_replayed"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "classical_bridge_replayed"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "dense_core_classical_replayed"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 25,
+          "key": [
+            "classical_dependencies"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 2,
+          "key": [
+            "new_classical_targets"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 0,
+          "key": [
+            "public_classical_extra_premises"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_ad_wrapper_refinement"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "matrix_outer_adapter_refinement"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "extrema_ad_adapter_refinement"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "production_allocator_refinement"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "a681cfe7346e5cf76853b34b3907b386b978d06ba360d4499e769b14ee446fe2",
+          "key": [
+            "module_source_sha256",
+            "NativeSeededTransport"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "94b854502434e0d0e58d0253d98fd1b04d518e941b5110461c5e3bd93c4b9eb1",
+          "key": [
+            "module_source_sha256",
+            "NativeSeededClassicalProof"
+          ],
+          "path": "seeded-classical/report.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 3600,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"status\"] == \"passed\" and p[\"whole_library_l4\"] is False",
+          "{scratch}/seeded-classical/report.json"
+        ]
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_closure07.py",
+              "regression",
+              "--toolchain",
+              "1.100.1",
+              "--output",
+              "{scratch}/seeded-wrapper-regression"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "seeded-wrapper-regression/*.log",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "215-l4-seeded-wrapper-regressions",
+      "id": "closure07-seeded-wrapper-regressions",
+      "kind": "command",
+      "mathlib": false,
+      "native": true,
+      "require_json": [
+        {
+          "equals": "candidate_only",
+          "key": [
+            "certification"
+          ],
+          "path": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "36ba62f07b649cb472887471b1ac07840b2c32520afaab98227bdea2d59a43df",
+          "key": [
+            "lock_sha256"
+          ],
+          "path": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "export_nonzero_inactive": "compiled Rust regression rejected",
+            "ignore_masked_direction": "compiled Rust regression rejected",
+            "seed_from_inputs": "compiled Rust regression rejected"
+          },
+          "key": [
+            "mutations"
+          ],
+          "path": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_ad_wrapper_refinement"
+          ],
+          "path": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": [
+            "dense_weighted_oracle",
+            "exact_shape_capacity",
+            "inactive_signed_zero_and_nonfinite",
+            "masking_and_projection_frame",
+            "rejection_and_unseeded_branch",
+            "repeated_operand_and_variable_seed"
+          ],
+          "key": [
+            "new_tests"
+          ],
+          "path": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": {
+            "research/l4-campaign/ActivityComposition.lean": "0cd3d0181e08f8d91e97d79267cbbbc60595f8ff76fbb1b7f4c45b18d0eb80f4",
+            "research/l4-campaign/NativeSeededWrapperProof.lean": "328ba93be51e1c2b43fa0e8542ae26f76c0afdc03a64e979a0701b5f41c4172e",
+            "research/l4-campaign/SeedPolicyProof.lean": "da5565488b86a27c1a3e750b9ce786b18bddd131270b2f18a8dc3760a5d36abf",
+            "research/l4-campaign/WorkspaceNativeProof.lean": "62e1c06cea1810afb94664300fca03dd3f0bf1572ecf13227f9d5e3500242d82",
+            "research/l4-campaign/layout_policy.rs": "add420e680b69d96c541ec9556005fe57ca3564fd3f998e1650c27dd922976a5",
+            "research/l4-campaign/matrix-assembly.lock.json": "86312442908b0516bd72a335d0ba1ad8b050cb7c10be01d88d9a0a34f2fc20e1",
+            "research/l4-campaign/run_closure05.py": "53ca5e5387d2ccb485bcddb566429e972f44df8fa6999f98f25fd58fc87d80dd",
+            "research/l4-campaign/run_closure07.py": "3ac7efe7657a9415f7db1d0d4858baa4c6837e0282b8d8291d6c5a629f01e63e",
+            "research/l4-campaign/run_workspace_native.py": "c756a31e63e0944ac9c426f27ec83a7ea9eaffea4757f95f79510a1bbb913310",
+            "research/l4-campaign/seed-policy.lock.json": "04f83438f54b175fe8d9ae04cc3f3295961da32ce75d1e79a7bb37381c2ad1d5",
+            "research/l4-campaign/seed_policy.rs": "3e9bdf97c56af4572015c0a0e3f5963f436ab01a20bce554e2ead6580a4fb9dd",
+            "research/l4-campaign/seeded.rs": "d6740f56220f45768d474bd89790c2d96087a2b54976eb534cba8468ba354e79",
+            "research/l4-campaign/seeded_wrapper_tests.rs": "43e0ca223f815c268f5fde83029868e3e671c0eac16c2205c5569cc1b966581f",
+            "research/l4-campaign/source-baseline.json": "c6f134f68442ee02d12d59b4bac606e20035baa7464fb0184a08c576981a1a49",
+            "research/l4-campaign/workspace-policy.lock.json": "ad79151abefade4580a891e704e0b71e561f8200e536e30e42b4272f16896477",
+            "research/proof-batches/l4-expansion-05-07-closure-03.json": "44ca087f6eeaab023b2eea459f04e4ae6aaa0f9ad80ee91dfaa6375b6a94a38d",
+            "research/proof-batches/l4-expansion-05-07-closure-03/SeededCoreComposition.lean.in": "57c780d28b70bf440f75cc1e9a0d725128b239eb51c079b7fed50797d40bd6c8",
+            "research/runtime/rust/src/exact_arithmetic.rs": "8dd6619987b96c02dea28cf2649346444e606d595674583d19a738237c0af00a",
+            "research/runtime/rust/src/exact_extended_arithmetic.rs": "52a0faf292e05a6f010abeac9dc25a289044e42f7690e54be5db7a73d9e3bb03",
+            "research/runtime/rust/src/exact_matvec.rs": "0825662d091a229afab6e9d5417a384e09d776bc9e4bd1564f160f330e465f64",
+            "research/runtime/rust/src/exact_negation.rs": "85db052c66585da32d4c08051457d4339676319fe0f3ccd99ccb91bd1e094499",
+            "research/runtime/rust/src/exact_ssa.rs": "c1d5301b40e73cfe344ca4853a9b744ee5c048ec89b111bea11e012e758933fb",
+            "research/runtime/rust/src/exact_ssa_extended.rs": "ef6fe3e38d59101b4fee2007c8b4043dfc16ecb54591cbedaa773440b8d92cea",
+            "research/runtime/rust/src/native_guards.rs": "deb7c95ec60724d4966422f67ef7803e5027f163fb4315bc4772533658b17533",
+            "research/runtime/rust/src/rounded_arithmetic.rs": "fe9e8f1f3131ff08f59eb980b129590566d7c8f4b502ca694f15ffd8c12247b4",
+            "research/runtime/rust/src/rounded_ssa.rs": "1aa7bc9c2083c03d7381f2593e1c7b8cedc1952c455bfc1e9597af410aee7f3a",
+            "research/runtime/rust/src/wide_rounded_arithmetic.rs": "5ddc5465f1d76570327cd895c42673a429e40dbfc06719d87e5f2d550f767bbb",
+            "research/verification/exact-arithmetic/ExactArithmetic.lean": "ed5fd8ca4285d02602d9b5da441923d70862dd9cf3f35301bcfd9c39ad00f372",
+            "research/verification/exact-extended-arithmetic/ExactExtendedArithmetic.lean": "87daac70695be8a20b1238e9960cba62cc27bd4a4d748260338f260b7c0e30b8",
+            "research/verification/exact-matvec/ExactMatvec.lean": "3c8634082ef36392def4092ecd4797bb85155ecf6a7c437affb0d38b8525d5a2",
+            "research/verification/exact-ssa-extended/ExactSsaExtended.lean": "70835ad00858ef244b5d589531428cca2bb4f78e2994eaf099d2fb7e797e8d3a",
+            "research/verification/exact-ssa/ExactSsa.lean": "37b700685d76f7527adb387aceb1461ec01e09ae2c1f673474de8e74d13bb2ee",
+            "research/verification/rounded-arithmetic/RoundedArithmetic.lean": "6a60e150138119885b368c0ee6db97fa5407aece2b585ac4cf7b5d1df7990d8b",
+            "research/verification/rounded-ssa-classical/contracts.lock.json": "e13321840dc5af5a285c4a80fdae5aa7dc8ffed7e76b2f3fd9715b3bb7b27d45",
+            "research/verification/rounded-ssa-endpoints/RoundedEndpointExtraction.lean": "3873cb31ec004bc0dd64502e347e26925e55a9cc3ebf628ac52af2416956526e",
+            "research/verification/rounded-ssa/RoundedSsa.lean": "332142696b2fd54035d13399a062cc87d9aad3aa2dec1836c9345ca6049b594f",
+            "research/verification/wide-rounded-arithmetic/WideRoundedArithmetic.lean": "1abb22c22a98fa15b97a5c9f0c0a37e3f6bc13d3316ad9d124f5dfc4763646e3",
+            "scripts/NativeIntegrity.lean": "4a556b813a196a470ecb3e9ba60b7c28cfe154f864779031e2d9a1e58d72a849",
+            "scripts/ResearchAudit.lean": "e40813f39fdcb9864b3d3dc0515a731bd1624eae74e395bcafb42680af926f44"
+          },
+          "key": [
+            "source_pins"
+          ],
+          "path": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "2e6ff137cd7137c4377bc2668a98e560b0cd47dcc10ae41a6af51b7c4784a37d",
+          "key": [
+            "source_sha256"
+          ],
+          "path": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 43,
+          "key": [
+            "total_tests"
+          ],
+          "path": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 10,
+          "key": [
+            "verified_baseline_files"
+          ],
+          "path": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "seeded-wrapper-regression/report.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 900,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"status\"] == \"passed\" and p[\"whole_library_l4\"] is False",
+          "{scratch}/seeded-wrapper-regression/report.json"
+        ]
+      ]
+    }
+  ],
+  "schema_version": 1
+}
