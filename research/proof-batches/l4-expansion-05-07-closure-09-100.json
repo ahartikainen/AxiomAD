@@ -1,0 +1,249 @@
+{
+  "batch_id": "l4-expansion-05-07-closure-09-100",
+  "description": "Fresh locked native extrema preparation replay, then 100 conditional and unconditional mathematical lemmas in five audited modules. No certification promotion.",
+  "problems": [
+    {
+      "candidates": [
+        {
+          "id": "audit",
+          "steps": [
+            [
+              "{python}",
+              "research/l4-campaign/run_closure09_batch.py",
+              "--mathlib",
+              "{mathlib}",
+              "--aeneas",
+              "{aeneas}",
+              "--nightly",
+              "{nightly}",
+              "--memory-mib",
+              "{memory_mib}",
+              "--output",
+              "{scratch}/closure09"
+            ]
+          ]
+        }
+      ],
+      "collect": [
+        {
+          "glob": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "closure09/*.log",
+          "root": "scratch"
+        },
+        {
+          "glob": "closure09/preparation/report.json",
+          "root": "scratch"
+        },
+        {
+          "glob": "closure09/preparation/*.log",
+          "root": "scratch"
+        },
+        {
+          "glob": "closure09/preparation/*.generated.lean",
+          "root": "scratch"
+        }
+      ],
+      "depends_on": [],
+      "group": "215-l4-extrema-preparation-lemmas",
+      "id": "closure09-extrema-100",
+      "kind": "command",
+      "mathlib": true,
+      "native": true,
+      "require_json": [
+        {
+          "equals": "passed",
+          "key": [
+            "status"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "exploratory_preparation_lemmas",
+          "key": [
+            "certification"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": true,
+          "key": [
+            "fresh_preparation_replayed"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 100,
+          "key": [
+            "candidate_theorems"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": 100,
+          "key": [
+            "verified_theorems"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "whole_library_l4"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "extrema_ad_adapter_refinement"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "native_ad_wrapper_refinement"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "matrix_outer_adapter_refinement"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": false,
+          "key": [
+            "production_allocator_refinement"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "modules",
+            "Closure09KeyLists",
+            "status"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "f5837d98e0458959646b7951575c00b6a7672416af0fcda4295178e578ae9395",
+          "key": [
+            "modules",
+            "Closure09KeyLists",
+            "source_sha256"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "modules",
+            "Closure09Keys",
+            "status"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "48e769866c290a43738b58560ffd6e488d2096ae8877cb703a57b7847acdc6e2",
+          "key": [
+            "modules",
+            "Closure09Keys",
+            "source_sha256"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "modules",
+            "Closure09Preparation",
+            "status"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "a4543e298aeadb4523906fd26f090218a4b1f190d8eba3e8bc499d2de1d317ca",
+          "key": [
+            "modules",
+            "Closure09Preparation",
+            "source_sha256"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "modules",
+            "Closure09Seeds",
+            "status"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "592cc3ef8e918f78de23c05d7e3bebe7427a69d2f9a07f2e5059be42f99c1d52",
+          "key": [
+            "modules",
+            "Closure09Seeds",
+            "source_sha256"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "passed",
+          "key": [
+            "modules",
+            "Closure09Winner",
+            "status"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        },
+        {
+          "equals": "bd6863e4eead12cd7b721bed6ae3df250d24228cebd5c8eef273560139fc3b80",
+          "key": [
+            "modules",
+            "Closure09Winner",
+            "source_sha256"
+          ],
+          "path": "closure09/report.json",
+          "root": "scratch"
+        }
+      ],
+      "timeout_seconds": 3600,
+      "verify_steps": [
+        [
+          "{python}",
+          "-c",
+          "import json,sys; p=json.load(open(sys.argv[1])); assert p[\"status\"] == \"passed\" and p[\"verified_theorems\"] == 100 and p[\"whole_library_l4\"] is False",
+          "{scratch}/closure09/report.json"
+        ]
+      ]
+    }
+  ],
+  "schema_version": 1
+}
