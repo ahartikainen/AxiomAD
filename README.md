@@ -33,6 +33,12 @@ python scripts/update_verification_progress.py --check
 See the [dashboard maintenance notes](research/progress/README.md) for scope reconciliation and the evidence policy.
 <!-- verification-progress:end -->
 
+## Product target and development agents
+
+See the [product specification](docs/product-spec.md) for the intended end
+product, mathematical contracts and release gates. Local development agents
+should read [AGENTS.md](AGENTS.md) and use the [task guide](research/agents/README.md).
+
 ## Unified Rust API (rounds 102–107)
 
 The new [`axiomad` crate](research/runtime/axiomad/README.md) provides one
