@@ -2,6 +2,11 @@
 
 The goal is a structure-first mathematical compiler, not a scalar tape with extra syntax. Maintain the exact Lean semantics, independent executable reference and precompiled Rust engine. See [status](STATUS.md), [verification](VERIFICATION.md), [architecture](ARCHITECTURE.md), [decisions](DECISIONS.md) and [benchmarks](BENCHMARKS.md). Historical plans remain in `docs/roadmap.md` and `research/mathlib/unified-compiler.md`.
 
+The [product specification](docs/product-spec.md) consolidates the intended
+user-facing product and release gates. [Agent tasks](research/agents/README.md)
+provide bounded increments derived from the existing closure inventory. Neither
+changes the registered proof scope.
+
 ## Ordered phases
 
 | Phase | Deliverables | Dependency |

@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "policy": "Candidate development tasks, not certification state. Priorities are a proposed planning order; dependency IDs order work products, not canonical closure.",
+  "snapshot_note": "Starter tasks based on repository state at 98e478e2f3e9f513e7dd774cff3a6b083e793ab7. Re-read current source and Actions evidence before work.",
+  "tasks": [
+    {
+      "id": "closure09-audit",
+      "priority": 0,
+      "title": "Check and repair the 100 current extremum preparation candidates",
+      "depends_on": [],
+      "obligation_ids": [
+        "operation:min:admission",
+        "operation:max:admission",
+        "shared:audit"
+      ],
+      "source_paths": [
+        "research/proof-batches/l4-expansion-05-07-closure-09-100.json",
+        "research/l4-campaign/run_closure09_batch.py",
+        "research/l4-campaign/Closure09Winner.lean",
+        "research/l4-campaign/Closure09Keys.lean",
+        "research/l4-campaign/Closure09Seeds.lean",
+        "research/l4-campaign/Closure09KeyLists.lean",
+        "research/l4-campaign/Closure09Preparation.lean",
+        "research/l4-campaign/run_closure06.py",
+        "research/l4-campaign/NativeExtremaPreparationProof.lean"
+      ],
+      "write_scope": [
+        "research/l4-campaign/Closure09*.lean",
+        "research/l4-campaign/run_closure09_batch*.py",
+        "research/proof-batches/*closure-09*.json"
+      ],
+      "steps": [
+        "Obtain the exact Actions result for the manifest/commit or run locally with pinned native dependencies. If already passed, review the evidence instead of rewriting.",
+        "Inspect module logs individually. Repair failing proof terms without weakening statements or skipping dependency or axiom audits. Preserve reviewed source bytes; make a versioned retry manifest and new candidate files if needed.",
+        "Run fresh locked preparation replay, all five modules and exact 100-theorem inventory. Preserve failure logs even if a later attempt passes."
+      ],
+      "acceptance": [
+        "All 100 declared candidates pass kernel/axiom audits, or handoff lists exactly which are blocked/failed and why.",
+        "Runner report, module fingerprints, premise inventory and complete artifact bind the actual commit and manifest.",
+        "No promotion of native extrema adapter, registered maturity or whole-library L4."
+      ],
+      "validation": {
+        "mode": "existing_native_manifest",
+        "manifest": "research/proof-batches/l4-expansion-05-07-closure-09-100.json",
+        "required": [
+          "Fresh native preparation replay, all five module audits and exact manifest gates."
+        ]
+      }
+    },
+    {
+      "id": "scope-census",
+      "priority": 1,
+      "title": "Inventory public facade routes for one supported operation family",
+      "depends_on": [],
+      "obligation_ids": [
+        "shared:scope",
+        "shared:lowering",
+        "shared:ffi"
+      ],
+      "source_paths": [
+        "README.md",
+        "research/runtime/axiomad/README.md",
+        "research/runtime/axiomad/operation-registry.csv",
+        "research/verification/implementation-coverage.json",
+        "research/verification/native-registry.json",
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/rust/src/ffi.rs",
+        "research/runtime/stan_mir.py"
+      ],
+      "write_scope": [
+        "research/agents/notes/scope-census.md"
+      ],
+      "steps": [
+        "Start with scalar negation, square, reciprocal/divide and their existing typed/raw routes; check exact overload, types, shape, activity and execution policy.",
+        "Trace Rust facade to actual backend/caller and any exposed FFI/importer; record source symbols, linked proofs, excluded paths and newly discovered gaps.",
+        "Compare the inventory against the existing canonical obligation graph; propose additional items only if materially missing."
+      ],
+      "acceptance": [
+        "A route-by-route table names actual source/caller, policy, output and current evidence or gap; no claim that the sample exhausts the whole scope.",
+        "Run fresh inventory review and planner; preserve every existing ID. List proposed additions for coordinator review."
+      ],
+      "validation": {
+        "mode": "review",
+        "manifest": null,
+        "required": [
+          "Fresh existing review.py inventory and plan_campaign.py",
+          "Source-linked review note; unresolved boundaries retained."
+        ]
+      }
+    },
+    {
+      "id": "trust-boundary",
+      "priority": 1,
+      "title": "Specify the raw-word native trust boundary and audit evidence",
+      "depends_on": [],
+      "obligation_ids": [
+        "shared:trusted-boundary",
+        "shared:audit",
+        "shared:trace"
+      ],
+      "source_paths": [
+        "VERIFICATION.md",
+        "docs/verification.md",
+        "research/verification/maturity.json",
+        "research/l4-campaign/run_closure06.py",
+        "research/l4-campaign/run_closure07.py",
+        "research/l4-campaign/run_closure08.py"
+      ],
+      "write_scope": [
+        "research/agents/notes/trust-boundary.md"
+      ],
+      "steps": [
+        "Inventory Lean kernel foundations, pinned extraction/toolchain, Rust/machine integer semantics, allocation and I/O assumptions for one already registered bounded raw-word scope.",
+        "Distinguish source-level proof, runtime/compiler assumptions, external verifier authenticity, FFI and unverified callers. Explain how exact lock fingerprints, mutation controls and actual artifact receipts are connected.",
+        "Record the boundary in a review note; identify remaining scope-specific work."
+      ],
+      "acceptance": [
+        "Precise, source-linked boundary and explicit nonclaims for binary64, allocations, compiler and platform.",
+        "No change to an established proof or registration."
+      ],
+      "validation": {
+        "mode": "review",
+        "manifest": null,
+        "required": [
+          "Fresh existing review.py inventory and plan_campaign.py",
+          "Source-linked review note; unresolved boundaries retained."
+        ]
+      }
+    },
+    {
+      "id": "extrema-spec",
+      "priority": 1,
+      "title": "Define strict extremum value and derivative semantics for the staged adapter",
+      "depends_on": [],
+      "obligation_ids": [
+        "operation:min:spec",
+        "operation:max:spec",
+        "operation:min:derivatives",
+        "operation:max:derivatives"
+      ],
+      "source_paths": [
+        "research/l4-campaign/extrema_preparation_adapter.rs",
+        "research/l4-campaign/extrema_preparation.rs",
+        "research/l4-campaign/extrema_preparation_tests.rs",
+        "research/l4-campaign/NativeExtremaPreparationProof.lean",
+        "research/l4-campaign/NativeSeededClassicalProof.lean",
+        "research/l4-campaign/seeded.rs"
+      ],
+      "write_scope": [
+        "research/l4-campaign/ExtremaAdapterReference*.lean",
+        "research/agents/notes/extrema-spec.md",
+        "research/proof-batches/*extrema-spec*.json"
+      ],
+      "steps": [
+        "Define independent strict argmin/argmax (unique winning key) and the reference selected value; clarify finite words, signed zero, nonwinning ties, shape/capacity, weight and inactive input policy.",
+        "Prove local persistence of a strict real winner where appropriate and the selected-coordinate JVP/VJP, fixed-seed HVP and variable-seed directional VJP identities. Distinguish extraction result and mathematical derivative.",
+        "Specify actual staged result shape/coordinate mapping before proposing any public min/max API."
+      ],
+      "acceptance": [
+        "Lean independent reference lemmas with explicit hypotheses, no classical derivative claim at ties.",
+        "Admitted and rejected cases, including all-inactive inputs, invalid direction/weight and signed zero, are specified rather than forced to succeed.",
+        "Add a focused audited candidate manifest and verify; staged scope only."
+      ],
+      "validation": {
+        "mode": "new_versioned_manifest",
+        "manifest": null,
+        "required": [
+          "Create a scoped candidate manifest using repository runner conventions; plan/run it locally or via Actions.",
+          "Appropriate Lean kernel/axiom audits and, for actual native refinement, fresh pinned extraction, independent regressions and mutation controls."
+        ]
+      }
+    },
+    {
+      "id": "extrema-native-adapter",
+      "priority": 1,
+      "title": "Prove the outer word conversion and exact extrema adapter composition",
+      "depends_on": [
+        "extrema-spec",
+        "closure09-audit"
+      ],
+      "obligation_ids": [
+        "operation:min:lowering",
+        "operation:max:lowering",
+        "operation:min:admission",
+        "operation:max:admission",
+        "shared:lowering"
+      ],
+      "source_paths": [
+        "research/l4-campaign/extrema_preparation_adapter.rs",
+        "research/l4-campaign/extrema_preparation_tests.rs",
+        "research/l4-campaign/NativeExtremaPreparationProof.lean",
+        "research/l4-campaign/NativeSeededWrapperProof.lean",
+        "research/l4-campaign/run_closure06.py",
+        "research/l4-campaign/run_closure07.py",
+        "research/l4-campaign/seeded.rs"
+      ],
+      "write_scope": [
+        "research/l4-campaign/NativeExtremaAdapter*.lean",
+        "research/l4-campaign/run_extrema_adapter*.py",
+        "research/proof-batches/*extrema-adapter*.json"
+      ],
+      "steps": [
+        "Isolate actual adapter function and its dependencies using established hash-checked Charon/Aeneas path; prove the Vec map from ActiveWord to KeyInput preserves length, order and both words.",
+        "Compose locked preparation with exact seeded_wrapper relation, preserving each rejection/Result failure, selected index, zero seed and output mapping. Do not equate independently extracted nominal types without proof.",
+        "Audit fresh extraction with a source-bound runner; include positive control and mutation of conversion/selection/seed or activity shape."
+      ],
+      "acceptance": [
+        "Actual extracted outer adapter theorem, not just an independently rewritten Lean algorithm; exact admitted output or failure for declared scoped inputs.",
+        "Fresh kernel/axiom checks and semantic mutations; retained locks and source fingerprints; no whole-operation L4 claim."
+      ],
+      "validation": {
+        "mode": "new_versioned_manifest",
+        "manifest": null,
+        "required": [
+          "Create a scoped candidate manifest using repository runner conventions; plan/run it locally or via Actions.",
+          "Appropriate Lean kernel/axiom audits and, for actual native refinement, fresh pinned extraction, independent regressions and mutation controls."
+        ]
+      }
+    },
+    {
+      "id": "extrema-classical-bridge",
+      "priority": 1,
+      "title": "Transport numerical and derivative contracts through actual extrema adapter",
+      "depends_on": [
+        "extrema-native-adapter"
+      ],
+      "obligation_ids": [
+        "operation:min:derivatives",
+        "operation:max:derivatives",
+        "operation:min:numerical",
+        "operation:max:numerical",
+        "shared:trace"
+      ],
+      "source_paths": [
+        "research/l4-campaign/NativeSeededClassicalProof.lean",
+        "research/l4-campaign/NativeSeededWrapperProof.lean",
+        "research/l4-campaign/NativeExtremaPreparationProof.lean",
+        "research/l4-campaign/run_closure08.py",
+        "research/l4-campaign/extrema_preparation_adapter.rs"
+      ],
+      "write_scope": [
+        "research/l4-campaign/NativeExtremaClassical*.lean",
+        "research/l4-campaign/run_extrema_classical*.py",
+        "research/proof-batches/*extrema-classical*.json"
+      ],
+      "steps": [
+        "Replay prior classical/numerical chain with exact source locks. Use the reviewed actual adapter theorem and independent strict winner specification from predecessor tasks.",
+        "Transport value/direction and weighted adjoint error bounds; selected inactive coordinate, fixed/variable seed, nonfinite weight and conservative failure handled explicitly.",
+        "Verify relation of bit-key order to real finite values and signed-zero canonicalization; do not use preparation equality alone as a derivative proof."
+      ],
+      "acceptance": [
+        "Kernel theorem links actual adapter output to exact/reference or bounded real derivative quantities for stated domain.",
+        "Explicit numerical assumptions and rejection behavior; no unreviewed premises for native acceptance contract.",
+        "Public integration remains a separate reviewed task."
+      ],
+      "validation": {
+        "mode": "new_versioned_manifest",
+        "manifest": null,
+        "required": [
+          "Create a scoped candidate manifest using repository runner conventions; plan/run it locally or via Actions.",
+          "Appropriate Lean kernel/axiom audits and, for actual native refinement, fresh pinned extraction, independent regressions and mutation controls."
+        ]
+      }
+    },
+    {
+      "id": "selected-output-adapter",
+      "priority": 1,
+      "title": "Refine selected-output AD wrapper for arbitrary admitted tape slot",
+      "depends_on": [],
+      "obligation_ids": [
+        "shared:schedule",
+        "shared:trace",
+        "maturity:typed-ssa"
+      ],
+      "source_paths": [
+        "research/l4-campaign/structured_next.rs",
+        "research/l4-campaign/StructuredWorkspaceProof.lean",
+        "research/l4-campaign/NativeSeededWrapperProof.lean",
+        "research/l4-campaign/run_closure07.py",
+        "research/l4-campaign/seeded.rs"
+      ],
+      "write_scope": [
+        "research/l4-campaign/NativeSelectedOutput*.lean",
+        "research/l4-campaign/run_selected_output*.py",
+        "research/proof-batches/*selected-output*.json"
+      ],
+      "steps": [
+        "Start from selected_ad, verify checked total and activity lengths and selected_seed_spec over actual source.",
+        "Prove exact dense seed generation for original input or instruction-output slots and unchanged rejection/seeded AD relation.",
+        "Use independent seed oracle with negative control for wrong index or reversed weight/zero; test first/last positions and out-of-range."
+      ],
+      "acceptance": [
+        "Fresh actual wrapper refinement with prior source locks audited; numerical/classical and public integration gaps listed explicitly.",
+        "Full result or error mapping, not only success under an assumed in-range selection."
+      ],
+      "validation": {
+        "mode": "new_versioned_manifest",
+        "manifest": null,
+        "required": [
+          "Create a scoped candidate manifest using repository runner conventions; plan/run it locally or via Actions.",
+          "Appropriate Lean kernel/axiom audits and, for actual native refinement, fresh pinned extraction, independent regressions and mutation controls."
+        ]
+      }
+    },
+    {
+      "id": "matrix-adapter",
+      "priority": 2,
+      "title": "Prove exact matrix-product builder for one positive-dimension staged route",
+      "depends_on": [],
+      "obligation_ids": [
+        "shared:shapes",
+        "shared:lowering",
+        "operation:multiply:lowering",
+        "operation:dot_product:lowering"
+      ],
+      "source_paths": [
+        "research/l4-campaign/structured_next.rs",
+        "research/l4-campaign/StructuredWorkspaceProof.lean",
+        "research/l4-campaign/StructuredMatrixGridProof.lean",
+        "research/l4-campaign/StructuredSelectionProof.lean",
+        "research/l4-campaign/seeded.rs",
+        "research/l4-campaign/layout_policy.rs"
+      ],
+      "write_scope": [
+        "research/l4-campaign/NativeMatrixAdapter*.lean",
+        "research/l4-campaign/run_matrix_adapter*.py",
+        "research/proof-batches/*matrix-adapter*.json"
+      ],
+      "steps": [
+        "Select matmul_regions only; prove the per-cell chronological multiply/add emission and region-boundary/operand checks against an independent row-major matrix recurrence.",
+        "Prove output register identity, total sizes, rejection and operand bounds using prior extent/arena/grid lemmas; do not claim production allocator certification.",
+        "Audit extraction and independently compare oracle plans; mutate one row/column index or add order."
+      ],
+      "acceptance": [
+        "Actual source-derived scoped plan theorem; all declared positive dimensions, exact resource limit/rejection.",
+        "Record zero axes as currently excluded and numerical AD integration as open."
+      ],
+      "validation": {
+        "mode": "new_versioned_manifest",
+        "manifest": null,
+        "required": [
+          "Create a scoped candidate manifest using repository runner conventions; plan/run it locally or via Actions.",
+          "Appropriate Lean kernel/axiom audits and, for actual native refinement, fresh pinned extraction, independent regressions and mutation controls."
+        ]
+      }
+    },
+    {
+      "id": "sd-adapter",
+      "priority": 2,
+      "title": "Prove complete sample-standard-deviation staged plan composition",
+      "depends_on": [],
+      "obligation_ids": [
+        "operation:sd:implementation",
+        "operation:sd:lowering",
+        "shared:schedule"
+      ],
+      "source_paths": [
+        "research/l4-campaign/structured_next.rs",
+        "research/l4-campaign/StructuredWorkspaceProof.lean",
+        "research/l4-campaign/ExpansionLoops.lean",
+        "research/l4-campaign/seeded.rs"
+      ],
+      "write_scope": [
+        "research/l4-campaign/NativeSdAdapter*.lean",
+        "research/l4-campaign/run_sd_adapter*.py",
+        "research/proof-batches/*sd-adapter*.json"
+      ],
+      "steps": [
+        "Refine sample_sd_plan: checked prefix/suffix composition, opcode translation, count_word constants n and n-1 and selected output.",
+        "Reuse verified workspace suffix and prefix contracts; specify sample rather than population variance. Distinguish exact plan creation from positive variance-enclosure numerical evaluation.",
+        "Test n=0/1 rejection, resource boundary, output position, and mutation of opcode or denominator."
+      ],
+      "acceptance": [
+        "Fresh source-derived plan theorem agrees with independent sequence/shape; no fake full sd native or derivative proof.",
+        "Document all domain and numerical evaluation gaps."
+      ],
+      "validation": {
+        "mode": "new_versioned_manifest",
+        "manifest": null,
+        "required": [
+          "Create a scoped candidate manifest using repository runner conventions; plan/run it locally or via Actions.",
+          "Appropriate Lean kernel/axiom audits and, for actual native refinement, fresh pinned extraction, independent regressions and mutation controls."
+        ]
+      }
+    },
+    {
+      "id": "allocator-first-gap",
+      "priority": 2,
+      "title": "Isolate one real production arena allocation or lifetime gap",
+      "depends_on": [
+        "trust-boundary"
+      ],
+      "obligation_ids": [
+        "shared:memory",
+        "conditional:v4.bulk.allocator"
+      ],
+      "source_paths": [
+        "research/runtime/rust/src/v4_bulk.rs",
+        "research/runtime/rust/src/native_guards.rs",
+        "research/verification/native-registry.json",
+        "research/l4-campaign/StructuredWorkspaceProof.lean"
+      ],
+      "write_scope": [
+        "research/l4-campaign/NativeArenaStep*.lean",
+        "research/l4-campaign/run_arena_step*.py",
+        "research/agents/notes/allocator-first-gap.md",
+        "research/proof-batches/*arena-step*.json"
+      ],
+      "steps": [
+        "Locate the actual free-list/arena allocation implementation and caller; identify one bounded step missing refinement (e.g. split/coalesce or allocation selection).",
+        "Specify independent free/live interval partition, checked arithmetic, nonaliasing, initialization and failure for that step; use existing helper theorems where compatible.",
+        "Prove the actual extracted operation or report the exact extraction blocker; add mutation checking a bad span or alias."
+      ],
+      "acceptance": [
+        "Scoped theorem for actual production-source step, or a reproducible extraction blocker with next smallest subgoal.",
+        "No assertion that contiguous regions prove a general allocator."
+      ],
+      "validation": {
+        "mode": "new_versioned_manifest",
+        "manifest": null,
+        "required": [
+          "Create a scoped candidate manifest using repository runner conventions; plan/run it locally or via Actions.",
+          "Appropriate Lean kernel/axiom audits and, for actual native refinement, fresh pinned extraction, independent regressions and mutation controls."
+        ]
+      }
+    },
+    {
+      "id": "provider-first-gap",
+      "priority": 2,
+      "title": "Extend one real binary64 numerical-provider contract",
+      "depends_on": [
+        "trust-boundary"
+      ],
+      "obligation_ids": [
+        "shared:float-formats",
+        "shared:provider",
+        "shared:trace"
+      ],
+      "source_paths": [
+        "research/runtime/rust/src/rounded_arithmetic.rs",
+        "research/runtime/rust/src/wide_rounded_arithmetic.rs",
+        "research/runtime/rust/src/checked_scalar.rs",
+        "research/verification/NativeBinary64Rounding.lean",
+        "research/verification/maturity.json"
+      ],
+      "write_scope": [
+        "research/l4-campaign/NativeProviderGap*.lean",
+        "research/l4-campaign/run_provider_gap*.py",
+        "research/agents/notes/provider-first-gap.md",
+        "research/proof-batches/*provider-gap*.json"
+      ],
+      "steps": [
+        "Inventory current scoped raw-word arithmetic and numerical providers; identify a specific still-open value or derivative boundary, not a proved one.",
+        "State reference decode, exact rounding/error and admission for the chosen primitive; cover normal/subnormal, signed zero and overflow/special rejection.",
+        "Prove actual producer/consumer relation with the pinned pipeline or document the precise remaining gap; compare independent exact/high-precision oracle."
+      ],
+      "acceptance": [
+        "Source/operation-specific audited proof or a concrete verified sublemma with named remaining correspondence.",
+        "No claim that binary64 proves other IEEE formats, hardware execution, or special functions."
+      ],
+      "validation": {
+        "mode": "new_versioned_manifest",
+        "manifest": null,
+        "required": [
+          "Create a scoped candidate manifest using repository runner conventions; plan/run it locally or via Actions.",
+          "Appropriate Lean kernel/axiom audits and, for actual native refinement, fresh pinned extraction, independent regressions and mutation controls."
+        ]
+      }
+    },
+    {
+      "id": "portable-lowering",
+      "priority": 3,
+      "title": "Prove a single typed facade-to-native input/output coordinate route",
+      "depends_on": [
+        "scope-census"
+      ],
+      "obligation_ids": [
+        "shared:lowering",
+        "shared:shapes",
+        "shared:ffi"
+      ],
+      "source_paths": [
+        "research/runtime/axiomad/README.md",
+        "research/runtime/axiomad/operation-registry.csv",
+        "research/runtime/rust/src/v4.rs",
+        "research/runtime/rust/src/ffi.rs",
+        "docs/structured-ir.md",
+        "docs/portable-format.md"
+      ],
+      "write_scope": [
+        "research/l4-campaign/PublicCoordinateRefinement*.lean",
+        "research/l4-campaign/run_public_coordinate*.py",
+        "research/agents/notes/public-coordinate.md",
+        "research/proof-batches/*public-coordinate*.json"
+      ],
+      "steps": [
+        "Choose one existing scalar/vector facade route with a known proof gap; trace runtime/compact active coordinate maps, constants, types, shape validation and errors to backend.",
+        "Specify independent descriptor/coordinate mapping and refine actual adapter/decoder. Unsupported malformed wire values must fail.",
+        "Add independent fixtures and negative control for wrong active offset or malformed descriptor."
+      ],
+      "acceptance": [
+        "Scoped correspondence for actual caller and selected backend/policy; no universal facade or FFI claim.",
+        "Public capability and broader ownership/lifetime gaps remain visible."
+      ],
+      "validation": {
+        "mode": "new_versioned_manifest",
+        "manifest": null,
+        "required": [
+          "Create a scoped candidate manifest using repository runner conventions; plan/run it locally or via Actions.",
+          "Appropriate Lean kernel/axiom audits and, for actual native refinement, fresh pinned extraction, independent regressions and mutation controls."
+        ]
+      }
+    },
+    {
+      "id": "normal-fusion-contract",
+      "priority": 3,
+      "title": "Advance one fused normal or fixed-data normal rewrite contract",
+      "depends_on": [],
+      "obligation_ids": [
+        "operation:normal_lpdf:spec",
+        "operation:normal_lpdf:derivatives",
+        "operation:normal_lpdf:numerical",
+        "shared:optimizer"
+      ],
+      "source_paths": [
+        "research/runtime/round15.md",
+        "research/runtime/qr_experiment.py",
+        "research/runtime/rust/src/v4_bulk/fold.rs",
+        "research/runtime/rust/src/v4_bulk/optimize.rs",
+        "research/verification/implementation-coverage.json"
+      ],
+      "write_scope": [
+        "research/l4-campaign/NormalFusionRefinement*.lean",
+        "research/l4-campaign/run_normal_fusion*.py",
+        "research/agents/notes/normal-fusion.md",
+        "research/proof-batches/*normal-fusion*.json"
+      ],
+      "steps": [
+        "Trace existing fused normal research path and determine a missing bounded theorem, including full versus proportional target, broadcasts and active scale/mean/observation.",
+        "Prove one independent reference value/JVP/VJP or numerical contract and link to actual staged operation where possible; preserve invalid dead-node behavior and policy.",
+        "Benchmark only semantically equivalent work after correctness checks; distinguish exact-real sufficient statistics/QR from floating numerical admission."
+      ],
+      "acceptance": [
+        "Audited specific theorem with explicit domain and numerical assumptions; actual/native gap documented if not closed.",
+        "No automatic optimizer enablement or unsupported distribution/overload claim."
+      ],
+      "validation": {
+        "mode": "new_versioned_manifest",
+        "manifest": null,
+        "required": [
+          "Create a scoped candidate manifest using repository runner conventions; plan/run it locally or via Actions.",
+          "Appropriate Lean kernel/axiom audits and, for actual native refinement, fresh pinned extraction, independent regressions and mutation controls."
+        ]
+      }
+    },
+    {
+      "id": "next-operation-gap",
+      "priority": 3,
+      "title": "Select one missing implementation from the reviewed obligation inventory",
+      "depends_on": [
+        "scope-census"
+      ],
+      "obligation_ids": [
+        "shared:scope",
+        "shared:provider",
+        "shared:lowering"
+      ],
+      "source_paths": [
+        "research/verification/implementation-coverage.json",
+        "research/verification/maturity.json",
+        "research/runtime/rust/src/lib.rs",
+        "research/runtime/stan_mir.py"
+      ],
+      "write_scope": [
+        "research/l4-campaign/OperationGap*.lean",
+        "research/l4-campaign/operation_gap*.rs",
+        "research/l4-campaign/run_operation_gap*.py",
+        "research/proof-batches/*operation-gap*.json"
+      ],
+      "steps": [
+        "Use agent_tasks.py inventory --workstream implementation; choose one concrete operation ID with coordinator approval.",
+        "First define exact overload/domain/derivative and numerical semantics; locate existing reference cases and implement one smallest scoped path only after reference proof.",
+        "Add independent fixtures, rejection/mutation tests and actual correspondence plan; reference or test-only work remains explicitly incomplete."
+      ],
+      "acceptance": [
+        "Handoff includes the selected canonical operation ID and source semantics; new proofs/checks for a specific scope.",
+        "Do not delete the implementation-gap obligation or claim certification from a staged implementation."
+      ],
+      "validation": {
+        "mode": "new_versioned_manifest",
+        "manifest": null,
+        "required": [
+          "Create a scoped candidate manifest using repository runner conventions; plan/run it locally or via Actions.",
+          "Appropriate Lean kernel/axiom audits and, for actual native refinement, fresh pinned extraction, independent regressions and mutation controls."
+        ]
+      }
+    }
+  ]
+}
